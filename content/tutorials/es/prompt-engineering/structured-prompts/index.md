@@ -1,15 +1,16 @@
 ---
 locale: "es"
-title: "Plantillas y técnicas para estructurar prompts"
-seoTitle: "Plantilla de Prompt estructurado: evita omisiones | Luffy Liu"
-description: "A partir de situaciones cotidianas como escribir una carta o comprar empanadas de carne, aprende a organizar prompts complejos con rol, acción, límites, formato y ejemplos."
+title: "Plantillas y técnicas de Prompt estructurado"
+seoTitle: "Plantilla de Prompt estructurado para ChatGPT | Luffy Liu"
+description: "A partir de las cartas a Li Ming, Yan Xiaoliu de Wulin Waizhuan y Zhang San comprando empanadas de carne en Lawson, domina la plantilla estructurada Role, Skills, Action, Constraints, Format y Example."
 slug: "structured-prompts"
 contentKey: "tutorial.prompt-engineering.structured-prompts"
 translation_of: "/tutorials/prompt-engineering/structured-prompts/"
 published: "2026-08-30"
-updated: "2026-08-31"
+updated: "2026-12-03"
 series: "prompt-engineering"
 order: 6
+media_base: "shared:prompt-engineering.structured-prompts"
 tags:
   - id: "prompt-engineering"
     label: "ingeniería de prompts"
@@ -20,145 +21,152 @@ draft: false
 
 ## Sin reglas no hay orden
 
-Antes de empezar formalmente, ¿recuerdas cuando en primaria el profesor nos pedía a menudo que escribiéramos una carta a «Li Ming»?
+Antes de entrar en materia, ¿recuerdas cuando en primaria el profesor nos mandaba constantemente escribir cartas a «Li Ming»? Siempre nos hacía empezar con `Hola` y a veces terminar con fórmulas como `Atentamente` o `Un cordial saludo`. Sobre todo en los exámenes: si faltaba un solo elemento, te quitaban dos puntos.
 
-Normalmente había que empezar con «Hola» y a veces terminar con fórmulas como «Atentamente». En los exámenes, sobre todo, se descontaban puntos si faltaba un elemento.
+En aquel entonces siempre pensaba: ¿por qué complicarnos tanto? ¿No sería mucho mejor escribir directamente lo que queremos decir, como en una notita rápida?
 
-En aquel momento siempre me preguntaba por qué tenía que ser tan complicado. ¿No bastaba con escribir lo que queríamos decir, como en una nota breve?
+Cuando empecé a trabajar y tuve que escribir correos electrónicos a diario, al principio no seguía ningún formato fijo, hasta que me di cuenta de que con las prisas era facilísimo **olvidarse de algo**: o me dejaba mi nombre, o se me pasaba la fecha, o me olvidaba de saludar al destinatario.
 
-Cuando empecé a trabajar, tuve que escribir correos con frecuencia. Al principio no seguía un formato fijo, pero después descubrí que, con las prisas, era fácil olvidar algo.
+Con el tiempo volví a escribir como un niño siguiendo un **formato fijo**; así, incluso en medio del ajetreo y el estrés, no meto la pata.
 
-A veces omitía mi nombre; otras, la fecha; y en ocasiones olvidaba decir a la otra persona qué debía hacer a continuación.
+Lo mismo ocurre en todos los oficios. Seguro que has visto en televisión la formación y los exámenes de enfermeras y azafatas de vuelo: por sencilla que parezca una tarea, siempre siguen una rutina fija comprobando esto y aquello, casi como si recitaran una cantinela.
 
-Poco a poco volví a revisar los correos en un orden fijo, como cuando era pequeño. Incluso con mucho trabajo, era menos probable que olvidara información importante.
+¿Por qué lo hacen así?
 
-Lo mismo sucede en muchos sectores. El personal de enfermería, la tripulación de cabina y quienes manejan equipos revisan una y otra vez listas de comprobación. Si la tarea parece tan simple, ¿por qué lo hacen?
+Porque errar es humano y siempre puede haber un descuido; pero si cuentas con un procedimiento convertido en memoria muscular, no te saltas nada ni siquiera bajo presión.
 
-Porque las personas siempre podemos olvidar algo. Un proceso fijo no garantiza que nunca haya errores, pero sí puede reducir las omisiones.
+Al escribir Prompts pasa exactamente lo mismo. Es imposible pensar en todos los detalles cada vez que redactamos un Prompt; siempre se nos escapará algo, y en cuanto falta algo el Prompt rinde peor.
 
-Lo mismo ocurre al escribir prompts.
+Entonces, ¿sería posible diseñar una plantilla de Prompt para que, siguiendo ese formato estándar, no olvidemos nada y consigamos el mejor resultado posible?
 
-¿Podemos preparar una plantilla de referencia y recorrerla cuando la tarea sea compleja?
+## ¿Qué debería incluir un buen Prompt?
 
-Sí.
+Antes vimos las [**Seis técnicas para obtener salidas de calidad**](/tutorials/prompt-engineering/clear-instructions/). ¿Significa eso que mi Prompt debe incluir absolutamente todo y que cuanto más largo y detallado, mejor?
 
-Pero es una herramienta para reducir omisiones, no «la mejor fórmula» para todos los modelos y todas las tareas.
+Recuerdo una frase que Yan Xiaoliu repetía sin parar en la serie *Wulin Waizhuan*: «¿Cuál es tu apellido? ¿Y tu nombre? ¿De dónde vienes? ¿Adónde vas? ¿Cuántas personas hay en tu familia? ¿Cuánta tierra tienen por persona? ¿Cuántas vacas hay en el campo?». Desde luego era muy concreto, pero gran parte de esa información sobraba; de hecho, demasiada información innecesaria a veces termina distrayendo.
 
-## ¿Qué debe contener un buen Prompt?
+Lo que tenemos que hacer es extraer las acciones clave. Pongamos un ejemplo de la vida cotidiana: **pedirle a Zhang San que nos compre una empanada de carne**.
 
-¿Debemos incluir toda la información y dar todos los detalles posibles?
+### Comprar una empanada de carne
 
-Por supuesto que no.
-
-En la comedia china *Wulin Waizhuan (My Own Swordsman)*, el agente Yan Xiaoliu suele disparar una retahíla de preguntas: «¿Cuál es tu apellido? ¿Y tu nombre? ¿De dónde vienes? ¿Adónde vas? ¿Cuántas personas hay en tu familia? ¿Cuánta tierra toca por persona? ¿Cuántas reses hay en el campo?»
-
-Suena muy concreto, pero buena parte de esa información no tiene relación con el asunto que se intenta resolver. Demasiada información también puede convertirse en una distracción.
-
-Con muy poca información, el modelo solo puede adivinar. Un exceso de información irrelevante también genera interferencias.
-
-Veamos una situación real: **pedir a Zhang San que compre dos empanadas de carne de vacuno**.
-
-## Comprar dos empanadas de carne
-
-Supongamos que el requisito completo es:
+**Imaginemos este escenario:**
 
 ```text
-Pide a Zhang San que vaya ahora a la tienda Lawson de la planta baja y compre dos empanadas de carne de vacuno, a 7 yuanes cada una.
-Debe calentarlas, poner cada una en su propia bolsa de papel y regresar en menos de 20 minutos.
+Quiero pedirle a mi amigo Zhang San que baje ahora mismo a la tienda de conveniencia Lawson de la planta baja, compre dos empanadas de carne de 7 yuanes, las caliente, las meta por separado en bolsas de papel y me las traiga en menos de 20 minutos.
 ```
 
-¿Qué información importante contiene?
+¿Qué piezas clave de información hay aquí?
 
-Primero, ¿quién debe hacer la compra? Hace falta una persona concreta. Si en medio de un grupo solo decimos «cómprame dos empanadas de carne», Zhang San no sabrá si nos dirigimos a él. Este es el **rol o destinatario**.
+Primero, a quién le pedimos que vaya a comprar: hace falta un protagonista. No puedo soltar en medio de un grupo «cómprame dos empanadas de carne», porque Zhang San ni sabría que le hablo a él; ¿y si se da por aludido Li Si? **Rol (Role)**
 
-¿Adónde debe ir y cuándo? De lo contrario, Zhang San podría comprarlas mañana o ir a otra tienda. Este es el **momento y lugar de la acción**.
+Cuándo y dónde: si no, Zhang San podría ir mañana o pasado mañana, o ir a otra tienda que no sea la de abajo. **Acción (Action)**
 
-¿Qué debe comprar, cuántas unidades y a qué precio? Esta es la **tarea y sus límites**.
+Precio, producto y cantidad: Zhang San necesita saber exactamente qué comprar, cuántas unidades y cuánto cuestan. **Restricciones (Constraints)**
 
-¿Hay que calentarlas? Esta es una **operación concreta**.
+Operación: tiene que calentarlas. **Habilidades (Skills)**
 
-¿Cómo deben empaquetarse? Este es el **formato de entrega**.
+Forma de entrega: las dos empaquetadas por separado en bolsas de papel. **Formato (Format)**
 
-¿Cuánto puede tardar en volver? Esta es otra **restricción**.
+Plazo máximo: en menos de 20 minutos. **Restricciones (Constraints)**
 
-Supongamos que solo decimos a Zhang San: «Ve a comprarme algo».
+Si simplemente le digo a Zhang San «ve a comprarme algo», ¿crees que adivinará todo lo que tenía en mente: bajar al Lawson, comprar dos empanadas de carne de 7 yuanes, calentarlas, ponerlas en bolsas separadas y traérmelas en menos de 20 minutos?
 
-¿Conseguirá traer exactamente las dos empanadas de carne que imaginábamos?
+Bueno, nunca se sabe: si acertara con todo eso, Zhang San sería un auténtico genio.
 
-No es imposible. Si no olvida ni un detalle, es que Zhang San nos conoce muy bien.
+Si esto ya pasa con las personas, ¿qué no pasará con la IA? Piensa en cómo solemos usar GPT hoy en día: si queremos que escriba una novela o un ensayo, le soltamos sin más «escríbeme una novela» o «escríbeme un ensayo».
 
-Pero la mayoría de las veces tendrá que preguntar o adivinar.
+Quienes van un paso más allá quizá le digan: «Ahora eres escritor, escríbeme una novela de ciencia ficción».
 
-Si esto les ocurre a las personas, ¿qué pasará con la IA?
+¿Qué diferencia hay entre eso y pedirle a Zhang San que compre algo? Apenas la diferencia entre decirle «ve a comprar algo» y decirle «ve al Lawson a comprar algo». El resultado es predecible: muy probablemente no será lo que queríamos. Y entonces muchos concluyen: «Esta IA no sirve».
 
-Si queremos que el modelo escriba una novela, pero solo decimos «escríbeme una novela», es poco probable que el contenido coincida exactamente con lo que imaginábamos.
+Y eso que hablamos de un recado cotidiano. En la vida real ya se nos olvidan cosas todo el tiempo y acabamos llamando por teléfono a Zhang San para añadir lo que se nos pasó. En la ingeniería de prompts los olvidos son todavía más frecuentes, así que necesitamos una estructura estandarizada de Prompt que funcione con todos los modelos de lenguaje: partiendo de esa estructura, tanto GPT como cualquier otro modelo entenderán perfectamente qué queremos de verdad.
 
-## Una estructura de referencia
+## Estructura estandarizada de un Prompt
 
-En un Prompt complejo podemos elegir los elementos necesarios entre los siguientes:
+### Rol (Role)
 
-### Role (rol)
+Todos los modelos de lenguaje poseen una base de conocimientos gigantesca. Cuando necesitamos ejecutar una tarea concreta, casi siempre nos interesa únicamente el conocimiento especializado de un sector o una disciplina. En ese momento, el conocimiento de otros ámbitos se convierte en ruido y puede colarse en la respuesta. Como eso no es lo que queremos, definir desde el inicio el rol de GPT ayuda a filtrar otros campos y a mantener más enfocado el conocimiento que moviliza el modelo.
 
-Indica desde qué punto de vista quieres que trabaje el modelo o a quién va dirigido el resultado.
+Aquí escribes el papel que quieres que adopte GPT; por ejemplo: escritor veterano; asesor legal; ingeniero Java con 15 años de experiencia; etiquetador de reseñas de usuarios; especialista sénior en marketing...
 
-El rol no otorga al modelo una cualificación profesional real ni «bloquea» sus conocimientos de otros campos. Lo útil son los criterios concretos que hay detrás, como «busca riesgos como lo haría alguien que revisa código», no «eres el mejor ingeniero del mundo».
+### Habilidades (Skills)
 
-### Skills (capacidades necesarias)
+Una vez definido el rol, hay que dotarlo de habilidades. Además de su enorme base de conocimientos, un modelo de lenguaje tiene una inmensa «biblioteca de habilidades»: prácticamente cualquier habilidad que exista en el mundo, GPT la tiene. Pero tener tantas habilidades activas a la vez también puede interferir en el resultado, así que lo mejor es acotar directamente qué habilidades debe emplear.
 
-Enumera las capacidades necesarias para la tarea, como resumir, clasificar, traducir o explicar código.
+Aquí indicas las capacidades que quieres que tenga GPT; por ejemplo: capacidad de análisis y síntesis; excelente redacción; programación en Java; análisis de mercado; dominio de varios idiomas...
 
-Esto no instala nuevas capacidades en el modelo; solo ayuda a dirigir su atención hacia el tipo de procesamiento que exige la tarea. Muchas tareas sencillas pueden omitir este elemento.
+### Acción (Action)
 
-### Action (acción)
+Con el rol y las habilidades listos, toca asignar la tarea: decirle a la IA qué necesitamos que haga y cuál es su acción concreta.
 
-Indica directamente qué debe completar el modelo.
+Por ejemplo: escribir una novela de ciencia ficción a partir del tema propuesto por el usuario; ayudar al usuario a detectar errores en su código; resumir el contenido de una reunión para redactar un acta...
 
-Por ejemplo: extraer tareas de un acta, buscar errores en el código o preparar el esquema de una historia a partir de un tema.
+### Restricciones (Constraints)
 
-### Constraints (restricciones)
+Sirven para marcar los límites de la IA y evitar que genere contenido fuera de lo que esperamos.
 
-Indica qué no debe hacer, cómo actuar cuando falte información y qué límites hay en cuanto a longitud, idioma, seguridad y hechos.
+Por ejemplo: no superar las 150 palabras; responder en español; evitar temas políticamente sensibles; no inventar aquello de lo que no esté seguro...
 
-Por ejemplo: no añadir información ausente en el original; escribir «no proporcionado» si algo se desconoce; responder en español.
+> ¿Recuerdas lo que comentamos antes? Confiar en GPT para respetar un límite exacto de palabras no es fiable: poner «150 palabras» solo hace que GPT intente acotar su extensión lo mejor posible, pero no garantiza que se quede por debajo de 150 palabras; de hecho, en la mayoría de los casos las superará con creces.
 
-### Format (formato)
+### Formato (Format)
 
-Especifica si quieres Markdown, una tabla, JSON o campos fijos.
+El formato en el que deseas recibir la respuesta de GPT; puede ser una descripción de requisitos de formato o bien un ejemplo de formato.
 
-### Example (ejemplo)
+### Ejemplo (Example)
 
-Cuando la regla sea abstracta, incluye un ejemplo de entrada y salida que ayude al modelo a entender la correspondencia.
+Puedes incluir un ejemplo para mostrarle a GPT exactamente cómo luce el resultado que buscas y ayudarle a comprender mejor tu petición.
 
-## Incorporar la estructura en un Prompt
+Siguiendo la estructura anterior, aquí tienes un ejemplo de Prompt:
+
+**Prompt:**
 
 ```text
 # Role
-Editor de historias de ciencia ficción
+Escritor veterano de novelas de ciencia ficción
+
+## Skills
+- Gran imaginación y creatividad
+- Amplio conocimiento de la literatura de ciencia ficción y campos afines
+- Capacidad para diseñar estructuras narrativas y tramas eficaces
+- Excelente dominio de la expresión escrita
 
 ## Action
-A partir del tema proporcionado por el usuario, ofrece los perfiles de los personajes, el conflicto de la historia y un esquema en tres actos.
-
-## Constraints
-- No utilices personajes famosos ni tramas de obras existentes.
-- Si falta información, enumera primero las preguntas que deben aclararse; no completes los huecos por tu cuenta.
-- El mundo puede ser ficticio, pero sus reglas internas deben ser coherentes de principio a fin.
+Ayudar al usuario a idear y redactar contenido para novelas de ciencia ficción, incluyendo diseño de personajes, desarrollo de la trama y construcción de mundos
 
 ## Format
-Usa Markdown y divide la salida en cuatro partes: «Personajes, conflicto, esquema y preguntas pendientes».
+Formato de texto, incluyendo entre otros esquemas de historia, fichas de personajes y fragmentos de trama
+
+## Constraints
+- Evita utilizar personajes o tramas famosos de novelas de ciencia ficción ya existentes
+- Asegura que el contenido sea coherente desde el punto de vista lógico, incluso dentro de un mundo ficticio
 
 ## Example
-Personaje: un ingeniero encargado de reparar rutas interestelares.
-Conflicto: una operación de mantenimiento revela la historia que dos civilizaciones habían ocultado.
+Perfil del personaje: El es un navegante interestelar con habilidades de telepatía y viaje en el tiempo. Su misión es evitar que las fisuras temporales del universo se expandan y proteger a las distintas civilizaciones del caos espaciotemporal.
+Fragmento de trama: Durante una misión, El atraviesa accidentalmente un portal hacia un universo paralelo desconocido. Allí descubre una civilización al borde de una explosión tecnológica cuya trayectoria podría provocar la destrucción de todo el universo. El deberá hallar la manera de guiar a esa civilización hacia la prosperidad sin interferir en el curso natural de su desarrollo.
 ```
 
-Esta plantilla no es una respuesta estándar que debas copiar de manera obligatoria.
+Aquí tienes un ejemplo básico de Prompt estructurado. Quizá a muchos lectores todavía les cueste redactar un Prompt así desde cero, pero ¿existe una forma aún más sencilla?
 
-Si solo quieres mejorar la fluidez de una frase, no hace falta escribir las seis partes. La estructura gana valor cuando la tarea incluye materiales largos, colaboración entre varias personas o procesamiento posterior mediante programas.
+## Prompt Engineer Assistant
 
-Para una tarea sencilla, escribe algo sencillo.
+Pensando precisamente en eso, creé una aplicación de GPT a la que basta contarle lo que necesitas para que te genere un Prompt estructurado como este.
 
-Para una tarea compleja, usa la plantilla para comprobar si falta algo.
+De hecho, el Prompt de ejemplo de arriba lo generé con esa misma aplicación.
 
-**Capítulo anterior:** [Seis técnicas para obtener buenos resultados](/tutorials/prompt-engineering/clear-instructions/)
+Si te interesa probarla gratis, la publiqué tanto en GPT Store como en Coze Store; puedes elegir la opción que mejor te venga:
 
-**Capítulo siguiente:** [Hacer que el modelo produzca datos JSON](/tutorials/prompt-engineering/json-output/)
+- [GPT Store](https://chat.openai.com/g/g-NggrHHU0O-prompt-engineer-assistant)
+- [Coze Store](https://www.coze.com/store/bot/7337566244675289094)
+
+Ejemplo de uso:
+
+![Ejemplo de uso de Prompt Engineer Assistant](assets/structured-1.png)
+
+A partir de la primera versión del Prompt estructurado que crea la IA, con unos pequeños retoques cubrirás la gran mayoría de tus escenarios diarios.
+
+> ¡Felicidades por completar este capítulo! Ya sabes qué estructura debe tener un buen Prompt y dominas una plantilla estructurada muy práctica. Si tienes dudas o quieres intercambiar ideas con otros lectores, pásate por [GitHub Issues](https://github.com/CarGod/gptpmt/issues/new?labels=feedback) para compartir tus impresiones y comentarios. Esta serie se publica simultáneamente en [gptpmt.com](https://gptpmt.com); puedes seguirme en X ([@luffyliux](https://x.com/luffyliux)) o conocer [LayQ](https://layq.dev).
+
+**Capítulo anterior:** [Seis técnicas para obtener salidas de calidad](/tutorials/prompt-engineering/clear-instructions/)
+
+**Capítulo siguiente:** [Cómo hacer que GPT genere datos JSON](/tutorials/prompt-engineering/json-output/)

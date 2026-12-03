@@ -2,14 +2,15 @@
 locale: "zh-CN"
 title: "什么是 Prompt Engineering？"
 seoTitle: "什么是 Prompt Engineering？提示工程入门 | Luffy Liu"
-description: "从阿拉丁神灯的愿望说起，理解 Prompt Engineering 是什么、为什么表达越清楚，模型越容易给出可用结果。"
+description: "从阿拉丁的神灯与津巴布韦币的例子说起，介绍 Prompt Engineering（提示工程）的概念、自然语言编程时代，以及开始练习所需的官方主流大模型入口。"
 slug: "prompt-engineering"
 contentKey: "tutorial.prompt-engineering"
 translation_of: "/tutorials/prompt-engineering/"
 published: "2026-08-30"
-updated: "2026-08-31"
+updated: "2026-12-03"
 series: "prompt-engineering"
 order: 1
+media_base: "local"
 tags:
   - id: "prompt-engineering"
     label: "提示工程"
@@ -18,95 +19,99 @@ tags:
 draft: false
 ---
 
-Prompt Engineering（提示工程）是指在使用大语言模型时，设计、编写和改进 Prompt（提示）的过程。
+Prompt Engineering（提示工程）是指在使用大语言模型时，编写**高效、准确**的 Prompt（提示）的过程。
 
-这么说可能会比较抽象，举个例子。
+这么说可能会比较抽象，举个例子：
 
-假如现在你有一盏阿拉丁神灯，灯神让你许三个愿望。我们首先会思考：怎么把愿望说清楚，才能让灯神理解？
+假如现在你有一个阿拉丁的神灯，灯神让你许三个愿望。首先我们会**思考**如何让愿望的效果更好，确保灯神能够**理解**。要避免我们本来想的是让灯神把我们变成世界上最富有的人，结果愿望没说好，导致灯神**误解**了，把我们变成了世界上最贫穷的人了。
 
-如果本来想让灯神把我们变成世界上最富有的人，结果愿望没有说好，灯神理解成了另一件事，最后得到的自然不是我们想要的结果。
+或者我们本来想的是让灯神给我**一万亿美元**，但对灯神说的是：`请你给我一万亿`，灯神可能就会**随机**给我们一种货币，有可能给我们的就是**津巴布韦币**了。显然，结果并不是我们想要的。
 
-又或者，我们想要的是一万亿美元，对灯神说的却只是：“请给我一万亿。”
+> 根据[维基百科](https://zh.wikipedia.org/zh-hans/%E6%B4%A5%E5%B7%B4%E5%B8%83%E9%9F%8B%E5%85%83#%E7%AC%AC%E4%B8%89%E4%BB%A3)，第三代津巴布韦币 一万亿 = 一美元。
 
-一万亿什么？
+不难发现，我们对灯神许下的愿望就是 Prompt，而愿望能否达成，取决于我们 Prompt 的好坏。于是就诞生了一个新的学科 Prompt Engineering，这个学科就是研究如何写出更好的 Prompt，也由此诞生了一个新的工作岗位 Prompt Engineer（提示工程师）。
 
-货币是什么？什么时候给？以什么方式给？这些都没有说。
+通过上面的例子，我们不难看出：灯神 = 大语言模型（大语言模型有很多，在本教程我们以 ChatGPT 来作为代表），许下的愿望 = 发送给 ChatGPT 的内容 = Prompt。而最终 ChatGPT 能否很好地完成我们的任务，这都取决于 Prompt 的好坏。
 
-不难发现，我们对灯神许下的愿望就是 Prompt。愿望能不能按预期实现，很大程度上取决于我们有没有把真正想要的内容说清楚。
+## 自然语言编程时代
 
-放到大语言模型里也是一样：灯神可以类比成模型，愿望就是我们发送给模型的 Prompt。
+在招聘网站以 **Prompt** 为关键词搜索就能看到很多岗位，而且薪资都比较高。
 
-当然，这只是一个帮助理解的类比。现实中的模型不会真正理解愿望，也不会因为 Prompt 写得很好就保证正确。它仍然可能遗漏信息、给出过时内容，或者把不知道的事情说得很像真的。
+![Boss直聘-Prompt工程师相关岗位](assets/boss-prompt-1.png)
 
-## 自然语言正在成为一种新的操作方式
+我们以其中一个 40k-60k 的为例，点进去看一下岗位的具体要求，发现其实要求并不高，就是写出更好的 Prompt。只要学完本教程，每个人都能做到。
 
-过去，我们想让计算机完成一件事，往往需要学习 Python、Java 之类的编程语言。现在，大语言模型让更多人可以直接使用中文、英文、日文等自然语言来描述任务。
+![Boss直聘-Prompt工程师岗位具体要求](assets/boss-prompt-2.png)
 
-门槛确实降低了。
+现在 AI 还处于发展的初期阶段，但 AI 提效的本质还是输入 + 输出，输入的内容就是我们的 Prompt。过去我们想要做到一些事情，就需要依赖像 Python、Java 等编程语言。这些编程语言首先学习起来就有比较高的门槛，而且还需要丰富的经验才能解决具体的问题。而 Prompt Engineer 完全没有这些问题，因为我们输入给 AI 的 Prompt，都是人类的语言：中文、英文、日文等等。所以 Prompt Engineer 还可以称为：**自然语言编程师**。
 
-但这并不代表编程、专业知识或行业经验会失去价值。
+随着 AI 时代的发展，Prompt Engineer 一定会成为主流，并且逐渐取代传统（以编程语言写程序的人）的初级程序员。就像今天不再会有人使用**二进制打孔编程**一样（那效率太低了），未来可能也不会再有人使用 Python 或 Java 进行编程了，取而代之的是自然语言编程。
 
-假如我们让模型分析一份合同，却不知道哪些条款真正重要，就很难发现它漏掉了什么。让模型写一段程序也是如此：如果我们完全看不懂代码，就无法判断它能不能运行，有没有安全问题。
+> 以下内容来自 ChatGPT：
+>
+> 二进制打孔编程是一种古老的计算机编程方式，它使用一种称为“纸带”的介质来表示程序指令。纸带上的每个位置都可以被打孔或未打孔，而每个打孔或未打孔的位置表示一个二进制位（0 或 1）。通过在纸带上打孔的方式，可以编码程序的指令和数据。
+>
+> 在二进制打孔编程中，程序员需要手动在纸带上打孔来表示程序的指令。打孔的位置和模式决定了不同的指令和操作。例如，可以用一系列打孔来表示加载数据、执行算术操作、条件跳转等。
+>
+> 一旦程序的纸带编码完成，它可以被加载到打孔机或计算机中进行执行。打孔机会读取纸带上的打孔模式，并根据它们执行相应的操作。这种编程方式是一种低级的编程形式，需要对硬件细节有很高的了解，并且容易出错。
+>
+> 然而，二进制打孔编程在现代计算机领域已经过时。现代计算机通常使用高级编程语言和汇编语言来编写程序，这些语言提供了更高的抽象级别和更方便的编程方式。而且，现代计算机使用电子存储器而不是纸带来存储和执行程序。
 
-所以，提示工程不是一条“不需要学习任何知识”的捷径。
+## 如何成为 Prompt Engineer？
 
-它更像是一项可以放进很多工作里的能力：把问题想清楚，把任务说明白，把结果定义清楚，然后检查模型到底有没有做到。
+就像我们前面所说的，成为 Prompt 工程师并不需要你掌握什么知识，只要懂得任意一门人类的语言，并且具有一定的创造力，那么你就能通过本教程成为一名非常优秀的 Prompt 工程师。
 
-## 如何学好提示工程？
+或许你对此有些担心，但正如计算器的出现，使得人类即使不了解某个数学公式的原理或推导过程，依然可以准确、快速地获得结果一样。AI 的出现同样可以使人类即使不了解某个学科的知识，甚至不懂任何编程技术，也能够通过 AI 完成各种复杂的任务。
 
-先不要急着找所谓的“万能 Prompt”。
+AI 的发展和普及，会逐渐弱化知识的壁垒，转而更加依赖人类的创造力和想象力，这是 AI 所不具备的。但这并不意味着人类以后就不需要学习了，丰富多样的知识积累能够帮助人类更具有创造力和想象力。
 
-我们可以从几个更简单的问题开始：
+正如爱因斯坦曾经说过的话：提出一个问题往往比解决一个问题更重要。
 
-1. 模型是怎样处理文字的？
-2. 为什么同一个问题可能得到不同答案？
-3. 哪些信息没有说清楚，会让模型只能猜？
-4. 怎样把长材料、复杂步骤和输出格式组织起来？
-5. 模型给出答案以后，我们要怎样检查？
+这说明了想象力比知识更重要，因为知识是人类文明过去积累的总和，虽然浩如烟海但总是有限的，而想象力是无限的。未来每一个人，每一家企业都应该从过去重复、固定、繁琐、低效的工作和模式中解脱出来，更好地运用 ChatGPT 这样的 AI 工具。充分发挥人类的创造力和想象力，人类下达正确的指令，AI 完成相应的工作，从而实现生产力的指数级突破。
 
-接下来的章节会沿着这条路，一步一步往下走。
+## AI 会导致人类变笨吗？
 
-## AI 会让人停止学习吗？
+答案是：不会。
 
-这取决于我们怎么使用它。
+相反，AI 只会让人类更聪明，更具有创造力。因为我们不用再去做那些机械式的重复工作，只需要思考要做什么，怎么让 AI 更好地为我们工作就可以了。
 
-如果只是复制答案，从来不检查来源，AI 可能会放大错误，也可能让我们逐渐失去对任务的理解。
+就像计算器的出现使得人类可以不关注已知的知识，而是利用这个工具去更快速地推导更高级的公式，不但没有让人类丧失计算能力，反而使我们在数学领域不断有新的突破。
 
-但如果把它当成讨论、练习、查漏和验证的工具，它也可以帮助我们更快地探索一个问题。
+有兴趣的可以浏览下这篇文章：[The big idea: will AI make us stupid?](https://www.theguardian.com/books/2023/jun/19/the-big-idea-will-ai-make-us-stupid)
 
-需要注意的是，医疗、法律、财务、安全等高风险内容，不能因为模型说得流畅就直接采用。账号密码、API Key、商业秘密和不必要的个人信息，也不应该随手粘贴进对话。
+## 我需要准备什么？
 
-简单来说：AI 可以帮助我们，但最后怎样使用结果，仍然需要人来判断。
+除了一台电脑或者一部手机外，本课程主要以 [ChatGPT](https://chatgpt.com) 为例进行教学和演示，当然课程中的方法同样适用于其他主流大语言模型，你可以直接访问下面任意一款模型的官网进行练习：
 
-## 开始之前需要准备什么？
+海外主流大语言模型：
 
-一台可以访问大语言模型的电脑或手机就够了。
+- [ChatGPT](https://chatgpt.com)
+- [Gemini](https://gemini.google.com)
+- [Claude](https://claude.ai)
 
-你可以选择自己能够正常使用的官方产品：
+同时大家也可以使用国内优秀的大语言模型，课程中学到的所有知识，在这些大语言模型中也是通用的：
 
-- [ChatGPT](https://chatgpt.com/)
-- [Claude](https://claude.ai/)
-- [Grok](https://grok.com/)
-- [Gemini](https://gemini.google.com/)
-- [通义千问 / Qwen](https://chat.qwen.ai/)
+- [千问](https://www.qianwen.com/)
 - [豆包](https://www.doubao.com/)
-- [腾讯元宝](https://yuanbao.tencent.com/)
 - [DeepSeek](https://chat.deepseek.com/)
+- [混元](https://hunyuan.tencent.com/)
+- [Kimi](https://www.kimi.com/)
+- [文心一言](https://yiyan.baidu.com/)
 
-不同产品、模型和入口的能力会变化。本系列讲的是可以迁移的思考方法，具体效果仍要在你实际使用的模型上测试。
-
-> **注意：** 请通过可信的官方入口访问模型，不要使用来源不明的镜像站，更不要向镜像站提交密码、密钥或未公开数据。
+> 现在，让我们踏上 **Prompt Engineer** 的学习之路，开启属于你的未来吧！欢迎到 [GitHub Issues](https://github.com/CarGod/gptpmt/issues/new?labels=feedback) 发表学习心得以及反馈问题。
 
 ## 系列目录
 
 1. **导读：什么是 Prompt Engineering？**
-2. [第一次对话](/tutorials/prompt-engineering/first-conversation/)
-3. [什么是 Token？](/tutorials/prompt-engineering/tokens/)
-4. [概率、采样与 Temperature](/tutorials/prompt-engineering/probability-temperature/)
+2. [Hello ChatGPT](/tutorials/prompt-engineering/first-conversation/)
+3. [什么是 Tokens？](/tutorials/prompt-engineering/tokens/)
+4. [概率和温度](/tutorials/prompt-engineering/probability-temperature/)
 5. [获得优质输出的六大技巧](/tutorials/prompt-engineering/clear-instructions/)
 6. [结构化 Prompt 模板与技巧](/tutorials/prompt-engineering/structured-prompts/)
-7. [让模型输出 JSON 数据](/tutorials/prompt-engineering/json-output/)
+7. [让 GPT 输出 JSON 数据](/tutorials/prompt-engineering/json-output/)
 8. [善用 XML 标签](/tutorials/prompt-engineering/xml-delimiters/)
-9. [复杂任务：拆解、计算与验证](/tutorials/prompt-engineering/complex-tasks/)
+9. [思维链提示：如何通过逐步思考提升 AI 的准确性](/tutorials/prompt-engineering/complex-tasks/)
 
-**下一章：** [第一次对话](/tutorials/prompt-engineering/first-conversation/)
+> **延伸交流：** 本系列同步发布于 [gptpmt.com](https://gptpmt.com)。欢迎关注我的 X（[@luffyliux](https://x.com/luffyliux)）交流 AI 与独立开发实践，也欢迎了解我们做的 AI 前端设计组件与指南 [LayQ](https://layq.dev)。
+
+**下一章：** [Hello ChatGPT](/tutorials/prompt-engineering/first-conversation/)

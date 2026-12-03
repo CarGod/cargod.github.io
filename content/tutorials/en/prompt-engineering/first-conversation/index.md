@@ -1,57 +1,54 @@
 ---
 locale: "en"
-title: "Your First Conversation"
-seoTitle: "Your First Conversation with a Large Language Model | Luffy Liu"
-description: "Begin with Hello, ChatGPT, write your first Prompt, and learn what input, output, and generative variation mean."
+title: "Hello ChatGPT"
+seoTitle: "Hello ChatGPT: Your First Conversation with AI | Luffy Liu"
+description: "Follow the classic programming tradition starting with Hello, ChatGPT., write your very first Prompt, and experience how a large language model responds with built-in randomness."
 slug: "first-conversation"
 contentKey: "tutorial.prompt-engineering.first-conversation"
 translation_of: "/tutorials/prompt-engineering/first-conversation/"
 published: "2026-08-30"
-updated: "2026-08-31"
+updated: "2026-12-03"
 series: "prompt-engineering"
 order: 2
+media_base: "shared:prompt-engineering.first-conversation"
 tags:
   - id: "prompt-engineering"
     label: "Prompt Engineering"
   - id: "ai-basics"
-    label: "AI basics"
+    label: "AI Basics"
 draft: false
 ---
 
-Learning a programming language traditionally begins with a `Hello, World.` example.
+In the past, learning any programming language always started with a `Hello, World.` example.
 
-Today, we will follow that tradition and open the door to a conversation with a large language model.
+Today, we're going to follow that tradition and open the door to natural language programming.
 
-Open the official product you use and enter this Prompt:
+Open ChatGPT and enter the following Prompt:
+
+**Prompt:**
 
 ```text
 Hello, ChatGPT.
 ```
 
-You may see a reply like this:
+**ChatGPT:**
 
 ```text
 Hello! How can I assist you today?
 ```
 
-Throughout this series, the content we send a model is called a **Prompt**, and the content the model returns is called its **output**.
+> Throughout this tutorial, what we send to ChatGPT is labeled **Prompt**, and ChatGPT's reply is labeled **ChatGPT**.
 
-If your reply is not exactly `Hello! How can I assist you today?`, do not worry.
+If you are using ChatGPT, you should see a conversation that looks like this:
 
-Why?
+![ChatGPT conversation example](assets/hello-1.png)
 
-Because a generative model does not always produce identical output. Even when the text you send looks the same, the model, context, and sampling process can change the wording.
+> ChatGPT's reply to you might not be **`Hello! How can I assist you today?`** word for word. Don't worry—nothing is wrong with your Prompt. GPT is inherently random, and we'll explain why in the upcoming chapters.
 
-That does not mean your Prompt is necessarily wrong.
+Congratulations! You've just written your very first Prompt. From this moment on, you are a Prompt Engineer.
 
-You have now completed your first Prompt.
+> Congrats on finishing this chapter! Feel free to share your takeaways or report issues on [GitHub Issues](https://github.com/CarGod/gptpmt/issues/new?labels=feedback). This series is also published at [gptpmt.com](https://gptpmt.com)—follow me on X ([@luffyliux](https://x.com/luffyliux)) or check out [LayQ](https://layq.dev).
 
-It looks simple, does it not?
+**Previous Chapter:** [What Is Prompt Engineering?](/tutorials/prompt-engineering/)
 
-Starting with this short exchange, the next chapters look at what happens after text enters a model and why the result can change from one run to another.
-
-> **Note:** Use public or fictional material while practicing. Do not submit passwords, API keys, trade secrets, identity documents, or unnecessary personal information.
-
-**Previous:** [What Is Prompt Engineering?](/tutorials/prompt-engineering/)
-
-**Next:** [What Is a Token?](/tutorials/prompt-engineering/tokens/)
+**Next Chapter:** [What Are Tokens?](/tutorials/prompt-engineering/tokens/)

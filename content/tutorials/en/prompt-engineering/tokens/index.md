@@ -1,15 +1,16 @@
 ---
 locale: "en"
-title: "What Is a Token?"
-seoTitle: "What Is a Token? How Models Process Text | Luffy Liu"
-description: "Use a sentence-completion experiment to understand Tokens, Tokenizers, and Token IDs—and why counts vary across models and encodings."
+title: "What Are Tokens?"
+seoTitle: "What Are Tokens? How ChatGPT Tokenizes Text | Luffy Liu"
+description: "Starting from how humans speak and complete sentences, learn how tokens, Byte Pair Encoding (BPE), UTF-8 Chinese character splitting, and Token IDs work inside ChatGPT."
 slug: "tokens"
 contentKey: "tutorial.prompt-engineering.tokens"
 translation_of: "/tutorials/prompt-engineering/tokens/"
 published: "2026-08-30"
-updated: "2026-08-31"
+updated: "2026-12-03"
 series: "prompt-engineering"
 order: 3
+media_base: "shared:prompt-engineering.tokens"
 tags:
   - id: "prompt-engineering"
     label: "Prompt Engineering"
@@ -20,214 +21,245 @@ draft: false
 
 ## What Happened?
 
-What happens when we send a Prompt to a large language model?
+When we send a Prompt to ChatGPT, what actually happens behind the scenes? How does it produce an answer? And why is the answer different every time?
 
-How does it return a result?
+**Prompt:**
 
-Why does the result sometimes change?
+```text
+Hello, ChatGPT.
+```
 
-We first need two ideas: Tokens and probability.
+**ChatGPT:**
 
-This chapter starts with Tokens.
+```text
+Hello! How can I assist you today?
+```
 
-## Try Completing a Sentence
+To answer those questions, we have to talk about two crucial concepts behind GPT: tokens and probability.
 
-For a moment, forget everything else and look at this fragment:
+### How Do Humans Think?
+
+For a moment, set everything else aside and think with me about one question: **How do humans speak?**
+
+Let's start with an example. Here is a short opening (3 words):
 
 ```text
 If you suddenly
 ```
 
-If I ask you to turn it into a short sentence, what would you write?
+Now suppose I ask you to extend this phrase into a 7-word sentence. How would you do it?
 
-Pause for a moment and think.
+Take a moment to **think** about it…
 
-Suppose Zhang San and Li Si—two ordinary placeholder names in the original example—write these answers:
+Then type your answer on your screen or write it down on paper.
+
+Imagine we have two friends, Zhang San and Li Si, and they each give their own answer:
+
+**Zhang San:**
 
 ```text
-Zhang San: If you suddenly sneezed
+If you suddenly let out a sneeze
 ```
+
+**Li Si:**
 
 ```text
-Li Si: If you suddenly turned into a cat
+If you suddenly turned into a cat
 ```
 
-Both answers satisfy the request, yet they are different.
+Notice that both answers meet my requirement—turning `If you suddenly` into a 7-word sentence—yet they are completely different.
 
 Why?
 
-Because a sentence often has more than one reasonable continuation. What we have already seen, the words we know, and the choice made at that moment all affect what comes next.
+Because of **randomness**. When humans speak or write, there's a thinking process happening under the hood: we always think piece by piece, one word or one phrase at a time.
 
-### First, Think of a Sentence in Pieces
+#### Tokens
 
-When we speak or write, we often do not plan the whole sentence at once. We keep going while choosing what to say next.
+`When / I was / writing / this / sentence, / I / was also / thinking / one / word / at a time.`
 
-The same sentence can even have different pauses:
+`When / I / was writing / this sentence, / I was also / thinking / one word / at a time.`
+
+I typed the exact same sentence twice without trying to force my thoughts—I simply dropped in a slash `/` whenever my mind paused for a split second. As you can see, the pauses landed in different places the two times.
+
+You can think of each chunk before a slash as a **token**. Every time we think ahead, we look at what we have so far and figure out which token should come next. Naturally, that depends on our own pool of knowledge, because every token comes from what we already know. If we've never seen or heard a word before, there is no way we'll think of using it.
+
+And that whole process carries a lot of randomness.
+
+#### Randomness
+
+Suppose we ask Zhang San to complete the exact same phrase again, telling him to forget his previous answer and just write whatever pops into his head. He might write:
+
+**Zhang San:**
 
 ```text
-When, I am, writing, this passage, I am, also, thinking, one, word, at, a, time
+If you suddenly showed up right here
 ```
 
+Zhang San came up with a different answer—though of course, he might just as easily have repeated his earlier one. We aren't Zhang San, so we can't predict what he'll pick. The outcome is "random"; even he doesn't know what he'll say until he says it.
+
+One thing is certain, though: Zhang San can only speak from his own **knowledge base**. If something isn't in his knowledge base, he'll probably just **make something up**.
+
+#### How Humans Speak
+
+So we can break the human speaking process down into three steps:
+
+1. Having a large enough knowledge base—at minimum, knowing a set of words and sentences (deep in our brains, those words and sentences are broken down into chunks—tokens—ready to be used).
+2. Seeing the beginning of a sentence and searching our brain to figure out which token fits best right after it.
+3. Since many tokens could fit, picking one **"based on our mood"** (in other words, picking one at random).
+
+Pause for a second and ask yourself: does that feel like how your mind works?
+
+While you're at it, try these three quick exercises—again, write them on paper or type them on your screen.
+
+> Go ahead and give them a try, and pay close attention to how your brain thinks as you do.
+
+Expand this opening to 15 words (count punctuation if you like, just notice how each chunk arrives):
+
 ```text
-When I, am writing, this, passage, I am also, thinking, one word, at a time
+My hometown is right
 ```
 
-I did not deliberately control the pauses. I simply added commas where I happened to pause, and the breaks were not exactly the same both times.
-
-For now, we can treat the content between the commas as separate “markers.” What has already been written affects what the next piece might be.
-
-### Ask Zhang San Again
-
-Ask Zhang San again and he might write:
+Complete the sentence below:
 
 ```text
-If you suddenly appeared here
+Today on gptpmt I ...
 ```
 
-Or he may give the same answer as before.
-
-We are not Zhang San, so we do not know which continuation he will choose. What we can say is that he can only use the words and expressions he knows; if he does not know something, he may get it wrong or simply make it up.
-
-Can we tentatively describe the process in three steps?
-
-1. First, have a certain store of words and sentences.
-2. Use what has already appeared to judge what could come next.
-3. If several continuations work, choose one of them.
-
-Pause here for a moment. Does this resemble anything you notice when you speak or write?
-
-### Three Small Exercises
-
-Do not look ahead for an answer. Write these three exercises on paper or type them on screen, and notice how you build each sentence piece by piece.
+Make a sentence using the following pattern:
 
 ```text
-Extend this into a short sentence, counting punctuation as part of the length:
-My hometown is...
-```
-
-```text
-Complete this sentence:
-Today, on gptpmt, I...
-```
-
-```text
-Write a sentence using this pattern:
 Because ... therefore ...
 ```
 
-Finished?
+Great! Now you completely understand ChatGPT's "pattern."
 
-These sentence-completion exercises give us a useful intuition: when text is generated, what has already appeared influences what may come next.
+Yes—this is how ChatGPT works, too.
 
-But it is only an analogy. The way a language model processes Tokens is not the same as how a human brain actually thinks or speaks.
+ChatGPT calls each of those individual pieces of text it understands a **token**.
 
-## What Is a Token?
+> A quick bit of English grammar: plural takes an "s," so it's one token, two tokens.
 
-A model does not process a passage according to the “character count” or “word count” we see.
+## How ChatGPT Works
 
-Before the text reaches the model, a matching Tokenizer converts it into a sequence of **Tokens**, the units the model processes. The model works with these Tokens, generates new ones step by step, and finally converts them back into the text we see.
+### Token
 
-A Token may be:
+Go back to the sentence we typed earlier: `When / I was / writing / this / sentence, / I / was also / thinking / one / word / at a time.`
 
-- a complete word;
-- part of a word;
-- part of a Chinese character or another character;
-- a combination of a space and text;
-- punctuation or another byte sequence.
+Where do those pauses come from? Why do we group words that way?
 
-A Token count is therefore not the same as a character count or a word count.
+Because our brains automatically chunk language based on what we've encountered before. Once we learn an idiom or familiar expression, we tend to say it all in one go; with a longer sentence, we often speak one chunk and think up the next as we go.
 
-For example:
+GPT does the same thing. As we know, GPT is a model trained on massive amounts of data, and because it's a language model, all of that training data is text. When GPT takes in text, just like a human, it breaks paragraphs and sentences down into standalone pieces—the smallest units of language it works with.
+
+GPT calls that smallest unit a token. Every human language has its own basic units—words in English, individual characters in Chinese, and so on.
+
+Of course, GPT has its own special logic for splitting text into tokens. Because it has to handle nearly every language in the world, and every language writes differently, it needs a more advanced, machine-friendly splitting method rather than naively treating every English word or every Chinese character as a single token.
+
+#### How Does ChatGPT Split Text into Tokens?
+
+Let's look at OpenAI's official tool for inspecting tokenization: [OpenAI Tokenizer](https://platform.openai.com/tokenizer)
+
+![ChatGPT tokenization - English example](assets/basics_token1.png)
+
+We entered an English sentence: `I love GPT pmt.`
+
+It contains the letter `I`, spaces, words, and a period `.`.
+
+The result shows 15 characters in total (every letter, space, and `.` counts as 1 character—exactly 15) and 7 tokens. Look closely at how surprisingly it splits the text: it doesn't just make every word or every single letter a token. Instead, it follows a logic that looks quite intricate at first glance.
+
+You get a single-letter token like `I`, a word with a leading space like ` love`, a single letter with a leading space like ` G`, a two-letter pair like `PT`, and a standalone `.`.
+
+Why does it do that?
+
+Digging all the way into the math would take a long detour, and if you don't have an algorithms background it can be a bit dense.
+
+**Just for background—no worries if this part feels technical:**
 
 ```text
-I love prompt engineering.
-我喜欢提示工程。
+GPT uses an algorithm called Byte Pair Encoding (BPE) to split text into tokens, turning the most common characters or character combinations in text into standalone tokens.
+
+Note that BPE is not purely character-based; it performs subword segmentation based on frequency. It builds its vocabulary by repeatedly merging frequently occurring characters or character combinations. Along the way, characters merge into larger units so that complex words and phrases can be represented efficiently.
 ```
 
-You cannot infer the Token counts from the visible length alone. Even identical text may be split differently when the model or encoding changes.
+In plain English: just like a human, GPT splits the text it sees into minimal units based on how frequently they appear. Those minimal units are tokens, and the algorithm doing the splitting is BPE.
 
-Tokenizers used by early GPT models commonly relied on BPE (Byte Pair Encoding) or a related method. Different models today may use different vocabularies and encodings, so the result in one old screenshot is not a universal rule.
+If you're curious to go deeper, check out Wikipedia's page on [Byte pair encoding](https://en.wikipedia.org/wiki/Byte_pair_encoding).
 
-### When a Tokenizer Does Not “Travel Well”
+Congratulations—you now understand the core mechanism behind GPT.
 
-Start with an English sentence:
+However…
 
-```text
-I love GPT pmt.
-```
+#### ChatGPT Out of Its Element
 
-It contains letters, spaces, words, and punctuation. A Tokenizer does not necessarily split it into complete words: `I` may be a Token on its own, a leading space may be grouped with the letters after it, and `GPT` may be split into smaller pieces.
+Don't celebrate just yet. We've run into a slightly trickier question: how does it handle Chinese?
 
-Why?
-
-Because a Tokenizer follows its own vocabulary and encoding rules. It does not divide text according to the “characters” and “words” we learned in language class.
-
-What about Chinese?
-
-You might guess that one Chinese character always equals one Token.
+You might think: "That's easy—surely it splits Chinese one character or one word at a time."
 
 Is that really true?
 
-If `GPT` can be “split apart,” can a Chinese character be “split” too? Take the character `爱` in this sentence:
+Think back to how `GPT` got chopped in half into `G` and `PT`. How on earth could you chop a Chinese character in half?
 
-```text
-我爱 GPT pmt。
-```
+And if you actually did split it in half, could we even recognize the character anymore? Take the character `爱` ("love"), for example.
 
-The character is not literally cut in half. But computers represent text through encodings, and some byte-based Tokenizers may place the byte sequence for one Chinese character into more than one Token. Older tools that displayed those pieces one by one could even show unreadable replacement symbols.
+Let's translate `I love GPT pmt.` directly into Chinese (`我爱 GPT pmt。`) and run it through ChatGPT's tokenizer to see what happens:
 
-First, here is one reproducible result. As of 2026-08-31, the official OpenAI `tiktoken` test encodes `hello world` as `[15339, 1917]` with `cl100k_base`, for a total of 2 Tokens, and decodes it back to the original text. The case appears in the [official test file](https://github.com/openai/tiktoken/blob/main/tests/test_encoding.py).
+![ChatGPT tokenization - Chinese example](assets/basics_token2.png)
 
-This result belongs only to that encoding and that input. It does not mean other models or encodings will produce the same result.
+The result shows 11 characters: every Chinese character, letter, space, and punctuation mark counts as one character—exactly 11.
 
-Instead of stopping at the explanation, try a real tokenization experiment yourself:
+There are 10 tokens—wait, why do some of the pieces at the bottom show up as diamond question marks that don't look readable at all?
 
-1. Open the official Tokenizer or counting tool for the service you currently use.
-2. Record the test date, service and model name, and the encoding name shown by the tool.
-3. Enter `I love GPT pmt.` and `我爱 GPT pmt。` separately.
-4. Record the split the tool actually shows, the Token count, and any Token IDs it provides.
-5. If the tool lets you change the model or encoding, choose another option and repeat the test.
+Remember our joke earlier about "splitting a Chinese character in half"? GPT literally **did** split Chinese characters apart.
 
-Keep the model, encoding, and date with every result. If the output changes later, we can then tell whether the text changed or the model, vocabulary, or tool was updated.
+That sounds impossible at first—you obviously can't physically slice a Chinese character in two. But once you convert a Chinese character into another representation, such as UTF-8 bytes, you *can* split it.
 
-Put simply, “splitting a Chinese character” is useful for remembering one phenomenon: **a complete character to a human does not necessarily correspond to exactly one Token.**
+The section below is just for background:
 
-But that is not a fixed rule for every model. Change the model, vocabulary, or encoding, and the same character may use one Token or several. Chinese also does not always use more Tokens than English. For an exact count, test with the tool that matches the target model.
+> The following explanation comes from ChatGPT:
+>
+> To understand how Chinese characters behave under BPE tokenization, it helps to know a bit about character encoding. On a computer, Chinese characters are typically represented in Unicode and stored using UTF-8 encoding. UTF-8 is a variable-length encoding, meaning different characters take different numbers of bytes. Common ASCII characters take 1 byte; certain special Latin letters take 2 bytes; most Chinese characters take 3 bytes in UTF-8.
+>
+> Suppose we have the Chinese character `家` ("home"). Its UTF-8 encoding is `E5 AE B6`—3 bytes. When BPE tokenizes this character, if `家` itself isn't in the BPE vocabulary, but parts of those 3 bytes are, `家` can get split into multiple pieces. For instance, it might split into two tokens: the first covering the first two UTF-8 bytes `E5 AE`, and the second covering the last byte `B6`. That's why Chinese characters can look "garbled" when displayed as individual BPE tokens.
+>
+> In practice, during GPT-2 and GPT-3 training, the vocabulary was learned by running BPE over massive multilingual datasets that included Chinese, so many common Chinese characters appear in the vocabulary directly and avoid being split across bytes. Still, characters that appeared less often in the training data can end up split.
+>
+> In short, a Chinese character gets split during BPE tokenization when:
+>
+> 1. The character itself is not in the vocabulary; and
+> 2. Its UTF-8 bytes can be broken into pieces that are in the vocabulary. That can make a single Chinese character show up as unreadable tokens to human eyes, yet to the model those tokens still carry full meaning because they decode cleanly back into the original character.
+>
+> Further reading: [UTF-8 Encoding](https://zh.wikipedia.org/wiki/UTF-8)
 
-## What Is a Token ID?
+Put simply: Chinese characters get "split apart," and not even into the same number of pieces every time.
 
-A Tokenizer maps each Token to an integer in its vocabulary. That number is the Token ID.
+The character `我` ("I") gets split into 2 tokens:
 
-```text
-Text: Hello
-Tokens: [Hel] [lo]
-Token IDs: [example ID 1] [example ID 2]
-```
+![The Chinese character "我" split into 2 tokens](assets/basics_token3.png)
 
-This only illustrates the idea; it is not the actual split used by any particular model.
+The character `爱` ("love") gets split into 3 tokens:
 
-A Token ID is like an index in the model’s vocabulary. Change the model or encoding and the IDs for the same text may be completely different. The ID does not indicate importance, factual reliability, or model confidence.
+![The Chinese character "爱" split into 3 tokens](assets/basics_token4.png)
 
-## Why Should a User Understand Tokens?
+> Notice that for the exact same meaning, English took 7 tokens while Chinese took 10 tokens. Using Chinese consumes more tokens (we'll come back to this point later).
 
-First, a model has a finite capacity for each request. The input, conversation history, tool descriptions, and output all consume Tokens.
+### Token IDs
 
-Second, “write 500 Chinese characters” and “generate at most a certain number of Tokens” are not the same constraint. If a workflow needs an exact character count, check it after generation.
+One more thing worth knowing: after ChatGPT splits text into tokens, it assigns every token a unique **numeric ID**—just like an ID card—so you can look up the exact token from its number.
 
-Finally, many APIs report the Tokens used for input and output. The accounting method depends on the service and model, so consult the current documentation and the returned usage data.
+Let's look at the Token ID for every token in **我爱 GPT pmt。**:
 
-When you need an accurate count, do not rely on a fixed formula such as “one Chinese character equals several Tokens.” Identify the actual model, then use the Tokenizer or counting interface for that service.
+![Token IDs for "我爱 GPT pmt。"](assets/basics_token5.png)
 
-OpenAI users can inspect tokenization with the official [Tokenizer](https://platform.openai.com/tokenizer). For other services, use their official tools and documentation.
+There are 10 numbers in total. Based on what we just saw, the first two numbers, `22755, 239`, should correspond to `我`:
 
-## Return to the Opening Question
+![Token IDs corresponding to the character "我"](assets/basics_token6.png)
 
-Once the model has a sequence of Tokens, how does it decide which Token comes next?
+Sure enough!
 
-Why can the same fragment continue in different ways?
+Congratulations—you've truly grasped GPT's most fundamental concepts: Tokens and Token IDs. You now understand how GPT works under the hood, and that foundation will be essential for the rest of this course.
 
-To answer that, we need probability and sampling.
+> Congrats on finishing this chapter! Feel free to share your takeaways or report issues on [GitHub Issues](https://github.com/CarGod/gptpmt/issues/new?labels=feedback). This series is also published at [gptpmt.com](https://gptpmt.com)—follow me on X ([@luffyliux](https://x.com/luffyliux)) or check out [LayQ](https://layq.dev).
 
-**Previous:** [Your First Conversation](/tutorials/prompt-engineering/first-conversation/)
+**Previous Chapter:** [Hello ChatGPT](/tutorials/prompt-engineering/first-conversation/)
 
-**Next:** [Probability, Sampling, and Temperature](/tutorials/prompt-engineering/probability-temperature/)
+**Next Chapter:** [Probability and Temperature](/tutorials/prompt-engineering/probability-temperature/)

@@ -11,7 +11,7 @@ Maintain the versioned Markdown content in this repository without flattening th
 
 - Write only below `content/blog/**` and `content/tutorials/**` unless the user separately asks for site-code changes.
 - Treat external `blogs` and `gptpmt` repositories as read-only references. Never edit, commit, push, or publish them from this skill.
-- For GPTPMT-derived chapters, use the source map pinned to commit `e2f47db`; do not substitute a newer upstream revision without user approval.
+- For GPTPMT-derived chapters, use the source map pinned to commit `7c51f05`; do not substitute a newer upstream revision without user approval.
 - Treat `zh-CN` as the semantic source. Keep every published translation cluster synchronized across `zh-CN`, `zh-TW`, `en`, `ja`, `ko`, and `es`.
 - Stop before commit, push, deployment, or search-engine submission unless the user has explicitly authorized that external action.
 

@@ -66,12 +66,12 @@ for (const source of sourceFiles) {
 }
 
 const jaTutorial = matter(await fs.readFile(path.join(ROOT, "content", "tutorials", "ja", "prompt-engineering", "structured-prompts", "index.md"), "utf8"));
-assert.match(md.render(jaTutorial.content), /これは<strong>役割または対象<\/strong>です/);
+assert.match(md.render(jaTutorial.content), /これが<strong>役割<\/strong>です/);
 
 const koTutorial = matter(await fs.readFile(path.join(ROOT, "content", "tutorials", "ko", "prompt-engineering", "first-conversation", "index.md"), "utf8"));
 assert.match(md.render(koTutorial.content), /<strong>Prompt<\/strong>라고/);
 
 const zhTwTutorial = matter(await fs.readFile(path.join(ROOT, "content", "tutorials", "zh-TW", "prompt-engineering", "structured-prompts", "index.md"), "utf8"));
-assert.match(md.render(zhTwTutorial.content), /這裡是<strong>角色或對象<\/strong>/);
+assert.match(md.render(zhTwTutorial.content), /按照一種<strong>固定格式<\/strong>去寫/);
 
 console.log(`Markdown compatibility checks passed for fixture coverage and ${sourceFiles.length} real source documents.`);

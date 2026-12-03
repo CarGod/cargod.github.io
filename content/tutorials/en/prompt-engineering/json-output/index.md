@@ -1,15 +1,16 @@
 ---
 locale: "en"
-title: "Ask the Model to Output JSON"
-seoTitle: "Getting Valid JSON Output from an AI Model | Luffy Liu"
-description: "Using a teacher entering student records as a step-by-step example, learn why programs need structured data and how to define fields, unknown values, and JSON validation."
+title: "Getting GPT to Output JSON Data"
+seoTitle: "Getting JSON Output from GPT: Structured Data | Luffy Liu"
+description: "Through a progressive case study of an elementary school teacher organizing student self-introductions, learn why structured JSON data matters and how to update your Prompt so GPT reliably outputs valid JSON."
 slug: "json-output"
 contentKey: "tutorial.prompt-engineering.json-output"
 translation_of: "/tutorials/prompt-engineering/json-output/"
 published: "2026-08-30"
-updated: "2026-08-31"
+updated: "2026-12-03"
 series: "prompt-engineering"
 order: 7
+media_base: "shared:prompt-engineering.json-output"
 tags:
   - id: "prompt-engineering"
     label: "Prompt Engineering"
@@ -20,7 +21,11 @@ draft: false
 
 ## What Is JSON?
 
-JSON (JavaScript Object Notation) is a common data-interchange format. It organizes data as key-value pairs, making it readable for people and straightforward for programs to parse.
+JSON (JavaScript Object Notation) is a lightweight data-interchange format that is easy for humans to read and write, and equally easy for machines to parse and generate. Its main job is passing data between different systems—such as between a web page and a server, or between different applications.
+
+JSON organizes data as key-value pairs, where each key is a string and each value can be a string, number, boolean, array, object, and more. That clean structure makes JSON straightforward to learn and use.
+
+Here is a simple example of JSON data:
 
 ```json
 {
@@ -35,164 +40,240 @@ JSON (JavaScript Object Notation) is a common data-interchange format. It organi
 }
 ```
 
-This example represents a person's name, age, student status, grades, and address.
+This JSON object describes a person, including their name (`name`), age (`age`), student status (`isStudent`), grades (`grades`), and address (`address`). Here, `name` is a string, `age` is a number, `isStudent` is a boolean, `grades` is an array, and `address` is an object with two properties: city and ZIP code.
 
-A JSON value can be a string, number, Boolean, `null`, array, or object. Most mainstream programming languages provide tools for working with JSON, so it is often used to pass data between systems.
+Using JSON comes with several major advantages:
 
-But why ask a model to output JSON?
+1. **Easy to read and write:** JSON uses a clean, concise text format that humans can read and write effortlessly, reducing mistakes.
+2. **Cross-platform compatibility:** JSON is language-independent—virtually every modern programming language supports parsing and generating JSON, making data exchange across platforms and systems seamless.
+3. **Flexible data structures:** JSON handles complex structures—including nested objects and arrays—to represent all kinds of data cleanly.
+4. **Efficient over the network:** JSON payloads are compact and fast to transmit, making them ideal for network communication.
 
-Let us look at an example.
+In short, JSON is a simple, lightweight, versatile data-interchange format widely used in web development, mobile apps, and API communication—an indispensable tool in modern software engineering.
 
-## A Teacher's Problem
+## Why Use JSON?
 
-Suppose I am a primary-school teacher. On the first day of school, I ask every child in the class to write a short introduction, and I want to enter the information into the student management system.
+From the overview above, it's easy to see that JSON is a clean, universal structured data format supported by every programming language. Still, why should we use JSON—or why *must* we use JSON in certain cases?
 
-Every child will write it differently.
+### A Teacher's Dilemma
+
+Let's walk through an example. Suppose I'm an elementary school teacher. On the first day of school, I ask the kids in my class to write a short self-introduction, and afterward I want to enter their details into the school's student management system. Every child writes different details in their own phrasing, which makes extracting the fields with traditional tools tough. That's a perfect job for GPT.
+
+**Example 1:**
 
 ```text
-My name is Zhang San. I am 9 years old and live in Xingfu Residential Community. My mother is a teacher, and my father is a doctor. I like drawing and singing.
+My name is Zhang San, I'm 9 years old, and I live in Xingfu Residential Community. My mom is a teacher and my dad is a doctor. I like drawing and singing.
 ```
+
+**Example 2:**
 
 ```text
-I am Xiaomei, age 8, and I live in Wutong Garden. I like dancing best. My father catches bad people every day, and my mother looks after me at home.
+I'm Xiaomei, 8 years old, and I live in Wutong Garden. My favorite thing is dancing. Dad is really busy catching bad guys every day, and Mom stays home taking care of me.
 ```
 
-We can ask the model to extract each student's name, age, parents' jobs, address, and hobbies.
+Using what we learned in the previous chapter, we quickly put together a Prompt:
 
-Zhang San's introduction states both parents' occupations explicitly. For Xiaomei, “catches bad people every day” does not reliably prove that her father is a police officer, and “looks after me at home” does not prove that her mother's occupation is homemaker.
+**Prompt:**
 
-An interpretation does not become a fact merely because it sounds plausible.
+```text
+# Role
+Student Information Extractor
 
-A safer result leaves fields empty when the source does not state them clearly:
+## Skills
+- Fluent in English
+- Strong reading comprehension
+
+## Action
+Based on the student's description, extract their name, age, parents' occupations, home address, and hobbies
+
+## Constraints
+- Ignore irrelevant details
+- Rephrase details from the student's self-introduction more clearly where appropriate
+- Convert descriptions of parents' work into proper job titles
+
+## Format
+Name:
+Age:
+Father's occupation:
+Mother's occupation:
+Home address:
+Hobbies:
+```
+
+Feed in the two examples above, and we get exactly what we asked for:
+
+**ChatGPT - Example 1:**
+
+```text
+Name: Zhang San
+Age: 9
+Father's occupation: Doctor
+Mother's occupation: Teacher
+Home address: Xingfu Residential Community
+Hobbies: Drawing, Singing
+```
+
+**ChatGPT - Example 2:**
 
 ```text
 Name: Xiaomei
 Age: 8
-Father's job: Not provided
-Mother's job: Not provided
+Father's occupation: Police officer
+Mother's occupation: Homemaker
 Home address: Wutong Garden
-Hobby: Dancing
+Hobbies: Dancing
 ```
 
-This looks fine at first.
+At first glance that looks great—until you think about the next step: how do we actually enter all of this into the student management system? For two students, sure, you could type it in by hand. What about 100 students? That teacher would be exhausted.
 
-But what if we need to enter the data into the student management system?
+So we write a small program to batch-import the data into the student management system. With the plain-text format above, though, reliably mapping each field turns out to be painful.
 
-With only two students, we can do it by hand.
+To a computer, what we're feeding in is just multi-line plain text. If I want to grab the student's name, my code has to do something like:
 
-What if there are 100 students?
+Take line 1 of the text, start right after `"Name: "`, and slice to the end of the line.
 
-The teacher would be exhausted.
-
-So we write a program that imports the information extracted by the model in a batch.
-
-Now we have a problem. The result above is only multiline text. To get the name, the program might read the first line; to get the age, it might read the second.
-
-What happens if we add a “gender” field?
+Same thing for every other field. Even setting aside how clunky and error-prone that is, watch what happens if we decide to add a new field for the student's gender:
 
 ```text
 Name: Xiaomei
 Gender: Female
 Age: 8
-Father's job: Not provided
-Mother's job: Not provided
+Father's occupation: Police officer
+Mother's occupation: Homemaker
 Home address: Wutong Garden
-Hobby: Dancing
+Hobbies: Dancing
 ```
 
-The second line used to contain the age. Now it contains gender, so the code may fail.
+Suddenly line 2—where our code expected the student's age—holds the gender instead, and the program crashes.
 
-Someone might say: instead of using line numbers, why not search for “Age:”?
+Now some of you might think: "Easy—just look for the label `Age:` instead of relying on line numbers!"
 
-Then what if we also add the ages of the father and mother?
+Okay, what if we then add the parents' ages too?
 
 ```text
 Name: Xiaomei
+Gender: Female
 Age: 8
-Father's job: Not provided
-Father's age: Not provided
-Mother's job: Not provided
-Mother's age: Not provided
+Father's occupation: Police officer
+Age: 36
+Mother's occupation: Homemaker
+Age: 34
 Home address: Wutong Garden
-Hobby: Dancing
+Hobbies: Dancing
 ```
 
-As fields and levels multiply, a program built around line numbers and text slicing becomes harder and harder to maintain.
+That breaks immediately! The root problem is that plain text has no real structure. It might limp along for trivial data, but as soon as the data gets even slightly complex, it falls apart—and you need JSON.
 
-What is the root problem?
+The beauty of JSON is that every programming language supports it natively with built-in tools to read and manipulate it, and no matter how nested or complex the relationships get, JSON represents them cleanly.
 
-The data has no stable, explicit structure.
-
-## Representing Levels with JSON
-
-We can express the same information this way:
+For the example above, JSON expresses everything unambiguously:
 
 ```json
 {
   "name": "Xiaomei",
+  "gender": "Female",
   "age": 8,
   "father": {
-    "job": null,
-    "age": null
+    "job": "Police officer",
+    "age": 36
   },
   "mother": {
-    "job": null,
-    "age": null
+    "job": "Homemaker",
+    "age": 34
   },
   "address": "Wutong Garden",
   "hobby": ["Dancing"]
 }
 ```
 
-Now the program can read `name`, `age`, or `father.job` directly, without guessing which line contains it.
+That's why in real-world workflows and more complex applications, we often want GPT to return JSON directly.
 
-JSON is not required for every task. If a result is meant only for people to read, plain text or Markdown is often more natural. Structured data becomes especially useful when a program needs to process the result next.
+It is also the foundation for using AI to tackle much bigger, more sophisticated problems.
 
-## How Do We Ask a Model for JSON?
+## How to Get GPT to Output JSON Data
+
+It's actually very simple—we only need to make a few small tweaks to our Prompt:
+
+### Before
+
+**Prompt:**
 
 ```text
-Extract the student information from <student></student> and output only one JSON object.
+# Role
+Student Information Extractor
 
-Fields:
-- name: string or null
-- age: number or null
-- father_job: string or null
-- mother_job: string or null
-- address: string or null
-- hobby: array of strings
+## Skills
+- Fluent in English
+- Strong reading comprehension
 
-Rules:
-- Extract only information explicitly stated in the source.
-- Do not infer occupations from descriptions.
-- Use null for a single-value field that is not provided.
-- Do not output any explanatory text outside the JSON.
+## Action
+Based on the student's description, extract their name, age, parents' occupations, home address, and hobbies
 
-<student>
-{{student introduction}}
-</student>
+## Constraints
+- Ignore irrelevant details
+- Rephrase details from the student's self-introduction more clearly where appropriate
+- Convert descriptions of parents' work into proper job titles
+
+## Format
+Name:
+Age:
+Father's occupation:
+Mother's occupation:
+Home address:
+Hobbies:
 ```
 
-The important part is not merely the words “return JSON.”
+### After
 
-We have also defined the fields, types, missing values, and the boundary against unsupported inference.
+**Prompt:**
 
-## If the Model Says “This Is JSON,” Can We Use It?
+```text
+# Role
+Student Information Extractor
 
-Not necessarily.
+## Skills
+- Fluent in English
+- Strong reading comprehension
+- Proficient in JSON data format
 
-It might add an explanation, omit a field, use the wrong type, or produce invalid JSON syntax. Even syntactically valid JSON may violate the business rules.
+## Action
+- Based on the student's description, extract their name, age, parents' occupations, home address, and hobbies, and output the result in JSON format
 
-At a minimum, the program still needs to check two things:
+## Constraints
+- Ignore irrelevant details
+- Rephrase details from the student's self-introduction more clearly where appropriate
+- Convert descriptions of parents' work into proper job titles
+- Ensure your output contains only a single valid JSON object
 
-1. Can a JSON parser parse the output?
-2. Are the fields, types, allowed values, and business rules correct?
+## Format
+- Use the following JSON keys: name, age, father_job, mother_job, address, hobby
+```
 
-If the platform supports Structured Outputs or JSON Schema, prefer the platform's structural constraints. The exact support can change, so check the official documentation for the interface you use.
+### Demo
 
-> **Note:** All student details above are fictional examples. Do not submit real children's addresses, identity documents, health information, or other sensitive data to a model for practice.
+**Example:**
 
-JSON makes a result easier to pass into a program. Reliability, however, comes from clearly defined fields, honest treatment of unknowns, validation by code, and human handling of exceptions.
+```text
+My name is Zhang San, I'm 9 years old, and I live in Xingfu Residential Community. My mom is a teacher and my dad is a doctor. I like drawing and singing.
+```
 
-**Previous:** [Structured Prompt Templates and Techniques](/tutorials/prompt-engineering/structured-prompts/)
+**ChatGPT:**
 
-**Next:** [Using XML Tags Well](/tutorials/prompt-engineering/xml-delimiters/)
+```json
+{
+  "name": "Zhang San",
+  "age": 9,
+  "father_job": "Doctor",
+  "mother_job": "Teacher",
+  "address": "Xingfu Residential Community",
+  "hobby": ["Drawing", "Singing"]
+}
+```
+
+![Example of GPT outputting JSON data](assets/json_format-1.png)
+
+> Congrats on finishing this chapter! You now know how to get GPT to output JSON data, giving you the foundation to solve much more complex problems. If you have questions or want to discuss with others, feel free to share your takeaways or report issues on [GitHub Issues](https://github.com/CarGod/gptpmt/issues/new?labels=feedback). This series is also published at [gptpmt.com](https://gptpmt.com)—follow me on X ([@luffyliux](https://x.com/luffyliux)) or check out [LayQ](https://layq.dev).
+
+**Previous Chapter:** [Structured Prompt Templates and Techniques](/tutorials/prompt-engineering/structured-prompts/)
+
+**Next Chapter:** [Making Good Use of XML Tags](/tutorials/prompt-engineering/xml-delimiters/)

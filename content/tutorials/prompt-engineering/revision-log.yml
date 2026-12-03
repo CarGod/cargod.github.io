@@ -2,19 +2,19 @@
   "schema_version": 1,
   "series": "prompt-engineering",
   "source_repository": "https://github.com/CarGod/gptpmt",
-  "source_commit": "e2f47db",
-  "revision_date": "2026-08-31",
-  "policy": "minimum-corrections-with-original-examples-preserved",
+  "source_commit": "7c51f05",
+  "revision_date": "2026-12-03",
+  "policy": "aligned-with-gptpmt-main-original-voice-and-factual-fixes",
   "locales": ["zh-CN", "zh-TW", "en", "ja", "ko", "es"],
   "chapters": [
-    { "contentKey": "tutorial.prompt-engineering", "slug": "prompt-engineering", "correction_categories": ["terminology", "non-absolute-claims", "official-service-links", "privacy-safety"], "locale_status": { "zh-CN": "synced", "zh-TW": "synced", "en": "synced", "ja": "synced", "ko": "synced", "es": "synced" } },
-    { "contentKey": "tutorial.prompt-engineering.first-conversation", "slug": "first-conversation", "correction_categories": ["model-neutral-wording", "privacy-safety"], "locale_status": { "zh-CN": "synced", "zh-TW": "synced", "en": "synced", "ja": "synced", "ko": "synced", "es": "synced" } },
-    { "contentKey": "tutorial.prompt-engineering.tokens", "slug": "tokens", "correction_categories": ["tokenizer-accuracy", "model-variation", "official-tool-link"], "locale_status": { "zh-CN": "synced", "zh-TW": "synced", "en": "synced", "ja": "synced", "ko": "synced", "es": "synced" } },
-    { "contentKey": "tutorial.prompt-engineering.probability-temperature", "slug": "probability-temperature", "correction_categories": ["sampling-accuracy", "temperature-non-absolutism", "model-variation"], "locale_status": { "zh-CN": "synced", "zh-TW": "synced", "en": "synced", "ja": "synced", "ko": "synced", "es": "synced" } },
-    { "contentKey": "tutorial.prompt-engineering.clear-instructions", "slug": "clear-instructions", "correction_categories": ["role-limitations", "delimiter-boundaries", "output-length-verification"], "locale_status": { "zh-CN": "synced", "zh-TW": "synced", "en": "synced", "ja": "synced", "ko": "synced", "es": "synced" } },
-    { "contentKey": "tutorial.prompt-engineering.structured-prompts", "slug": "structured-prompts", "correction_categories": ["template-non-absolutism", "role-limitations", "missing-information-handling"], "locale_status": { "zh-CN": "synced", "zh-TW": "synced", "en": "synced", "ja": "synced", "ko": "synced", "es": "synced" } },
-    { "contentKey": "tutorial.prompt-engineering.json-output", "slug": "json-output", "correction_categories": ["structured-output-validation", "unknown-value-handling", "privacy-safety"], "locale_status": { "zh-CN": "synced", "zh-TW": "synced", "en": "synced", "ja": "synced", "ko": "synced", "es": "synced" } },
-    { "contentKey": "tutorial.prompt-engineering.xml-delimiters", "slug": "xml-delimiters", "correction_categories": ["xml-syntax", "delimiter-security-boundary", "missing-information-handling"], "locale_status": { "zh-CN": "synced", "zh-TW": "synced", "en": "synced", "ja": "synced", "ko": "synced", "es": "synced" } },
-    { "contentKey": "tutorial.prompt-engineering.complex-tasks", "slug": "complex-tasks", "correction_categories": ["private-reasoning-boundary", "verifiable-calculation", "model-neutral-wording"], "locale_status": { "zh-CN": "synced", "zh-TW": "synced", "en": "synced", "ja": "synced", "ko": "synced", "es": "synced" } }
+    { "contentKey": "tutorial.prompt-engineering", "slug": "prompt-engineering", "correction_categories": ["original-voice-restored", "official-service-links", "zero-wechat-zero-mirrors", "screenshots-synced"], "locale_status": { "zh-CN": "synced", "zh-TW": "synced", "en": "synced", "ja": "synced", "ko": "synced", "es": "synced" } },
+    { "contentKey": "tutorial.prompt-engineering.first-conversation", "slug": "first-conversation", "correction_categories": ["original-voice-restored", "zero-wechat-zero-mirrors", "screenshots-synced"], "locale_status": { "zh-CN": "synced", "zh-TW": "synced", "en": "synced", "ja": "synced", "ko": "synced", "es": "synced" } },
+    { "contentKey": "tutorial.prompt-engineering.tokens", "slug": "tokens", "correction_categories": ["original-voice-restored", "typo-fix", "zero-wechat-zero-mirrors", "screenshots-synced"], "locale_status": { "zh-CN": "synced", "zh-TW": "synced", "en": "synced", "ja": "synced", "ko": "synced", "es": "synced" } },
+    { "contentKey": "tutorial.prompt-engineering.probability-temperature", "slug": "probability-temperature", "correction_categories": ["original-voice-restored", "math-and-sampling-accuracy", "official-doc-links", "screenshots-synced"], "locale_status": { "zh-CN": "synced", "zh-TW": "synced", "en": "synced", "ja": "synced", "ko": "synced", "es": "synced" } },
+    { "contentKey": "tutorial.prompt-engineering.clear-instructions", "slug": "clear-instructions", "correction_categories": ["original-voice-restored", "factual-and-typo-fixes", "zero-wechat-zero-mirrors"], "locale_status": { "zh-CN": "synced", "zh-TW": "synced", "en": "synced", "ja": "synced", "ko": "synced", "es": "synced" } },
+    { "contentKey": "tutorial.prompt-engineering.structured-prompts", "slug": "structured-prompts", "correction_categories": ["original-voice-restored", "zero-wechat-zero-mirrors", "screenshots-synced"], "locale_status": { "zh-CN": "synced", "zh-TW": "synced", "en": "synced", "ja": "synced", "ko": "synced", "es": "synced" } },
+    { "contentKey": "tutorial.prompt-engineering.json-output", "slug": "json-output", "correction_categories": ["original-voice-restored", "valid-json-fences", "screenshots-synced"], "locale_status": { "zh-CN": "synced", "zh-TW": "synced", "en": "synced", "ja": "synced", "ko": "synced", "es": "synced" } },
+    { "contentKey": "tutorial.prompt-engineering.xml-delimiters", "slug": "xml-delimiters", "correction_categories": ["original-voice-restored", "xml-slash-and-typo-fixes", "zero-wechat-zero-mirrors"], "locale_status": { "zh-CN": "synced", "zh-TW": "synced", "en": "synced", "ja": "synced", "ko": "synced", "es": "synced" } },
+    { "contentKey": "tutorial.prompt-engineering.complex-tasks", "slug": "complex-tasks", "correction_categories": ["original-voice-restored", "typo-fix", "zero-wechat-zero-mirrors", "screenshots-synced"], "locale_status": { "zh-CN": "synced", "zh-TW": "synced", "en": "synced", "ja": "synced", "ko": "synced", "es": "synced" } }
   ]
 }

@@ -1,13 +1,13 @@
 ---
 locale: "es"
-title: "Seis técnicas para obtener buenos resultados"
-seoTitle: "Seis técnicas prácticas para escribir prompts claros | Luffy Liu"
-description: "Reduce las conjeturas del modelo y acerca los resultados a los requisitos mediante instrucciones claras, rol y estilo, delimitadores, pasos, ejemplos y longitud de salida."
+title: "Seis técnicas para obtener salidas de calidad"
+seoTitle: "Seis técnicas de Prompt para mejores salidas | Luffy Liu"
+description: "Seis técnicas prácticas para que ChatGPT cumpla mejor tus tareas: redactar instrucciones claras, definir estilo y rol, usar delimitadores, dividir en pasos, dar ejemplos y controlar la longitud."
 slug: "clear-instructions"
 contentKey: "tutorial.prompt-engineering.clear-instructions"
 translation_of: "/tutorials/prompt-engineering/clear-instructions/"
 published: "2026-08-30"
-updated: "2026-08-31"
+updated: "2026-12-03"
 series: "prompt-engineering"
 order: 5
 tags:
@@ -18,211 +18,380 @@ tags:
 draft: false
 ---
 
-## No puede leer la mente
+## No sabe leer la mente
 
-Los modelos de lenguaje son potentes, pero, por desgracia, no pueden leer la mente.
+GPT es sumamente poderoso, pero por desgracia todavía no sabe leer la mente ni adivinar lo que estás pensando. Por eso, cuando queremos algo, debemos decírselo con claridad y no obligar a GPT a suponer qué buscamos.
 
-Cuando queremos algo, debemos explicarlo con la mayor claridad posible en vez de obligar al modelo a adivinar qué estamos pensando.
+**Cuanto menos tenga que adivinar, más probable será que el resultado sea exactamente lo que queremos.**
 
-**Cuanto menos tenga que adivinar, más probable será que el resultado se acerque a nuestros requisitos.**
+## Redactar instrucciones claras
 
-Veamos seis técnicas sencillas pero frecuentes.
+Para obtener la respuesta que deseas, debes asegurarte de incluir los detalles o el contexto importantes. De lo contrario, GPT no tendrá más remedio que adivinar tu intención.
 
-## 1. Redacta instrucciones claras
-
-Para obtener la respuesta que buscamos, debemos proporcionar los detalles y el contexto que de verdad importan. De lo contrario, el modelo solo puede adivinar.
-
-| Expresión ambigua | Expresión más clara |
+| Ejemplo incorrecto | Ejemplo correcto |
 | --- | --- |
-| ¿Cómo se suman números en Excel? | ¿Cómo puedo sumar los importes en dólares de una fila de Excel y colocar automáticamente el resultado en la columna «Total» de la derecha? |
-| ¿Quién es el presidente? | ¿Quién era el presidente de Estados Unidos en 2021? ¿Con qué frecuencia suelen celebrarse las elecciones presidenciales estadounidenses? |
-| Escribe un método para la sucesión de Fibonacci. | Escribe en Python un método que calcule la sucesión de Fibonacci y explica con comentarios la función de cada parte. |
-| Escribe y resume un acta de reunión. | Escribe un acta de reunión ficticia y enumera con Markdown los participantes, los puntos principales y las tareas que aparezcan de forma explícita. |
+| ¿Cómo sumar números en Excel? | ¿Cómo sumo una fila de importes en dólares en Excel? Quiero automatizar la suma de cada fila y que todos los resultados aparezcan en la columna "Total" de la derecha. |
+| ¿Quién es el presidente? | ¿Quién fue el presidente de Estados Unidos en 2021 y con qué frecuencia se celebran las elecciones? |
+| Escribe en código un método para calcular la sucesión de Fibonacci | Escribe en Python un método para calcular la sucesión de Fibonacci, añade abundantes comentarios al código y explica qué hace cada parte y por qué está escrita así. |
+| Redacta al azar un acta de reunión y resúmela | Redacta al azar un acta de reunión y luego enumera en formato markdown a cada participante con sus puntos clave. Por último, lista las tareas pendientes de cada persona (si las hay). |
 
-Un Prompt no es mejor por ser más largo. La clave es si deja clara la información que afecta al resultado.
+## Especificar el estilo y el rol del modelo
 
-## 2. Especifica el estilo, el público y el rol
+### Especificar el estilo del modelo
 
-Si queremos un tono concreto, podemos decirlo directamente.
-
-### Especifica el estilo
+**Prompt:**
 
 ```text
-Cuando te pida que escribas algo, incluye al menos un chiste o una frase ingeniosa en cada párrafo.
+Cuando te pida ayuda para redactar algo, incluye al menos un chiste o una frase ingeniosa en cada párrafo de tu respuesta.
 
-Escribe una carta de agradecimiento a mi compañero de clase Zhang San. Dale las gracias porque, gracias a su presentación, conseguí un trabajo.
+Escribe una carta de agradecimiento a mi compañero Zhang San para agradecerle que, gracias a su recomendación, conseguí un trabajo.
 ```
 
-Una misma carta se lee de forma completamente distinta si parece un documento solemne o una conversación relajada. En vez de esperar a que el modelo adivine, podemos indicar directamente el estilo que buscamos.
+### Especificar el rol del modelo
 
-Por supuesto, «un chiste en cada párrafo» es una demostración deliberadamente llamativa. En una tarea real también podríamos pedir «un tono sincero y natural, sin elogios exagerados».
-
-### Especifica el rol
-
-Si la tarea requiere un punto de vista definido, también podemos especificar un rol:
+**Prompt:**
 
 ```text
-Eres profesor universitario de literatura china. Responde desde la perspectiva de una clase de literatura.
+Ahora eres un «profesor universitario de literatura china» y debes responder a mi pregunta desde tu perspectiva profesional.
 
-Explica el cambio emocional y la idea que expresa Li Bai al escribir: «El Cielo me dio talento, que tendrá su utilidad; mil monedas de oro gastadas volverán otra vez».
+Explica la evolución emocional interior y los sentimientos que quiso expresar Li Bai al escribir el verso: «El cielo me dio talento y algún uso tendrá; aunque se esfumen mil piezas de oro, volverán a llegar» («天生我材必有用，千金散尽还复来»).
 ```
 
-### Combina el rol y el público
+### Combinar ambos enfoques
 
-¿Y si queremos que un niño de diez años entienda el mismo tema?
+**Prompt:**
 
 ```text
-Eres un astrofísico galardonado con el Premio Nobel de Física. Responde desde la perspectiva de la divulgación astrofísica.
-La respuesta está dirigida a niños de diez años: debe ser comprensible y estar llena de imaginación.
+Ahora eres un «premio Nobel de Física» y debes responder a mi pregunta desde tu perspectiva profesional. El texto está dirigido a un niño de 10 años, así que debe resultarle fácil de entender y estar lleno de imaginación.
 
 Explica cómo se forman los agujeros negros y cuáles son sus características.
 ```
 
-Así quedan claros al mismo tiempo el punto de vista, el público objetivo y el estilo. Hay tres capas más de información que en «explica los agujeros negros».
+## Usar delimitadores para separar con claridad las partes de la entrada
 
-La descripción del rol ayuda al modelo a entender el punto de vista, el público y los criterios. No le otorga realmente un título ni demuestra que la respuesta sea necesariamente profesional.
+### Usar comillas triples (`"""`)
 
-En vez de decir «eres el mayor experto del mundo», es mejor escribir los criterios de evaluación que necesitamos de verdad.
-
-## 3. Separa contenidos distintos con delimitadores
-
-Cuando un Prompt contiene al mismo tiempo las instrucciones, el material original y el formato de salida, podemos separarlos mediante comillas triples, títulos Markdown o etiquetas XML.
+**Prompt:**
 
 ```text
-Resume el texto entre comillas triples con un poema breve.
+Resume con un poema el texto encerrado entre comillas triples (""").
 
 """
-Sobre el vasto mar, el fuerte viento reunía las nubes oscuras. El petrel volaba altivo como un relámpago negro.
-"""
-```
+Sobre la llanura gris del mar, el viento amontona las nubes. Entre las nubes y el mar vuela orgulloso el petrel, semejante a un relámpago negro.
 
-También podemos escribirlo así:
+Unas veces roza la ola con el ala y otras se lanza como una flecha hacia las nubes mientras grita, —y en el grito audaz del ave, las nubes escuchan alegría.
 
-```text
-<task>Compara dos poemas relacionados con la Torre de la Grulla Amarilla y explica las razones.</task>
-<article>El hombre de antaño partió ya en la grulla amarilla; aquí solo queda la Torre de la Grulla Amarilla…</article>
-<article>Mi viejo amigo se despide al oeste de la Torre de la Grulla Amarilla; entre brumas floridas de marzo baja hacia Yangzhou…</article>
-```
+En ese grito —¡arde el ansia de la tormenta! En ese grito, las nubes perciben la fuerza de la ira, la llama de la pasión y la certeza de la victoria.
 
-También podemos usar nombres de campo para separar el resumen y el título:
+Las gaviotas gimen antes de la tormenta, —gimen, revolotean sobre el mar y quieren ocultar en lo hondo de las aguas su miedo a la tempestad.
 
-```text
-Te daré el resumen y el título de un artículo.
-Decide si el título resume con precisión el contenido y ayuda al lector a entender el tema.
-Si no cumple alguno de los dos criterios, propón cinco títulos alternativos.
+También los patos marinos gimen, —a esos patos marinos no les es dado disfrutar la alegría de la lucha por la vida: el retumbar del trueno ya los espanta.
 
-Resumen: Un periodo prolongado de lluvias intensas afecta a varias regiones del norte. La lluvia durará bastante, cubrirá una zona amplia y en algunos lugares podría ser torrencial.
+El torpe pingüino esconde cobardemente su cuerpo gordo al pie de los acantilados... ¡Solo el orgulloso petrel vuela valiente y libre sobre el mar cubierto de blanca espuma!
 
-Título: Fuertes lluvias en varias regiones del norte; atención a posibles lluvias torrenciales
-```
+Las nubes se vuelven cada vez más oscuras y bajan hacia la superficie del mar, mientras las olas cantan y se alzan hacia las alturas para salir al encuentro del trueno.
 
-Aquí, «Resumen:» y «Título:» también son delimitadores. No emplean ningún símbolo especial, pero indican con claridad qué parte es el resumen y cuál es el título.
+Retumba el trueno. Las olas claman entre espuma iracunda, compitiendo con el vendaval. Mira cómo el viento abraza con fuerza oleadas de gigantescas olas, las arroja con furia contra los riscos y destroza esas grandes masas de esmeralda en polvo y niebla.
 
-En una tarea sencilla quizá no se aprecie una gran diferencia antes y después de añadir delimitadores. Cuanto más compleja sea la tarea y más extenso el material, más importantes serán unos límites claros.
+El petrel grita y vuela, como un relámpago negro, atraviesa las nubes como una flecha y con sus alas barre la espuma de las olas.
 
-Los delimitadores no vuelven de repente más inteligente al modelo. Solo nos ayudan a marcar «qué es la instrucción, qué es el material y qué es el formato».
+Míralo danzar en el aire como un espíritu, —el orgulloso espíritu negro de la tormenta—, se ríe y al mismo tiempo clama... ¡Se ríe de las nubes y clama de pura alegría!
 
-## 4. Especifica los pasos para completar la tarea
+Este espíritu sensible —hace tiempo que percibe el cansancio en la cólera del trueno, y está seguro de que las nubes no taparán el sol, —¡no, no lo taparán!
 
-Muchas tareas necesitan de por sí varios pasos. Si los escribimos, al modelo le resultará más fácil seguir nuestro razonamiento.
+Aúlla el viento... Retumba el trueno...
 
-```text
-Completa la tarea en este orden:
+Bandadas de nubes arden como llamas azuladas sobre el abismo sin fondo del mar. El mar atrapa las flechas del relámpago y las apaga en sus profundidades. Como serpientes de fuego se retuercen en el agua los reflejos de los rayos y desaparecen en un instante.
 
-1. Resume en una sola frase el texto entre comillas triples y añade el prefijo «Resumen:».
-2. Traduce esa frase al inglés y añade el prefijo «Traducción:».
+—¡La tormenta! ¡Pronto estallará la tormenta!
 
-"""
-{{texto que debe procesarse}}
+Es el valiente petrel el que vuela orgulloso entre los relámpagos sobre el mar rugiente; es el profeta de la victoria el que grita:
+
+—¡Que estalle la tormenta con aún más fuerza!
 """
 ```
 
-Los pasos tampoco son mejores por ser más numerosos. Escribe primero los que realmente afectan al resultado y no dividas una tarea sencilla en decenas de pasos solo para que parezca profesional.
+### Usar etiquetas XML
 
-## 5. Explica mediante ejemplos
-
-A veces, el estilo o el formato que queremos resulta difícil de explicar con una sola regla.
-
-En ese caso podemos ofrecer ejemplos directamente.
+**Prompt:**
 
 ```text
-Eres un «generador de nombres para animales mágicos». Pon nombres a los animales siguiendo el estilo de los ejemplos.
+Vas a recibir dos poemas relacionados con la Torre de la Grulla Amarilla (separados mediante etiquetas XML). Primero analiza cada poema y luego indica cuál está mejor escrito, explicando por qué.
 
+<article>El sabio de antaño partió ya sobre la grulla amarilla, y aquí solo queda vacía la Torre de la Grulla Amarilla. La grulla amarilla se fue y jamás regresará; las nubes blancas vagan vanamente durante mil años. En el río luminoso se distinguen con claridad los árboles de Hanyang, y la hierba fragante cubre exuberante el islote de los Loros. Al caer la tarde, ¿dónde está mi tierra natal? La niebla sobre las olas del río despierta la nostalgia.</article>
+
+<article>Mi viejo amigo se despide hacia el oeste en la Torre de la Grulla Amarilla, y baja hacia Yangzhou en el tercer mes de flores y bruma. La silueta lejana de su vela solitaria se funde en el cielo azul, y solo se ve fluir el río Yangtsé hasta el horizonte.</article>
+```
+
+### Usar resumen y titular
+
+**Prompt:**
+
+```text
+Te proporcionaré el resumen y el titular de un artículo. El titular debe dar al lector una buena idea del tema del artículo y, al mismo tiempo, resultar llamativo. Si el titular no cumple estos criterios, propón 5 titulares alternativos.
+
+Resumen: Desde hoy (30 de julio) hasta el 1 de agosto, lluvias torrenciales extremas azotan Pekín, Tianjin, Hebei, Shandong, Henan y Shanxi. Este episodio de precipitaciones será prolongado, de amplio alcance y con grandes acumulados; hoy y mañana serán el periodo crítico, con lluvias muy intensas en varias zonas y diluvios extraordinarios de forma local. Debido a las lluvias, el calor extremo se reduce en el centro y el este, aunque el bochorno persiste en el sur y la sensación térmica en el sur de China podría alcanzar los 40 ℃.
+
+Titular: ¡Lluvias torrenciales extremas azotan varias zonas del norte! Se esperan diluvios extraordinarios en partes de Pekín y Hebei
+```
+
+**ChatGPT:**
+
+```text
+Titulares alternativos:
+1. "¡Golpe de tormenta! El norte sufre lluvias torrenciales extremas y zonas de Pekín y Hebei afrontan diluvios extraordinarios"
+2. "¡Alerta meteorológica grave! Lluvias intensas persistentes en Pekín y Hebei elevan el riesgo de inundaciones"
+3. "¡Aviso urgente! Varias provincias del norte reciben precipitaciones feroces que amenazan la seguridad regional"
+4. "¡Llegan las crecidas! Lluvias extremas barren el norte y ponen a Pekín y Hebei bajo amenaza de diluvio"
+5. "¡Alerta climática! Precipitaciones masivas llegan al norte de China con riesgo de desastre por lluvias extraordinarias"
+```
+
+> Tal vez te parezca que usar o no delimitadores apenas cambia la calidad del resultado. Sin embargo, eso solo ocurre en tareas simples: cuanto más compleja es la tarea, más importantes son los detalles claros para ChatGPT. Usar delimitadores facilita mucho que GPT entienda exactamente lo que queremos.
+
+## Especificar los pasos necesarios para completar la tarea
+
+En realidad, casi todas las tareas que queremos delegar a GPT constan de varios pasos; dejar esos pasos explícitos ayuda al modelo a cumplir mucho mejor el encargo.
+
+**Prompt:**
+
+```text
+Sigue los requisitos y completa la tarea paso a paso.
+
+1. Te daré un texto encerrado entre comillas triples ("""); descríbelo en una sola frase usando el prefijo "Resumen:".
+2. Traduce el resumen del primer paso al inglés, con el prefijo "Traducción:".
+
+"""
+Sobre la llanura gris del mar, el viento amontona las nubes. Entre las nubes y el mar vuela orgulloso el petrel, semejante a un relámpago negro.
+
+Unas veces roza la ola con el ala y otras se lanza como una flecha hacia las nubes mientras grita, —y en el grito audaz del ave, las nubes escuchan alegría.
+
+En ese grito —¡arde el ansia de la tormenta! En ese grito, las nubes perciben la fuerza de la ira, la llama de la pasión y la certeza de la victoria.
+
+Las gaviotas gimen antes de la tormenta, —gimen, revolotean sobre el mar y quieren ocultar en lo hondo de las aguas su miedo a la tempestad.
+
+También los patos marinos gimen, —a esos patos marinos no les es dado disfrutar la alegría de la lucha por la vida: el retumbar del trueno ya los espanta.
+
+El torpe pingüino esconde cobardemente su cuerpo gordo al pie de los acantilados... ¡Solo el orgulloso petrel vuela valiente y libre sobre el mar cubierto de blanca espuma!
+
+Las nubes se vuelven cada vez más oscuras y bajan hacia la superficie del mar, mientras las olas cantan y se alzan hacia las alturas para salir al encuentro del trueno.
+
+Retumba el trueno. Las olas claman entre espuma iracunda, compitiendo con el vendaval. Mira cómo el viento abraza con fuerza oleadas de gigantescas olas, las arroja con furia contra los riscos y destroza esas grandes masas de esmeralda en polvo y niebla.
+
+El petrel grita y vuela, como un relámpago negro, atraviesa las nubes como una flecha y con sus alas barre la espuma de las olas.
+
+Míralo danzar en el aire como un espíritu, —el orgulloso espíritu negro de la tormenta—, se ríe y al mismo tiempo clama... ¡Se ríe de las nubes y clama de pura alegría!
+
+Este espíritu sensible —hace tiempo que percibe el cansancio en la cólera del trueno, y está seguro de que las nubes no taparán el sol, —¡no, no lo taparán!
+
+Aúlla el viento... Retumba el trueno...
+
+Bandadas de nubes arden como llamas azuladas sobre el abismo sin fondo del mar. El mar atrapa las flechas del relámpago y las apaga en sus profundidades. Como serpientes de fuego se retuercen en el agua los reflejos de los rayos y desaparecen en un instante.
+
+—¡La tormenta! ¡Pronto estallará la tormenta!
+
+Es el valiente petrel el que vuela orgulloso entre los relámpagos sobre el mar rugiente; es el profeta de la victoria el que grita:
+
+—¡Que estalle la tormenta con aún más fuerza!
+"""
+```
+
+**ChatGPT:**
+
+```text
+Resumen: El texto describe cómo un petrel vuela orgulloso sobre un mar inmenso y clama para recibir la tormenta inminente, mostrando valentía, anhelo y certeza en la victoria.
+
+Traducción: Summary: The text depicts a scene of a majestic stormy sea, where a proud sea swallow soars amidst thunder and lightning, bravely welcoming the approaching storm with a sense of courage, longing, and confidence in victory.
+```
+
+## Explicar con ejemplos
+
+A veces la respuesta que queremos no tiene un estilo fácil de definir con palabras, o bien el formato deseado es especialmente complejo. En esos casos, dar ejemplos es la mejor manera de que el modelo capte exactamente lo que buscamos.
+
+**Prompt:**
+
+```text
+Como "Nombrador de Animales Fantásticos", pondrás nombre a animales concretos basándote en los ejemplos que te proporciono.
+
+Ejemplos:
 Animal: gato
-Nombre: Agente de la Noche
-
+Nombre: Agente Nocturno
 Animal: perro
-Nombre: Relámpago Sobrehumano
+Nombre: Relámpago Sónico
 
-Ahora inventa un nombre para el «caballo».
+Ponle un nombre a: caballo.
 ```
 
-Entre uno y tres ejemplos de buena calidad suelen bastar para que el modelo vea la correspondencia que buscamos.
-
-Pero el modelo también imitará los problemas de los ejemplos. Por eso, no deben mostrar solo el caso ideal, sino cubrir también los límites que aparecerán en la tarea real.
-
-## 6. Especifica la longitud de la salida
-
-Podemos limitar la salida mediante un número aproximado de caracteres, frases, párrafos o puntos.
-
-Pero el modelo no sigue todos estos requisitos exactamente del mismo modo.
-
-Probemos tres veces con el mismo texto. Para poder comparar, el original de los tres Prompt es idéntico.
-
-### Primera ronda: unos 50 caracteres
+**ChatGPT:**
 
 ```text
-Resume en unos 50 caracteres el contenido entre comillas triples.
-
-"""
-Sobre el vasto mar, el fuerte viento reunía las nubes oscuras. Entre las nubes y el mar, el petrel volaba altivo como un relámpago negro.
-
-A veces rozaba las olas con las alas; otras subía hacia las nubes como una flecha. En su grito se oía el deseo de que llegara la tormenta.
-"""
+Animal: caballo
+Nombre: Sombra Veloz del Viento
 ```
 
-«Unos 50 caracteres» parece una instrucción precisa, pero el modelo genera Token: no cuenta un carácter de forma sincronizada con cada paso. El resultado puede acercarse a 50 caracteres o superarlos claramente.
+## Especificar la longitud deseada de la salida
 
-### Segunda ronda: dos párrafos
+Podemos pedirle al modelo que genere contenido de una extensión determinada indicando número de palabras, frases, párrafos o puntos clave. Conviene saber que GPT tiene **poca precisión** al contar palabras o caracteres exactos, pero es bastante fiable cuando le pedimos un número concreto de párrafos o de puntos clave.
+
+Por lo tanto, si necesitamos que la salida de GPT no supere un límite exacto de caracteres, conviene procesarla después con código, porque GPT no siempre «obedece» al pie de la letra.
+
+### Especificar número de palabras
+
+**Prompt:**
 
 ```text
-Resume en dos párrafos el contenido entre comillas triples.
+Resume en unas 50 palabras el contenido encerrado entre comillas triples (""").
 
 """
-Sobre el vasto mar, el fuerte viento reunía las nubes oscuras. Entre las nubes y el mar, el petrel volaba altivo como un relámpago negro.
+Sobre la llanura gris del mar, el viento amontona las nubes. Entre las nubes y el mar vuela orgulloso el petrel, semejante a un relámpago negro.
 
-A veces rozaba las olas con las alas; otras subía hacia las nubes como una flecha. En su grito se oía el deseo de que llegara la tormenta.
+Unas veces roza la ola con el ala y otras se lanza como una flecha hacia las nubes mientras grita, —y en el grito audaz del ave, las nubes escuchan alegría.
+
+En ese grito —¡arde el ansia de la tormenta! En ese grito, las nubes perciben la fuerza de la ira, la llama de la pasión y la certeza de la victoria.
+
+Las gaviotas gimen antes de la tormenta, —gimen, revolotean sobre el mar y quieren ocultar en lo hondo de las aguas su miedo a la tempestad.
+
+También los patos marinos gimen, —a esos patos marinos no les es dado disfrutar la alegría de la lucha por la vida: el retumbar del trueno ya los espanta.
+
+El torpe pingüino esconde cobardemente su cuerpo gordo al pie de los acantilados... ¡Solo el orgulloso petrel vuela valiente y libre sobre el mar cubierto de blanca espuma!
+
+Las nubes se vuelven cada vez más oscuras y bajan hacia la superficie del mar, mientras las olas cantan y se alzan hacia las alturas para salir al encuentro del trueno.
+
+Retumba el trueno. Las olas claman entre espuma iracunda, compitiendo con el vendaval. Mira cómo el viento abraza con fuerza oleadas de gigantescas olas, las arroja con furia contra los riscos y destroza esas grandes masas de esmeralda en polvo y niebla.
+
+El petrel grita y vuela, como un relámpago negro, atraviesa las nubes como una flecha y con sus alas barre la espuma de las olas.
+
+Míralo danzar en el aire como un espíritu, —el orgulloso espíritu negro de la tormenta—, se ríe y al mismo tiempo clama... ¡Se ríe de las nubes y clama de pura alegría!
+
+Este espíritu sensible —hace tiempo que percibe el cansancio en la cólera del trueno, y está seguro de que las nubes no taparán el sol, —¡no, no lo taparán!
+
+Aúlla el viento... Retumba el trueno...
+
+Bandadas de nubes arden como llamas azuladas sobre el abismo sin fondo del mar. El mar atrapa las flechas del relámpago y las apaga en sus profundidades. Como serpientes de fuego se retuercen en el agua los reflejos de los rayos y desaparecen en un instante.
+
+—¡La tormenta! ¡Pronto estallará la tormenta!
+
+Es el valiente petrel el que vuela orgulloso entre los relámpagos sobre el mar rugiente; es el profeta de la victoria el que grita:
+
+—¡Que estalle la tormenta con aún más fuerza!
 """
 ```
 
-Esta vez podemos ver de inmediato si el resultado tiene dos párrafos. El número de párrafos suele ser más fácil de observar que una cifra exacta de caracteres.
-
-### Tercera ronda: tres puntos
+**ChatGPT:**
 
 ```text
-Resume en tres puntos el contenido entre comillas triples.
+Este texto describe el vuelo valiente y libre de un petrel en medio de una tormenta sobre el mar inmenso. El petrel atraviesa con orgullo las nubes oscuras y las olas embravecidas, lanzando gritos llenos de anhelo por la tempestad que reflejan la fuerza de la ira, la pasión y la certeza de la victoria. A diferencia de otras aves marinas atemorizadas, el petrel disfruta la alegría de la lucha. Con un lenguaje vibrante, lo retrata como un relámpago negro y el espíritu de la tormenta, convencido de que las nubes jamás podrán tapar el sol mientras recibe la tempestad inminente.
+```
+
+Como ves, el resultado supera con creces las 50 palabras, así que pedirle a GPT un recuento exacto de palabras no es lo más adecuado.
+
+### Especificar número de párrafos
+
+**Prompt:**
+
+```text
+Resume en dos párrafos el contenido encerrado entre comillas triples (""").
 
 """
-Sobre el vasto mar, el fuerte viento reunía las nubes oscuras. Entre las nubes y el mar, el petrel volaba altivo como un relámpago negro.
+Sobre la llanura gris del mar, el viento amontona las nubes. Entre las nubes y el mar vuela orgulloso el petrel, semejante a un relámpago negro.
 
-A veces rozaba las olas con las alas; otras subía hacia las nubes como una flecha. En su grito se oía el deseo de que llegara la tormenta.
+Unas veces roza la ola con el ala y otras se lanza como una flecha hacia las nubes mientras grita, —y en el grito audaz del ave, las nubes escuchan alegría.
+
+En ese grito —¡arde el ansia de la tormenta! En ese grito, las nubes perciben la fuerza de la ira, la llama de la pasión y la certeza de la victoria.
+
+Las gaviotas gimen antes de la tormenta, —gimen, revolotean sobre el mar y quieren ocultar en lo hondo de las aguas su miedo a la tempestad.
+
+También los patos marinos gimen, —a esos patos marinos no les es dado disfrutar la alegría de la lucha por la vida: el retumbar del trueno ya los espanta.
+
+El torpe pingüino esconde cobardemente su cuerpo gordo al pie de los acantilados... ¡Solo el orgulloso petrel vuela valiente y libre sobre el mar cubierto de blanca espuma!
+
+Las nubes se vuelven cada vez más oscuras y bajan hacia la superficie del mar, mientras las olas cantan y se alzan hacia las alturas para salir al encuentro del trueno.
+
+Retumba el trueno. Las olas claman entre espuma iracunda, compitiendo con el vendaval. Mira cómo el viento abraza con fuerza oleadas de gigantescas olas, las arroja con furia contra los riscos y destroza esas grandes masas de esmeralda en polvo y niebla.
+
+El petrel grita y vuela, como un relámpago negro, atraviesa las nubes como una flecha y con sus alas barre la espuma de las olas.
+
+Míralo danzar en el aire como un espíritu, —el orgulloso espíritu negro de la tormenta—, se ríe y al mismo tiempo clama... ¡Se ríe de las nubes y clama de pura alegría!
+
+Este espíritu sensible —hace tiempo que percibe el cansancio en la cólera del trueno, y está seguro de que las nubes no taparán el sol, —¡no, no lo taparán!
+
+Aúlla el viento... Retumba el trueno...
+
+Bandadas de nubes arden como llamas azuladas sobre el abismo sin fondo del mar. El mar atrapa las flechas del relámpago y las apaga en sus profundidades. Como serpientes de fuego se retuercen en el agua los reflejos de los rayos y desaparecen en un instante.
+
+—¡La tormenta! ¡Pronto estallará la tormenta!
+
+Es el valiente petrel el que vuela orgulloso entre los relámpagos sobre el mar rugiente; es el profeta de la victoria el que grita:
+
+—¡Que estalle la tormenta con aún más fuerza!
 """
 ```
 
-El número de puntos también es muy visible: podemos comprobar enseguida si hay tres.
+**ChatGPT:**
 
-Las tres rondas procesan el mismo texto y solo cambia la forma de expresar la longitud. «Unos 50 caracteres» controla un intervalo aproximado; «dos párrafos» y «tres puntos» controlan la estructura. No son el mismo tipo de requisito.
+```text
+Este texto retrata una tormenta sobre el mar inmenso y la escena de un valiente petrel volando en medio de ella. A medida que se acerca la tempestad y se acumulan las nubes oscuras, el petrel planea con orgullo entre el cielo y el agua. Mientras gaviotas, patos marinos y pingüinos gimen y temen la llegada de la tormenta, el petrel arde de anhelo y coraje, celebrando la fuerza y la victoria. Las nubes se vuelven cada vez más densas y las olas golpean con furia, pero el petrel danza entre ellas, enfrentando sin miedo el trueno y la espuma. Como orgulloso espíritu de la tormenta, se ríe de las nubes y confía en que el sol jamás podrá ser ocultado, creando una escena grandiosa e imponente que anuncia la llegada del temporal.
 
-El número de párrafos o puntos suele ser más fácil de observar, pero eso no permite omitir la comprobación. Si una operación exige un número estricto de caracteres, párrafos o puntos, hay que volver a validarlo después de la generación mediante un programa o un proceso editorial.
+El pasaje destaca la valentía y la libertad del petrel, así como su deseo por la tormenta y su fe en el triunfo. En claro contraste con las demás aves marinas, encarna un espíritu altivo e indomable. Al mismo tiempo, mediante la vívida descripción de la tempestad inminente, construye una atmósfera majestuosa que resalta la grandeza y el poder de la naturaleza.
+```
 
-## Un último repaso
+Cuando pedimos un número de párrafos, el modelo sí consigue respetarlo con bastante precisión.
 
-No es necesario usar las seis técnicas en todos los prompts.
+### Especificar número de puntos clave
 
-Para una tarea sencilla basta con expresarse con claridad. En una tarea compleja, añade de forma gradual contexto, delimitadores, pasos y ejemplos.
+**Prompt:**
 
-El objetivo real no es escribir un Prompt muy largo, sino reducir las conjeturas del modelo y facilitar la comprobación del resultado.
+```text
+Resume en tres puntos clave el contenido encerrado entre comillas triples (""").
 
-**Capítulo anterior:** [Probabilidad, muestreo y Temperature](/tutorials/prompt-engineering/probability-temperature/)
+"""
+Sobre la llanura gris del mar, el viento amontona las nubes. Entre las nubes y el mar vuela orgulloso el petrel, semejante a un relámpago negro.
 
-**Capítulo siguiente:** [Plantillas y técnicas para estructurar prompts](/tutorials/prompt-engineering/structured-prompts/)
+Unas veces roza la ola con el ala y otras se lanza como una flecha hacia las nubes mientras grita, —y en el grito audaz del ave, las nubes escuchan alegría.
+
+En ese grito —¡arde el ansia de la tormenta! En ese grito, las nubes perciben la fuerza de la ira, la llama de la pasión y la certeza de la victoria.
+
+Las gaviotas gimen antes de la tormenta, —gimen, revolotean sobre el mar y quieren ocultar en lo hondo de las aguas su miedo a la tempestad.
+
+También los patos marinos gimen, —a esos patos marinos no les es dado disfrutar la alegría de la lucha por la vida: el retumbar del trueno ya los espanta.
+
+El torpe pingüino esconde cobardemente su cuerpo gordo al pie de los acantilados... ¡Solo el orgulloso petrel vuela valiente y libre sobre el mar cubierto de blanca espuma!
+
+Las nubes se vuelven cada vez más oscuras y bajan hacia la superficie del mar, mientras las olas cantan y se alzan hacia las alturas para salir al encuentro del trueno.
+
+Retumba el trueno. Las olas claman entre espuma iracunda, compitiendo con el vendaval. Mira cómo el viento abraza con fuerza oleadas de gigantescas olas, las arroja con furia contra los riscos y destroza esas grandes masas de esmeralda en polvo y niebla.
+
+El petrel grita y vuela, como un relámpago negro, atraviesa las nubes como una flecha y con sus alas barre la espuma de las olas.
+
+Míralo danzar en el aire como un espíritu, —el orgulloso espíritu negro de la tormenta—, se ríe y al mismo tiempo clama... ¡Se ríe de las nubes y clama de pura alegría!
+
+Este espíritu sensible —hace tiempo que percibe el cansancio en la cólera del trueno, y está seguro de que las nubes no taparán el sol, —¡no, no lo taparán!
+
+Aúlla el viento... Retumba el trueno...
+
+Bandadas de nubes arden como llamas azuladas sobre el abismo sin fondo del mar. El mar atrapa las flechas del relámpago y las apaga en sus profundidades. Como serpientes de fuego se retuercen en el agua los reflejos de los rayos y desaparecen en un instante.
+
+—¡La tormenta! ¡Pronto estallará la tormenta!
+
+Es el valiente petrel el que vuela orgulloso entre los relámpagos sobre el mar rugiente; es el profeta de la victoria el que grita:
+
+—¡Que estalle la tormenta con aún más fuerza!
+"""
+```
+
+**ChatGPT:**
+
+```text
+1. Descripción poética: El texto entre comillas triples ofrece una estampa poética del mar inmenso, donde el viento arremolina nubes oscuras mientras distintas aves marinas y un petrel vuelan y claman en plena tormenta.
+
+2. Valentía y libertad: El petrel se retrata como un ser valiente y libre que grita y ríe en pleno vuelo, simbolizando el anhelo por la tormenta y la confianza en la victoria.
+
+3. Elogio de la tormenta: Todo el pasaje respira admiración hacia la tempestad; aunque las otras aves sienten miedo y pánico, el petrel desea que la tormenta estalle con aún más fuerza, expresando respeto y exaltación ante el poder de la naturaleza.
+```
+
+También en este caso el desempeño es sobresaliente.
+
+> ¡Felicidades por completar este capítulo! Todos los Prompts que aparecen aquí se pueden adaptar y expandir fácilmente para resolver problemas reales. Si tienes dudas o quieres intercambiar ideas con otros lectores, pásate por [GitHub Issues](https://github.com/CarGod/gptpmt/issues/new?labels=feedback) para compartir tus impresiones y comentarios. Esta serie se publica simultáneamente en [gptpmt.com](https://gptpmt.com); puedes seguirme en X ([@luffyliux](https://x.com/luffyliux)) o conocer [LayQ](https://layq.dev).
+
+**Capítulo anterior:** [Probabilidad y temperatura](/tutorials/prompt-engineering/probability-temperature/)
+
+**Capítulo siguiente:** [Plantillas y técnicas de Prompt estructurado](/tutorials/prompt-engineering/structured-prompts/)

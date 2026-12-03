@@ -1,15 +1,16 @@
 ---
 locale: "es"
-title: "Hacer que el modelo produzca datos JSON"
-seoTitle: "Cómo obtener JSON válido de un modelo | Luffy Liu"
-description: "Mediante el caso progresivo de un profesor que registra datos de alumnos, entiende por qué los programas necesitan datos estructurados y cómo definir campos, valores desconocidos y validar JSON."
+title: "Cómo hacer que GPT genere datos JSON"
+seoTitle: "Cómo lograr que GPT genere datos JSON | Luffy Liu"
+description: "Con el ejemplo progresivo de un maestro de primaria que organiza presentaciones de alumnos, entiende por qué necesitamos datos estructurados en JSON y cómo ajustar un Prompt para que GPT devuelva JSON válido."
 slug: "json-output"
 contentKey: "tutorial.prompt-engineering.json-output"
 translation_of: "/tutorials/prompt-engineering/json-output/"
 published: "2026-08-30"
-updated: "2026-08-31"
+updated: "2026-12-03"
 series: "prompt-engineering"
 order: 7
+media_base: "shared:prompt-engineering.json-output"
 tags:
   - id: "prompt-engineering"
     label: "ingeniería de prompts"
@@ -20,7 +21,11 @@ draft: false
 
 ## ¿Qué es JSON?
 
-JSON (JavaScript Object Notation, notación de objetos de JavaScript) es un formato habitual de intercambio de datos. Organiza los datos mediante pares de clave y valor, por lo que resulta fácil de leer para las personas y de analizar para los programas.
+JSON (JavaScript Object Notation) es un formato ligero de intercambio de datos, fácil de leer y escribir para las personas y, al mismo tiempo, muy fácil de analizar y generar para las máquinas. Su función principal es transferir datos entre distintos sistemas, como entre una página web y un servidor o entre distintas aplicaciones.
+
+Los datos en JSON se organizan en pares de clave y valor, donde la clave (key) es una cadena de texto y el valor (value) puede ser una cadena, un número, un booleano, un arreglo, un objeto, etc. Esta estructura sencilla hace que JSON sea muy fácil de entender y utilizar.
+
+A continuación tienes un ejemplo sencillo de datos en JSON:
 
 ```json
 {
@@ -35,164 +40,240 @@ JSON (JavaScript Object Notation, notación de objetos de JavaScript) es un form
 }
 ```
 
-Este ejemplo representa el nombre, la edad, la condición de estudiante, las calificaciones y la dirección de una persona.
+Este JSON representa la información de una persona, incluyendo su nombre (`name`), edad (`age`), si es estudiante (`isStudent`), sus calificaciones (`grades`) y su dirección (`address`). El nombre es una cadena de texto, la edad es un número, si es estudiante es un booleano, las calificaciones son un arreglo y la dirección es un objeto con dos propiedades: la ciudad y el código postal.
 
-Los valores de JSON pueden ser cadenas, números, booleanos, `null`, arrays u objetos. La mayoría de los lenguajes de programación populares ofrecen herramientas para procesar JSON, por lo que se utiliza a menudo para transferir datos entre sistemas.
+Usar JSON ofrece varias ventajas clave:
 
-Pero ¿por qué pedir al modelo que produzca JSON?
+1. **Fácil de leer y escribir:** JSON emplea un formato de texto conciso y claro, sencillo de entender y redactar por personas, lo que ayuda a reducir errores.
+2. **Compatibilidad multiplataforma:** JSON es un formato independiente del lenguaje de programación; prácticamente todos los lenguajes modernos soportan analizar y generar JSON, por lo que permite intercambiar datos sin fricciones entre plataformas y sistemas distintos.
+3. **Estructura de datos flexible:** JSON admite estructuras complejas, incluidos objetos y arreglos anidados, capaces de representar con claridad casi cualquier tipo de información.
+4. **Alta eficiencia en transmisión por red:** los datos en JSON ocupan poco espacio y se transmiten rápido, lo que los hace ideales para intercambiar información a través de la red.
 
-Veamos un ejemplo.
+En resumen, JSON es un formato de intercambio de datos sencillo, ligero y fácil de usar, omnipresente en el desarrollo web, las aplicaciones móviles y las API de datos; es una herramienta indispensable en el desarrollo de software moderno.
 
-## El problema del profesor
+## ¿Por qué usar JSON?
 
-Imaginemos que soy profesor de primaria. El primer día de clase pido a los niños que escriban una breve presentación personal y quiero registrar esa información en el sistema de gestión de alumnos.
+Con la introducción anterior queda claro que JSON es un formato estructurado muy limpio y universal, compatible con todos los lenguajes de programación. Pero ¿por qué debemos usar JSON, o por qué resulta realmente imprescindible?
 
-Cada niño escribirá de una manera distinta.
+### El dilema del maestro
+
+Pongamos un ejemplo. Imagina que soy un maestro de primaria y el primer día de clase les pido a los niños que escriban una breve presentación personal. Cuando terminan, quiero cargar toda esa información en el sistema de gestión escolar de la clase. Evidentemente, cada niño escribe datos distintos y se expresa a su manera, así que extraer lo que necesitamos con métodos tradicionales es muy complicado. Aquí es donde podemos usar GPT para extraer la información.
+
+**Ejemplo 1:**
 
 ```text
-Me llamo Zhang San, tengo 9 años y vivo en la urbanización Felicidad. Mi madre es profesora y mi padre es médico. Me gusta dibujar y cantar.
+Me llamo Zhang San, tengo 9 años, vivo en Residencial Felicidad, mi mamá es maestra y mi papá es médico. Me gusta dibujar y cantar.
 ```
+
+**Ejemplo 2:**
 
 ```text
-Soy Xiaomei, tengo 8 años y vivo en Jardín de los Plátanos. Lo que más me gusta es bailar. Mi padre atrapa a los malos todos los días y mi madre me cuida en casa.
+Soy Xiaomei, tengo 8 años, vivo en Jardines Wutong, lo que más me gusta es bailar, papá está muy ocupado y atrapa malos todos los días, y mamá me cuida en casa.
 ```
 
-Podemos pedir al modelo que extraiga el nombre, la edad, el trabajo de los padres, la dirección y las aficiones.
+Aplicando lo aprendido en el capítulo anterior, escribimos un Prompt sencillo:
 
-En el caso de Zhang San, el original indica claramente las profesiones de sus padres. En el de Xiaomei, «atrapa a los malos todos los días» no demuestra de forma fiable que su padre sea policía, y «me cuida en casa» tampoco demuestra que la profesión de su madre sea ama de casa.
+**Prompt:**
 
-No debemos registrar una inferencia como un hecho solo porque una interpretación parezca razonable.
+```text
+# Role
+Extractor de información de estudiantes
 
-Por eso, un resultado más prudente debe dejar vacíos los campos que no se proporcionan de forma explícita:
+## Skills
+- Dominio del español
+- Capacidad de comprensión lectora
+
+## Action
+A partir de la descripción del estudiante, extraer información como nombre, edad, trabajo de los padres, dirección y aficiones
+
+## Constraints
+- Ignorar el contenido irrelevante
+- Puedes reformular la presentación del estudiante con expresiones más adecuadas
+- Para el trabajo de los padres, convierte su descripción en el nombre de profesión más apropiado
+
+## Format
+Nombre:
+Edad:
+Trabajo del padre:
+Trabajo de la madre:
+Dirección:
+Aficiones:
+```
+
+Si introducimos los dos ejemplos anteriores, obtenemos justo el resultado que queríamos:
+
+**ChatGPT - Ejemplo 1:**
+
+```text
+Nombre: Zhang San
+Edad: 9 años
+Trabajo del padre: Médico
+Trabajo de la madre: Maestra
+Dirección: Residencial Felicidad
+Aficiones: Dibujar, cantar
+```
+
+**ChatGPT - Ejemplo 2:**
 
 ```text
 Nombre: Xiaomei
 Edad: 8 años
-Trabajo del padre: no proporcionado
-Trabajo de la madre: no proporcionado
-Dirección: Jardín de los Plátanos
-Afición: bailar
+Trabajo del padre: Policía
+Trabajo de la madre: Ama de casa
+Dirección: Jardines Wutong
+Aficiones: Bailar
 ```
 
-Visto así, no parece haber ningún problema.
+A simple vista parece perfecto. Pero piensa en el siguiente paso: ¿qué hacemos si tenemos que cargar esos datos en el sistema de gestión de estudiantes? Si solo son dos alumnos, podemos copiarlos a mano; pero ¿y si son 100 alumnos? El pobre maestro acabaría agotado.
 
-Pero debemos preguntarnos qué hacer si queremos introducir estos datos en el sistema de gestión de alumnos.
+Entonces decidimos escribir un programa para importar todos esos datos en lote al sistema. El problema es que, con el formato de texto de arriba, extraer cada relación de manera fiable es bastante difícil.
 
-Si solo hay dos alumnos, podemos hacerlo a mano.
+Para una computadora, los datos que importamos son simplemente un bloque de texto de varias líneas. Si quiero sacar el nombre del alumno, tendría que hacer algo como:
 
-¿Y si hay 100?
+Tomar la primera línea del texto y recortar desde después de `"Nombre: "` hasta el final de esa línea.
 
-El profesor acabaría agotado.
-
-Así que escribimos un programa para importar en bloque los resultados extraídos por el modelo.
-
-Aquí aparece un problema. El resultado anterior solo es texto dividido en varias líneas. Para obtener el nombre, el programa podría leer la primera; para obtener la edad, la segunda.
-
-Ahora supongamos que añadimos un campo de «sexo»:
+Y hacer lo mismo con el resto de campos. Dejando aparte lo ineficiente y propenso a errores que es este enfoque, imagina que ahora decidimos añadir el género del estudiante:
 
 ```text
 Nombre: Xiaomei
-Sexo: femenino
+Género: Femenino
 Edad: 8 años
-Trabajo del padre: no proporcionado
-Trabajo de la madre: no proporcionado
-Dirección: Jardín de los Plátanos
-Afición: bailar
+Trabajo del padre: Policía
+Trabajo de la madre: Ama de casa
+Dirección: Jardines Wutong
+Aficiones: Bailar
 ```
 
-La segunda línea antes contenía la edad y ahora contiene el sexo, así que el código podría fallar.
+En ese instante, la segunda línea —de donde antes nuestro código leía la edad— pasa a contener el género, y nuestro programa fallará de inmediato.
 
-Alguien podría pensar: en lugar de usar el número de línea, ¿por qué no buscar directamente «Edad:»?
+Algún lector pensará: «¿Y si en vez de depender del número de línea buscamos directamente la etiqueta `Edad:`?».
 
-¿Y si también queremos añadir las edades del padre y de la madre?
+Bien, ¿pero qué pasa si ahora también nos piden añadir la edad del padre y de la madre?
 
 ```text
 Nombre: Xiaomei
+Género: Femenino
 Edad: 8 años
-Trabajo del padre: no proporcionado
-Edad del padre: no proporcionada
-Trabajo de la madre: no proporcionado
-Edad de la madre: no proporcionada
-Dirección: Jardín de los Plátanos
-Afición: bailar
+Trabajo del padre: Policía
+Edad: 36 años
+Trabajo de la madre: Ama de casa
+Edad: 34 años
+Dirección: Jardines Wutong
+Aficiones: Bailar
 ```
 
-Los campos aumentan y la jerarquía se vuelve más compleja. Si seguimos dependiendo de números de línea y fragmentos de texto, mantener el programa será cada vez más difícil.
+Claramente tampoco funciona. El motivo de fondo es que esos datos carecen de estructura. Para casos muy simples puede parecer suficiente, pero en cuanto los datos se vuelven complejos no hay salida: hace falta usar formato JSON.
 
-¿Cuál es la causa fundamental?
+La gran ventaja de JSON es que todos los lenguajes de programación lo soportan y ofrecen herramientas cómodas para manipularlo; además, por compleja que sea la relación jerárquica entre los datos, JSON puede representarla sin dificultad.
 
-Estos datos no tienen una estructura estable y explícita.
-
-## Representar la jerarquía con JSON
-
-La misma información puede escribirse así:
+Por ejemplo, el caso anterior expresado en JSON quedaría así:
 
 ```json
 {
-  "name": "小美",
+  "name": "Xiaomei",
+  "gender": "Femenino",
   "age": 8,
   "father": {
-    "job": null,
-    "age": null
+    "job": "Policía",
+    "age": 36
   },
   "mother": {
-    "job": null,
-    "age": null
+    "job": "Ama de casa",
+    "age": 34
   },
-  "address": "梧桐花园",
-  "hobby": ["跳舞"]
+  "address": "Jardines Wutong",
+  "hobby": ["Bailar"]
 }
 ```
 
-Ahora el programa puede leer directamente `name`, `age` o `father.job` sin adivinar en qué línea se encuentran.
+Por eso, en muchísimas situaciones necesitamos que GPT nos devuelva directamente datos en formato JSON; en entornos laborales reales y en dominios complejos es una práctica de lo más habitual.
 
-JSON no es obligatorio para todas las tareas. Si el resultado solo está destinado a una persona, el texto normal o Markdown suelen ser más naturales. Los datos estructurados son especialmente valiosos cuando un programa debe continuar procesando el resultado.
+Es también la base sobre la que construiremos soluciones con IA para problemas mucho más complejos.
 
-## ¿Cómo pedir al modelo que produzca JSON?
+## Cómo hacer que GPT devuelva datos en formato JSON
+
+En realidad es muy sencillo: basta con hacer unos pequeños cambios en nuestro Prompt.
+
+### Antes de la modificación
+
+**Prompt:**
 
 ```text
-Extrae la información del alumno contenida en <student></student> y produce únicamente un objeto JSON.
+# Role
+Extractor de información de estudiantes
 
-Campos:
-- name: cadena o null
-- age: número o null
-- father_job: cadena o null
-- mother_job: cadena o null
-- address: cadena o null
-- hobby: array de cadenas
+## Skills
+- Dominio del español
+- Capacidad de comprensión lectora
 
-Reglas:
-- Extrae solo la información proporcionada de forma explícita en el original.
-- No deduzcas profesiones a partir de las descripciones.
-- Escribe null para los valores únicos no proporcionados.
-- No produzcas ningún texto explicativo fuera de JSON.
+## Action
+A partir de la descripción del estudiante, extraer información como nombre, edad, trabajo de los padres, dirección y aficiones
 
-<student>
-{{presentación del alumno}}
-</student>
+## Constraints
+- Ignorar el contenido irrelevante
+- Puedes reformular la presentación del estudiante con expresiones más adecuadas
+- Para el trabajo de los padres, convierte su descripción en el nombre de profesión más apropiado
+
+## Format
+Nombre:
+Edad:
+Trabajo del padre:
+Trabajo de la madre:
+Dirección:
+Aficiones:
 ```
 
-Lo más importante no son solo las palabras «devuelve JSON».
+### Después de la modificación
 
-También hemos especificado los campos, los tipos, los valores ausentes y el límite de lo que no debe inferirse.
+**Prompt:**
 
-## Si el modelo dice «esto es JSON», ¿podemos usarlo sin más?
+```text
+# Role
+Extractor de información de estudiantes
 
-No necesariamente.
+## Skills
+- Dominio del español
+- Capacidad de comprensión lectora
+- Dominio del formato de datos JSON
 
-Puede añadir una explicación, omitir campos, usar un tipo incorrecto o generar JSON con una sintaxis inválida. Aunque la sintaxis sea correcta, el contenido puede incumplir las reglas del negocio.
+## Action
+- A partir de la descripción del estudiante, extraer información como nombre, edad, trabajo de los padres, dirección y aficiones, y devolverla en formato JSON
 
-Por eso, el programa debe comprobar al menos dos cosas más:
+## Constraints
+- Ignorar el contenido irrelevante
+- Puedes reformular la presentación del estudiante con expresiones más adecuadas
+- Para el trabajo de los padres, convierte su descripción en el nombre de profesión más apropiado
+- Debes garantizar que tu resultado contenga únicamente un JSON válido
 
-1. ¿Puede un JSON parser analizar la salida?
-2. ¿Son correctos los campos, los tipos, los valores permitidos y las reglas del negocio?
+## Format
+- Las claves del JSON deben ser: name, age, father_job, mother_job, address, hobby
+```
 
-Si la plataforma admite Structured Outputs (salidas estructuradas) o JSON Schema (esquemas JSON), conviene priorizar las restricciones estructurales que ofrece. Sin embargo, el alcance del soporte puede cambiar y siempre debe consultarse la documentación oficial de la interfaz utilizada.
+### Demostración
 
-> **Nota:** todos los datos de alumnos anteriores son ficticios. No envíes al modelo direcciones reales de menores, documentos de identidad, información médica ni otros datos sensibles para practicar.
+**Ejemplo:**
 
-JSON facilita que el resultado entre en un programa, pero la verdadera fiabilidad procede de definir bien los campos, no inventar valores desconocidos, validar mediante programas y hacer que una persona gestione las excepciones.
+```text
+Me llamo Zhang San, tengo 9 años, vivo en Residencial Felicidad, mi mamá es maestra y mi papá es médico. Me gusta dibujar y cantar.
+```
 
-**Capítulo anterior:** [Plantillas y técnicas para estructurar prompts](/tutorials/prompt-engineering/structured-prompts/)
+**ChatGPT:**
 
-**Capítulo siguiente:** [Cómo aprovechar las etiquetas XML](/tutorials/prompt-engineering/xml-delimiters/)
+```json
+{
+  "name": "Zhang San",
+  "age": 9,
+  "father_job": "Médico",
+  "mother_job": "Maestra",
+  "address": "Residencial Felicidad",
+  "hobby": ["Dibujar", "Cantar"]
+}
+```
+
+![Ejemplo de salida de datos JSON generada por GPT](assets/json_format-1.png)
+
+> ¡Felicidades por completar este capítulo! Ya sabes cómo lograr que GPT genere datos en formato JSON y cuentas con la base para resolver problemas más complejos. Si tienes dudas o quieres intercambiar ideas con otros lectores, pásate por [GitHub Issues](https://github.com/CarGod/gptpmt/issues/new?labels=feedback) para compartir tus impresiones y comentarios. Esta serie se publica simultáneamente en [gptpmt.com](https://gptpmt.com); puedes seguirme en X ([@luffyliux](https://x.com/luffyliux)) o conocer [LayQ](https://layq.dev).
+
+**Capítulo anterior:** [Plantillas y técnicas de Prompt estructurado](/tutorials/prompt-engineering/structured-prompts/)
+
+**Capítulo siguiente:** [Aprovechar bien las etiquetas XML](/tutorials/prompt-engineering/xml-delimiters/)

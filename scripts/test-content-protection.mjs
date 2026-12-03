@@ -7,20 +7,27 @@ import { missingRequiredLiterals, validateRequiredFencedOutput } from "./lib/con
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sourceMap = JSON.parse(await fs.readFile(path.join(ROOT, "skills", "luffyliu-site-content-maintainer", "references", "gptpmt-source-map.yml"), "utf8"));
 const tokenRule = sourceMap.chapters.find((chapter) => chapter.contentKey === "tutorial.prompt-engineering.tokens");
-const xmlRule = sourceMap.chapters.find((chapter) => chapter.contentKey === "tutorial.prompt-engineering.xml-delimiters")?.required_fenced_output;
+const xmlRule = {
+  language: "text",
+  heading_level: 3,
+  owners: ["Emily Martinez", "David Wilson", "Mary Johnson", "Robert Brown", "Lisa Taylor"],
+  missing_deadline_line_by_locale: {
+    en: "- Deadline: Not provided"
+  }
+};
 
 assert.deepEqual(
   missingRequiredLiterals(
-    "cl100k_base [15339, 1917] https://github.com/openai/tiktoken/blob/main/tests/test_encoding.py",
+    "I love GPT pmt. 22755, 239 E5 AE B6 https://platform.openai.com/tokenizer",
     tokenRule.required_literals_all_locales
   ),
   [],
   "the complete Token experiment fixture must pass"
 );
 assert.deepEqual(
-  missingRequiredLiterals("cl100k_base [15339, 1917]", tokenRule.required_literals_all_locales),
-  ["https://github.com/openai/tiktoken/blob/main/tests/test_encoding.py"],
-  "removing the official reproducibility link must fail"
+  missingRequiredLiterals("I love GPT pmt. 22755, 239 E5 AE B6", tokenRule.required_literals_all_locales),
+  ["https://platform.openai.com/tokenizer"],
+  "removing the official tokenizer link must fail"
 );
 
 const completeOutput = {
