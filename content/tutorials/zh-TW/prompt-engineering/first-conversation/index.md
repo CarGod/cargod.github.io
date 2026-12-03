@@ -1,15 +1,16 @@
 ---
 locale: "zh-TW"
-title: "第一次對話"
-seoTitle: "第一次與大型語言模型對話 | Luffy Liu"
-description: "從 Hello, ChatGPT 開始寫下第一條 Prompt，認識輸入、輸出和生成結果的隨機性。"
+title: "Hello ChatGPT"
+seoTitle: "Hello ChatGPT：第一次與 AI 對話 | Luffy Liu"
+description: "遵循程式設計學習的傳統，從 Hello, ChatGPT. 開始寫下你的第一個 Prompt，體驗與大型語言模型對話的互動過程與隨機性。"
 slug: "first-conversation"
 contentKey: "tutorial.prompt-engineering.first-conversation"
 translation_of: "/tutorials/prompt-engineering/first-conversation/"
 published: "2026-08-30"
-updated: "2026-08-31"
+updated: "2026-12-03"
 series: "prompt-engineering"
 order: 2
+media_base: "shared:prompt-engineering.first-conversation"
 tags:
   - id: "prompt-engineering"
     label: "提示工程"
@@ -18,40 +19,36 @@ tags:
 draft: false
 ---
 
-過去，學習一門程式語言時，往往會從一個 `Hello, World.` 的例子開始。
+在過去，每一門程式語言的學習，總是以一個 `Hello, World.` 的例子開始。
 
-今天，我們也遵循這個傳統，打開與大型語言模型對話的大門。
+今天，我們遵循這個傳統，打開自然語言程式設計的大門。
 
-開啟你正在使用的官方產品，輸入下面的 Prompt：
+開啟 ChatGPT，輸入下面的 Prompt：
+
+**Prompt：**
 
 ```text
 Hello, ChatGPT.
 ```
 
-你可能會看到類似這樣的回覆：
+**ChatGPT：**
 
 ```text
 Hello! How can I assist you today?
 ```
 
-在這個系列裡，我們把傳送給模型的內容稱為 **Prompt**，把模型傳回的內容稱為**輸出**。
+> 在本教學中，傳送給 ChatGPT 的內容均使用 **Prompt** 表示；ChatGPT 回覆的內容使用 **ChatGPT** 表示。
 
-如果你看到的回覆不是 `Hello! How can I assist you today?`，也不用擔心。
+如果你使用的是 ChatGPT，那應當會看到如下的對話內容：
 
-為什麼？
+![ChatGPT 對話範例](assets/hello-1.png)
 
-因為生成式模型的輸出不一定每次都完全相同。即使傳送相同內容，只要模型、上下文或取樣方式不同，最後的措辭也可能不同。
+> ChatGPT 回覆你的內容可能不是 **`Hello! How can I assist you today?`**，不必擔心，並不是你的 Prompt 有問題，而是 GPT 本身具有隨機性，後面的課程我們會詳細介紹。
 
-這不代表你的 Prompt 一定寫錯了。
+恭喜，你已經完成了自己第一個 Prompt 的編寫，從此刻起，你已經是一位 Prompt Engineer 了。
 
-現在，你已經完成了第一條 Prompt。
-
-看起來很簡單，對吧？
-
-後面我們會從這句最簡單的對話開始，繼續看看文字進入模型之後發生了什麼，以及模型每次給出的結果為什麼可能不一樣。
-
-> **注意：** 練習時請使用公開或虛構內容。不要提交密碼、API Key、商業機密、身分證明或非必要的個人資訊。
+> 恭喜學完本章節，歡迎到 [GitHub Issues](https://github.com/CarGod/gptpmt/issues/new?labels=feedback) 發表學習心得以及回饋問題。本系列同步發布於 [gptpmt.com](https://gptpmt.com)，歡迎關注我的 X（[@luffyliux](https://x.com/luffyliux)）或了解 [LayQ](https://layq.dev)。
 
 **上一章：** [什麼是 Prompt Engineering？](/tutorials/prompt-engineering/)
 
-**下一章：** [什麼是 Token？](/tutorials/prompt-engineering/tokens/)
+**下一章：** [什麼是 Tokens？](/tutorials/prompt-engineering/tokens/)

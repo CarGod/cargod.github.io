@@ -1,15 +1,16 @@
 ---
 locale: "es"
-title: "La primera conversación"
-seoTitle: "Tu primera conversación con un modelo de lenguaje | Luffy Liu"
-description: "Escribe tu primer Prompt a partir de Hello, ChatGPT y descubre la entrada, la salida y la variabilidad de los resultados generados."
+title: "Hello ChatGPT"
+seoTitle: "Hello ChatGPT: tu primera conversación con IA | Luffy Liu"
+description: "Siguiendo la tradición del aprendizaje de la programación, escribe tu primer Prompt con Hello, ChatGPT. y experimenta cómo funciona el diálogo y la aleatoriedad de un modelo de lenguaje."
 slug: "first-conversation"
 contentKey: "tutorial.prompt-engineering.first-conversation"
 translation_of: "/tutorials/prompt-engineering/first-conversation/"
 published: "2026-08-30"
-updated: "2026-08-31"
+updated: "2026-12-03"
 series: "prompt-engineering"
 order: 2
+media_base: "shared:prompt-engineering.first-conversation"
 tags:
   - id: "prompt-engineering"
     label: "ingeniería de prompts"
@@ -18,40 +19,36 @@ tags:
 draft: false
 ---
 
-Antes, al aprender un lenguaje de programación, era habitual empezar con un ejemplo de `Hello, World.`.
+En el pasado, aprender cualquier lenguaje de programación siempre empezaba con un ejemplo de `Hello, World.`.
 
-Hoy seguiremos esa tradición para abrir la puerta a una conversación con un modelo de lenguaje.
+Hoy seguimos esa misma tradición para abrir la puerta a la programación en lenguaje natural.
 
-Abre el producto oficial que utilices y escribe el siguiente Prompt:
+Abre ChatGPT y escribe el siguiente Prompt:
+
+**Prompt:**
 
 ```text
 Hello, ChatGPT.
 ```
 
-Puede que veas una respuesta parecida a esta:
+**ChatGPT:**
 
 ```text
 Hello! How can I assist you today?
 ```
 
-En esta serie llamaremos **Prompt** al contenido que enviamos al modelo y **salida** al contenido que este devuelve.
+> En este tutorial, el contenido que enviamos a ChatGPT se indica siempre con **Prompt**, y la respuesta de ChatGPT se indica con **ChatGPT**.
 
-No te preocupes si la respuesta que ves no es `Hello! How can I assist you today?`.
+Si estás usando ChatGPT, deberías ver una conversación parecida a la siguiente:
 
-¿Por qué?
+![Ejemplo de conversación con ChatGPT](assets/hello-1.png)
 
-Porque la salida de un modelo generativo no siempre es idéntica. Aunque enviemos el mismo contenido, la redacción final puede variar según el modelo, el contexto y el método de muestreo.
+> Es posible que ChatGPT no te responda exactamente **`Hello! How can I assist you today?`**. No te preocupes: no es que tu Prompt tenga algún problema, sino que GPT tiene un componente de aleatoriedad propio que explicaremos en detalle en las próximas lecciones.
 
-Eso no significa necesariamente que el Prompt esté mal escrito.
+¡Enhorabuena! Ya has escrito tu primer Prompt; a partir de este momento, ya eres Prompt Engineer.
 
-Ya has completado tu primer Prompt.
-
-Parece sencillo, ¿verdad?
-
-En los próximos capítulos partiremos de esta conversación tan simple para ver qué ocurre después de que el texto entra en el modelo y por qué sus resultados pueden cambiar de una vez a otra.
-
-> **Nota:** utiliza contenido público o ficticio para practicar. No envíes contraseñas, API Key, secretos comerciales, documentos de identidad ni datos personales innecesarios.
+> ¡Felicidades por completar este capítulo! Te invito a compartir tus notas de aprendizaje y comentarios en [GitHub Issues](https://github.com/CarGod/gptpmt/issues/new?labels=feedback). Esta serie se publica simultáneamente en [gptpmt.com](https://gptpmt.com); puedes seguirme en X ([@luffyliux](https://x.com/luffyliux)) o conocer [LayQ](https://layq.dev).
 
 **Capítulo anterior:** [¿Qué es Prompt Engineering?](/tutorials/prompt-engineering/)
 
-**Capítulo siguiente:** [¿Qué es un Token?](/tutorials/prompt-engineering/tokens/)
+**Capítulo siguiente:** [¿Qué son los Tokens?](/tutorials/prompt-engineering/tokens/)

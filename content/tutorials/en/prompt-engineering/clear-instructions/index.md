@@ -1,13 +1,13 @@
 ---
 locale: "en"
-title: "Six Ways to Get Better Output"
-seoTitle: "Six Practical Ways to Write a Clear Prompt | Luffy Liu"
-description: "Use clear instructions, roles and style, delimiters, steps, examples, and output length to make the model guess less."
+title: "Six Techniques for Better Outputs"
+seoTitle: "6 Prompt Techniques for Better ChatGPT Outputs | Luffy Liu"
+description: "Master six practical techniques to get better results from ChatGPT: writing clear instructions, specifying style and role, using delimiters, breaking tasks into steps, giving examples, and controlling output length."
 slug: "clear-instructions"
 contentKey: "tutorial.prompt-engineering.clear-instructions"
 translation_of: "/tutorials/prompt-engineering/clear-instructions/"
 published: "2026-08-30"
-updated: "2026-08-31"
+updated: "2026-12-03"
 series: "prompt-engineering"
 order: 5
 tags:
@@ -20,209 +20,378 @@ draft: false
 
 ## It Cannot Read Your Mind
 
-Large language models are powerful. Unfortunately, they cannot read our minds.
+GPT is remarkably powerful, but unfortunately it still cannot read minds—it has no idea what you're thinking. So whenever we want something, we need to tell it clearly instead of forcing GPT to guess.
 
-When we want something, we need to say it as clearly as we can instead of asking the model to guess what we have in mind.
+**The less it has to guess, the more likely you'll get the result you actually want.**
 
-**The less it has to guess, the more likely the result is to match what we need.**
+## Write Clear Instructions
 
-Here are six simple and often useful ways to do that.
+To get the answer you want, make sure you include important details and context. Otherwise, GPT has no choice but to guess what you mean.
 
-## 1. Write Clear Instructions
-
-To get the response we want, we need to provide the details and context that truly matter. Otherwise, the model can only guess.
-
-| Vague | Clearer |
+| Poor Example | Good Example |
 | --- | --- |
-| How do I add numbers in Excel? | How do I add a row of dollar amounts in Excel and automatically put the result in the “Total” column on the right? |
-| Who was the president? | Who was the president of the United States in 2021? How often are US presidential elections normally held? |
-| Write a Fibonacci method | Write a Python method that calculates the Fibonacci sequence, with comments explaining what each part does. |
-| Write and summarize meeting notes | Write a fictional meeting transcript, then use Markdown to list the speakers, key points, and explicitly stated action items. |
+| How do I add numbers in Excel? | How do I sum a row of dollar amounts in Excel? I want to automate the total for every row, with all totals appearing in a "Total" column on the right. |
+| Who is the president? | Who was the President of the United States in 2021, and how often are elections held? |
+| Write code to compute the Fibonacci sequence | Write a Python function to compute the Fibonacci sequence, with thorough comments explaining what each part does and why it is written that way. |
+| Write a random meeting transcript and summarize it | Write a random meeting transcript, then use Markdown to list each speaker and their key points. Finally, list each speaker's action items (if any). |
 
-A Prompt is not better simply because it is longer. What matters is whether the information that can change the result has been stated clearly.
+## Specify the Model's Style and Role
 
-## 2. Specify the Style, Audience, and Role
+### Specify the Model's Style
 
-If we want a particular tone, we can say so directly.
-
-### Specify the Style
+**Prompt:**
 
 ```text
-Whenever I ask you to write something, include at least one joke or playful line in every paragraph.
+Whenever I ask you to help me write something, include at least one joke or witty remark in every paragraph.
 
-Write a thank-you letter to my classmate Zhang San. Thank him for introducing me to the job I successfully found.
+Write a thank-you letter to my classmate Zhang San, thanking him for referring me and helping me land a job.
 ```
 
-The same thank-you letter will feel completely different as a formal memo or as a relaxed chat. Instead of waiting for the model to guess, state the style we want.
+### Specify the Model's Role
 
-Of course, “one joke in every paragraph” is deliberately vivid for the demonstration. In a real task, we might instead write, “Keep it sincere and natural, without exaggerated praise.”
-
-### Specify the Role
-
-If the task needs a particular point of view, we can specify a role:
+**Prompt:**
 
 ```text
-You are a university professor of Chinese literature. Answer from the perspective of a literature class.
+You are now a "University Chinese Literature Professor," and you should answer my question from your professional perspective.
 
-Explain the emotional change and idea that Li Bai expresses in the line, “Heaven has made us talents; we're not made in vain. A thousand gold coins spent, more will turn up again.”
+Explain the emotional shifts and underlying thoughts and feelings Li Bai was expressing when he wrote: "Heaven has made us talents, we're not made in vain; a thousand gold coins spent, more will turn up again" (天生我材必有用，千金散尽还复来).
 ```
 
-### Combine the Role and the Audience
+### Combine Both
 
-What if we want a ten-year-old child to understand the same topic?
+**Prompt:**
 
 ```text
-You are a Nobel Prize-winning astrophysicist. Answer from the perspective of popular astrophysics.
-The answer is for ten-year-old children, so make it understandable and full of imagination.
+You are now a "Nobel Prize in Physics laureate," and you should answer my question from your professional perspective. Your explanation is meant for a 10-year-old child, so make it easy to understand and full of imagination.
 
-Explain how black holes form and what their characteristics are.
+Explain how black holes form and what their key properties are.
 ```
 
-Now the viewpoint, target reader, and style are all explicit. That gives the model three more layers of information than “Explain black holes.”
+## Use Delimiters to Clearly Separate Different Parts of the Input
 
-A role description helps the model understand the viewpoint, audience, and standard. It does not grant the model a real title, nor does it prove that the answer is professional.
+### Use Triple Quotes (`"""`)
 
-Instead of saying, “You are the greatest expert in the world,” write down the judgment criteria that actually matter.
-
-## 3. Separate Different Parts with Delimiters
-
-When a Prompt contains task instructions, source material, and an output format, use triple quotes, Markdown headings, or XML tags to keep those parts separate.
+**Prompt:**
 
 ```text
-Summarize the text inside the triple quotes as a short poem.
+Summarize the text enclosed in triple quotes (""") as a poem.
 
 """
-Over the grey plain of the sea the wind gathers storm clouds. Like a black flash, a storm petrel soars proudly.
-"""
-```
+Over the vast gray expanse of the sea, the wild wind gathers the dark clouds. Between the clouds and the sea, the Stormy Petrel soars proudly, like black lightning.
 
-Or write it this way:
+Now touching a wave with its wing, now shooting like an arrow straight toward the clouds, it cries out—and in the bird's bold cry, the clouds hear joy.
 
-```text
-<task>Compare two poems related to Yellow Crane Tower and explain your reasoning.</task>
-<article>The people of old have left on the yellow crane; only Yellow Crane Tower remains here...</article>
-<article>My old friend leaves Yellow Crane Tower in the west; in misty blossoms of March, he goes down to Yangzhou...</article>
-```
+In that cry—there is a thirst for the storm! In that cry, the clouds hear the power of wrath, the flame of passion, and the certainty of victory.
 
-We can also use field names to separate a summary from a title:
+The seagulls groan before the storm—groaning, they dart across the sea, longing to hide their terror of the tempest in the ocean's depths.
 
-```text
-I will give you an article summary and a title.
-Decide whether the title accurately summarizes the article and helps readers understand its subject.
-If it fails either standard, provide five alternative titles.
+The loons groan too—these loons cannot enjoy the joy of life's battle: the booming roar of thunder terrifies them.
 
-Summary: A prolonged period of heavy rain is affecting several northern regions. The rain will last for some time and cover a broad area, with exceptionally heavy rain possible in some places.
+The clumsy penguin timidly hides its fat body beneath the cliffs… Only the proud Stormy Petrel soars boldly and freely over the foam-flecked sea!
 
-Title: Heavy rain hits several northern regions; exceptionally heavy rain possible in some areas
-```
+Ever darker and lower, the clouds press down upon the water, while the waves sing and surge aloft to meet the thunder.
 
-Here, “Summary:” and “Title:” are delimiters too. They use no special symbols, but still show the model which part is the summary and which part is the title.
+Thunder roars. The waves cry out in angry spray, vying with the raging wind. Look—the gale clasps whole layers of waves in a fierce embrace and hurls them onto the cliffs, shattering those huge blocks of emerald into mist and dust.
 
-With a simple task, delimiters may not make an obvious difference. As the task grows more complex and the source material gets longer, clear boundaries matter more.
+The Stormy Petrel cries and soars, like black lightning, piercing the clouds like an arrow, skimming the spray of the waves with its wings.
 
-Delimiters do not suddenly make the model smarter. They simply mark which part is the instruction, which part is the material, and which part is the format.
+Look—it wheels like a spirit, a proud, black spirit of the storm—laughing, then shrieking… It laughs at the clouds, it cries out for sheer joy!
 
-## 4. Specify the Steps
+This keen-eyed spirit—in the thunder's fury it has long since sensed exhaustion, and it knows for certain that the clouds cannot hide the sun—no, they cannot hide it!
 
-Many tasks naturally take more than one step. Writing those steps down makes it easier for the model to follow our approach.
+The wild wind howls… Thunder roars…
 
-```text
-Complete the task in this order:
+Piles of dark clouds blaze like blue flames over the bottomless sea. The ocean catches the arrows of lightning and quenches them in its abyss. The reflections of those bolts wriggle like fiery serpents through the water, flashing and vanishing in an instant.
 
-1. Summarize the text inside the triple quotes in one sentence. Prefix it with “Summary:”.
-2. Translate that summary into English. Prefix it with “Translation:”.
+—The storm! Soon the storm will break!
 
-"""
-{{text to process}}
+That is the brave Stormy Petrel soaring proudly amid the lightning over the roaring sea; that is the prophet of victory crying out:
+
+—Let the storm rage even fiercer!
 """
 ```
 
-More steps are not always better. Write the steps that truly affect the result; do not split a simple task into dozens of steps just to make it look professional.
+### Use XML Tags
 
-## 5. Show an Example
-
-Sometimes the style or format we want is hard to explain with one rule.
-
-In that case, show an example directly.
+**Prompt:**
 
 ```text
-You are a “magical animal name generator.” Follow the style of the examples to name an animal.
+You will receive two poems about Yellow Crane Tower (separated by XML tags). First analyze each poem, then point out which one is written better and explain why.
 
-Animal: cat
+<article>The sage of old rode off upon the yellow crane, leaving behind only this Yellow Crane Tower. Once the yellow crane is gone, it never returns, and white clouds drift emptily for a thousand years. Clear rivers reflect the distinct trees of Hanyang; fragrant grass grows lush on Parrot Isle. At dusk, where is my homeland? The misty waves on the river fill me with sorrow.</article>
+
+<article>My old friend bids farewell to Yellow Crane Tower in the west, heading down to Yangzhou amid the misty blossoms of March. The distant shadow of a lone sail vanishes into the azure sky, leaving only the Yangtze River flowing to the horizon.</article>
+```
+
+### Use a Summary and Headline
+
+**Prompt:**
+
+```text
+I will give you an article summary and a headline. The headline should give readers a clear sense of the article's topic while also being eye-catching. If the headline does not meet those criteria, suggest 5 alternative headlines.
+
+Summary: From today (July 30) through August 1, extreme heavy rainfall is hitting Beijing, Tianjin, Hebei, Shandong, Henan, Shanxi, and surrounding areas. This rainfall event will last a long time, cover a wide area, and produce massive cumulative precipitation. Today and tomorrow are the peak period, with torrential rain in many areas and localized extreme downpours. While the rain limits high temperatures across central and eastern China, muggy heat persists in the south, with heat index values in South China potentially reaching 40°C.
+
+Headline: Extreme Heavy Rain Hits Parts of Northern China! Localized Torrential Downpours in Beijing and Hebei
+```
+
+**ChatGPT:**
+
+```text
+Alternative Headlines:
+1. "Storm Alert! Extreme Heavy Rain Batters Northern China as Beijing and Hebei Brace for Record Downpours"
+2. "Severe Weather Warning! Relentless Rain Hits Beijing and Hebei Amid Threat of Extreme Downpours"
+3. "Urgent Advisory! Fierce Storms Sweep Across Northern Provinces, Raising Regional Safety Risks"
+4. "Flood Risk Rises! Extreme Torrential Rain Sweeps North China, Putting Beijing and Hebei on High Alert"
+5. "Weather Alert! Widespread Heavy Rain Targets Northern China With Dangerous Downpours Ahead"
+```
+
+> You might notice that for simple tasks, whether you use delimiters or not doesn't seem to make a huge difference. But that's only true for simple tasks—the more complex the task, the more crucial clear details become for ChatGPT. Using delimiters makes it much easier for GPT to understand what we want.
+
+## Specify the Steps Required to Complete a Task
+
+In reality, most tasks we want GPT to handle involve multiple steps. Laying those steps out explicitly helps the model execute the job far better.
+
+**Prompt:**
+
+```text
+Please complete the task step by step according to the instructions below.
+
+1. I will provide a passage of text enclosed in triple quotes ("""). Summarize it in one sentence, prefixed with "Summary: ".
+2. Translate the summary from Step 1 into Spanish, prefixed with "Translation: ".
+
+"""
+Over the vast gray expanse of the sea, the wild wind gathers the dark clouds. Between the clouds and the sea, the Stormy Petrel soars proudly, like black lightning.
+
+Now touching a wave with its wing, now shooting like an arrow straight toward the clouds, it cries out—and in the bird's bold cry, the clouds hear joy.
+
+In that cry—there is a thirst for the storm! In that cry, the clouds hear the power of wrath, the flame of passion, and the certainty of victory.
+
+The seagulls groan before the storm—groaning, they dart across the sea, longing to hide their terror of the tempest in the ocean's depths.
+
+The loons groan too—these loons cannot enjoy the joy of life's battle: the booming roar of thunder terrifies them.
+
+The clumsy penguin timidly hides its fat body beneath the cliffs… Only the proud Stormy Petrel soars boldly and freely over the foam-flecked sea!
+
+Ever darker and lower, the clouds press down upon the water, while the waves sing and surge aloft to meet the thunder.
+
+Thunder roars. The waves cry out in angry spray, vying with the raging wind. Look—the gale clasps whole layers of waves in a fierce embrace and hurls them onto the cliffs, shattering those huge blocks of emerald into mist and dust.
+
+The Stormy Petrel cries and soars, like black lightning, piercing the clouds like an arrow, skimming the spray of the waves with its wings.
+
+Look—it wheels like a spirit, a proud, black spirit of the storm—laughing, then shrieking… It laughs at the clouds, it cries out for sheer joy!
+
+This keen-eyed spirit—in the thunder's fury it has long since sensed exhaustion, and it knows for certain that the clouds cannot hide the sun—no, they cannot hide it!
+
+The wild wind howls… Thunder roars…
+
+Piles of dark clouds blaze like blue flames over the bottomless sea. The ocean catches the arrows of lightning and quenches them in its abyss. The reflections of those bolts wriggle like fiery serpents through the water, flashing and vanishing in an instant.
+
+—The storm! Soon the storm will break!
+
+That is the brave Stormy Petrel soaring proudly amid the lightning over the roaring sea; that is the prophet of victory crying out:
+
+—Let the storm rage even fiercer!
+"""
+```
+
+**ChatGPT:**
+
+```text
+Summary: The passage depicts a proud Stormy Petrel soaring over a vast, tempestuous sea amidst thunder and lightning, boldly welcoming the approaching storm with courage, longing, and confidence in victory.
+
+Translation: El pasaje describe a un orgulloso petrel volando sobre un mar vasto y tempestuoso entre truenos y relámpagos, recibiendo con valentía la tormenta que se aproxima con coraje, anhelo y confianza en la victoria.
+```
+
+## Provide Examples
+
+Sometimes the style we want is hard to put into words, or the format we need is quite specific. In those cases, giving examples is the fastest way to help the model understand what we're looking for.
+
+**Prompt:**
+
+```text
+As the "Fantastic Animal Namer," come up with names for specific animals based on the examples I provide.
+
+Examples:
+Animal: Cat
 Name: Night Agent
+Animal: Dog
+Name: Super Flash
 
-Animal: dog
-Name: Super Lightning
-
-Now give a name to a horse.
+Come up with a name for Horse.
 ```
 
-One to three good examples are often enough to show the model the relationship we want.
-
-But the model will copy problems in the examples too. Do not select only ideal cases; include the edges that the real task is likely to encounter.
-
-## 6. Specify the Output Length
-
-We can limit output by giving an approximate number of words, sentences, paragraphs, or bullet points.
-
-But the model does not follow all of these constraints in quite the same way.
-
-Let us use the same source passage for three rounds. The text inside each Prompt is identical so that the difference is easy to see.
-
-### Round One: About 50 Words
+**ChatGPT:**
 
 ```text
-Summarize the content inside the triple quotes in about 50 words.
-
-"""
-Over the grey plain of the sea the wind gathers the storm clouds. Between the clouds and the sea, the storm petrel proudly soars, like a streak of black lightning.
-
-Now its wing touches the waves; now it rises like an arrow toward the clouds. It cries out, and in that cry is its longing for the storm.
-"""
+Animal: Horse
+Name: Gale Shadow
 ```
 
-“About 50 words” sounds clear, but the model generates Tokens rather than counting a word in lockstep with every output step. The result may be close to 50 words or noticeably over.
+## Specify the Desired Output Length
 
-### Round Two: Two Paragraphs
+We can ask the model to produce output of a specific length—by word count, sentence count, paragraph count, or number of bullet points. Keep in mind that GPT has **low precision** when targeting an exact word or character count, whereas it is much more reliable when following a specified number of paragraphs or bullet points.
+
+So if you strictly need GPT's output to stay under a certain character or word limit, you should enforce it in code afterward—because GPT won't reliably "obey" exact counts on its own.
+
+### Specify a Word Count
+
+**Prompt:**
 
 ```text
-Summarize the content inside the triple quotes in two paragraphs.
+Summarize the text enclosed in triple quotes (""") in about 50 words.
 
 """
-Over the grey plain of the sea the wind gathers the storm clouds. Between the clouds and the sea, the storm petrel proudly soars, like a streak of black lightning.
+Over the vast gray expanse of the sea, the wild wind gathers the dark clouds. Between the clouds and the sea, the Stormy Petrel soars proudly, like black lightning.
 
-Now its wing touches the waves; now it rises like an arrow toward the clouds. It cries out, and in that cry is its longing for the storm.
+Now touching a wave with its wing, now shooting like an arrow straight toward the clouds, it cries out—and in the bird's bold cry, the clouds hear joy.
+
+In that cry—there is a thirst for the storm! In that cry, the clouds hear the power of wrath, the flame of passion, and the certainty of victory.
+
+The seagulls groan before the storm—groaning, they dart across the sea, longing to hide their terror of the tempest in the ocean's depths.
+
+The loons groan too—these loons cannot enjoy the joy of life's battle: the booming roar of thunder terrifies them.
+
+The clumsy penguin timidly hides its fat body beneath the cliffs… Only the proud Stormy Petrel soars boldly and freely over the foam-flecked sea!
+
+Ever darker and lower, the clouds press down upon the water, while the waves sing and surge aloft to meet the thunder.
+
+Thunder roars. The waves cry out in angry spray, vying with the raging wind. Look—the gale clasps whole layers of waves in a fierce embrace and hurls them onto the cliffs, shattering those huge blocks of emerald into mist and dust.
+
+The Stormy Petrel cries and soars, like black lightning, piercing the clouds like an arrow, skimming the spray of the waves with its wings.
+
+Look—it wheels like a spirit, a proud, black spirit of the storm—laughing, then shrieking… It laughs at the clouds, it cries out for sheer joy!
+
+This keen-eyed spirit—in the thunder's fury it has long since sensed exhaustion, and it knows for certain that the clouds cannot hide the sun—no, they cannot hide it!
+
+The wild wind howls… Thunder roars…
+
+Piles of dark clouds blaze like blue flames over the bottomless sea. The ocean catches the arrows of lightning and quenches them in its abyss. The reflections of those bolts wriggle like fiery serpents through the water, flashing and vanishing in an instant.
+
+—The storm! Soon the storm will break!
+
+That is the brave Stormy Petrel soaring proudly amid the lightning over the roaring sea; that is the prophet of victory crying out:
+
+—Let the storm rage even fiercer!
 """
 ```
 
-This time, we can see at a glance whether the result has two paragraphs. Compared with an exact word count, paragraph count is usually easier to observe.
-
-### Round Three: Three Bullet Points
+**ChatGPT:**
 
 ```text
-Summarize the content inside the triple quotes in three bullet points.
+This passage vividly portrays a brave Stormy Petrel soaring freely above a raging ocean tempest. Proudly cutting through dark clouds and crashing waves, its cries brim with a fierce longing for the storm, expressing wrath, passion, and unshakable confidence in victory. Unlike the frightened seagulls, loons, and clumsy penguins that cower before the thunder, the Stormy Petrel revels in the joy of battle. Described as black lightning and a fearless spirit of the tempest, it trusts that the dark clouds can never blot out the sun and eagerly welcomes the coming storm.
+```
+
+As you can see, the output far exceeds 50 words—so relying on GPT alone for a strict word count isn't ideal.
+
+### Specify the Number of Paragraphs
+
+**Prompt:**
+
+```text
+Summarize the text enclosed in triple quotes (""") in two paragraphs.
 
 """
-Over the grey plain of the sea the wind gathers the storm clouds. Between the clouds and the sea, the storm petrel proudly soars, like a streak of black lightning.
+Over the vast gray expanse of the sea, the wild wind gathers the dark clouds. Between the clouds and the sea, the Stormy Petrel soars proudly, like black lightning.
 
-Now its wing touches the waves; now it rises like an arrow toward the clouds. It cries out, and in that cry is its longing for the storm.
+Now touching a wave with its wing, now shooting like an arrow straight toward the clouds, it cries out—and in the bird's bold cry, the clouds hear joy.
+
+In that cry—there is a thirst for the storm! In that cry, the clouds hear the power of wrath, the flame of passion, and the certainty of victory.
+
+The seagulls groan before the storm—groaning, they dart across the sea, longing to hide their terror of the tempest in the ocean's depths.
+
+The loons groan too—these loons cannot enjoy the joy of life's battle: the booming roar of thunder terrifies them.
+
+The clumsy penguin timidly hides its fat body beneath the cliffs… Only the proud Stormy Petrel soars boldly and freely over the foam-flecked sea!
+
+Ever darker and lower, the clouds press down upon the water, while the waves sing and surge aloft to meet the thunder.
+
+Thunder roars. The waves cry out in angry spray, vying with the raging wind. Look—the gale clasps whole layers of waves in a fierce embrace and hurls them onto the cliffs, shattering those huge blocks of emerald into mist and dust.
+
+The Stormy Petrel cries and soars, like black lightning, piercing the clouds like an arrow, skimming the spray of the waves with its wings.
+
+Look—it wheels like a spirit, a proud, black spirit of the storm—laughing, then shrieking… It laughs at the clouds, it cries out for sheer joy!
+
+This keen-eyed spirit—in the thunder's fury it has long since sensed exhaustion, and it knows for certain that the clouds cannot hide the sun—no, they cannot hide it!
+
+The wild wind howls… Thunder roars…
+
+Piles of dark clouds blaze like blue flames over the bottomless sea. The ocean catches the arrows of lightning and quenches them in its abyss. The reflections of those bolts wriggle like fiery serpents through the water, flashing and vanishing in an instant.
+
+—The storm! Soon the storm will break!
+
+That is the brave Stormy Petrel soaring proudly amid the lightning over the roaring sea; that is the prophet of victory crying out:
+
+—Let the storm rage even fiercer!
 """
 ```
 
-The number of bullet points is also easy to see. We can immediately check whether the answer has three.
+**ChatGPT:**
 
-All three rounds use the same passage. Only the length instruction changes. “About 50 words” controls an approximate word range, while “two paragraphs” and “three bullet points” control structure. They are not the same kind of requirement.
+```text
+This passage depicts an oncoming tempest over a vast sea and a courageous Stormy Petrel soaring right through it. As dark clouds gather and storm winds rise, the petrel flies proudly between cloud and ocean. While seagulls, loons, and penguins groan and cower in fear of the approaching storm, the Stormy Petrel cries out with longing and courage, celebrating wrath and triumph. As the clouds darken and angry waves crash higher, it darts through the gloom to face thunder and spray head-on—a proud spirit of the storm that laughs at the clouds and knows the sun can never be hidden. The entire scene is sweeping and dramatic, heralding the tempest to come.
 
-Paragraph and bullet counts are usually easier to observe, but they still need checking. If a workflow must meet an exact word, paragraph, or bullet count, validate it again with code or an editing process after generation.
+Above all, the passage highlights the Stormy Petrel's bravery, freedom, thirst for the storm, and certainty of victory. Placed in stark contrast with the other seabirds, the petrel embodies pride and an unyielding spirit. At the same time, the vivid portrayal of the gathering tempest creates a grand, powerful atmosphere that celebrates the majesty and raw force of nature.
+```
 
-## One Last Look
+When you specify paragraphs, GPT hits the target count much more accurately.
 
-You do not need all six techniques in every Prompt.
+### Specify the Number of Bullet Points
 
-For a simple task, saying it clearly may be enough. For a complex task, add context, delimiters, steps, and examples as needed.
+**Prompt:**
 
-The goal is not to make the Prompt long. It is to make the model guess less and the result easier for us to check.
+```text
+Summarize the text enclosed in triple quotes (""") in three bullet points.
 
-**Previous:** [Probability, Sampling, and Temperature](/tutorials/prompt-engineering/probability-temperature/)
+"""
+Over the vast gray expanse of the sea, the wild wind gathers the dark clouds. Between the clouds and the sea, the Stormy Petrel soars proudly, like black lightning.
 
-**Next:** [Structured Prompt Templates and Techniques](/tutorials/prompt-engineering/structured-prompts/)
+Now touching a wave with its wing, now shooting like an arrow straight toward the clouds, it cries out—and in the bird's bold cry, the clouds hear joy.
+
+In that cry—there is a thirst for the storm! In that cry, the clouds hear the power of wrath, the flame of passion, and the certainty of victory.
+
+The seagulls groan before the storm—groaning, they dart across the sea, longing to hide their terror of the tempest in the ocean's depths.
+
+The loons groan too—these loons cannot enjoy the joy of life's battle: the booming roar of thunder terrifies them.
+
+The clumsy penguin timidly hides its fat body beneath the cliffs… Only the proud Stormy Petrel soars boldly and freely over the foam-flecked sea!
+
+Ever darker and lower, the clouds press down upon the water, while the waves sing and surge aloft to meet the thunder.
+
+Thunder roars. The waves cry out in angry spray, vying with the raging wind. Look—the gale clasps whole layers of waves in a fierce embrace and hurls them onto the cliffs, shattering those huge blocks of emerald into mist and dust.
+
+The Stormy Petrel cries and soars, like black lightning, piercing the clouds like an arrow, skimming the spray of the waves with its wings.
+
+Look—it wheels like a spirit, a proud, black spirit of the storm—laughing, then shrieking… It laughs at the clouds, it cries out for sheer joy!
+
+This keen-eyed spirit—in the thunder's fury it has long since sensed exhaustion, and it knows for certain that the clouds cannot hide the sun—no, they cannot hide it!
+
+The wild wind howls… Thunder roars…
+
+Piles of dark clouds blaze like blue flames over the bottomless sea. The ocean catches the arrows of lightning and quenches them in its abyss. The reflections of those bolts wriggle like fiery serpents through the water, flashing and vanishing in an instant.
+
+—The storm! Soon the storm will break!
+
+That is the brave Stormy Petrel soaring proudly amid the lightning over the roaring sea; that is the prophet of victory crying out:
+
+—Let the storm rage even fiercer!
+"""
+```
+
+**ChatGPT:**
+
+```text
+1. Poetic imagery: The passage enclosed in triple quotes paints a poetic scene over a vast ocean, where wild winds gather dark clouds and seabirds react as the Stormy Petrel soars and cries out in the gathering storm.
+
+2. Courage and freedom: The Stormy Petrel is portrayed as bold and free, laughing and crying out in flight as a symbol of longing for the tempest and certainty of victory.
+
+3. Celebration of the storm: The entire piece brims with admiration for the coming storm—while other seabirds tremble in panic, the Stormy Petrel calls for the tempest to rage even fiercer, expressing awe and reverence for the power of nature.
+```
+
+Once again, it performs admirably.
+
+> Congrats on finishing this chapter! You can easily tweak and build on every Prompt here to solve real-world problems. If you have questions or want to discuss with others, feel free to share your takeaways or report issues on [GitHub Issues](https://github.com/CarGod/gptpmt/issues/new?labels=feedback). This series is also published at [gptpmt.com](https://gptpmt.com)—follow me on X ([@luffyliux](https://x.com/luffyliux)) or check out [LayQ](https://layq.dev).
+
+**Previous Chapter:** [Probability and Temperature](/tutorials/prompt-engineering/probability-temperature/)
+
+**Next Chapter:** [Structured Prompt Templates and Techniques](/tutorials/prompt-engineering/structured-prompts/)

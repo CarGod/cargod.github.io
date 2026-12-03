@@ -221,7 +221,7 @@ try { sourceMap = JSON.parse(await fs.readFile(SOURCE_MAP, "utf8")); } catch (er
 try { revisionLog = JSON.parse(await fs.readFile(REVISION_LOG, "utf8")); } catch (error) { errors.push(`${path.relative(ROOT, REVISION_LOG)}: invalid JSON-compatible YAML (${error.message})`); }
 
 if (sourceMap) {
-  if (sourceMap.source_commit !== "e2f47db") errors.push("GPTPMT source map must stay pinned to e2f47db");
+  if (sourceMap.source_commit !== "7c51f05") errors.push("GPTPMT source map must stay pinned to 7c51f05");
   const mappedKeys = new Set();
   for (const chapter of sourceMap.chapters || []) {
     mappedKeys.add(chapter.contentKey);
@@ -269,7 +269,7 @@ if (sourceMap) {
     const peer = guideTranslations?.get(locale);
     if (!peer) continue;
     for (const officialUrl of sourceMap.official_model_urls || []) if (!peer.content.includes(`(${officialUrl})`)) errors.push(`${peer.relative}: missing official model URL ${officialUrl}`);
-    const allowedUrls = new Set(sourceMap.official_model_urls || []);
+    const allowedUrls = new Set([...(sourceMap.official_model_urls || []), ...(sourceMap.approved_guide_external_urls || [])]);
     const externalUrls = [...peer.content.matchAll(/\]\((https?:\/\/[^)\s]+)\)/g)].map((match) => match[1]);
     for (const externalUrl of externalUrls) if (!allowedUrls.has(externalUrl)) errors.push(`${peer.relative}: guide landing links to a non-approved external URL ${externalUrl}`);
   }
@@ -281,7 +281,7 @@ if (sourceMap) {
 }
 
 if (revisionLog) {
-  if (revisionLog.series !== "prompt-engineering" || revisionLog.source_commit !== "e2f47db") errors.push("revision log must identify prompt-engineering and source commit e2f47db");
+  if (revisionLog.series !== "prompt-engineering" || revisionLog.source_commit !== "7c51f05") errors.push("revision log must identify prompt-engineering and source commit 7c51f05");
   if (JSON.stringify(revisionLog.locales) !== JSON.stringify(LOCALES)) errors.push("revision log must list all six locales in canonical order");
   const logged = new Set();
   for (const chapter of revisionLog.chapters || []) {

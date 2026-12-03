@@ -1,15 +1,16 @@
 ---
 locale: "ja"
-title: "初めての対話"
-seoTitle: "大規模言語モデルとの初めての対話 | Luffy Liu"
-description: "Hello, ChatGPT から最初の Prompt を書き始め、入力、出力、生成結果のランダム性を学びます。"
+title: "Hello ChatGPT"
+seoTitle: "Hello ChatGPT：AI との初めての対話 | Luffy Liu"
+description: "プログラミング学習の伝統にならい、Hello, ChatGPT. から最初の Prompt を書いて、大規模言語モデルとの対話プロセスとランダム性を体験します。"
 slug: "first-conversation"
 contentKey: "tutorial.prompt-engineering.first-conversation"
 translation_of: "/tutorials/prompt-engineering/first-conversation/"
 published: "2026-08-30"
-updated: "2026-08-31"
+updated: "2026-12-03"
 series: "prompt-engineering"
 order: 2
+media_base: "shared:prompt-engineering.first-conversation"
 tags:
   - id: "prompt-engineering"
     label: "プロンプトエンジニアリング"
@@ -18,40 +19,36 @@ tags:
 draft: false
 ---
 
-以前から、プログラミング言語の学習は `Hello, World.` という例から始めることがよくあります。
+これまで、どんなプログラミング言語を学ぶときも、いつも `Hello, World.` という例から始まってきました。
 
-今日は私たちもこの伝統にならい、大規模言語モデルとの対話への扉を開きましょう。
+今日はその伝統にならい、自然言語プログラミングの扉を開きましょう。
 
-利用している公式サービスを開き、次の Prompt を入力してください。
+ChatGPT を開いて、次の Prompt を入力してみてください。
+
+**Prompt：**
 
 ```text
 Hello, ChatGPT.
 ```
 
-次のような返答が表示されるかもしれません。
+**ChatGPT：**
 
 ```text
 Hello! How can I assist you today?
 ```
 
-このシリーズでは、モデルに送る内容を **Prompt（プロンプト）**、モデルから返される内容を**出力**と呼びます。
+> 本チュートリアルでは、ChatGPT に送信する内容を **Prompt**、ChatGPT からの返信内容を **ChatGPT** として表記します。
 
-表示された返答が `Hello! How can I assist you today?` でなくても、心配はいりません。
+ChatGPT を使っていれば、次のような対話画面が表示されるはずです。
 
-なぜでしょうか？
+![ChatGPT の対話例](assets/hello-1.png)
 
-生成モデルの出力は、いつも完全に同じとは限らないからです。同じ内容を送っても、モデル、コンテキスト、サンプリング方法が異なれば、最終的な表現も変わることがあります。
+> ChatGPT の返答が **`Hello! How can I assist you today?`** とまったく同じでなくても心配いりません。あなたの Prompt に問題があるのではなく、GPT そのものがランダム性を持っているためです。この仕組みについては、後の章で詳しく解説します。
 
-だからといって、Prompt が間違っているとは限りません。
+おめでとうございます！最初の Prompt を書き終えました。この瞬間から、あなたも一人の Prompt Engineer です。
 
-これで、最初の Prompt を送ることができました。
-
-とても簡単に見えますよね？
-
-次からは、この最も簡単な対話を出発点に、文字がモデルに入った後に何が起きるのか、モデルの結果が毎回異なることがあるのはなぜかを見ていきます。
-
-> **注意：** 練習には、公開情報または架空の内容を使ってください。パスワード、API Key、営業秘密、本人確認書類、不要な個人情報を送信しないでください。
+> 本章の学習お疲れさまでした。学習の感想やフィードバックがあれば、ぜひ [GitHub Issues](https://github.com/CarGod/gptpmt/issues/new?labels=feedback) までお寄せください。本シリーズは [gptpmt.com](https://gptpmt.com) にも同時公開しています。私の X（[@luffyliux](https://x.com/luffyliux)）のフォローや、[LayQ](https://layq.dev) もあわせてご覧ください。
 
 **前の章：** [Prompt Engineering とは？](/tutorials/prompt-engineering/)
 
-**次の章：** [Token とは？](/tutorials/prompt-engineering/tokens/)
+**次の章：** [Tokens とは？](/tutorials/prompt-engineering/tokens/)

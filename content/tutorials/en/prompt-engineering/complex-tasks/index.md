@@ -1,15 +1,16 @@
 ---
 locale: "en"
-title: "Complex Tasks: Decomposition, Calculation, and Validation"
-seoTitle: "Complex Task Prompts: Break Down and Verify | Luffy Liu"
-description: "Keep the practical value of step-by-step guidance while separating checkable calculations from a model's private chain of thought, then verify the answer with a water-barrel problem."
+title: "Chain-of-Thought Prompting: Improving AI Accuracy by Thinking Step by Step"
+seoTitle: "Chain-of-Thought Prompting: Think Step by Step | Luffy Liu"
+description: "Through the Kobe Bryant and Michael Jordan example and the classic three-people-three-days-three-buckets riddle, learn Chain-of-Thought (CoT) prompting and how to separate reasoning from final answers with <thinking> and <answer> tags."
 slug: "complex-tasks"
 contentKey: "tutorial.prompt-engineering.complex-tasks"
 translation_of: "/tutorials/prompt-engineering/complex-tasks/"
 published: "2026-08-30"
-updated: "2026-08-31"
+updated: "2026-12-03"
 series: "prompt-engineering"
 order: 9
+media_base: "shared:prompt-engineering.complex-tasks"
 tags:
   - id: "prompt-engineering"
     label: "Prompt Engineering"
@@ -18,105 +19,100 @@ tags:
 draft: false
 ---
 
-## Why Do Complex Tasks Go Wrong So Easily?
+## Let AI Think
 
-Imagine being called over to deal with a complicated problem. If we answer immediately without thinking it through, how good can the result be?
+When you're facing a complex problem or task and no amount of tweaking your `Prompt` seems to work, asking the AI to think step by step before giving its answer often improves accuracy dramatically.
 
-It will probably be wrong.
+This technique is called **Chain-of-Thought (CoT) prompting**.
 
-If we first read the problem carefully, confirm the conditions, and work through it one step at a time, the result is usually more reliable.
+## Why Do We Need to Let AI Think?
 
-The same is true for a large language model.
+Imagine someone suddenly puts you on the spot with a tricky question or complex task. If you jump straight in or blurt out an answer without stopping to think, how well are you going to do? You'll probably get it wrong.
 
-One point is worth keeping in mind: we do not need to ask a model to reveal its complete private chain of thought, and a long passage saying “I am thinking” is not proof that the answer is correct.
+By contrast, if you take a moment to think things through first, you'll almost always perform far better.
 
-What we need is material a person can check: the conditions used, the formula or evidence applied, any necessary intermediate results, and the final answer.
+The exact same principle applies to large language models.
 
-## Start with a Simple Question
+> One key caveat: for an AI to truly "think," it has to write its reasoning out in the output. Telling the AI to think silently without showing its thinking process is the same as not thinking at all.
 
-```text
-Are Kobe Bryant and Michael Jordan from the same country?
-Answer directly and give one sentence of checkable evidence.
-```
+## Chain-of-Thought (CoT) Prompting
 
-This is not a complicated question. Kobe Bryant and Michael Jordan are both from the United States, so they are from the same country.
+### How to Think Step by Step
 
-For a simple question like this, a clear answer and the necessary factual basis are enough. There is no need to write a long process merely to look thorough.
+The simplest approach is to add the phrase "**think step by step**" to your Prompt. For example:
 
-What if the question is a little more involved?
-
-## Now Try a More Complex Question
+**Prompt:**
 
 ```text
-Three people drink three barrels of water in three days.
-Assuming each person drinks the same amount each day, how many barrels will nine people drink in nine days?
-Give the answer directly.
+Are Kobe Bryant and Michael Jordan from the same country? Please think step by step.
 ```
 
-If we only stare at the threes and nines, it is easy to answer from the surface pattern.
-
-Is that really right?
-
-Let us calculate it ourselves.
-
-Three people drinking for three days gives 9 person-days. Three barrels divided by 9 person-days means each person drinks `1/3` of a barrel per day.
-
-Nine people drinking for nine days gives 81 person-days. Multiply that by `1/3` of a barrel per person-day, and the result is 27 barrels.
-
-So a surface-level conversion is wrong. The correct answer is **27 barrels**.
-
-## Give the Critical Path
-
-For a problem like this, simply telling the model to “think carefully” may not help.
-
-It is like working with an intern who seems able to do anything. When the intern cannot solve a complicated task, it may not be a lack of ability; they may not know what to examine first and what to calculate next.
-
-This is when we give a little critical guidance.
-
-We can rewrite the Prompt like this:
+**ChatGPT:**
 
 ```text
-Calculate the following problem:
-
-Three people drink three barrels of water in three days. Assuming each person drinks the same amount each day, how many barrels will nine people drink in nine days?
-
-Use these key steps:
-1. Calculate the total person-days for three people over three days.
-2. Calculate how many barrels one person drinks per day.
-3. Calculate the total person-days for nine people over nine days.
-4. Calculate the total amount of water.
-
-Show the formula and intermediate results needed to verify the answer, then write the final answer separately.
-Do not output the complete private reasoning process.
+Kobe Bryant is from the United States, born in Philadelphia, Pennsylvania, and Michael Jordan is also American, born in Brooklyn, New York. Therefore, Kobe Bryant and Michael Jordan are from the same country—the United States. Both are legendary basketball players who left an indelible mark on the game.
 ```
 
-Here is a checkable result:
+### A Trickier Problem
+
+**Prompt:**
 
 ```text
-Original person-days: 3 × 3 = 9 person-days
-Amount per person per day: 3 ÷ 9 = 1/3 barrel
-Target person-days: 9 × 9 = 81 person-days
-Total amount: 81 × 1/3 = 27 barrels
-
-Answer: 27 barrels
+Three people drink three buckets of water in three days. How many buckets of water do nine people drink in nine days? Please give your answer directly.
 ```
 
-What helps here is pointing out the critical path and making the formulas and intermediate results easy to verify.
+Because most modern AI systems already bake chain-of-thought techniques into their system Prompts for problems like this, to properly demonstrate how CoT works we explicitly stop the AI from thinking and tell it to jump straight to the answer.
 
-## Separate the Calculation from the Final Answer
+The AI's answer comes back as: 9 buckets of water—which is clearly wrong.
 
-Why separate the two?
+> For complex reasoning problems like this, models such as GPT-3.5 struggle to get the right answer on their own. Telling it to analyze step by step isn't always enough—we also need to provide a bit of **guidance** at the key steps. It's just like working with a capable intern who can handle almost anything, yet keeps getting stuck on one complicated task even when you tell them to "go think about it." Once you give them a little structured guidance, they figure it out right away.
 
-Because we want to see the answer quickly, while still being able to go back and check its basis when something looks wrong.
+Let's update our Prompt:
 
-But a “checkable calculation” is not the same thing as a model's complete private chain of thought. For this problem, `3 × 3 = 9 person-days`, `3 ÷ 9 = 1/3 barrel`, and `81 × 1/3 = 27 barrels` are enough for verification.
+**Prompt:**
 
-Finally, a neatly written sequence of steps is not a guarantee of correctness. Verify a calculation with a calculator or code, and check a factual answer against the original source.
+```text
+Three people drink three buckets of water in three days. How many buckets of water do nine people drink in nine days?
 
-For a simple question, give the answer and the necessary basis.
+Please think first, then analyze step by step, and finally give the correct answer:
 
-For a complex problem, give the critical path, then separate the checkable basis from the final answer.
+1. First calculate how much water three people drink in one day
+2. Calculate how much water one person drinks in one day
+3. Combine the results from steps 1 and 2 to calculate how much water nine people drink in nine days
+```
 
-**Previous:** [Using XML Tags Well](/tutorials/prompt-engineering/xml-delimiters/)
+With that guidance, even a less powerful model like GPT-3.5 arrives at the right answer (27 buckets of water).
 
-**Back to the introduction:** [What Is Prompt Engineering?](/tutorials/prompt-engineering/)
+![Three people drink three buckets of water in three days—how many buckets do nine people drink in nine days?](assets/drink_result.png)
+
+## Handling the Thinking Process More Cleanly
+
+To make it easier to separate the AI's step-by-step reasoning from its final answer, we can use XML tags such as `<thinking>` and `<answer>`. In your Prompt, simply instruct the AI to put its reasoning inside `<thinking>` tags and its final answer inside `<answer>` tags.
+
+Here is an example Prompt using this pattern:
+
+**Prompt:**
+
+```text
+[Rest of the Prompt] Before answering the question, think step by step inside <thinking></thinking> tags. Then provide your final answer inside <answer></answer> tags.
+```
+
+The AI's output will look roughly like this:
+
+**ChatGPT:**
+
+```text
+<thinking>
+[Step-by-step reasoning through the problem]
+</thinking>
+
+<answer>[Final answer]</answer>
+```
+
+That way, whenever we need to process the response programmatically, we can easily extract the contents of `<answer></answer>` while hiding the `<thinking></thinking>` process from end users or other viewers.
+
+> This series is also published at [gptpmt.com](https://gptpmt.com). Feel free to share your takeaways or report issues on [GitHub Issues](https://github.com/CarGod/gptpmt/issues/new?labels=feedback), follow me on X ([@luffyliux](https://x.com/luffyliux)), and check out [LayQ](https://layq.dev).
+
+**Previous Chapter:** [Making Good Use of XML Tags](/tutorials/prompt-engineering/xml-delimiters/)
+
+**Back to Introduction:** [What Is Prompt Engineering?](/tutorials/prompt-engineering/)

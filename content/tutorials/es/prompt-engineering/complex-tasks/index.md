@@ -1,15 +1,16 @@
 ---
 locale: "es"
-title: "Tareas complejas: descomposición, cálculo y verificación"
-seoTitle: "Tareas complejas: divide y verifica | Luffy Liu"
-description: "Conserva el método práctico de guiar paso a paso, distingue las operaciones verificables del razonamiento privado del modelo y aprende a revisar respuestas con el problema de los cubos de agua."
+title: "Prompt de cadena de pensamiento: mejorar la precisión de la IA pensando paso a paso"
+seoTitle: "Chain of Thought (CoT): IA paso a paso | Luffy Liu"
+description: "Con los ejemplos de Kobe Bryant y Michael Jordan y el clásico problema de «tres personas en tres días beben tres cubos de agua», domina el prompting de cadena de pensamiento (CoT) y separa el razonamiento de la respuesta final con <thinking> y <answer>."
 slug: "complex-tasks"
 contentKey: "tutorial.prompt-engineering.complex-tasks"
 translation_of: "/tutorials/prompt-engineering/complex-tasks/"
 published: "2026-08-30"
-updated: "2026-08-31"
+updated: "2026-12-03"
 series: "prompt-engineering"
 order: 9
+media_base: "shared:prompt-engineering.complex-tasks"
 tags:
   - id: "prompt-engineering"
     label: "ingeniería de prompts"
@@ -18,105 +19,100 @@ tags:
 draft: false
 ---
 
-## ¿Por qué es fácil equivocarse en tareas complejas?
+## Haz que la IA piense
 
-Imagina que de repente nos llaman para resolver un problema complejo. Si respondemos sin detenernos a pensar, ¿qué tal podremos hacerlo?
+Cuando nos enfrentamos a un problema o una tarea compleja y, por mucho que ajustemos el `Prompt`, no logramos buenos resultados, podemos pedirle a la IA que piense paso a paso antes de dar su respuesta. Por lo general, este enfoque mejora de forma notable la precisión de la IA.
 
-Lo más probable es que nos equivoquemos.
+Esta técnica se conoce como **prompting de cadena de pensamiento (Chain of Thought, CoT)**.
 
-Si antes de empezar leemos bien el problema, confirmamos las condiciones y avanzamos paso a paso, el resultado suele ser más fiable.
+## ¿Por qué necesitamos que la IA piense?
 
-Lo mismo ocurre con los modelos de lenguaje.
+Imagina que alguien te pide de repente que resuelvas o respondas un problema complejo: si te lanzas a actuar o sueltas la respuesta sin pensar ni un segundo, ¿qué tal crees que saldrá? Lo más probable es que te equivoques.
 
-Pero hay un punto que debemos tener en cuenta: no necesitamos pedir al modelo que revele toda su cadena de pensamiento privada ni podemos considerar un largo texto sobre «lo que está pensando» como prueba de que la respuesta es correcta.
+En cambio, si te detienes a pensar un poco antes de responder, normalmente lo harás mucho mejor.
 
-Lo que de verdad necesitamos es contenido que una persona pueda comprobar: qué condiciones se han usado, qué fórmula o evidencia se ha aplicado, cuáles son los resultados intermedios necesarios y cuál es la respuesta final.
+Esa misma estrategia funciona igual de bien con los grandes modelos de IA.
 
-## Empecemos por un problema sencillo
+> Ten en cuenta algo muy importante: para que la IA «piense» de verdad, tiene que escribir su proceso de pensamiento en la salida; pedirle que piense sin mostrar su razonamiento equivale a no pensar en absoluto.
 
-```text
-¿Kobe Bryant y Michael Jordan proceden del mismo país?
-Responde directamente y aporta una frase de evidencia que pueda comprobarse.
-```
+## Prompting de cadena de pensamiento (CoT)
 
-No es un problema complejo. Kobe Bryant y Michael Jordan son de Estados Unidos, así que proceden del mismo país.
+### ¿Cómo lograr que piense paso a paso?
 
-En una pregunta sencilla basta con dejar claros la respuesta y el fundamento necesario. No hace falta escribir un proceso largo solo para parecer minucioso.
+La forma más sencilla consiste en añadir a nuestro Prompt la frase «**piensa paso a paso**». Por ejemplo:
 
-¿Y si el problema tiene alguna vuelta más?
-
-## Veamos un problema algo más complejo
+**Prompt:**
 
 ```text
-Tres personas bebieron tres cubos de agua en tres días.
-Si todas beben la misma cantidad de agua cada día, ¿cuántos cubos beberán nueve personas en nueve días?
-Da la respuesta directamente.
+¿Kobe Bryant y Michael Jordan provienen del mismo país? Por favor, piensa paso a paso.
 ```
 
-Si solo nos fijamos en «tres, tres, tres» y «nueve, nueve», es fácil contestar guiándonos por los números de la superficie.
-
-¿Es realmente así?
-
-Calculemos primero por nuestra cuenta.
-
-Tres personas durante tres días suman 9 días-persona. Si dividimos tres cubos entre esos 9 días-persona, cada persona bebe `1/3` de cubo al día.
-
-Nueve personas durante nueve días suman 81 días-persona. Al multiplicar por `1/3` de cubo por persona y día, el resultado es 27 cubos.
-
-Por tanto, convertir solo los números de la superficie da un resultado incorrecto. La respuesta correcta es **27 cubos**.
-
-## Señala la ruta clave
-
-En un problema así, limitarse a decir al modelo «piénsalo con atención» quizá no ayude.
-
-Es como trabajar con una persona en prácticas que parece capaz de hacer de todo. Si no consigue resolver un problema complejo, puede que no le falte capacidad, sino que no sepa qué mirar primero y qué calcular después.
-
-En ese momento debemos ofrecerle una pequeña guía sobre la ruta clave.
-
-Podemos escribir el Prompt así:
+**ChatGPT:**
 
 ```text
-Calcula el siguiente problema.
-
-Tres personas bebieron tres cubos de agua en tres días. Si todas beben la misma cantidad de agua cada día, ¿cuántos cubos beberán nueve personas en nueve días?
-
-Sigue estos pasos clave:
-1. Calcula el total de días-persona de tres personas durante tres días.
-2. Calcula cuántos cubos bebe una persona al día.
-3. Calcula el total de días-persona de nueve personas durante nueve días.
-4. Calcula por último el consumo total.
-
-Muestra las fórmulas y los resultados intermedios necesarios para comprobar la respuesta y escribe después la respuesta final por separado.
-No produzcas todo el razonamiento interno.
+Kobe Bryant proviene de Estados Unidos, ya que nació en Filadelfia, Pensilvania, y Michael Jordan también es estadounidense, nacido en Brooklyn, Nueva York. Por lo tanto, Kobe Bryant y Michael Jordan provienen del mismo país, es decir, Estados Unidos. Ambos son dos jugadores de baloncesto de gran prestigio con una influencia imborrable en la historia de este deporte.
 ```
 
-Las operaciones verificables son:
+### Un problema más complejo
+
+**Prompt:**
 
 ```text
-Total original de días-persona: 3 × 3 = 9 días-persona
-Consumo diario por persona: 3 ÷ 9 = 1/3 de cubo
-Total objetivo de días-persona: 9 × 9 = 81 días-persona
-Consumo total: 81 × 1/3 = 27 cubos
-
-Respuesta: 27 cubos
+Si tres personas beben tres cubos de agua en tres días, ¿cuántos cubos de agua beberán nueve personas en nueve días? Por favor, da directamente tu respuesta.
 ```
 
-Lo que de verdad ayuda aquí es señalar la ruta clave y hacer que las fórmulas y los resultados intermedios puedan revisarse.
+Como la mayoría de las IA suelen incorporar técnicas de cadena de pensamiento en sus Prompts de sistema por defecto ante este tipo de acertijos, para demostrar mejor el efecto de CoT le impedimos pensar en este Prompt y le pedimos que dé directamente la respuesta.
 
-## Separa las operaciones de la respuesta final
+Al final, la IA responde: 9 cubos de agua, lo cual es claramente incorrecto.
 
-¿Por qué dividir las dos partes?
+> Para problemas de razonamiento complejos como este, a modelos como GPT-3.5 les cuesta mucho acertar por sí solos: no basta con decirles que analicen paso a paso, sino que también conviene darles cierta **guía** en los puntos clave. Es igual que cuando trabajamos con un becario muy capaz que sabe hacer de todo, pero se atasca con un problema complejo y, aunque le pidas que lo piense un rato, sigue sin dar con la tecla; en cuanto le ofreces un poco de orientación, es capaz de resolverlo sin problema.
 
-Porque queremos ver la respuesta rápidamente y, si surge alguna duda, volver a comprobar su fundamento.
+Modifiquemos nuestro Prompt:
 
-Pero unas «operaciones comprobables» no son lo mismo que toda la cadena de pensamiento privada del modelo. Para este problema, `3 × 3 = 9 días-persona`, `3 ÷ 9 = 1/3 de cubo` y `81 × 1/3 = 27 cubos` bastan para revisar el resultado.
+**Prompt:**
 
-Por último, que el modelo escriba unos pasos muy completos no garantiza que sean correctos. Podemos revisar un cálculo con una calculadora o código, y una respuesta factual en la fuente original.
+```text
+Si tres personas beben tres cubos de agua en tres días, ¿cuántos cubos de agua beberán nueve personas en nueve días?
 
-En un problema sencillo, deja claros la respuesta y el fundamento necesario.
+Por favor, piensa primero, analiza paso a paso y finalmente da la respuesta correcta:
 
-En un problema complejo, señala la ruta clave y separa el fundamento comprobable de la respuesta final.
+1. Primero calcula cuánta agua beben tres personas en un día
+2. Calcula cuánta agua bebe una persona en un día
+3. Combina los resultados de 1 y 2 para calcular cuánta agua necesitan nueve personas en nueve días
+```
 
-**Capítulo anterior:** [Cómo aprovechar las etiquetas XML](/tutorials/prompt-engineering/xml-delimiters/)
+Así, incluso un modelo menos potente como GPT-3.5 logra llegar a la respuesta correcta (27 cubos de agua).
+
+![Si tres personas beben tres cubos de agua en tres días, ¿cuántos cubos beberán nueve personas en nueve días?](assets/drink_result.png)
+
+## Gestionar mejor el proceso de pensamiento
+
+Para separar con mayor facilidad el razonamiento paso a paso de la respuesta final, podemos utilizar etiquetas XML como `<thinking>` y `<answer>`. En el Prompt le indicamos a la IA que coloque su proceso de razonamiento dentro de `<thinking>` y su respuesta definitiva dentro de `<answer>`.
+
+Aquí tienes un ejemplo de Prompt que aplica este método:
+
+**Prompt:**
+
+```text
+[El resto del Prompt] Antes de responder a la pregunta, piensa paso a paso dentro de las etiquetas <thinking></thinking>. Luego, ofrece tu respuesta final dentro de las etiquetas <answer></answer>.
+```
+
+El formato de salida de la IA tendrá un aspecto parecido a este:
+
+**ChatGPT:**
+
+```text
+<thinking>
+[Razonamiento paso a paso sobre el problema]
+</thinking>
+
+<answer>[Respuesta final]</answer>
+```
+
+De este modo, si más adelante lo necesitamos, podemos usar código para extraer fácilmente el contenido dentro de `<answer></answer>` y ocultar el proceso de `<thinking></thinking>` al usuario final o a otras personas.
+
+> Esta serie se publica simultáneamente en [gptpmt.com](https://gptpmt.com). Te invito a compartir tus notas de aprendizaje y comentarios en [GitHub Issues](https://github.com/CarGod/gptpmt/issues/new?labels=feedback), seguirme en X ([@luffyliux](https://x.com/luffyliux)) y conocer [LayQ](https://layq.dev).
+
+**Capítulo anterior:** [Aprovechar bien las etiquetas XML](/tutorials/prompt-engineering/xml-delimiters/)
 
 **Volver a la introducción:** [¿Qué es Prompt Engineering?](/tutorials/prompt-engineering/)

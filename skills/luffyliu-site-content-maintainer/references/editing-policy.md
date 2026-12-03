@@ -12,7 +12,7 @@ Build scripts, templates, CSS, workflows, product pages, and root metadata requi
 ## Source preservation
 
 - Inspect the full current chapter and all six translations before editing.
-- For GPTPMT-derived content, compare only against `CarGod/gptpmt` commit `e2f47db` as mapped in `gptpmt-source-map.yml`.
+- For GPTPMT-derived content, compare only against `CarGod/gptpmt` commit `7c51f05` as mapped in `gptpmt-source-map.yml`.
 - Use minimum correction: change the inaccurate claim, unsafe instruction, stale endpoint, or broken example while preserving the surrounding teaching path.
 - Preserve analogies, personal cases, worked examples, pacing, and chapter order. Do not replace the chapter with an outline, abstract, condensed guide, or newly invented framework.
 - Do not remove a protected anchor unless the user explicitly approves that editorial change.

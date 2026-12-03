@@ -1,15 +1,16 @@
 ---
 locale: "es"
-title: "¿Qué es un Token?"
-seoTitle: "¿Qué es un Token? Cómo procesa texto un modelo | Luffy Liu"
-description: "Comprende Token, Tokenizer y Token ID mediante un experimento de completar frases, y descubre por qué el número de Token varía según el modelo y la codificación."
+title: "¿Qué son los Tokens?"
+seoTitle: "¿Qué son los Tokens? Cómo tokeniza ChatGPT | Luffy Liu"
+description: "A partir de pequeños ejercicios sobre cómo hablamos y completamos frases, entiende los Tokens, el algoritmo BPE, la división en UTF-8 de caracteres chinos y los Token IDS."
 slug: "tokens"
 contentKey: "tutorial.prompt-engineering.tokens"
 translation_of: "/tutorials/prompt-engineering/tokens/"
 published: "2026-08-30"
-updated: "2026-08-31"
+updated: "2026-12-03"
 series: "prompt-engineering"
 order: 3
+media_base: "shared:prompt-engineering.tokens"
 tags:
   - id: "prompt-engineering"
     label: "ingeniería de prompts"
@@ -18,216 +19,247 @@ tags:
 draft: false
 ---
 
-## ¿Qué ha ocurrido?
+## ¿Qué ocurrió?
 
-¿Qué sucede cuando enviamos un Prompt a un modelo de lenguaje?
+Cuando le enviamos un Prompt a ChatGPT, ¿qué ocurre exactamente? ¿Cómo genera y devuelve el resultado? ¿Por qué sus respuestas nunca son idénticas?
 
-¿Cómo devuelve el resultado?
-
-¿Por qué el resultado cambia a veces?
-
-Primero debemos conocer dos conceptos importantes: Token y probabilidad.
-
-Este capítulo empieza por el Token.
-
-## Hagamos primero un experimento para completar una frase
-
-Por ahora, olvida todo lo demás y mira conmigo esta frase:
+**Prompt:**
 
 ```text
-Si de repente tú
+Hello, ChatGPT.
 ```
 
-Si te pidiera completarla con una frase breve, ¿qué escribirías?
-
-Puedes detenerte un momento para pensarlo.
-
-Supongamos que Zhang San y Li Si responden así:
+**ChatGPT:**
 
 ```text
-Zhang San: Si de repente estornudaras
+Hello! How can I assist you today?
 ```
+
+Aquí es inevitable hablar de dos conceptos clave de GPT: los tokens (marcas o fichas) y la probability (probabilidad).
+
+### ¿Cómo piensan los seres humanos?
+
+Ahora olvídate de todo lo demás y reflexiona conmigo sobre una sola pregunta: **¿cómo hablamos las personas?**
+
+Veamos primero un ejemplo. Aquí tienes el comienzo de una frase (3 palabras):
 
 ```text
-Li Si: Si de repente te convirtieras en gato
+Si de repente
 ```
 
-Los dos cumplen el requisito, pero sus respuestas son distintas.
+Si ahora te pidiera que completaras esta frase hasta llegar a 8 palabras, ¿cómo lo harías?
+
+Tómate un momento para **pensarlo**...
+
+Después escribe tu respuesta en la pantalla o en un papel.
+
+Supongamos que tenemos dos amigos, Zhang San y Li Si, y cada uno nos da la siguiente respuesta:
+
+**Zhang San:**
+
+```text
+Si de repente te diera un fuerte estornudo
+```
+
+**Li Si:**
+
+```text
+Si de repente te convirtieras en un gato
+```
+
+Fíjate en que ambas respuestas cumplen exactamente mi requisito —convertir `Si de repente` en una frase de 8 palabras—, pero son completamente distintas.
 
 ¿Por qué?
 
-Porque una frase suele admitir más de una continuación razonable. Lo que ya hemos visto, las palabras que conocemos y la decisión que tomamos en ese momento influyen en lo que escribiremos después.
+Por la **aleatoriedad**. Si te fijas, cuando los humanos hablamos o escribimos seguimos un proceso de pensamiento en el que vamos avanzando palabra por palabra o fragmento por fragmento.
 
-### Veamos primero una frase por partes
+#### Tokens (marcas)
 
-Cuando hablamos o escribimos, a menudo no pensamos la frase entera de una sola vez. Seguimos avanzando mientras elegimos qué escribir a continuación.
+`Mientras / yo estaba / escribiendo / este / párrafo / , / también / iba / pensando / palabra / por palabra`
 
-Una misma frase puede tener pausas distintas:
+`Mientras / yo / estaba escribiendo / este párrafo / , / yo también / iba pensando / palabra por / palabra`
 
-```text
-Cuando, estoy, escribiendo, este, texto, también, pienso, palabra, por, palabra
-```
+Escribí la misma frase dos veces sin intentar controlar deliberadamente mi mente: simplemente añadí una barra (`/`) cada vez que hacía una pausa al pensar. Y, como ves, las pausas cayeron en lugares distintos en cada intento.
 
-```text
-Cuando estoy, escribiendo este, texto, también pienso, palabra por, palabra
-```
+Podemos considerar cada fragmento entre barras como un **token** (una marca o unidad). Cada vez que pensamos, partimos del contenido que ya existe y decidimos cuál debería ser el siguiente token. Por supuesto, eso depende de nuestra reserva de conocimientos, porque todos esos tokens salen de lo que ya sabemos: si nunca hemos visto ni oído una palabra, es imposible que se nos ocurra usarla.
 
-No controlé las pausas a propósito. Solo añadí una coma donde sentí que debía detenerme, y las posiciones no quedaron exactamente iguales las dos veces.
+Además, este proceso conlleva una gran dosis de aleatoriedad.
 
-Por ahora, podemos ver el contenido entre comas como bloques o «marcas». Lo que ya está escrito influye en el bloque que podría venir después.
+#### Aleatoriedad
 
-### Pidamos a Zhang San que escriba otra vez
+Supongamos que le pedimos a Zhang San que vuelva a escribir la frase anterior, diciéndole que olvide lo que escribió antes y ponga lo primero que se le venga a la mente. Podría escribir:
 
-Si pedimos a Zhang San que lo intente otra vez, podría escribir:
+**Zhang San:**
 
 ```text
-Si de repente aparecieras aquí
+Si de repente aparecieras aquí en este lugar
 ```
 
-Por supuesto, también podría repetir la respuesta anterior.
+Zhang San dio una respuesta diferente, aunque también podría haber repetido la primera. Como no somos Zhang San, no podemos saber qué elegirá, porque el resultado es «aleatorio»: ni siquiera él sabe de antemano cuál será la respuesta.
 
-No somos Zhang San y no sabemos qué opción elegirá. Lo que sí sabemos es que solo puede utilizar las palabras y expresiones que conoce; si no sabe algo, también puede equivocarse o «inventárselo».
+Lo que sí es seguro es que Zhang San solo puede hablar a partir de su propia **reserva de conocimientos**; si algo no existe en su base de conocimientos, es muy probable que empiece a **«inventárselo»**.
 
-¿Podemos describir de momento este proceso en tres pasos?
+#### El proceso humano al hablar
 
-1. Tener primero cierto vocabulario y algunas frases.
-2. Usar lo que ya aparece para decidir qué puede venir después.
-3. Si hay varias continuaciones posibles, elegir una.
+Entonces, ¿podríamos entenderlo en tres pasos?
 
-Detente aquí un momento. ¿Has notado algo parecido al hablar o escribir?
+1. Contar con una reserva suficiente de conocimientos, al menos dominar cierto vocabulario y estructuras de frases (en lo profundo de nuestro cerebro, esas palabras y frases se dividen en pequeños bloques o tokens listos para usarse).
+2. Al ver una frase y tener que continuarla, buscar en nuestro cerebro qué token encaja mejor justo a continuación.
+3. Como puede haber muchos tokens válidos, elegimos uno **«según nos dé»** en ese momento (es decir, de forma aleatoria).
 
-### Tres pequeños ejercicios
+Tómate una pausa aquí y piensa: ¿no funciona realmente así?
 
-No busques aún una respuesta. Escribe estos tres ejercicios en papel o directamente en la pantalla y observa cómo completas cada frase poco a poco.
+Aprovecha también para hacer los tres pequeños ejercicios siguientes, escribiéndolos en un papel o en tu pantalla.
+
+> Anímate a practicarlos y, mientras lo haces, presta atención a cómo piensa tu cerebro.
+
+Amplía esta frase hasta alcanzar 15 palabras (los signos de puntuación también cuentan si quieres probar con precisión):
 
 ```text
-Completa el comienzo con una frase breve, contando también la puntuación:
-Mi tierra natal...
+Mi pueblo natal está
 ```
+
+Completa la siguiente frase:
 
 ```text
-Completa la frase:
-Hoy, en gptpmt, yo...
+Hoy en gptpmt ...
 ```
+
+Construye una oración usando la siguiente estructura:
 
 ```text
-Escribe una frase con esta estructura:
-Porque... por eso...
+Porque ... así que ...
 ```
 
-¿Has terminado?
+¡Estupendo! Ahora ya entiendes a la perfección el «patrón» de ChatGPT.
 
-Este experimento nos ayuda a desarrollar una intuición: al generar texto, el contenido anterior influye en lo que puede aparecer después.
+Sí: ChatGPT funciona exactamente así.
 
-Pero recuerda que solo es una analogía. La forma en que un modelo de lenguaje procesa Token no equivale al mecanismo real con el que el cerebro humano piensa y habla.
+ChatGPT llama **tokens** (marcas) a cada uno de esos «caracteres» y «palabras» que entiende.
 
-## ¿Qué es un Token?
+> Un pequeño detalle de gramática inglesa: el plural añade una «s», así que uno es token y dos son tokens.
 
-El modelo no procesa un texto completo directamente según el «número de caracteres» o el «número de palabras» que entendemos las personas.
+## Cómo funciona ChatGPT por dentro
 
-Antes de entrar en el modelo, el texto pasa por el Tokenizer correspondiente —el componente que lo segmenta— y se transforma en una secuencia de Token. El modelo procesa esos Token, genera otros nuevos paso a paso y, al final, los convierte en el texto que vemos.
+### Token
 
-Un Token puede ser:
+Volvamos a la frase que escribimos arriba: `Mientras / yo estaba / escribiendo / este / párrafo / , / también / iba / pensando / palabra / por palabra`
 
-- una palabra completa;
-- una parte de una palabra;
-- un carácter chino o parte de otro carácter;
-- una combinación de espacio y texto;
-- un signo de puntuación u otra secuencia de bytes.
+¿Cómo surgen esas pausas? ¿Por qué cortamos justo en esas palabras o fragmentos?
 
-Por tanto, el número de Token no equivale al número de caracteres ni al de palabras.
+La respuesta es que nuestro cerebro segmenta automáticamente según el conocimiento al que hemos estado expuestos en el pasado: por ejemplo, si aprendemos una expresión hecha o un refrán, la próxima vez la decimos de corrido; en cambio, con una frase más larga solemos ir diciendo un tramo y pensando el siguiente.
 
-Por ejemplo:
+GPT hace lo mismo. Todos sabemos que GPT es un modelo entrenado con enormes cantidades de datos y, como es un modelo de lenguaje, lo que le suministramos es texto. Cuando GPT recibe esos textos, igual que un ser humano, divide los párrafos y las frases en «palabras o fragmentos» independientes, que podemos entender como la unidad mínima del lenguaje.
+
+GPT llama a esa unidad mínima token. Cualquier idioma humano tiene unidades mínimas parecidas, como las palabras en inglés o español, o los caracteres individuales en chino.
+
+Por supuesto, GPT cuenta internamente con su propia lógica de división en tokens, porque debe procesar prácticamente todos los idiomas del mundo. Como cada idioma tiene su propio sistema de escritura, necesita un método de segmentación más avanzado y adecuado para que lo entienda una máquina, y no puede limitarse a cortar simplemente por palabra inglesa o carácter chino.
+
+#### ¿Cómo divide ChatGPT los tokens?
+
+Veamos la herramienta oficial de OpenAI para consultar la división de tokens: [OpenAI Tokenizer](https://platform.openai.com/tokenizer)
+
+![División de tokens en ChatGPT - ejemplo en inglés](assets/basics_token1.png)
+
+Introducimos una frase en inglés: `I love GPT pmt.`
+
+Contiene la letra `I`, espacios, palabras y un punto `.`.
+
+El resultado muestra que hay 15 caracteres en total (cada letra, espacio y `.` cuenta como 1 carácter: exactamente 15 caracteres) y 7 tokens. Además, su lógica de división resulta sorprendente: no convierte directamente cada palabra ni cada letra suelta en un token, sino que aplica un método que a primera vista parece muy complejo.
+
+Hay tokens de una sola letra como `I`, tokens que llevan un espacio delante como ` love`, otros de una sola letra con espacio previo como ` G`, combinaciones de dos letras como `PT` y también el punto `.` por separado.
+
+¿Por qué ocurre esto?
+
+Si quisiéramos profundizar en el fundamento técnico necesitaríamos un espacio muy largo, y para quienes no tienen base en algoritmos tampoco sería sencillo de digerir.
+
+**Solo a modo de referencia, no pasa nada si no lo entiendes del todo:**
 
 ```text
-I love prompt engineering.
-我喜欢提示工程。
+GPT utiliza un algoritmo llamado Byte Pair Encoding (BPE) para dividir el texto en tokens, separando los caracteres o combinaciones de caracteres más frecuentes como tokens independientes.
+
+Conviene tener en cuenta que BPE no corta estrictamente por caracteres individuales, sino que realiza una segmentación por subpalabras basada en la frecuencia. Construye su vocabulario fusionando repetidamente los caracteres o combinaciones de caracteres que aparecen más a menudo. Durante este proceso, los caracteres pueden agruparse en unidades más grandes para representar mejor palabras y frases complejas.
 ```
 
-No podemos saber cuántos Token producirán estas dos frases con solo contar sus caracteres. Incluso con un texto idéntico, otro modelo o codificación puede segmentarlo de forma distinta y producir otro número de Token.
+Dicho de manera sencilla: GPT, igual que las personas, divide el texto que lee en unidades mínimas según su frecuencia de aparición; cada unidad mínima es un token, y el algoritmo encargado de esa división es BPE.
 
-Los Tokenizer habituales de los primeros modelos GPT utilizaban BPE (Byte Pair Encoding, codificación de pares de bytes) y sus variantes. Hoy, cada modelo puede emplear un vocabulario y una codificación diferentes, por lo que no debemos tratar el resultado de una captura antigua como una regla fija para todos los modelos.
+Si te pica la curiosidad, puedes leer el artículo de Wikipedia: [Byte pair encoding](https://en.wikipedia.org/wiki/Byte_pair_encoding)
 
-### Un Tokenizer fuera de su terreno
+¡Enhorabuena! Ya comprendes el principio más esencial de GPT.
 
-Veamos primero una frase en inglés:
+Pero...
 
-```text
-I love GPT pmt.
-```
+#### Un ChatGPT «fuera de su terreno»
 
-Contiene letras, espacios, palabras y puntuación. El Tokenizer no tiene por qué separarla en palabras completas: `I` puede ser un Token por sí solo, un espacio inicial puede agruparse con las letras siguientes y `GPT` puede dividirse en fragmentos menores.
+No cantes victoria todavía, porque nos topamos con un problema un poco más enrevesado: ¿cómo procesa el chino?
 
-¿Por qué?
+Seguramente pensarás: «Qué fácil, lo dividirá carácter por carácter o palabra por palabra».
 
-Porque el Tokenizer segmenta el texto según su propio vocabulario y sus reglas de codificación, no según las «letras» y «palabras» que aprendemos en clase de lengua.
+¿Seguro que es así?
 
-¿Y qué ocurre con el chino?
+Piensa en cómo antes la palabra `GPT` quedó partida en dos mitades, `G` y `PT`. Pero ¿cómo vas a partir por la mitad un carácter chino?
 
-Podríamos suponer que cada carácter chino corresponde siempre a un Token.
+Y si de verdad lo partieras en dos, ¿seguiríamos siendo capaces de reconocerlo? Por ejemplo, el carácter `爱` (amor).
 
-¿Es realmente así?
+Probemos traduciendo directamente `I love GPT pmt.` al chino (`我爱 GPT pmt。`) y dejemos que ChatGPT lo divida en tokens a ver qué pasa:
 
-Si `GPT` puede «partirse», ¿también puede «partirse» un carácter chino? Veamos el carácter `爱` de esta frase:
+![División de tokens en ChatGPT - ejemplo en chino](assets/basics_token2.png)
 
-```text
-我爱 GPT pmt。
-```
+El resultado muestra 11 caracteres: cada carácter chino, letra, espacio y signo de puntuación cuenta como un carácter; exactamente 11.
 
-El carácter no se corta físicamente por la mitad. Sin embargo, el ordenador representa el texto mediante una codificación, y algunos Tokenizer basados en bytes pueden repartir la secuencia de bytes de un carácter chino entre más de un Token. Cuando herramientas antiguas mostraban esos fragmentos uno por uno, a veces aparecían símbolos de sustitución ilegibles.
+En cambio, hay 10 tokens. Pero ¿por qué debajo aparecen unos rombos con un signo de interrogación que no se entienden?
 
-Veamos primero un resultado real y reproducible. A fecha de 2026-08-31, la prueba oficial de OpenAI para `tiktoken` codifica `hello world` como `[15339, 1917]` con `cl100k_base`: son 2 Token, y al decodificarlos se recupera el texto original. El caso aparece en el [archivo oficial de pruebas](https://github.com/openai/tiktoken/blob/main/tests/test_encoding.py).
+¿Recuerdas la broma de antes sobre «partir un carácter chino por la mitad»? Pues GPT realmente «partió» los caracteres chinos.
 
-Este resultado solo corresponde a esa codificación y esa entrada. No significa que otros modelos o codificaciones produzcan lo mismo.
+Puede parecer increíble: un carácter chino en sí no se puede cortar físicamente en dos, pero si lo conviertes a otra representación, como la codificación UTF-8, entonces sí se puede «partir».
 
-En vez de quedarnos solo con la explicación, podemos hacer un experimento real de segmentación:
+Lo siguiente es solo a título informativo:
 
-1. Abre el Tokenizer o la herramienta de conteo oficial del servicio que utilizas actualmente.
-2. Anota la fecha de la prueba, el servicio, el modelo y el nombre de la codificación que muestre la herramienta.
-3. Introduce por separado `I love GPT pmt.` y `我爱 GPT pmt。`.
-4. Registra la segmentación que muestra realmente la herramienta, el número de Token y los Token ID si los ofrece.
-5. Si permite cambiar de modelo o codificación, elige otra opción y repite la prueba.
+> El siguiente contenido proviene de ChatGPT:
+>
+> Para entender cómo se comportan los caracteres chinos en la tokenización BPE, primero conviene conocer unas nociones básicas de codificación. En las computadoras, los caracteres chinos suelen usar Unicode y se almacenan mediante la codificación UTF-8. UTF-8 es una codificación de longitud variable, es decir, distintos caracteres pueden necesitar distinta cantidad de bytes. Para los caracteres ASCII habituales, UTF-8 emplea 1 byte; para ciertas letras latinas especiales puede requerir 2 bytes; y para la gran mayoría de los caracteres chinos necesita 3 bytes.
+>
+> Supongamos que tenemos el carácter chino «家» (hogar), cuya codificación UTF-8 es `E5 AE B6`, es decir, 3 bytes. Cuando aplicamos BPE a este carácter, si «家» no existe como unidad completa en el vocabulario de BPE pero sí existen fragmentos de esos 3 bytes, entonces «家» puede dividirse en varias partes. Por ejemplo, puede quedar en dos tokens: el primero correspondiente a los dos primeros bytes `E5 AE` y el segundo al último byte `B6`. Por eso un carácter chino puede mostrarse como «caracteres ilegibles» durante la tokenización BPE.
+>
+> En realidad, durante el entrenamiento de GPT-2 y GPT-3, el vocabulario se construyó ejecutando BPE sobre enormes volúmenes de texto en muchos idiomas, incluido el chino. Por ello, muchos caracteres chinos comunes sí están en el vocabulario y evitan partirse en varios bytes; sin embargo, los caracteres menos frecuentes en los datos de entrenamiento pueden seguir dividiéndose.
+>
+> En resumen, un carácter chino puede dividirse en la tokenización BPE por dos motivos:
+>
+> 1. El carácter no existe como unidad completa en el vocabulario;
+> 2. Su codificación UTF-8 puede descomponerse en varias piezas que sí están presentes en el vocabulario. Esto puede hacer que un carácter chino aparezca como una secuencia de tokens difícil de leer a simple vista, pero para el modelo esos tokens siguen teniendo pleno sentido porque pueden reconstruirse de vuelta al carácter original.
+>
+> Lectura complementaria: [Codificación UTF-8](https://zh.wikipedia.org/wiki/UTF-8)
 
-Guarda siempre el modelo, la codificación y la fecha junto al resultado. Si cambia más adelante, podremos distinguir si cambió el texto o si se actualizaron el modelo, el vocabulario o la herramienta.
+En pocas palabras: los caracteres chinos quedan «partidos», y además no siempre en el mismo número de trozos.
 
-En pocas palabras, «partir un carácter chino» ayuda a recordar un fenómeno: **un carácter que una persona ve completo no tiene por qué corresponder a un solo Token.**
+El carácter «我» (yo) se divide en 2 tokens:
 
-Pero tampoco es una regla fija para todos los modelos. Al cambiar de modelo, vocabulario o codificación, un mismo carácter puede ocupar un Token o varios. El chino tampoco consume necesariamente más Token que el inglés. Para conocer la cifra exacta, hay que probar con la herramienta correspondiente al modelo de destino.
+![El carácter «我» dividido en 2 tokens](assets/basics_token3.png)
 
-## ¿Qué es un Token ID?
+El carácter «爱» (amor) se divide en 3 tokens:
 
-El Tokenizer asigna cada Token a un identificador entero de su vocabulario. Ese número es el Token ID.
+![El carácter «爱» dividido en 3 tokens](assets/basics_token4.png)
 
-```text
-Texto: 你好
-Token: [你][好]
-Token ID: [ID de ejemplo 1][ID de ejemplo 2]
-```
+> No es difícil notar que, para expresar exactamente la misma idea, el inglés usa 7 tokens y el chino 10 tokens; escribir en chino consume más tokens (volveremos sobre este punto más adelante).
 
-Lo anterior solo sirve para explicar el concepto y no representa la segmentación de ningún modelo real.
+### Token IDS
 
-El Token ID se parece al número de cada elemento en el vocabulario del modelo. Si cambiamos de modelo o codificación, los Token ID de un mismo texto pueden ser completamente distintos. Tampoco indican la importancia de una palabra, la fiabilidad de un hecho ni la confianza del modelo.
+También vale la pena destacar que, una vez divididos los tokens, ChatGPT asigna a cada uno un **código numérico** único, como un documento de identidad: con ese número se puede localizar exactamente el token correspondiente.
 
-## ¿Por qué conviene entender los Token?
+Veamos cuál es el ID de cada token en **我爱 GPT pmt。**:
 
-En primer lugar, la cantidad de contenido que un modelo puede procesar de una vez tiene un límite. La entrada, el historial de conversación, las instrucciones de herramientas y la salida consumen Token.
+![Token IDS de «我爱 GPT pmt。»](assets/basics_token5.png)
 
-En segundo lugar, pedir «escribe 500 caracteres chinos» no es lo mismo que limitar «el máximo de Token que se pueden generar». Si una tarea exige un número estricto de caracteres, hay que comprobarlo después de que el modelo genere el texto.
+Vemos 10 códigos numéricos en total; según lo que acabamos de entender, `22755, 239` deberían corresponder justamente a «我»:
 
-Por último, muchas API registran los Token utilizados en la entrada y la salida. El método exacto de medición cambia según el servicio y el modelo, así que deben consultarse la documentación de la interfaz real y los datos de usage que devuelve.
+![Token IDS correspondientes al carácter «我»](assets/basics_token6.png)
 
-Cuando necesites una cifra exacta, no apliques una fórmula fija como «un carácter chino equivale a tantos Token». Determina primero qué modelo se usa y recurre al Tokenizer o a la interfaz de conteo de ese servicio.
+¡Efectivamente!
 
-Los usuarios de OpenAI pueden observar la segmentación del texto con el [Tokenizer](https://platform.openai.com/tokenizer) oficial. Para otros servicios, hay que utilizar sus herramientas y documentos oficiales.
+¡Enhorabuena! Ahora dominas de verdad los conceptos más fundamentales de GPT: Tokens y Token IDS. Ya entiendes cómo trabaja GPT entre bastidores, algo clave para todo lo que veremos en el resto del curso.
 
-## Volvamos a las preguntas iniciales
+> ¡Felicidades por completar este capítulo! Te invito a compartir tus notas de aprendizaje y comentarios en [GitHub Issues](https://github.com/CarGod/gptpmt/issues/new?labels=feedback). Esta serie se publica simultáneamente en [gptpmt.com](https://gptpmt.com); puedes seguirme en X ([@luffyliux](https://x.com/luffyliux)) o conocer [LayQ](https://layq.dev).
 
-Cuando el modelo recibe una secuencia de Token, ¿cómo decide cuál será el siguiente?
+**Capítulo anterior:** [Hello ChatGPT](/tutorials/prompt-engineering/first-conversation/)
 
-¿Por qué una misma frase puede continuar de maneras distintas?
-
-Para responder, debemos seguir con la probabilidad y el muestreo.
-
-**Capítulo anterior:** [La primera conversación](/tutorials/prompt-engineering/first-conversation/)
-
-**Capítulo siguiente:** [Probabilidad, muestreo y Temperature](/tutorials/prompt-engineering/probability-temperature/)
+**Capítulo siguiente:** [Probabilidad y temperatura](/tutorials/prompt-engineering/probability-temperature/)

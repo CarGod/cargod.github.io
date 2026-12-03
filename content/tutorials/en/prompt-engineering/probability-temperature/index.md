@@ -1,15 +1,16 @@
 ---
 locale: "en"
-title: "Probability, Sampling, and Temperature"
-seoTitle: "Why Model Answers Vary: Probability and Temperature | Luffy Liu"
-description: "Follow the next-Token generation process to understand how probability, sampling, and Temperature affect consistency and variety."
+title: "Probability and Temperature"
+seoTitle: "Probability & Temperature in ChatGPT | Luffy Liu"
+description: "Through 3500^20, step-by-step prediction for I love, and two runs of The Little Prince, understand how LLMs sample tokens by probability and how the temperature parameter works."
 slug: "probability-temperature"
 contentKey: "tutorial.prompt-engineering.probability-temperature"
 translation_of: "/tutorials/prompt-engineering/probability-temperature/"
 published: "2026-08-30"
-updated: "2026-08-31"
+updated: "2026-12-03"
 series: "prompt-engineering"
 order: 4
+media_base: "shared:prompt-engineering.probability-temperature"
 tags:
   - id: "prompt-engineering"
     label: "Prompt Engineering"
@@ -18,108 +19,212 @@ tags:
 draft: false
 ---
 
-## How Is a Sentence Generated?
+## Quick Review
 
-The previous chapter introduced Tokens.
+In the previous lesson we covered ChatGPT's Tokens and Token IDs. Just like when we were kids learning to talk—our teachers always started with the most basic words and characters, and only after building up enough vocabulary did we learn how to assemble sentences.
 
-Now the model has a sequence of Tokens. How does it keep going and turn them into a sentence?
+During training, ChatGPT uses the BPE algorithm to break huge amounts of text into basic pieces ("tokens"), each with its own unique ID.
 
-Let us start with an unfinished piece of text:
+If any of that still feels fuzzy, feel free to revisit the [previous chapter](/tutorials/prompt-engineering/tokens/).
+
+## How Are Sentences Generated?
+
+Now ChatGPT has plenty of tokens—but how does it actually string them together into sentences?
+
+Think about how humans talk. When I want to say I like something, I say:
+
+**Luffy:**
+
+```text
+I like gptpmt
+```
+
+That looks completely effortless and natural, yet for a computer it's staggeringly complex. Take Chinese as an example: there are around 3,500 commonly used characters. Just combining two of them gives `3500^2` (12.25 million) possibilities. Even a short 20-character sentence yields `3500^20` possible combinations—a number that looks like this:
+
+**Result of 3500 to the 20th power:**
+
+```text
+76095835015880585670471191406250000000000000000000000000000000000000000
+```
+
+And that's only a 20-character sentence! Scale that up to a paragraph of a few hundred characters or an article of a few thousand, and the number becomes unimaginable—an astronomical figure greater than all the grains of sand on Earth.
+
+There is no way a computer could memorize and understand every possible sentence or phrase. So how do we get a computer to answer our questions accurately?
+
+That stumped researchers for a long time, and GPT solved it with a remarkably clever and simple idea.
+
+Remember what we talked about in the last chapter—how humans speak one word or one phrase at a time?
+
+After splitting massive text datasets into tokens with BPE, ChatGPT trains its model to learn the probability of each token appearing in different contexts. When we send a sentence to ChatGPT, it asks its own model: given this text so far, what should the next token be?
+
+For example:
+
+**Prompt:**
 
 ```text
 I love
 ```
 
-What might come next?
+Internally, ChatGPT feeds `I love` into its model and gets back a list of candidate tokens. Since this is English, each token might conveniently be a whole English word:
 
-To make the idea easier to see, here is an invented, simplified list of candidates:
-
-```text
-you     30%
-this    18%
-music   12%
-it       8%
-...
-```
-
-These numbers are only an illustration. They are not output from a real model.
-
-Based on the current context, the model calculates a probability distribution over possible next Tokens. A Token is then chosen according to the decoding strategy in use.
-
-Suppose it chooses `you`. The text now becomes:
+**Next candidate tokens for `I love`:**
 
 ```text
-I love you
+"you" - probability approx. 0.15
+"it" - probability approx. 0.08
+"him" - probability approx. 0.06
+"her" - probability approx. 0.05
+"this" - probability approx. 0.04
 ```
 
-The model puts this new text back into the context and predicts the next Token.
+ChatGPT randomly picks a token—say it picks `you`. The text becomes `I love you`. Next, ChatGPT feeds `I love you` back into its model and gets another list of candidate tokens:
+
+**Next candidate tokens for `I love you`:**
+
+```text
+"too" - probability approx. 0.20
+"so" - probability approx. 0.10
+"more" - probability approx. 0.08
+"very" - probability approx. 0.06
+"always" - probability approx. 0.05
+```
+
+Suppose it picks `too` and keeps going:
+
+**Next candidate tokens for `I love you too`:**
+
+```text
+"." - probability approx. 0.40
+"!" - probability approx. 0.10
+"," - probability approx. 0.08
+"?" - probability approx. 0.05
+"..." - probability approx. 0.04
+```
+
+Suppose it picks `.` and continues:
+
+**Next candidate tokens for `I love you too.`:**
+
+```text
+"<eos>" - special token indicating end of sentence, probability approx. 0.80
+"!" - probability approx. 0.05
+"?" - probability approx. 0.04
+"," - probability approx. 0.03
+"..." - probability approx. 0.02
+```
+
+Once it picks `<eos>`, ChatGPT returns the finished sentence to us: `I love you too.`
+
+This whole loop is ChatGPT's internal generation process. No matter what Prompt we send, ChatGPT matches and generates one token after another until it delivers a complete reply.
+
+**ChatGPT's internal step-by-step process:**
 
 ```text
 I love
 I love you
 I love you too
 I love you too.
+<eos>
 ```
 
-This process repeats until the model generates an end marker, reaches an output limit, or is stopped in some other way by the system.
+We don't see these hidden steps—we only see the final output `I love you too.`—but it's crucial to know this is what's happening underneath.
 
-One point needs to be corrected clearly: a Tokenizer only converts between text and Token IDs. It does not assign each Token a fixed response probability when it splits the text.
+## Temperature
 
-The model calculates probabilities during generation from the current context. Put the same word in a different sentence, and what is likely to follow can change too.
+Here's an interesting hypothesis: does ChatGPT always pick the single highest-probability token every time?
 
-## Why Can the Same Question Produce Different Answers?
+Let's test it.
 
-We can try a very simple experiment.
-
-Open two separate conversations that do not share context, and enter this in each one:
+**Prompt:**
 
 ```text
-Once upon a time there was a little prince
+Once upon a time, there was a little prince
 ```
 
-The two answers may begin in similar ways and then move toward different plots.
+**ChatGPT:**
 
-Why?
+```text
+Once upon a time, there was a little prince who lived on a distant planet. The planet was very small, with only a single rose and a volcano on it.
 
-Because many generation processes use sampling instead of always choosing the highest-scoring Token at every step. Once one choice differs, the following context also differs, and the rest of the answer continues along another path.
+The little prince cherished his rose deeply, while the flower showed him a proud and delicate temperament. Yet the little prince felt lonely and longed to explore a wider world, so he left his planet behind.
 
-Model versions, system instructions, conversation history, tool results, and service-side implementation can also affect the result.
+He set out on an adventure, meeting all kinds of strange and fascinating creatures along the way, including a fox and a kind-hearted pilot. Through his time with them, the little prince learned vital lessons about friendship, love, and responsibility.
 
-So entering the same sentence does not necessarily mean that every condition of the two runs was identical.
+On his journey, the little prince arrived on Earth, where he met many different kinds of people, including a conceited king, a greedy businessman, and a man obsessed with power. These encounters left the little prince bewildered and saddened by human behavior.
 
-## What Is Temperature?
+In the end, the little prince came to understand what truly mattered and longed to return to his own planet to reunite with his rose. He realized that what is truly important isn't material wealth on the outside, but purity of heart and genuine affection.
 
-Temperature is a sampling parameter exposed by some model APIs.
+The story of the little prince conveys themes of growth, human nature, and love in the form of a fable. It reminds us to listen to our inner voice, treasure sincere relationships, and never lose sight of our true purpose while chasing material riches. To this day, the story remains beloved by readers everywhere, offering timeless insights into life and humanity.
+```
 
-In simple terms, it changes how concentrated the probability distribution over candidate Tokens is:
+![ChatGPT's first continuation of "Once upon a time, there was a little prince"](assets/basics_probability1.png)
 
-- A lower Temperature usually gives high-probability candidates more weight, making output more concentrated.
-- A higher Temperature usually gives more candidates a chance, making output more varied and potentially less stable.
+As you can see, ChatGPT generated a full story. Now, what happens if we send it the exact same Prompt again?
 
-It is not a “creativity switch,” and it does not automatically make facts more accurate.
+To make sure the previous conversation doesn't influence the test, we need to **open a brand-new** ChatGPT chat window.
 
-For extraction, classification, or fixed-format output, we usually care more about consistency. For brainstorming, we may be willing to accept more variation.
+**Prompt:**
 
-Either way, the result still needs to be checked.
+```text
+Once upon a time, there was a little prince
+```
 
-## What Temperature Should You Use?
+**ChatGPT:**
 
-There is no single fixed number that suits every task.
+```text
+Once upon a time, there was a little prince who came from a distant planet. His planet was tiny, home only to a single rose and a few curious little creatures to keep him company.
 
-Different models and interfaces may differ in whether they support Temperature, which range they allow, and how it interacts with other sampling parameters. Ordinary chat products may not reveal all the parameters used for a particular response.
+Growing restless on his planet, the little prince longed for adventure and new experiences. So he decided to leave home and explore the mysteries of the universe.
 
-So do not treat “the web app defaults to 0.7” or “this value is best” as a general rule.
+He traveled from one unfamiliar planet to another, encountering all sorts of people and things. He met an arrogant king, a greedy businessman, a self-important geographer, and a tippler.
 
-A more reliable approach is to try the real task several times, compare the results under different settings, and then decide which value to use.
+Yet what the little prince treasured most was a fox he met on a small asteroid. He and the fox became friends, and he learned profound life wisdom from it. The fox told the little prince that one sees clearly only with the heart, and that it is the deep emotional bond you build with someone that makes them truly unique.
 
-Whether an interface supports Temperature and which range it allows should be checked in the current official documentation for that platform. Even with a very low Temperature, output may not be identical every time, so important results still need checking.
+On Earth, the little prince also met a pilot, and the two became close friends. The pilot helped the little prince repair his ship and shared many stories and reflections about humankind.
 
-## Back to Prompt Engineering
+Ultimately, the little prince decided to return to his own planet and reunite with his one and only rose. He understood that family and friendship were what mattered most to him.
 
-Once we understand randomness, we stop treating a model like a database query that returns the same result every time.
+The story of the little prince teaches us to cherish the people and things around us and experience life's beauty with our hearts rather than endlessly chasing material wealth. His adventures helped him grow and invite us to reflect on the meaning and value of human existence.
+```
 
-A Prompt narrows the range of likely answers toward what we need. Validation tells us whether this particular answer is actually usable.
+![ChatGPT's second continuation of "Once upon a time, there was a little prince"](assets/basics_probability2.png)
 
-**Previous:** [What Is a Token?](/tutorials/prompt-engineering/tokens/)
+Look closely: while the two outputs start out fairly similar, they soon branch off in different directions. If ChatGPT truly picked the highest-probability token by default every single time, we would get the exact same output on every run.
 
-**Next:** [Six Ways to Get Better Output](/tutorials/prompt-engineering/clear-instructions/)
+So there's only one conclusion: ChatGPT doesn't mechanically lock onto the highest-probability token—it samples randomly according to the probabilities.
+
+We can confirm this directly in OpenAI's official documentation:
+
+### Why Are Model Outputs Inconsistent?
+
+![OpenAI official docs: Why are model outputs inconsistent?](assets/basics_probability3.png)
+
+The documentation mentions an intriguing parameter called `temperature`.
+
+[Official Docs: Why are model outputs inconsistent? (migrated to Text generation)](https://platform.openai.com/docs/guides/text)
+
+### What Does Temperature Do?
+
+![OpenAI official docs: How the temperature parameter affects output](assets/basics_probability4.png)
+
+[Official Docs: Understanding tokens and probabilities (migrated to Chat API Reference)](https://platform.openai.com/docs/api-reference/chat/create)
+
+As you can see, `temperature` controls how varied the results are. The higher the `temperature`, the more diverse the outputs; the lower the `temperature`, the narrower and more predictable they become.
+
+When we want ChatGPT to consistently give the closest, highest-probability match, we can set `temperature` to `0`. That will very likely select the highest-probability tokens, so sending the same Prompt multiple times will almost always yield the same result.
+
+When we want more variety—such as writing copy or brainstorming creative ideas—we can set `temperature` to `0.7` or `0.8` for greater creativity.
+
+### How Do You Adjust Temperature?
+
+The range for `temperature` is **0~2**, and `0.7` is a common default recommendation. Once `temperature` goes above `1`, the output turns wildly random and becomes nearly unusable.
+
+If you're using the ChatGPT web app, it defaults to a relatively creative temperature setting (the exact value isn't officially disclosed), which is why web chats feel quite imaginative. Unfortunately, you can't tweak that setting in the web interface—`temperature` is an API parameter you pass when calling OpenAI's API.
+
+If you're not a developer, **don't worry**—understanding how this works will still help you use ChatGPT much more effectively to solve real problems. And if you are a developer already calling OpenAI's API, try experimenting with different `temperature` values; it may noticeably improve your results.
+
+> Congrats on finishing this chapter! Feel free to share your takeaways or report issues on [GitHub Issues](https://github.com/CarGod/gptpmt/issues/new?labels=feedback). This series is also published at [gptpmt.com](https://gptpmt.com)—follow me on X ([@luffyliux](https://x.com/luffyliux)) or check out [LayQ](https://layq.dev).
+
+**Previous Chapter:** [What Are Tokens?](/tutorials/prompt-engineering/tokens/)
+
+**Next Chapter:** [Six Techniques for Better Outputs](/tutorials/prompt-engineering/clear-instructions/)
