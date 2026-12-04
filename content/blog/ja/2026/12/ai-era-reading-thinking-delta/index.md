@@ -47,28 +47,26 @@ draft: false
 
 AI は「何が良いか」をあなたの代わりに決めてはくれません。あなたが渡した座標軸に沿って推論を進めるだけです。自分の中に座標軸がなければ、表面的な問いしか立てられず、返ってくる答えも表面的なものになります。
 
-先日、AI を使ったアパレル柄やニット向けビジュアルの試作に取り組んだとき、このことを痛感しました。
+身近な例で考えてみます。いまは多くの人が、製品紹介ページやイベントポスター、プレゼン用の図版づくりを AI に頼むようになりました。
 
-最初は私も手軽さを選んで「猫を描いて」と投げ、せいぜい「かわいく」「シンプルに」と形容詞を足す程度でした。モデルは数秒で精細な画像を何枚も出してくれます。ところが衣服として眺めると、どれも凡庸なステッカーのようで、構図が硬く、配色も沈み、呼吸感やリズムがまるでありませんでした。
+一番手軽なやり方は、「テック感のあるポスターを作って」と投げ、せいぜい「洗練された感じ」「高級感のある感じ」「見やすく」といった形容詞を足すことです。モデルは数秒で整った案を何枚も返してくれます。ところが実際に並べてみると、どこかで見た汎用テンプレートばかりになりがちです。視線の焦点が定まらず、配色は沈み、要素が詰め込まれ、大きな破綻はないのに記憶にも残りません。
 
-凝った形容詞に言い換えても結果は足踏みしたままでした。そこでようやく気づいたのは、詰まっていた原因がプロンプトの小手先の技術ではなく、「良い衣服グラフィックとは何か」を自分自身が言語化できていなかった点だということです。
+凝った形容詞に言い換えても結果はあまり動きません。詰まっている原因はプロンプトの小手先の技術ではなく、「見やすく印象に残る画面とは何か」を言語化できていない点にあります。
 
-いったんモデルから離れ、デザインの古典を4冊じっくり読み込みました。Josef Albers『色彩の相互作用』（*Interaction of Color*）、Molly Bang『*Picture This*』、原研哉『デザインのデザイン』、そして Josef Müller-Brockmann『グラフィックデザインにおけるグリッドシステム』です。
+反対に、Josef Albers『色彩の相互作用』（*Interaction of Color*）、原研哉『デザインのデザイン』、Josef Müller-Brockmann『グラフィックデザインにおけるグリッドシステム』といったデザインの古典を読み込んだ人が同じ初稿を見れば、問題点が一気に具体化します。
 
-読み終えて以前の失敗作を見直すと、欠点がはっきり言葉になりました。
-
-- 明度差が設計されていないため、彩度の高い色を使っても布の上で潰れて見える；
-- 余白は画面を支える能動的な器なのに、描き切ったあとの残りスペースとして扱っていた；
-- 主題に斜めの姿勢軸がなく、画面に張りと動きが生まれていない；
+- 明度差の階層が設計されていないため、彩度の高い色を使っても画面全体が潰れて見える；
+- 余白は情報を支える能動的な器なのに、要素を並べたあとの残りスペースとして扱われている；
+- 統一されたグリッド秩序がなく、見出し・図版・本文がばらばらで視線が迷う；
 - 要素を詰め込みすぎており、引き算の節度が足りない。
 
-本から得た原則を、検証できる構図・配色の制約条件に落とし込み、モデルと何巡も対照実験を重ねました。そこまで踏み込んで初めて、出力は平凡な平均線を超え、設計意図を伴う **Δ 増分** を見せ始めたのです。
+本から得た原則を、検証できるレイアウト・配色の制約条件に落とし込み、モデルと何巡も対照しながら反復していくことで、ようやく出力は平凡な平均線を超え、普通のプロンプトでは作れない **Δ 増分** を帯び始めます。
 
-モデルは変わっていません。変わったのは、問いを立て、違和感を見抜く私自身の枠組みでした。
+モデルは変わっていません。変わったのは、問いを立て、違和感を見抜く人の側の枠組みです。
 
 ### 人機協調の3ステップ循環：問い、判断、再質問
 
-呉飛教授がインタビューで示した人機協調の循環は、まさにこの体験と重なります。
+呉飛教授がインタビューで示した人機協調の循環は、まさにこの差がどこから生まれるかを明確に説明しています。
 
 ![人機協調の Δ 増分ループ：認知の枠組み、鋭い問い、価値判断と検証、反復による創造](assets/diagram-01-delta-loop-ja-v1.png)
 
@@ -174,7 +172,7 @@ AI リテラシーとは、毎日のように流行語を追いかけたり、Gi
 
 AI が1秒で答えを出せる時代になるほど、読書と思考を時代遅れの苦労として切り捨てるわけにはいきません。読書は検索できる事実を暗記するためではなく、大量の生成物を前にしたとき「何を問い、何を信じ、どこを直すか」を見極める座標軸を自分の中に育てるためにあります。
 
-以前『[AI 不安から抜け出す：発見し、考え、創る](/blog/escaping-ai-anxiety/)』を書いたとき、AI の能力は誰にとってもほぼ同じであり、差を生むのは人だと書きました。その後、デザイン検証やプロダクト判断、オープンソース選定で試行錯誤を重ねて、その実感はいっそう具体的になりました。
+以前『[AI 不安から抜け出す：発見し、考え、創る](/blog/escaping-ai-anxiety/)』を書いたとき、AI の能力は誰にとってもほぼ同じであり、差を生むのは人だと書きました。その後、日々の業務やプロダクト判断、オープンソース選定で試行錯誤を重ねて、その実感はいっそう具体的になりました。
 
 差が出るのは、AI を使っているかどうかだけではありません。現場の問いを持って良書を読んできたか、整った回答の前で「この前提は本当に成り立つのか」と一度立ち止まれるか、ツールの限界を見抜いたあと自分の手でより確かな解法へ組み直せるか。
 
@@ -189,7 +187,7 @@ AI が1秒で答えを出せる時代になるほど、読書と思考を時代�
 - Hao-Ping Lee, Advait Sarkar, Lev Tankelevitch, Ian Drosos, Sean Rintel, Richard Banks, and Nicholas Wilson (2025), [The Impact of Generative AI on Critical Thinking: Self-Reported Reductions in Cognitive Effort and Confidence Effects From a Survey of Knowledge Workers](https://www.microsoft.com/en-us/research/uploads/prod/2025/01/lee_2025_ai_critical_thinking_survey.pdf), Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems (CHI '25).
 - Fabrizio Dell'Acqua, Edward McFowland III, Ethan Mollick, Hila Lifshitz, Katherine C. Kellogg, Saran Rajendran, Lisa Krayer, François Candelon, and Karim R. Lakhani (2026), [Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of Artificial Intelligence on Knowledge Worker Productivity and Quality](https://doi.org/10.1287/orsc.2025.21838), *Organization Science*, 37(2), 403–423.
 - Nataliya Kosmyna et al., MIT Media Lab (2025), *Your Brain on ChatGPT: Accumulation of Cognitive Debt when Using an AI Assistant for Essay Writing Task*.
-- 言及書籍：Josef Albers『色彩の相互作用』（*Interaction of Color*）、Molly Bang『*Picture This*』、原研哉『デザインのデザイン』、Josef Müller-Brockmann『グラフィックデザインにおけるグリッドシステム』、兪軍『兪軍プロダクト方法論』、Daniel Kahneman『ファスト＆スロー』（*Thinking, Fast and Slow*）。
+- 言及書籍：Josef Albers『色彩の相互作用』（*Interaction of Color*）、原研哉『デザインのデザイン』、Josef Müller-Brockmann『グラフィックデザインにおけるグリッドシステム』、兪軍『兪軍プロダクト方法論』、Daniel Kahneman『ファスト＆スロー』（*Thinking, Fast and Slow*）。
 
 ## WeChat 公式アカウント
 

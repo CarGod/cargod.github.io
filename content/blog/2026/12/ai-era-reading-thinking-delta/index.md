@@ -47,28 +47,26 @@ draft: false
 
 AI 不会替你决定“什么叫好”，它只能按你给出的坐标系往下推。如果你脑子里本来就没有坐标系，就只能问出表面问题，然后得到表面答案。
 
-前阵子，我在探索用 AI 辅助做服装图案和针织视觉设计，对这件事体会特别深。
+拿一个很常见的场景来说：现在很多人都会让 AI 帮忙做一张产品介绍页、活动海报，或者演示配图。
 
-一开始我也很省事，直接丢给模型一句“画一只猫”，最多补几个形容词，比如“可爱一点”“简约一点”。模型确实快，几秒钟就吐出一堆细节精致的图。可真把这些图放到成衣视角里一看，问题全露出来了：全是稀松平常的贴纸，构图呆板，色彩发闷，连最基本的节奏和呼吸感都没有。
+最省事的做法，是直接丢给模型一句“帮我做一张科技感海报”，最多补几个形容词，比如“高级一点”“大气一点”“好看一点”。模型确实快，几秒钟就能吐出一堆精致成品。可真摆上台面一看，往往全是似曾相识的通用模板：视觉焦点发散，配色发闷，元素挤在一起，看着哪儿都没明显硬伤，却也完全让人记不住。
 
-那会儿我换过不少更花哨的词，效果还是原地打转。后来停下来想了想，真正卡住我的其实和提示词技巧关系不大，是我自己根本说不清“一张耐看的成衣图案，到底好在哪里”。
+换几个更花哨的形容词，效果通常还是原地打转。真正卡住人的其实和提示词技巧关系不大，而是自己说不清“一张耐看的页面，到底好在哪里”。
 
-我索性把模型先放一边，找来几本设计领域的经典老实拆了一遍：Josef Albers 的《色彩互动学》（*Interaction of Color*）、Molly Bang 的《*Picture This*》、原研哉的《设计中的设计》，还有 Josef Müller-Brockmann 的《平面设计中的网格系统》。
+反过来，如果一个人读过几本经得起时间检验的设计经典，比如 Josef Albers 的《色彩互动学》（*Interaction of Color*）、原研哉的《设计中的设计》，还有 Josef Müller-Brockmann 的《平面设计中的网格系统》，再回头看那批平庸的初稿，毛病一下子就会变得特别具体：
 
-读完以后再回头看之前生成的那批废稿，毛病一下子变得特别具体：
-
-- 明度关系没拉开，色相再鲜艳，穿在身上也会糊成一团；
-- 留白本来是托住画面的主动容器，我之前却把它当成画满以后剩下的边角料；
-- 主体没有斜向姿态轴，画面自然缺少张力和动态；
+- 明度层次没拉开，色相再鲜艳，画面也会糊成一团；
+- 留白本来是托住信息的主动容器，却被当成排满以后剩下的边角料；
+- 缺少统一的网格秩序，标题、配图和正文各说各话，视线抓不住重点；
 - 元素堆得太满，缺了删减的克制。
 
-我把这些从书里读出来的原则，翻译成一条条可以检查的构图和色彩约束，再重新去和模型做一轮轮对照实验。到这一步，出来的方案才开始跳出大众平均线，长出普通提示词根本画不出来的 **Δ 增量**。
+把这些从书里读出来的原则，翻译成一条条可以检查的排版和色彩约束，再去和模型做一轮轮对照迭代，出来的方案才开始跳出大众平均线，长出普通提示词根本做不出来的 **Δ 增量**。
 
-回头看，模型还是同一个模型。变了的，是我脑子里那套用来提问和挑毛病的框架。
+回头看，模型还是同一个模型。变了的，是人脑子里那套用来提问和挑毛病的框架。
 
 ### 人机协同的三步闭环：提问、判断、再追问
 
-吴飞教授在访谈里把人机协同拆成了一个很清楚的闭环，和我上面踩过的坑几乎完全吻合。
+吴飞教授在访谈里把人机协同拆成了一个很清楚的闭环，正好解释了上面的差距从哪儿来。
 
 ![人机协同的 Δ 增量闭环：认知框架、提出好问题、价值判断与核验、多轮追问迭代](assets/diagram-01-delta-loop-zh-cn-v1.png)
 
@@ -174,7 +172,7 @@ AI 最大的特点，就是回答极快、极顺、极有说服力，它天然�
 
 AI 越能一秒给出答案，人就越不能把读书和思考当成过时的苦差事。读书从来不只是为了记住更多随时可查的知识点，而是为了在心里建起足够结实的坐标系，让你在面对海量生成内容时，知道该问什么、该信什么、该改什么。
 
-之前写《[走出AI焦虑：去发现，去思考，去创造](/blog/escaping-ai-anxiety/)》时，我写过一句话：AI 的能力对所有人几乎是一样的，唯一能拉开差距的是人。这段时间在设计探索、产品决策和开源工具选型里反复折腾以后，我对这句话有了更具体的理解。
+之前写《[走出AI焦虑：去发现，去思考，去创造](/blog/escaping-ai-anxiety/)》时，我写过一句话：AI 的能力对所有人几乎是一样的，唯一能拉开差距的是人。这段时间在日常工作、产品决策和开源工具选型里反复折腾以后，我对这句话有了更具体的理解。
 
 差距不只在于你有没有用 AI，更在于你有没有带着真问题读过几本好书，有没有在 AI 给出漂亮答案时停下来多问一句“这个前提成立吗”，有没有在发现工具硬伤后亲手改出更靠谱的解法。
 
@@ -189,7 +187,7 @@ AI 越能一秒给出答案，人就越不能把读书和思考当成过时的�
 - Hao-Ping Lee, Advait Sarkar, Lev Tankelevitch, Ian Drosos, Sean Rintel, Richard Banks, and Nicholas Wilson (2025), [The Impact of Generative AI on Critical Thinking: Self-Reported Reductions in Cognitive Effort and Confidence Effects From a Survey of Knowledge Workers](https://www.microsoft.com/en-us/research/uploads/prod/2025/01/lee_2025_ai_critical_thinking_survey.pdf), Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems (CHI '25).
 - Fabrizio Dell'Acqua, Edward McFowland III, Ethan Mollick, Hila Lifshitz, Katherine C. Kellogg, Saran Rajendran, Lisa Krayer, François Candelon, and Karim R. Lakhani (2026), [Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of Artificial Intelligence on Knowledge Worker Productivity and Quality](https://doi.org/10.1287/orsc.2025.21838), *Organization Science*, 37(2), 403–423.
 - Nataliya Kosmyna et al., MIT Media Lab (2025), *Your Brain on ChatGPT: Accumulation of Cognitive Debt when Using an AI Assistant for Essay Writing Task*.
-- 文中提及书目：Josef Albers《色彩互动学》（*Interaction of Color*）、Molly Bang《*Picture This*》、原研哉《设计中的设计》、Josef Müller-Brockmann《平面设计中的网格系统》、俞军《俞军产品方法论》、Daniel Kahneman《思考，快与慢》（*Thinking, Fast and Slow*）。
+- 文中提及书目：Josef Albers《色彩互动学》（*Interaction of Color*）、原研哉《设计中的设计》、Josef Müller-Brockmann《平面设计中的网格系统》、俞军《俞军产品方法论》、Daniel Kahneman《思考，快与慢》（*Thinking, Fast and Slow*）。
 
 ## 关注公众号
 

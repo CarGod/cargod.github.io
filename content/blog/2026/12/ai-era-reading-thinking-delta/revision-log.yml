@@ -9,7 +9,8 @@
     "new-original-article",
     "translation-sync",
     "localized-visuals",
-    "privacy-sanitization"
+    "privacy-sanitization",
+    "case-generalization"
   ],
   "locale_status": {
     "zh-CN": "synced",

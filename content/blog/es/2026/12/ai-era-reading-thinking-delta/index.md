@@ -47,28 +47,26 @@ Un modelo de lenguaje genera continuaciones probables a partir de inmensos corpu
 
 La IA no decide qué significa «bueno» para tu caso. Solo razona siguiendo el sistema de coordenadas que tú le entregas. Si no llevas coordenadas propias, haces preguntas superficiales y recibes respuestas superficiales.
 
-Lo viví de primera mano hace poco mientras exploraba el diseño visual de estampados de ropa y tejido de punto asistido por IA.
+Pensemos en un caso muy cotidiano: hoy mucha gente le pide a la IA una página de presentación de producto, un cartel de evento o una gráfica para una presentación.
 
-Al principio elegí el atajo: le pedí «dibuja un gato» y, como mucho, añadí adjetivos como «tierno» o «minimalista». El modelo respondió en segundos con docenas de imágenes muy pulidas. Pero al mirarlas desde el criterio de una prenda real, todas fallaban en lo mismo: parecían pegatinas genéricas, con composición rígida, color apagado y cero ritmo o aire.
+El atajo habitual es escribir «hazme un cartel moderno y tecnológico» y añadir un par de adjetivos vagos como «elegante», «limpio» o «llamativo». El modelo responde en segundos con propuestas muy pulidas. Pero al ponerlas delante del público suelen parecer la misma plantilla genérica de siempre: sin foco claro, con color apagado y elementos amontonados; nada está visiblemente roto, pero tampoco deja huella.
 
-Cambiar por adjetivos más rebuscados apenas movió el resultado. Al detenerme a pensar me di cuenta de que el bloqueo tenía poco que ver con trucos de *prompting*: yo mismo no sabía explicar con precisión qué hace que un gráfico sobre una prenda funcione de verdad.
+Probar con adjetivos más rebuscados apenas cambia el resultado. El bloqueo real tiene poco que ver con trucos de *prompting*: consiste en no saber explicar qué hace que una página funcione de verdad visualmente.
 
-Dejé el modelo a un lado y estudié con calma cuatro clásicos del diseño: *La interacción del color* (*Interaction of Color*) de Josef Albers, *Picture This* de Molly Bang, *Diseñando el diseño* de Kenya Hara y *Sistemas de retículas en el diseño gráfico* de Josef Müller-Brockmann.
+En cambio, quien ha leído con calma algunos clásicos del diseño —como *La interacción del color* (*Interaction of Color*) de Josef Albers, *Diseñando el diseño* de Kenya Hara y *Sistemas de retículas en el diseño gráfico* de Josef Müller-Brockmann— mira esos mismos borradores mediocres y detecta de inmediato defectos concretos:
 
-Al volver a mirar los descartes después de leerlos, los defectos saltaban a la vista:
+- La jerarquía de valor es plana, de modo que incluso los tonos vivos se empastan en pantalla;
+- El espacio negativo es un contenedor activo que sostiene la información, pero se trató como el sobrante de los bordes;
+- Falta una retícula clara, así que titulares, gráficos y texto tiran en direcciones distintas;
+- Sobran elementos y falta la disciplina de restar.
 
-- El contraste de valor era plano, así que incluso los tonos vivos se empastaban sobre el tejido;
-- El espacio negativo es un contenedor activo que sostiene la escena, pero yo lo trataba como el sobrante de los bordes;
-- Sin un eje diagonal en la postura, la figura perdía tensión y movimiento;
-- Sobraban elementos y faltaba la disciplina de restar.
+Solo cuando esos principios se traducen en restricciones comprobables de maquetación y color, y se iteran en varias rondas comparativas con el modelo, las propuestas salen de la media genérica y empiezan a mostrar un **Δ** imposible de obtener con un *prompt* superficial.
 
-Traduje esos principios en restricciones comprobables de composición y color, y volví a hacer rondas comparativas con el modelo. Solo entonces las propuestas salieron de la media genérica y empezaron a mostrar un **Δ** con verdadero criterio de diseño.
-
-El modelo seguía siendo exactamente el mismo. Lo que había cambiado era el marco en mi cabeza para preguntar y detectar qué faltaba.
+El modelo sigue siendo exactamente el mismo. Lo que cambia es el marco en la cabeza de quien pregunta y detecta qué falta.
 
 ### El ciclo humano–IA en tres pasos: preguntar, juzgar y repreguntar
 
-El ciclo de colaboración humano–IA que describió el profesor Wu coincide paso a paso con esa experiencia.
+El ciclo de colaboración humano–IA que describió el profesor Wu explica con exactitud de dónde nace esa diferencia.
 
 ![El ciclo Delta humano-IA: marco mental, buenas preguntas, juicio de valor y verificación, e iteración en varias rondas](assets/diagram-01-delta-loop-es-v1.png)
 
@@ -174,7 +172,7 @@ Si vuelvo a mirar aquellos tres vídeos del principio, todos hablan en el fondo 
 
 Cuanto más rápido entrega respuestas la IA, menos podemos permitirnos ver la lectura y el pensamiento como tareas anticuadas. Nunca leímos solo para memorizar datos que hoy se buscan en un segundo, sino para construir coordenadas sólidas en la cabeza y saber qué preguntar, qué creer y qué corregir cuando la pantalla se llena de texto impecable.
 
-Cuando escribí *[Salir de la ansiedad por la IA: descubrir, pensar, crear](/blog/escaping-ai-anxiety/)*, anoté que la capacidad de la IA es casi la misma para todo el mundo y que la brecha real la abre la persona. Después de varios meses entre pruebas de diseño, decisiones de producto y evaluación de herramientas abiertas, esa idea se siente todavía más concreta.
+Cuando escribí *[Salir de la ansiedad por la IA: descubrir, pensar, crear](/blog/escaping-ai-anxiety/)*, anoté que la capacidad de la IA es casi la misma para todo el mundo y que la brecha real la abre la persona. Después de varios meses entre trabajo cotidiano, decisiones de producto y evaluación de herramientas abiertas, esa idea se siente todavía más concreta.
 
 La diferencia no está solo en si usas IA. Está en si has leído buenos libros llevando preguntas reales encima, si te detienes ante una respuesta brillante para preguntar «¿se sostiene esta premisa?» y si eres capaz de construir una salida mejor cuando descubres dónde falla una herramienta popular.
 
@@ -189,7 +187,7 @@ Lee unos cuantos libros hechos para durar, contrasta ideas con la IA en problema
 - Hao-Ping Lee, Advait Sarkar, Lev Tankelevitch, Ian Drosos, Sean Rintel, Richard Banks y Nicholas Wilson (2025), [The Impact of Generative AI on Critical Thinking: Self-Reported Reductions in Cognitive Effort and Confidence Effects From a Survey of Knowledge Workers](https://www.microsoft.com/en-us/research/uploads/prod/2025/01/lee_2025_ai_critical_thinking_survey.pdf), Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems (CHI '25).
 - Fabrizio Dell'Acqua, Edward McFowland III, Ethan Mollick, Hila Lifshitz, Katherine C. Kellogg, Saran Rajendran, Lisa Krayer, François Candelon y Karim R. Lakhani (2026), [Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of Artificial Intelligence on Knowledge Worker Productivity and Quality](https://doi.org/10.1287/orsc.2025.21838), *Organization Science*, 37(2), 403–423.
 - Nataliya Kosmyna et al., MIT Media Lab (2025), *Your Brain on ChatGPT: Accumulation of Cognitive Debt when Using an AI Assistant for Essay Writing Task*.
-- Libros mencionados: Josef Albers, *Interaction of Color*; Molly Bang, *Picture This*; Kenya Hara, *Designing Design*; Josef Müller-Brockmann, *Grid Systems in Graphic Design*; Yu Jun, *Yu Jun’s Product Methodology*; Daniel Kahneman, *Thinking, Fast and Slow*.
+- Libros mencionados: Josef Albers, *Interaction of Color*; Kenya Hara, *Designing Design*; Josef Müller-Brockmann, *Grid Systems in Graphic Design*; Yu Jun, *Yu Jun’s Product Methodology*; Daniel Kahneman, *Thinking, Fast and Slow*.
 
 ## Seguir la cuenta oficial de WeChat
 

@@ -47,28 +47,26 @@ Large language models generate probable continuations across vast public human c
 
 AI cannot decide what “good” means for your problem. It can only reason along the coordinate system you supply. Without coordinates of your own, you ask surface questions and get surface answers.
 
-I felt this firsthand while exploring AI-assisted garment pattern and knitwear visual design.
+Take a very common everyday example: plenty of people now ask AI to design a product landing page, an event poster, or a presentation graphic.
 
-At first I took the shortcut: I typed “draw a cat,” maybe adding a couple of adjectives like “cute” or “minimal.” The model was fast and spat out crisp images in seconds. Looked at as actual garment design, though, every single one fell apart—generic stickers, stiff composition, muddy color contrast, and no sense of rhythm or breathing room.
+The shortcut is to type “make a sleek tech poster,” maybe adding a couple of vague adjectives like “modern,” “premium,” or “clean.” The model is fast and returns polished drafts in seconds. Put them in front of a real audience, though, and they look like the same stock template everyone has seen before: scattered focal points, muddy color contrast, crowded elements, nothing obviously broken yet completely forgettable.
 
-Swapping in fancier prompt adjectives barely moved the needle. Eventually I realized the bottleneck had very little to do with prompt tricks. I simply could not articulate what makes a wearable garment graphic hold together visually.
+Swapping in fancier adjectives rarely moves the needle. The real bottleneck has very little to do with prompt tricks—it is simply not being able to articulate what makes a page actually hold together visually.
 
-So I stepped away from the prompt box and worked through four design classics: Josef Albers’s *Interaction of Color*, Molly Bang’s *Picture This*, Kenya Hara’s *Designing Design*, and Josef Müller-Brockmann’s *Grid Systems in Graphic Design*.
+By contrast, someone who has worked through a few time-tested design classics—such as Josef Albers’s *Interaction of Color*, Kenya Hara’s *Designing Design*, and Josef Müller-Brockmann’s *Grid Systems in Graphic Design*—looks at those same generic drafts and immediately sees concrete flaws:
 
-Looking back at the failed drafts afterward, the flaws jumped off the page:
+- Value hierarchy is flat, so even bright hues blur together on screen;
+- Negative space is an active container that supports information, yet it was treated as leftover margin;
+- Without a clear grid structure, headings, visuals, and body copy pull in different directions;
+- Too many competing elements crowd out the discipline of subtraction.
 
-- Value contrast was flat, so even bright hues muddied together on fabric;
-- Negative space is an active container that holds the composition, yet I had treated it as leftover margin;
-- Without a diagonal posture axis, the subject looked rigid and lifeless;
-- Too many competing details crowded out the discipline of subtraction.
+Translate those principles into checkable layout and color constraints, then run controlled iterations with the model. Only then do the outputs break away from the generic average and start carrying a genuine human **Δ**.
 
-I translated those principles into checkable composition and color constraints, then ran controlled side-by-side rounds with the model. Only then did the outputs break away from the generic average and start carrying a genuine human **Δ**.
-
-The model had not changed. What changed was the framework in my head for asking questions and spotting what was missing.
+The model has not changed. What changed is the framework in the user’s head for asking questions and spotting what is missing.
 
 ### The Three-Step Human–AI Loop: Ask, Judge, Follow Up
 
-In his interview, Professor Wu broke human–AI collaboration into a clean loop that matches that experience almost step for step.
+In his interview, Professor Wu broke human–AI collaboration into a clean loop that explains exactly where that gap comes from.
 
 ![The human-AI delta loop: mental model, sharp questions, value judgment and verification, and multi-round iteration](assets/diagram-01-delta-loop-en-v1.png)
 
@@ -174,7 +172,7 @@ Looking back at those three clips, they all circle the same plain truth.
 
 The faster AI delivers answers, the less we can afford to treat reading and thinking as outdated chores. Reading was never just about memorizing facts you can now look up in a second. It builds sturdy coordinates in your head so that when a flood of fluent outputs hits your screen, you know what to ask, what to trust, and what to push back on.
 
-When I wrote *[Escaping AI Anxiety: Discover, Think, Create](/blog/escaping-ai-anxiety/)*, I noted that AI gives nearly everyone the same baseline capability—the real gap comes from the person. After working through visual design experiments, product trade-offs, and open-source tool evaluations, that idea feels even more concrete.
+When I wrote *[Escaping AI Anxiety: Discover, Think, Create](/blog/escaping-ai-anxiety/)*, I noted that AI gives nearly everyone the same baseline capability—the real gap comes from the person. After working through day-to-day projects, product trade-offs, and open-source tool evaluations, that idea feels even more concrete.
 
 The gap is not just whether you use AI. It is whether you have read serious books with real problems in mind, paused on a polished answer to ask “does this premise actually hold?”, and rebuilt a cleaner solution once you found where a popular tool breaks.
 
@@ -189,7 +187,7 @@ Read a few books built to last, spar with AI on real problems, and keep the huma
 - Hao-Ping Lee, Advait Sarkar, Lev Tankelevitch, Ian Drosos, Sean Rintel, Richard Banks, and Nicholas Wilson (2025), [The Impact of Generative AI on Critical Thinking: Self-Reported Reductions in Cognitive Effort and Confidence Effects From a Survey of Knowledge Workers](https://www.microsoft.com/en-us/research/uploads/prod/2025/01/lee_2025_ai_critical_thinking_survey.pdf), Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems (CHI '25).
 - Fabrizio Dell'Acqua, Edward McFowland III, Ethan Mollick, Hila Lifshitz, Katherine C. Kellogg, Saran Rajendran, Lisa Krayer, François Candelon, and Karim R. Lakhani (2026), [Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of Artificial Intelligence on Knowledge Worker Productivity and Quality](https://doi.org/10.1287/orsc.2025.21838), *Organization Science*, 37(2), 403–423.
 - Nataliya Kosmyna et al., MIT Media Lab (2025), *Your Brain on ChatGPT: Accumulation of Cognitive Debt when Using an AI Assistant for Essay Writing Task*.
-- Books mentioned: Josef Albers, *Interaction of Color*; Molly Bang, *Picture This*; Kenya Hara, *Designing Design*; Josef Müller-Brockmann, *Grid Systems in Graphic Design*; Yu Jun, *Yu Jun’s Product Methodology*; Daniel Kahneman, *Thinking, Fast and Slow*.
+- Books mentioned: Josef Albers, *Interaction of Color*; Kenya Hara, *Designing Design*; Josef Müller-Brockmann, *Grid Systems in Graphic Design*; Yu Jun, *Yu Jun’s Product Methodology*; Daniel Kahneman, *Thinking, Fast and Slow*.
 
 ## Follow the WeChat Official Account
 

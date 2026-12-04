@@ -47,28 +47,26 @@ draft: false
 
 AI는 당신 대신 ‘무엇이 좋은가’를 정해 주지 못합니다. 당신이 건넨 좌표계를 따라 추론할 뿐입니다. 머릿속에 좌표계가 없으면 표면적인 질문만 던지게 되고, 돌아오는 답도 표면에 머뭅니다.
 
-얼마 전 AI를 활용해 의류 그래픽과 니트 비주얼 디자인을 탐색하면서 이 차이를 뼈저리게 느꼈습니다.
+아주 흔한 상황을 예로 들어 보겠습니다. 요즘은 많은 사람이 제품 소개 페이지나 행사 포스터, 발표용 도표 제작을 AI에게 맡깁니다.
 
-처음에는 저도 간편하게 “고양이 한 마리 그려 줘”라고 입력하고, 기껏해야 “귀엽게”, “미니멀하게” 같은 형용사 몇 개만 덧붙였습니다. 모델은 몇 초 만에 깔끔한 그림을 수십 장 쏟아냈습니다. 하지만 실제 의류 디자인 관점에서 보면 전부 흔한 스티커에 불과했습니다. 구도는 경직돼 있고 색감은 답답했으며, 리듬이나 여백의 호흡이 전혀 없었습니다.
+가장 간편한 방법은 “세련된 테크 느낌의 포스터 하나 만들어 줘”라고 던지고, 기껏해야 “고급스럽게”, “깔끔하게”, “보기 좋게” 같은 형용사 몇 개를 덧붙이는 것입니다. 모델은 몇 초 만에 그럴듯한 시안을 여러 장 뽑아 줍니다. 하지만 막상 실제 화면에 올려 보면 어디서 본 듯한 흔한 템플릿일 때가 많습니다. 시선의 초점이 흩어지고, 색감은 답답하며, 요소가 한데 몰려 있어 큰 결함은 없어 보여도 기억에 남지 않습니다.
 
-더 화려한 형용사로 바꿔 봐도 결과는 제자리걸음이었습니다. 잠시 멈춰 생각해 보니 막혀 있던 지점은 프롬프트 요령이 아니었습니다. ‘오래 봐도 좋은 의류 그래픽이 왜 좋은지’를 제 스스로 설명하지 못하고 있었습니다.
+더 화려한 형용사로 바꿔 봐도 결과는 대개 제자리걸음입니다. 진짜 막히는 지점은 프롬프트 요령이 아니라, ‘오래 봐도 좋은 화면이 왜 좋은지’를 스스로 설명하지 못하는 데 있습니다.
 
-그래서 모델을 잠시 덮어 두고 디자인 분야의 고전 네 권을 차분히 뜯어보았습니다. Josef Albers의 《색채의 상호작용》(*Interaction of Color*), Molly Bang의 《*Picture This*》, 하라 켄야의 《디자인의 디자인》, 그리고 Josef Müller-Brockmann의 《그래픽 디자인의 그리드 시스템》입니다.
+반대로 Josef Albers의 《색채의 상호작용》(*Interaction of Color*), 하라 켄야의 《디자인의 디자인》, Josef Müller-Brockmann의 《그래픽 디자인의 그리드 시스템》처럼 시간의 검증을 견딘 디자인 고전을 읽은 사람이 같은 초안을 들여다보면 문제가 아주 구체적으로 보입니다.
 
-읽고 나서 앞서 만들었던 실패작들을 다시 보니 문제가 아주 구체적으로 보이기 시작했습니다.
+- 명도 위계가 벌어지지 않아 채도가 높은 색을 써도 화면이 한 덩어리로 뭉개지고,
+- 여백은 정보를 떠받치는 능동적인 그릇인데도 다 채우고 남은 자투리처럼 다뤄졌으며,
+- 통일된 그리드 질서가 없어 제목·도표·본문이 따로 놀고 시선이 중심을 잡지 못하며,
+- 요소를 너무 많이 쌓아 덜어내는 절제가 부족합니다.
 
-- 명도 대비가 벌어지지 않아 채도가 높은 색을 써도 원단 위에서는 뭉개져 보였고,
-- 여백은 화면을 떠받치는 능동적인 그릇인데도 다 채우고 남은 자투리처럼 다루고 있었으며,
-- 주체에 사선 방향의 자세 축이 없어 화면에 긴장감과 생동감이 빠졌고,
-- 요소를 너무 많이 쌓아 덜어내는 절제가 부족했습니다.
+책에서 얻은 원칙들을 검증 가능한 레이아웃·색채 제약으로 바꾸어 모델과 여러 차례 비교·반복해 나가야 비로소 결과물이 평범한 평균선을 벗어나 일반 프롬프트로는 나오지 않는 **Δ 증분**을 보여 주기 시작합니다.
 
-책에서 건져 올린 원칙들을 검증 가능한 구도·색채 제약으로 바꾸어 모델과 여러 차례 대조 실험을 돌렸습니다. 그제야 결과물이 평범한 평균선을 벗어나 디자인 판단이 담긴 **Δ 증분**을 보여 주기 시작했습니다.
-
-모델은 그대로였습니다. 달라진 것은 질문을 던지고 빈틈을 짚어 내는 제 머릿속 프레임이었습니다.
+모델은 그대로입니다. 달라진 것은 질문을 던지고 빈틈을 짚어 내는 사람 머릿속의 프레임입니다.
 
 ### 인간-AI 협업의 3단계 루프: 질문, 판단, 재질문
 
-우페이 교수가 인터뷰에서 정리한 인간-AI 협업의 순환 구조는 이 경험과 정확히 맞닿아 있습니다.
+우페이 교수가 인터뷰에서 정리한 인간-AI 협업의 순환 구조는 이 격차가 어디서 생기는지 정확히 보여 줍니다.
 
 ![인간-AI 협업의 Δ 증분 루프: 인지 프레임, 날카로운 질문, 가치 판단과 검증, 반복을 통한 창조](assets/diagram-01-delta-loop-ko-v1.png)
 
@@ -174,7 +172,7 @@ AI 리터러시는 매일 쏟아지는 신조어를 쫓아다니거나 GitHub에
 
 AI가 1초 만에 답을 내놓을수록 사람은 독서와 사고를 구시대적 수고로 치부해서는 안 됩니다. 독서는 언제든 검색할 수 있는 지식을 외우기 위해서가 아니라, 쏟아지는 생성물 앞에서 무엇을 묻고 무엇을 믿고 어디를 고칠지 가려낼 단단한 좌표계를 마음속에 세우기 위해 필요합니다.
 
-예전에 《[AI 불안에서 벗어나기: 발견하고, 생각하고, 창조하라](/blog/escaping-ai-anxiety/)》를 쓰면서 AI의 능력은 누구에게나 거의 같고, 격차를 만드는 것은 결국 사람이라고 적었습니다. 그 뒤로 디자인 탐색과 제품 의사결정, 오픈소스 검증을 직접 부딪쳐 보며 그 문장이 훨씬 구체적으로 다가왔습니다.
+예전에 《[AI 불안에서 벗어나기: 발견하고, 생각하고, 창조하라](/blog/escaping-ai-anxiety/)》를 쓰면서 AI의 능력은 누구에게나 거의 같고, 격차를 만드는 것은 결국 사람이라고 적었습니다. 그 뒤로 일상 업무와 제품 의사결정, 오픈소스 검증을 직접 부딪쳐 보며 그 문장이 훨씬 구체적으로 다가왔습니다.
 
 격차는 AI를 쓰느냐 안 쓰느냐에서만 나지 않습니다. 진짜 문제를 안고 좋은 책을 읽어 보았는지, 매끄러운 답변 앞에서 “이 전제가 정말 맞는가” 하고 한 번 멈출 수 있는지, 도구의 약점을 확인한 뒤 직접 더 나은 해법으로 고쳐 낼 수 있는지에서 갈립니다.
 
@@ -189,7 +187,7 @@ AI가 1초 만에 답을 내놓을수록 사람은 독서와 사고를 구시대
 - Hao-Ping Lee, Advait Sarkar, Lev Tankelevitch, Ian Drosos, Sean Rintel, Richard Banks, and Nicholas Wilson (2025), [The Impact of Generative AI on Critical Thinking: Self-Reported Reductions in Cognitive Effort and Confidence Effects From a Survey of Knowledge Workers](https://www.microsoft.com/en-us/research/uploads/prod/2025/01/lee_2025_ai_critical_thinking_survey.pdf), Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems (CHI '25).
 - Fabrizio Dell'Acqua, Edward McFowland III, Ethan Mollick, Hila Lifshitz, Katherine C. Kellogg, Saran Rajendran, Lisa Krayer, François Candelon, and Karim R. Lakhani (2026), [Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of Artificial Intelligence on Knowledge Worker Productivity and Quality](https://doi.org/10.1287/orsc.2025.21838), *Organization Science*, 37(2), 403–423.
 - Nataliya Kosmyna et al., MIT Media Lab (2025), *Your Brain on ChatGPT: Accumulation of Cognitive Debt when Using an AI Assistant for Essay Writing Task*.
-- 본문 언급 도서: Josef Albers 《색채의 상호작용》(*Interaction of Color*), Molly Bang 《*Picture This*》, 하라 켄야 《디자인의 디자인》, Josef Müller-Brockmann 《그래픽 디자인의 그리드 시스템》, 위쥔 《위쥔 제품 방법론》, Daniel Kahneman 《생각에 관한 생각》(*Thinking, Fast and Slow*).
+- 본문 언급 도서: Josef Albers 《색채의 상호작용》(*Interaction of Color*), 하라 켄야 《디자인의 디자인》, Josef Müller-Brockmann 《그래픽 디자인의 그리드 시스템》, 위쥔 《위쥔 제품 방법론》, Daniel Kahneman 《생각에 관한 생각》(*Thinking, Fast and Slow*).
 
 ## WeChat 공식 계정 팔로우
 
