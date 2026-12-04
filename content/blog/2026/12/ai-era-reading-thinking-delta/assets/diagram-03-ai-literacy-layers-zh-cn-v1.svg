@@ -1,64 +1,91 @@
-<svg lang="zh-CN" data-locale="zh-CN" xmlns="http://www.w3.org/2000/svg" width="1080" height="880" viewBox="0 0 1080 880">
+<svg lang="zh-CN" data-locale="zh-CN" xmlns="http://www.w3.org/2000/svg" width="1080" height="810" viewBox="0 0 1080 810">
   <title>个人 AI 素养三层模型：心态、工具与思维</title>
   <defs>
-    <pattern id="paper" width="28" height="28" patternUnits="userSpaceOnUse">
-      <circle cx="3" cy="5" r="1" fill="#FFFFFF" opacity="0.20"/>
-      <circle cx="20" cy="18" r="0.8" fill="#29305F" opacity="0.035"/>
+    <linearGradient id="canvasBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F8FBFF"/>
+      <stop offset="1" stop-color="#EEF4FC"/>
+    </linearGradient>
+    <linearGradient id="tierGrad3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4338CA"/>
+      <stop offset="1" stop-color="#6366F1"/>
+    </linearGradient>
+    <linearGradient id="tierGrad2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0F766E"/>
+      <stop offset="1" stop-color="#14B8A6"/>
+    </linearGradient>
+    <linearGradient id="tierGrad1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1D4ED8"/>
+      <stop offset="1" stop-color="#3B82F6"/>
+    </linearGradient>
+    <linearGradient id="railGrad" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#3B82F6"/>
+      <stop offset="0.5" stop-color="#14B8A6"/>
+      <stop offset="1" stop-color="#6366F1"/>
+    </linearGradient>
+    <pattern id="dotMatrix" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.1" fill="#0F1E36" opacity="0.06"/>
     </pattern>
-    <clipPath id="mascotBubble"><circle cx="942" cy="778" r="82"/></clipPath>
   </defs>
 
-  <rect width="1080" height="880" fill="#EAF6FF"/>
-  <g fill="#FFF8EC">
-    <circle cx="905" cy="34" r="66"/><circle cx="970" cy="32" r="92"/><circle cx="1054" cy="61" r="70"/>
-    <circle cx="-14" cy="846" r="74"/><circle cx="58" cy="870" r="94"/><circle cx="150" cy="888" r="64"/>
-  </g>
-  <g fill="#BDE9DC" opacity="0.78">
-    <circle cx="950" cy="76" r="35"/><circle cx="1002" cy="80" r="45"/><circle cx="1064" cy="94" r="38"/>
-  </g>
+  <rect width="1080" height="810" fill="url(#canvasBg)"/>
+  <rect width="1080" height="810" fill="url(#dotMatrix)"/>
 
-  <path d="M64 58 H118" stroke="#F47F70" stroke-width="7" stroke-linecap="round"/>
   <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-rendering="geometricPrecision">
-    <text x="64" y="116" fill="#292A5A" font-size="38" font-weight="700">个人 AI 素养的三层功课</text>
-    <text x="64" y="156" fill="#4B527C" font-size="20">从放下恐惧动手用，到测清边界，再到把 AI 放进思考中心</text>
+    <!-- Top Editorial Header -->
+    <rect x="56" y="48" width="42" height="5" rx="2.5" fill="#2563EB"/>
+    <rect x="104" y="48" width="14" height="5" rx="2.5" fill="#F97316"/>
+    <text x="1024" y="57" text-anchor="end" fill="#64748B" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700" letter-spacing="1.6">03 / AI LITERACY</text>
+    <text x="56" y="106" fill="#0F1E36" font-size="37" font-weight="800">个人 AI 素养的三层功课</text>
+    <text x="56" y="144" fill="#475569" font-size="19.5">从放下恐惧动手用，到测清边界，再到把 AI 放进思考中心</text>
+
+    <!-- Ascending Progression Rail -->
+    <line x1="62" y1="600" x2="62" y2="210" stroke="url(#railGrad)" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M53 222 L62 206 L71 222" fill="none" stroke="#4F46E5" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
 
     
-    <rect x="64" y="196" width="952" height="134" rx="26" fill="#FFFFFF" fill-opacity="0.88" stroke="#C5D8F2" stroke-width="2.5"/>
-    <rect x="82" y="213" width="184" height="100" rx="20" fill="#929FE5" stroke="#292A5A" stroke-width="2.5"/>
-    <text x="174" y="251" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="600" opacity="0.92">第三层</text>
-    <text x="174" y="286" text-anchor="middle" fill="#FFFFFF" font-size="23" font-weight="700">思维中心</text>
-    <text x="292" y="249" fill="#292A5A" font-size="23" font-weight="700">把 AI 放进问题拆解的默认前提</text>
-    <text x="292" y="291" fill="#4B527C" font-size="18">明确分工：AI 放大探索与执行，人定目标、约束和验收标准</text>
-    <rect x="854" y="217" width="140" height="34" rx="17" fill="#ECEFFF" stroke="#929FE5" stroke-width="1.5"/>
-    <text x="924" y="240" text-anchor="middle" fill="#292A5A" font-size="15" font-weight="600">框架与判断</text>
-    <rect x="64" y="352" width="952" height="134" rx="26" fill="#FFFFFF" fill-opacity="0.88" stroke="#C5D8F2" stroke-width="2.5"/>
-    <rect x="82" y="369" width="184" height="100" rx="20" fill="#BDE9DC" stroke="#292A5A" stroke-width="2.5"/>
-    <text x="174" y="407" text-anchor="middle" fill="#292A5A" font-size="17" font-weight="600" opacity="0.92">第二层</text>
-    <text x="174" y="442" text-anchor="middle" fill="#292A5A" font-size="23" font-weight="700">务实选型</text>
-    <text x="292" y="405" fill="#292A5A" font-size="23" font-weight="700">拥抱自己领域真正有用的工具，绝不盲从</text>
-    <text x="292" y="447" fill="#4B527C" font-size="18">拿真实任务测边界：吸收方法论精髓，亲手补齐工程短板</text>
-    <rect x="854" y="373" width="140" height="34" rx="17" fill="#E3F6EF" stroke="#929FE5" stroke-width="1.5"/>
-    <text x="924" y="396" text-anchor="middle" fill="#292A5A" font-size="15" font-weight="600">实测与取舍</text>
-    <rect x="64" y="508" width="952" height="134" rx="26" fill="#FFFFFF" fill-opacity="0.88" stroke="#C5D8F2" stroke-width="2.5"/>
-    <rect x="82" y="525" width="184" height="100" rx="20" fill="#3E97E8" stroke="#292A5A" stroke-width="2.5"/>
-    <text x="174" y="563" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="600" opacity="0.92">第一层</text>
-    <text x="174" y="598" text-anchor="middle" fill="#FFFFFF" font-size="23" font-weight="700">心态底盘</text>
-    <text x="292" y="561" fill="#292A5A" font-size="23" font-weight="700">放下恐惧，先在日常任务里动手用起来</text>
-    <text x="292" y="603" fill="#4B527C" font-size="18">像记者用 Word、摄影师用 Photoshop，焦虑只能靠实践化解</text>
-    <rect x="854" y="529" width="140" height="34" rx="17" fill="#E1F1FD" stroke="#929FE5" stroke-width="1.5"/>
-    <text x="924" y="552" text-anchor="middle" fill="#292A5A" font-size="15" font-weight="600">行动与手感</text>
+    <!-- Rail Node 1 -->
+    <circle cx="62" cy="262" r="7.5" fill="#FFFFFF" stroke="#4F46E5" stroke-width="3.5"/>
 
-    <!-- Subtle upward progression ticks on left edge -->
-    <path d="M40 580 V260" stroke="#7E8FD5" stroke-width="3.5" stroke-linecap="round"/>
-    <path d="M32 272 L40 258 L48 272" fill="none" stroke="#7E8FD5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Layer Card 1 -->
+    <rect x="92" y="200" width="932" height="136" rx="22" fill="#0F1E36" fill-opacity="0.045"/>
+    <rect x="92" y="194" width="932" height="136" rx="22" fill="#FFFFFF" stroke="#DCE6F4" stroke-width="1.8"/>
+    <rect x="108" y="210" width="184" height="104" rx="18" fill="url(#tierGrad3)"/>
+    <text x="200" y="248" text-anchor="middle" fill="#E0F2FE" font-size="15.5" font-weight="600" letter-spacing="0.8">第三层</text>
+    <text x="200" y="284" text-anchor="middle" fill="#FFFFFF" font-size="22" font-weight="800">思维中心</text>
+    <text x="314" y="247" fill="#0F1E36" font-size="23" font-weight="700">把 AI 放进问题拆解的默认前提</text>
+    <text x="314" y="289" fill="#475569" font-size="17.5">明确分工：AI 放大探索与执行，人定目标、约束和验收标准</text>
+    <rect x="862" y="214" width="142" height="34" rx="17" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1.4"/>
+    <text x="933" y="236" text-anchor="middle" fill="#4F46E5" font-size="14.5" font-weight="700">框架与判断</text>
+    <!-- Rail Node 2 -->
+    <circle cx="62" cy="422" r="7.5" fill="#FFFFFF" stroke="#0D9488" stroke-width="3.5"/>
 
-    <line x1="64" y1="704" x2="836" y2="704" stroke="#7E8FD5" stroke-width="3" stroke-linecap="round"/>
-    <text x="64" y="784" fill="#292A5A" font-size="25" font-weight="600">答案越来越便宜，好问题和好判断反而越来越贵</text>
+    <!-- Layer Card 2 -->
+    <rect x="92" y="360" width="932" height="136" rx="22" fill="#0F1E36" fill-opacity="0.045"/>
+    <rect x="92" y="354" width="932" height="136" rx="22" fill="#FFFFFF" stroke="#DCE6F4" stroke-width="1.8"/>
+    <rect x="108" y="370" width="184" height="104" rx="18" fill="url(#tierGrad2)"/>
+    <text x="200" y="408" text-anchor="middle" fill="#E0F2FE" font-size="15.5" font-weight="600" letter-spacing="0.8">第二层</text>
+    <text x="200" y="444" text-anchor="middle" fill="#FFFFFF" font-size="22" font-weight="800">务实选型</text>
+    <text x="314" y="407" fill="#0F1E36" font-size="23" font-weight="700">拥抱自己领域真正有用的工具，绝不盲从</text>
+    <text x="314" y="449" fill="#475569" font-size="17.5">拿真实任务测边界：吸收方法论精髓，亲手补齐工程短板</text>
+    <rect x="862" y="374" width="142" height="34" rx="17" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.4"/>
+    <text x="933" y="396" text-anchor="middle" fill="#0D9488" font-size="14.5" font-weight="700">实测与取舍</text>
+    <!-- Rail Node 3 -->
+    <circle cx="62" cy="582" r="7.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="3.5"/>
+
+    <!-- Layer Card 3 -->
+    <rect x="92" y="520" width="932" height="136" rx="22" fill="#0F1E36" fill-opacity="0.045"/>
+    <rect x="92" y="514" width="932" height="136" rx="22" fill="#FFFFFF" stroke="#DCE6F4" stroke-width="1.8"/>
+    <rect x="108" y="530" width="184" height="104" rx="18" fill="url(#tierGrad1)"/>
+    <text x="200" y="568" text-anchor="middle" fill="#E0F2FE" font-size="15.5" font-weight="600" letter-spacing="0.8">第一层</text>
+    <text x="200" y="604" text-anchor="middle" fill="#FFFFFF" font-size="22" font-weight="800">心态底盘</text>
+    <text x="314" y="567" fill="#0F1E36" font-size="23" font-weight="700">放下恐惧，先在日常任务里动手用起来</text>
+    <text x="314" y="609" fill="#475569" font-size="17.5">像记者用 Word、摄影师用 Photoshop，焦虑只能靠实践化解</text>
+    <rect x="862" y="534" width="142" height="34" rx="17" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.4"/>
+    <text x="933" y="556" text-anchor="middle" fill="#2563EB" font-size="14.5" font-weight="700">行动与手感</text>
+
+    <!-- Full-Width Balanced Editorial Takeaway Bar -->
+    <rect x="56" y="692" width="968" height="66" rx="18" fill="#0F1E36"/>
+    <rect x="74" y="711" width="5" height="28" rx="2.5" fill="#F97316"/>
+    <text x="96" y="732" fill="#FFFFFF" font-size="21" font-weight="600">答案越来越便宜，好问题和好判断反而越来越贵</text>
   </g>
-
-  <g aria-label="原创云舟人物主持人">
-    <circle cx="942" cy="778" r="85" fill="#FFF8EC" stroke="#292A5A" stroke-width="3"/>
-    <image href="mascot-yunzhou-avatar-v4.png" x="860" y="696" width="164" height="164" preserveAspectRatio="xMidYMid slice" clip-path="url(#mascotBubble)"/>
-  </g>
-  <rect width="1080" height="880" fill="url(#paper)" pointer-events="none"/>
 </svg>

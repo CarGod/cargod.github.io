@@ -1,65 +1,128 @@
-<svg lang="en" data-locale="en" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1410" height="600" viewBox="0 0 1410 600" role="img" aria-labelledby="cover-title cover-desc">
-  <title id="cover-title">When AI Answers in a Second, Why Read and Think Harder?</title>
-  <desc id="cover-desc">Luffy Liu article cover featuring the original Yunzhou mascot on the right and the article title on the left.</desc>
+<svg lang="en" data-locale="en" xmlns="http://www.w3.org/2000/svg" width="1410" height="600" viewBox="0 0 1410 600" role="img" aria-labelledby="cover-title cover-desc">
+  <title id="cover-title">When AI Answers in a Second, Why Read and Think Even Harder?</title>
+  <desc id="cover-desc">Modern editorial geometric cover with the title on the left and layered pages, reasoning curves, and a focal Delta emblem on the right.</desc>
   <defs>
-    <pattern id="paper" width="30" height="30" patternUnits="userSpaceOnUse">
-      <circle cx="4" cy="5" r="1" fill="#FFFFFF" opacity="0.22"/>
-      <circle cx="22" cy="20" r="0.8" fill="#103B70" opacity="0.035"/>
-    </pattern>
-    <linearGradient id="avatarSeamBlend" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#54A6E8"/>
-      <stop offset="1" stop-color="#54A6E8" stop-opacity="0"/>
+    <linearGradient id="bgNavy" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0A1529"/>
+      <stop offset="0.52" stop-color="#112445"/>
+      <stop offset="1" stop-color="#173361"/>
     </linearGradient>
+    <radialGradient id="glowBlue" cx="0.82" cy="0.48" r="0.42">
+      <stop offset="0" stop-color="#38BDF8" stop-opacity="0.28"/>
+      <stop offset="0.55" stop-color="#2563EB" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#0A1529" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowCoral" cx="0.86" cy="0.26" r="0.24">
+      <stop offset="0" stop-color="#F97316" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#0A1529" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sheetGrad1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#60A5FA" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#1E3A8A" stop-opacity="0.08"/>
+    </linearGradient>
+    <linearGradient id="sheetGrad2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#93C5FD" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#2563EB" stop-opacity="0.12"/>
+    </linearGradient>
+    <linearGradient id="deltaPrism" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#38BDF8"/>
+      <stop offset="0.5" stop-color="#3B82F6"/>
+      <stop offset="1" stop-color="#6366F1"/>
+    </linearGradient>
+    <linearGradient id="curveGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#60A5FA" stop-opacity="0.35"/>
+      <stop offset="0.55" stop-color="#38BDF8" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#F97316" stop-opacity="0.95"/>
+    </linearGradient>
+    <pattern id="coordGrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#93C5FD" stroke-width="0.7" opacity="0.09"/>
+    </pattern>
   </defs>
 
-  <rect width="1410" height="600" fill="#54A6E8"/>
+  <rect width="1410" height="600" fill="url(#bgNavy)"/>
+  <rect x="690" y="0" width="720" height="600" fill="url(#coordGrid)"/>
+  <rect width="1410" height="600" fill="url(#glowBlue)"/>
+  <rect width="1410" height="600" fill="url(#glowCoral)"/>
 
-  <g fill="#B8E7DA" opacity="0.92">
-    <ellipse cx="95" cy="165" rx="150" ry="94"/>
-    <ellipse cx="300" cy="112" rx="170" ry="92"/>
-    <ellipse cx="518" cy="166" rx="176" ry="112"/>
-    <ellipse cx="1195" cy="80" rx="220" ry="105"/>
-    <ellipse cx="1325" cy="490" rx="210" ry="126"/>
+  <!-- Subtle vertical architectural separator -->
+  <line x1="742" y1="56" x2="742" y2="544" stroke="#93C5FD" stroke-width="1" opacity="0.16"/>
+
+  <!-- RIGHT SIDE: Editorial Geometric Composition (Reading Planes -> Verification Gate -> Delta Emblem) -->
+  <g>
+    <!-- 1. Stacked Isometric Reading Planes (Mental Models / Classics) -->
+    <g transform="translate(790, 176)">
+      <!-- Bottom plane -->
+      <polygon points="0,192 92,146 178,192 86,238" fill="url(#sheetGrad1)" stroke="#60A5FA" stroke-opacity="0.32" stroke-width="1.5"/>
+      <!-- Middle plane -->
+      <polygon points="0,144 92,98 178,144 86,190" fill="url(#sheetGrad1)" stroke="#93C5FD" stroke-opacity="0.48" stroke-width="1.5"/>
+      <!-- Top plane -->
+      <polygon points="0,96 92,50 178,96 86,142" fill="url(#sheetGrad2)" stroke="#E0F2FE" stroke-opacity="0.72" stroke-width="1.8"/>
+      <!-- Page fold crease lines on top plane -->
+      <line x1="46" y1="73" x2="132" y2="119" stroke="#E0F2FE" stroke-opacity="0.35" stroke-width="1.2"/>
+      <line x1="60" y1="95" x2="104" y2="73" stroke="#93C5FD" stroke-opacity="0.45" stroke-width="1.2"/>
+      <line x1="74" y1="103" x2="118" y2="81" stroke="#93C5FD" stroke-opacity="0.32" stroke-width="1.2"/>
+      <!-- Vertical alignment axis through planes -->
+      <line x1="89" y1="18" x2="89" y2="262" stroke="#60A5FA" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="4 5"/>
+      <circle cx="89" cy="96" r="4.5" fill="#38BDF8"/>
+    </g>
+
+    <!-- 2. Converging Reasoning Paths + Verification Prism -->
+    <g fill="none" stroke-linecap="round">
+      <path d="M962 272 C1018 272, 1020 226, 1094 246" stroke="url(#curveGrad)" stroke-width="2.2" opacity="0.88"/>
+      <path d="M962 320 C1022 320, 1028 300, 1084 300" stroke="#38BDF8" stroke-width="2.6" opacity="0.95"/>
+      <path d="M962 368 C1018 368, 1020 374, 1094 354" stroke="#60A5FA" stroke-width="2" opacity="0.65" stroke-dasharray="6 6"/>
+    </g>
+
+    <!-- Verification Gate vertical coordinate bar -->
+    <g>
+      <line x1="1034" y1="168" x2="1034" y2="432" stroke="#93C5FD" stroke-opacity="0.28" stroke-width="1.5"/>
+      <rect x="1024" y="228" width="20" height="144" rx="10" fill="#0F2344" stroke="#38BDF8" stroke-opacity="0.65" stroke-width="1.5"/>
+      <circle cx="1034" cy="256" r="5" fill="#F97316"/>
+      <circle cx="1034" cy="300" r="5.5" fill="#14B8A6"/>
+      <circle cx="1034" cy="344" r="5" fill="#60A5FA"/>
+    </g>
+
+    <!-- 3. Focal Precision Orbital Compass & Delta (Δ) Emblem -->
+    <g transform="translate(1206, 300)">
+      <!-- Outer precision coordinate ring -->
+      <circle cx="0" cy="0" r="142" fill="none" stroke="#93C5FD" stroke-opacity="0.18" stroke-width="1.2"/>
+      <!-- Cardinal tick marks -->
+      <line x1="0" y1="-152" x2="0" y2="-134" stroke="#93C5FD" stroke-opacity="0.55" stroke-width="1.5"/>
+      <line x1="0" y1="134" x2="0" y2="152" stroke="#93C5FD" stroke-opacity="0.55" stroke-width="1.5"/>
+      <line x1="-152" y1="0" x2="-134" y2="0" stroke="#93C5FD" stroke-opacity="0.55" stroke-width="1.5"/>
+      <line x1="134" y1="0" x2="152" y2="0" stroke="#93C5FD" stroke-opacity="0.55" stroke-width="1.5"/>
+      <!-- Dashed orbital ring -->
+      <circle cx="0" cy="0" r="112" fill="none" stroke="#38BDF8" stroke-opacity="0.42" stroke-width="1.8" stroke-dasharray="7 7"/>
+      <!-- Soft illuminated core disc -->
+      <circle cx="0" cy="0" r="88" fill="#132B54" stroke="#60A5FA" stroke-opacity="0.55" stroke-width="1.8"/>
+      <!-- Precision geometric triangle prism -->
+      <polygon points="0,-58 54,40 -54,40" fill="url(#deltaPrism)" fill-opacity="0.24" stroke="#E0F2FE" stroke-width="3" stroke-linejoin="round"/>
+      <polygon points="0,-32 30,22 -30,22" fill="none" stroke="#38BDF8" stroke-opacity="0.75" stroke-width="1.8" stroke-linejoin="round"/>
+      <!-- Luminous Apex Coral Beacon -->
+      <circle cx="0" cy="-58" r="7" fill="#F97316" stroke="#FFFFFF" stroke-width="2"/>
+      <!-- Base vertices -->
+      <circle cx="-54" cy="40" r="4.5" fill="#14B8A6"/>
+      <circle cx="54" cy="40" r="4.5" fill="#38BDF8"/>
+      <!-- Subtle orbital satellite dot -->
+      <circle cx="80" cy="-78" r="5" fill="#F97316" opacity="0.88"/>
+      <circle cx="-94" cy="60" r="3.5" fill="#14B8A6" opacity="0.85"/>
+    </g>
   </g>
 
-  <g fill="#FFF2DA">
-    <ellipse cx="20" cy="335" rx="170" ry="138"/>
-    <ellipse cx="185" cy="286" rx="188" ry="150"/>
-    <ellipse cx="385" cy="284" rx="196" ry="155"/>
-    <ellipse cx="580" cy="348" rx="190" ry="150"/>
-    <rect x="0" y="300" width="720" height="244"/>
-    <ellipse cx="1055" cy="36" rx="170" ry="94"/>
-    <ellipse cx="1250" cy="48" rx="190" ry="110"/>
-    <ellipse cx="1400" cy="110" rx="138" ry="130"/>
-    <ellipse cx="1060" cy="575" rx="190" ry="92"/>
-    <ellipse cx="1260" cy="558" rx="205" ry="110"/>
-  </g>
-
-  <g fill="#7897D9" opacity="0.76">
-    <path d="M0 552 C72 510 142 522 205 575 C130 550 64 570 0 600 Z"/>
-    <path d="M1174 16 C1240 50 1292 50 1348 15 C1302 82 1220 86 1174 16 Z"/>
-  </g>
-
-  <g fill="none" stroke="#103B70" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.74">
-    <path d="M732 94 C775 150 714 210 755 268 C796 322 722 374 768 446"/>
-  </g>
-  <g stroke="#103B70" stroke-width="5">
-    <circle cx="732" cy="94" r="18" fill="#FFF2DA"/>
-    <circle cx="755" cy="212" r="18" fill="#F07B67"/>
-    <circle cx="744" cy="326" r="18" fill="#B8E7DA"/>
-    <circle cx="768" cy="446" r="24" fill="#7897D9"/>
-  </g>
-  <text x="768" y="455" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="24" font-weight="800">Δ</text>
-
+  <!-- LEFT SIDE: Crisp Editorial Typography -->
   <g font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" text-rendering="geometricPrecision">
-    <line x1="76" y1="106" x2="126" y2="106" stroke="#F07B67" stroke-width="6" stroke-linecap="round"/>
-    <text x="148" y="117" fill="#103B70" font-size="27" font-weight="700" letter-spacing="3">Luffy Liu</text>
-    <text x="72" y="222" fill="#103B70" font-size="40" font-weight="800" letter-spacing="0.2">When AI Answers in a Second,</text>
-    <text x="72" y="278" fill="#103B70" font-size="40" font-weight="800" letter-spacing="0.2">Why Read and Think</text>
-    <text x="72" y="334" fill="#103B70" font-size="40" font-weight="800" letter-spacing="0.2">Even Harder?</text>
-  </g>
+    <rect x="84" y="102" width="38" height="5" rx="2.5" fill="#F97316"/>
+    <text x="136" y="111" fill="#93C5FD" font-size="18" font-weight="700" letter-spacing="2.6">LUFFY LIU · ESSAY</text>
+    <text x="84" y="214" fill="#FFFFFF" font-size="42" font-weight="800" letter-spacing="0.2">When AI Answers in a Second,</text>
+    <text x="84" y="272" fill="#FFFFFF" font-size="42" font-weight="800" letter-spacing="0.2">Why Read and Think</text>
+    <text x="84" y="330" fill="#FFFFFF" font-size="42" font-weight="800" letter-spacing="0.2">Even Harder?</text>
+    <text x="84" y="400" fill="#94B4D8" font-size="22" font-weight="500">Mental Models · Value Judgment · The Human Δ</text>
 
-  <image x="810" y="0" width="600" height="600" preserveAspectRatio="xMidYMid meet" href="mascot-yunzhou-avatar-v4.png" xlink:href="mascot-yunzhou-avatar-v4.png"/>
-  <rect x="810" y="0" width="90" height="600" fill="url(#avatarSeamBlend)"/>
-  <rect width="1410" height="600" fill="url(#paper)" pointer-events="none"/>
+    <!-- Minimal editorial bottom metadata strip -->
+    <line x1="84" y1="496" x2="660" y2="496" stroke="#93C5FD" stroke-opacity="0.22" stroke-width="1.2"/>
+    <circle cx="90" cy="528" r="4" fill="#38BDF8"/>
+    <circle cx="106" cy="528" r="4" fill="#14B8A6"/>
+    <circle cx="122" cy="528" r="4" fill="#F97316"/>
+    <text x="142" y="534" fill="#7D9CC2" font-size="15" font-weight="600" letter-spacing="1.8">2026.12 · READING &amp; AI LITERACY</text>
+  </g>
 </svg>

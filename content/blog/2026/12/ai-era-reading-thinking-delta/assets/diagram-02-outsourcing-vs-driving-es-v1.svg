@@ -1,94 +1,111 @@
-<svg lang="es" data-locale="es" xmlns="http://www.w3.org/2000/svg" width="1080" height="860" viewBox="0 0 1080 860">
+<svg lang="es" data-locale="es" xmlns="http://www.w3.org/2000/svg" width="1080" height="790" viewBox="0 0 1080 790">
   <title>Comparación entre delegar el pensamiento y dirigir la IA</title>
   <defs>
-    <pattern id="paper" width="28" height="28" patternUnits="userSpaceOnUse">
-      <circle cx="3" cy="5" r="1" fill="#FFFFFF" opacity="0.20"/>
-      <circle cx="20" cy="18" r="0.8" fill="#29305F" opacity="0.035"/>
+    <linearGradient id="canvasBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F8FBFF"/>
+      <stop offset="1" stop-color="#EEF4FC"/>
+    </linearGradient>
+    <pattern id="dotMatrix" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.1" fill="#0F1E36" opacity="0.06"/>
     </pattern>
-    <clipPath id="mascotBubble"><circle cx="942" cy="760" r="82"/></clipPath>
   </defs>
 
-  <rect width="1080" height="860" fill="#EAF6FF"/>
-  <g fill="#FFF8EC">
-    <circle cx="906" cy="34" r="66"/><circle cx="972" cy="30" r="94"/><circle cx="1056" cy="66" r="70"/>
-    <circle cx="-14" cy="828" r="74"/><circle cx="58" cy="852" r="94"/><circle cx="150" cy="870" r="64"/>
-  </g>
-  <g fill="#BDE9DC" opacity="0.78">
-    <circle cx="958" cy="77" r="36"/><circle cx="1010" cy="80" r="45"/><circle cx="1068" cy="92" r="36"/>
-  </g>
+  <rect width="1080" height="790" fill="url(#canvasBg)"/>
+  <rect width="1080" height="790" fill="url(#dotMatrix)"/>
 
-  <path d="M64 58 H118" stroke="#F47F70" stroke-width="7" stroke-linecap="round"/>
   <g font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" text-rendering="geometricPrecision">
-    <text x="64" y="116" fill="#292A5A" font-size="36" font-weight="700">Delegar el pensamiento vs. Dirigir la IA</text>
-    <text x="64" y="156" fill="#4B527C" font-size="19">Por qué el mismo modelo produce dos resultados opuestos</text>
+    <!-- Top Editorial Header -->
+    <rect x="56" y="48" width="42" height="5" rx="2.5" fill="#2563EB"/>
+    <rect x="104" y="48" width="14" height="5" rx="2.5" fill="#F97316"/>
+    <text x="1024" y="57" text-anchor="end" fill="#64748B" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700" letter-spacing="1.6">02 / CONTRAST</text>
+    <text x="56" y="106" fill="#0F1E36" font-size="35" font-weight="800">Delegar el pensamiento vs. Dirigir la IA</text>
+    <text x="56" y="144" fill="#475569" font-size="18.5">Por qué el mismo modelo produce dos resultados opuestos</text>
 
-    <!-- Left Panel -->
-    <rect x="64" y="196" width="446" height="456" rx="26" fill="#FFFFFF" fill-opacity="0.72" stroke="#F47F70" stroke-width="2.5"/>
-    <text x="92" y="242" fill="#292A5A" font-size="26" font-weight="700">Delegar el pensamiento</text>
-    <text x="92" y="274" fill="#B84A3E" font-size="16" font-weight="600">Comodidad pasiva; domina el Sistema 1</text>
+    <!-- LEFT PANEL: Outsourcing Thinking -->
+    <rect x="56" y="196" width="466" height="466" rx="24" fill="#0F1E36" fill-opacity="0.045"/>
+    <rect x="56" y="190" width="466" height="466" rx="24" fill="#FFFFFF" stroke="#F4C7BF" stroke-width="1.8"/>
+    <path d="M57 214 Q57 191 80 191 H498 Q521 191 521 214 V276 H57 Z" fill="#FFF6F4"/>
+    <line x1="57" y1="276" x2="521" y2="276" stroke="#F9DBD5" stroke-width="1.2"/>
+    <text x="84" y="242" fill="#0F1E36" font-size="24" font-weight="800">Delegar el pensamiento</text>
+    <rect x="358" y="216" width="138" height="32" rx="16" fill="#FDE4DF"/>
+    <text x="427" y="237" text-anchor="middle" fill="#B43425" font-size="13" font-weight="700">Sistema 1 pasivo</text>
 
-    <line x1="196" y1="342" x2="230" y2="342" stroke="#E5A299" stroke-width="4" stroke-linecap="round"/>
-    <line x1="342" y1="342" x2="376" y2="342" stroke="#E5A299" stroke-width="4" stroke-linecap="round"/>
-    <rect x="86" y="316" width="108" height="52" rx="26" fill="#FFF8EC" stroke="#292A5A" stroke-width="2.5"/>
-    <text x="140" y="348" text-anchor="middle" fill="#292A5A" font-size="14" font-weight="600">Duda vaga</text>
-    <rect x="232" y="316" width="108" height="52" rx="26" fill="#FFDCC2" stroke="#292A5A" stroke-width="2.5"/>
-    <text x="286" y="348" text-anchor="middle" fill="#292A5A" font-size="14" font-weight="600">Aceptar</text>
-    <rect x="378" y="316" width="108" height="52" rx="26" fill="#F47F70" stroke="#292A5A" stroke-width="2.5"/>
-    <text x="432" y="348" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">Riesgo oculto</text>
+    <!-- Left 3-Node Flow -->
+    <line x1="200" y1="336" x2="226" y2="336" stroke="#E89A8E" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M219 330 L227 336 L219 342" fill="none" stroke="#E89A8E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="347" y1="336" x2="373" y2="336" stroke="#E89A8E" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M366 330 L374 336 L366 342" fill="none" stroke="#E89A8E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
 
-    
-    <circle cx="100" cy="436" r="6" fill="#F47F70"/>
-    <text x="116" y="430" fill="#292A5A" font-size="17">Preguntas vagas solo devuelven</text>
-    <text x="116" y="452" fill="#292A5A" font-size="17">respuestas promedio</text>
-    <circle cx="100" cy="500" r="6" fill="#F47F70"/>
-    <text x="116" y="494" fill="#292A5A" font-size="17">Sin marco propio no se ven errores</text>
-    <text x="116" y="516" fill="#292A5A" font-size="17">fuera de la frontera</text>
-    <circle cx="100" cy="564" r="6" fill="#F47F70"/>
-    <text x="116" y="558" fill="#292A5A" font-size="17">Omitir la verificación acumula</text>
-    <text x="116" y="580" fill="#292A5A" font-size="17">deuda cognitiva</text>
-
-    <rect x="92" y="592" width="390" height="42" rx="21" fill="#FDE8E4" stroke="#F47F70" stroke-width="2"/>
-    <text x="287" y="619" text-anchor="middle" fill="#8C2F24" font-size="15" font-weight="700">Ahorra esfuerzo hoy; debilita el juicio mañana</text>
-
-    <!-- Center Divider -->
-    <line x1="540" y1="208" x2="540" y2="642" stroke="#7E8FD5" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round"/>
-
-    <!-- Right Panel -->
-    <rect x="570" y="196" width="446" height="456" rx="26" fill="#FFFFFF" fill-opacity="0.88" stroke="#3E97E8" stroke-width="2.5"/>
-    <text x="598" y="242" fill="#292A5A" font-size="26" font-weight="700">Dirigir la IA</text>
-    <text x="598" y="274" fill="#2172BA" font-size="16" font-weight="600">Con marco propio; el Sistema 2 supervisa</text>
-
-    <line x1="704" y1="342" x2="738" y2="342" stroke="#7E8FD5" stroke-width="4" stroke-linecap="round"/>
-    <line x1="850" y1="342" x2="884" y2="342" stroke="#7E8FD5" stroke-width="4" stroke-linecap="round"/>
-    <rect x="594" y="316" width="108" height="52" rx="26" fill="#EAF6FF" stroke="#292A5A" stroke-width="2.5"/>
-    <text x="648" y="348" text-anchor="middle" fill="#292A5A" font-size="14" font-weight="600">Pregunta clara</text>
-    <rect x="740" y="316" width="108" height="52" rx="26" fill="#BDE9DC" stroke="#292A5A" stroke-width="2.5"/>
-    <text x="794" y="348" text-anchor="middle" fill="#292A5A" font-size="14" font-weight="600">Verificar</text>
-    <rect x="886" y="316" width="108" height="52" rx="26" fill="#929FE5" stroke="#292A5A" stroke-width="2.5"/>
-    <text x="940" y="348" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">Resultado Δ</text>
+    <rect x="84" y="312" width="116" height="48" rx="14" fill="#FFF7F5" stroke="#E89A8E" stroke-width="1.6"/>
+    <text x="142" y="341" text-anchor="middle" fill="#1E293B" font-size="13.5" font-weight="600">Duda vaga</text>
+    <rect x="231" y="312" width="116" height="48" rx="14" fill="#FEE4DC" stroke="#E89A8E" stroke-width="1.6"/>
+    <text x="289" y="341" text-anchor="middle" fill="#1E293B" font-size="13.5" font-weight="600">Aceptar</text>
+    <rect x="378" y="312" width="116" height="48" rx="14" fill="#DC4C3E"/>
+    <text x="436" y="341" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="700">Riesgo oculto</text>
 
     
-    <circle cx="606" cy="436" r="6" fill="#3E97E8"/>
-    <text x="622" y="430" fill="#292A5A" font-size="17">Leer con problemas reales para crear</text>
-    <text x="622" y="452" fill="#292A5A" font-size="17">coordenadas propias</text>
-    <circle cx="606" cy="500" r="6" fill="#3E97E8"/>
-    <text x="622" y="494" fill="#292A5A" font-size="17">Contrastar salidas y mapear límites</text>
-    <text x="622" y="516" fill="#292A5A" font-size="17">del modelo</text>
-    <circle cx="606" cy="564" r="6" fill="#3E97E8"/>
-    <text x="622" y="558" fill="#292A5A" font-size="17">Iterar en varias rondas para convertir</text>
-    <text x="622" y="580" fill="#292A5A" font-size="17">criterio en obra</text>
+    <circle cx="91" cy="434" r="4.5" fill="#DC4C3E"/>
+    <text x="106" y="428" fill="#1E293B" font-size="16.5">Preguntas vagas solo devuelven</text>
+    <text x="106" y="450" fill="#1E293B" font-size="16.5">respuestas promedio</text>
+    <line x1="84" y1="468" x2="494" y2="468" stroke="#E2E8F0" stroke-width="1"/>
+    <circle cx="91" cy="502" r="4.5" fill="#DC4C3E"/>
+    <text x="106" y="496" fill="#1E293B" font-size="16.5">Sin marco propio no se ven errores</text>
+    <text x="106" y="518" fill="#1E293B" font-size="16.5">fuera de la frontera</text>
+    <line x1="84" y1="536" x2="494" y2="536" stroke="#E2E8F0" stroke-width="1"/>
+    <circle cx="91" cy="570" r="4.5" fill="#DC4C3E"/>
+    <text x="106" y="564" fill="#1E293B" font-size="16.5">Omitir la verificación acumula</text>
+    <text x="106" y="586" fill="#1E293B" font-size="16.5">deuda cognitiva</text>
+    
 
-    <rect x="598" y="592" width="390" height="42" rx="21" fill="#E1F4EC" stroke="#3E97E8" stroke-width="2"/>
-    <text x="793" y="619" text-anchor="middle" fill="#103B70" font-size="15" font-weight="700">La IA escala el ritmo; la persona fija el rumbo</text>
+    <rect x="84" y="602" width="410" height="38" rx="12" fill="#FFF1EE" stroke="#F4C7BF" stroke-width="1.4"/>
+    <text x="289" y="627" text-anchor="middle" fill="#9F2B1E" font-size="14.5" font-weight="700">Ahorra esfuerzo hoy; debilita el juicio mañana</text>
 
-    <line x1="64" y1="692" x2="836" y2="692" stroke="#7E8FD5" stroke-width="3" stroke-linecap="round"/>
-    <text x="64" y="746" fill="#292A5A" font-size="22" font-weight="600">El acceso al modelo es casi igual; la diferencia</text>
-    <text x="64" y="778" fill="#292A5A" font-size="22" font-weight="600">está en quien se sienta frente a la pantalla</text>
+    <!-- CENTER VS BADGE -->
+    <circle cx="540" cy="422" r="22" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+    <text x="540" y="427" text-anchor="middle" fill="#64748B" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="800" letter-spacing="0.8">VS</text>
+
+    <!-- RIGHT PANEL: Driving AI -->
+    <rect x="558" y="196" width="466" height="466" rx="24" fill="#0F1E36" fill-opacity="0.045"/>
+    <rect x="558" y="190" width="466" height="466" rx="24" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.8"/>
+    <path d="M559 214 Q559 191 582 191 H1000 Q1023 191 1023 214 V276 H559 Z" fill="#F2F8FF"/>
+    <line x1="559" y1="276" x2="1023" y2="276" stroke="#DBEAFE" stroke-width="1.2"/>
+    <text x="586" y="242" fill="#0F1E36" font-size="24" font-weight="800">Dirigir la IA</text>
+    <rect x="860" y="216" width="138" height="32" rx="16" fill="#DBEAFE"/>
+    <text x="929" y="237" text-anchor="middle" fill="#1D4ED8" font-size="13" font-weight="700">Sistema 2 activo</text>
+
+    <!-- Right 3-Node Flow -->
+    <line x1="702" y1="336" x2="728" y2="336" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M721 330 L729 336 L721 342" fill="none" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="849" y1="336" x2="875" y2="336" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M868 330 L876 336 L868 342" fill="none" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="586" y="312" width="116" height="48" rx="14" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.6"/>
+    <text x="644" y="341" text-anchor="middle" fill="#0F1E36" font-size="13.5" font-weight="600">Pregunta clara</text>
+    <rect x="733" y="312" width="116" height="48" rx="14" fill="#CCFBF1" stroke="#5EEAD4" stroke-width="1.6"/>
+    <text x="791" y="341" text-anchor="middle" fill="#0F1E36" font-size="13.5" font-weight="600">Verificar</text>
+    <rect x="880" y="312" width="116" height="48" rx="14" fill="#2563EB"/>
+    <text x="938" y="341" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="700">Resultado Δ</text>
+
+    
+    <circle cx="593" cy="434" r="4.5" fill="#2563EB"/>
+    <text x="608" y="428" fill="#1E293B" font-size="16.5">Leer con problemas reales para crear</text>
+    <text x="608" y="450" fill="#1E293B" font-size="16.5">coordenadas propias</text>
+    <line x1="586" y1="468" x2="996" y2="468" stroke="#E2E8F0" stroke-width="1"/>
+    <circle cx="593" cy="502" r="4.5" fill="#2563EB"/>
+    <text x="608" y="496" fill="#1E293B" font-size="16.5">Contrastar salidas y mapear límites</text>
+    <text x="608" y="518" fill="#1E293B" font-size="16.5">del modelo</text>
+    <line x1="586" y1="536" x2="996" y2="536" stroke="#E2E8F0" stroke-width="1"/>
+    <circle cx="593" cy="570" r="4.5" fill="#2563EB"/>
+    <text x="608" y="564" fill="#1E293B" font-size="16.5">Iterar en varias rondas para convertir</text>
+    <text x="608" y="586" fill="#1E293B" font-size="16.5">criterio en obra</text>
+    
+
+    <rect x="586" y="602" width="410" height="38" rx="12" fill="#ECFEFF" stroke="#A5F3FC" stroke-width="1.4"/>
+    <text x="791" y="627" text-anchor="middle" fill="#0F4C81" font-size="14.5" font-weight="700">La IA escala el ritmo; la persona fija el rumbo</text>
+
+    <!-- Full-Width Balanced Editorial Takeaway Bar -->
+    <rect x="56" y="688" width="968" height="66" rx="18" fill="#0F1E36"/>
+    <rect x="74" y="707" width="5" height="28" rx="2.5" fill="#14B8A6"/>
+    <text x="96" y="728" fill="#FFFFFF" font-size="18.5" font-weight="600">El acceso al modelo es casi igual; la diferencia está en quien se sienta frente a la pantalla</text>
   </g>
-
-  <g aria-label="Mascota original Yunzhou">
-    <circle cx="942" cy="760" r="85" fill="#FFF8EC" stroke="#292A5A" stroke-width="3"/>
-    <image href="mascot-yunzhou-avatar-v4.png" x="860" y="678" width="164" height="164" preserveAspectRatio="xMidYMid slice" clip-path="url(#mascotBubble)"/>
-  </g>
-  <rect width="1080" height="860" fill="url(#paper)" pointer-events="none"/>
 </svg>

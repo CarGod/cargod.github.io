@@ -1,82 +1,89 @@
-<svg lang="ko" data-locale="ko" xmlns="http://www.w3.org/2000/svg" width="1080" height="760" viewBox="0 0 1080 760">
+<svg lang="ko" data-locale="ko" xmlns="http://www.w3.org/2000/svg" width="1080" height="700" viewBox="0 0 1080 700">
   <title>인간-AI 협업의 Δ 증분 루프</title>
   <defs>
-    <pattern id="paper" width="28" height="28" patternUnits="userSpaceOnUse">
-      <circle cx="3" cy="5" r="1" fill="#FFFFFF" opacity="0.20"/>
-      <circle cx="20" cy="18" r="0.8" fill="#29305F" opacity="0.035"/>
+    <linearGradient id="canvasBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F8FBFF"/>
+      <stop offset="1" stop-color="#EEF4FC"/>
+    </linearGradient>
+    <pattern id="dotMatrix" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.1" fill="#0F1E36" opacity="0.06"/>
     </pattern>
-    <clipPath id="mascotBubble"><circle cx="940" cy="653" r="89"/></clipPath>
-    <marker id="arrowRight" viewBox="0 0 12 12" refX="8" refY="6" markerWidth="8" markerHeight="8" orient="auto">
-      <path d="M2 2 L10 6 L2 10" fill="none" stroke="#7E8FD5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-    <marker id="arrowLoop" viewBox="0 0 12 12" refX="8" refY="6" markerWidth="8" markerHeight="8" orient="auto">
-      <path d="M2 2 L10 6 L2 10" fill="none" stroke="#F47F70" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
   </defs>
 
-  <rect width="1080" height="760" fill="#EAF6FF"/>
-  <g fill="#FFF8EC">
-    <circle cx="905" cy="34" r="66"/><circle cx="970" cy="32" r="92"/><circle cx="1054" cy="61" r="70"/>
-    <circle cx="-14" cy="728" r="74"/><circle cx="58" cy="752" r="94"/><circle cx="150" cy="770" r="64"/>
-  </g>
-  <g fill="#BDE9DC" opacity="0.78">
-    <circle cx="950" cy="76" r="35"/><circle cx="1002" cy="80" r="45"/><circle cx="1064" cy="94" r="38"/>
-  </g>
+  <rect width="1080" height="700" fill="url(#canvasBg)"/>
+  <rect width="1080" height="700" fill="url(#dotMatrix)"/>
 
-  <path d="M64 58 H118" stroke="#F47F70" stroke-width="7" stroke-linecap="round"/>
   <g font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Malgun Gothic, sans-serif" text-rendering="geometricPrecision">
-    <text x="64" y="116" fill="#292A5A" font-size="38" font-weight="700">인간–AI 협업의 Δ(델타) 증분 루프</text>
-    <text x="64" y="156" fill="#4B527C" font-size="20">AI가 공개 지식의 축적을 맡는다면, 사람의 틀과 판단이 차이를 만든다</text>
+    <!-- Top Editorial Header -->
+    <rect x="56" y="48" width="42" height="5" rx="2.5" fill="#2563EB"/>
+    <rect x="104" y="48" width="14" height="5" rx="2.5" fill="#F97316"/>
+    <text x="1024" y="57" text-anchor="end" fill="#64748B" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700" letter-spacing="1.6">01 / DELTA LOOP</text>
+    <text x="56" y="106" fill="#0F1E36" font-size="37" font-weight="800">인간–AI 협업의 Δ(델타) 증분 루프</text>
+    <text x="56" y="144" fill="#475569" font-size="19.5">AI가 공개 지식의 축적을 맡는다면, 사람의 틀과 판단이 차이를 만든다</text>
 
-    <line x1="202" y1="284" x2="354" y2="284" stroke="#7E8FD5" stroke-width="4.5" stroke-linecap="round"/>
-    <path d="M342 275 L356 284 L342 293" fill="none" stroke="#7E8FD5" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <line x1="459" y1="284" x2="611" y2="284" stroke="#7E8FD5" stroke-width="4.5" stroke-linecap="round"/>
-    <path d="M599 275 L613 284 L599 293" fill="none" stroke="#7E8FD5" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <line x1="716" y1="284" x2="868" y2="284" stroke="#7E8FD5" stroke-width="4.5" stroke-linecap="round"/>
-    <path d="M856 275 L870 284 L856 293" fill="none" stroke="#7E8FD5" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-
-    <path d="M668 486 V526 Q668 544 650 544 H429 Q411 544 411 526 V494" fill="none" stroke="#F47F70" stroke-width="3.5" stroke-dasharray="9 7" stroke-linecap="round"/>
-    <path d="M402 504 L411 490 L420 504" fill="none" stroke="#F47F70" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <rect x="278" y="518" width="524" height="44" rx="22" fill="#FFF8EC" stroke="#F47F70" stroke-width="2.5"/>
-    <text x="540" y="546" text-anchor="middle" fill="#292A5A" font-size="18" font-weight="600">오차 발견 → 제약 정교화 → 추가 질문과 반복</text>
-
+    <!-- Cards & Forward Connectors -->
     
-    <circle cx="154" cy="284" r="42" fill="#3E97E8" stroke="#292A5A" stroke-width="3"/>
-    <text x="154" y="297" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="34" font-weight="700">1</text>
-    <text x="154" y="366" text-anchor="middle" fill="#292A5A" font-size="24" font-weight="700">인지 프레임</text>
-    <text x="154" y="404" text-anchor="middle" fill="#4B527C" font-size="19">고전을 읽어</text>
-    <text x="154" y="428" text-anchor="middle" fill="#4B527C" font-size="19">기준을 세운다</text>
-    <rect x="72" y="446" width="164" height="34" rx="17" fill="#FFFFFF" stroke="#C5D8F2" stroke-width="2"/>
-    <text x="154" y="469" text-anchor="middle" fill="#3E97E8" font-size="18" font-weight="600">좌표계 구축</text>
-    <circle cx="411" cy="284" r="42" fill="#FFDCC2" stroke="#292A5A" stroke-width="3"/>
-    <text x="411" y="297" text-anchor="middle" fill="#292A5A" font-family="Arial, sans-serif" font-size="34" font-weight="700">2</text>
-    <text x="411" y="366" text-anchor="middle" fill="#292A5A" font-size="24" font-weight="700">날카로운 질문</text>
-    <text x="411" y="404" text-anchor="middle" fill="#4B527C" font-size="19">깊은 추론의</text>
-    <text x="411" y="428" text-anchor="middle" fill="#4B527C" font-size="19">흐름을 연다</text>
-    <rect x="329" y="446" width="164" height="34" rx="17" fill="#FFFFFF" stroke="#C5D8F2" stroke-width="2"/>
-    <text x="411" y="469" text-anchor="middle" fill="#3E97E8" font-size="18" font-weight="600">본질 질문</text>
-    <circle cx="668" cy="284" r="42" fill="#BDE9DC" stroke="#292A5A" stroke-width="3"/>
-    <text x="668" y="297" text-anchor="middle" fill="#292A5A" font-family="Arial, sans-serif" font-size="34" font-weight="700">3</text>
-    <text x="668" y="366" text-anchor="middle" fill="#292A5A" font-size="24" font-weight="700">가치 판단</text>
-    <text x="668" y="404" text-anchor="middle" fill="#4B527C" font-size="19">사실과 경계를</text>
-    <text x="668" y="428" text-anchor="middle" fill="#4B527C" font-size="19">직접 검증한다</text>
-    <rect x="586" y="446" width="164" height="34" rx="17" fill="#FFFFFF" stroke="#C5D8F2" stroke-width="2"/>
-    <text x="668" y="469" text-anchor="middle" fill="#3E97E8" font-size="18" font-weight="600">판단력 유지</text>
-    <circle cx="925" cy="284" r="42" fill="#929FE5" stroke="#292A5A" stroke-width="3"/>
-    <text x="925" y="297" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="34" font-weight="700">Δ</text>
-    <text x="925" y="366" text-anchor="middle" fill="#292A5A" font-size="24" font-weight="700">Δ 증분 창출</text>
-    <text x="925" y="404" text-anchor="middle" fill="#4B527C" font-size="19">반복으로 평균을</text>
-    <text x="925" y="428" text-anchor="middle" fill="#4B527C" font-size="19">넘어선다</text>
-    <rect x="843" y="446" width="164" height="34" rx="17" fill="#FFFFFF" stroke="#C5D8F2" stroke-width="2"/>
-    <text x="925" y="469" text-anchor="middle" fill="#3E97E8" font-size="18" font-weight="600">인간의 창조</text>
+    <line x1="282" y1="329" x2="302" y2="329" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M294 322 L303 329 L294 336" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="530" y1="329" x2="550" y2="329" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M542 322 L551 329 L542 336" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="778" y1="329" x2="798" y2="329" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M790 322 L799 329 L790 336" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    
+    <!-- Card 1 -->
+    <rect x="56" y="202" width="224" height="266" rx="22" fill="#0F1E36" fill-opacity="0.045"/>
+    <rect x="56" y="196" width="224" height="266" rx="22" fill="#FFFFFF" stroke="#DCE6F4" stroke-width="1.8"/>
+    <rect x="80" y="214" width="44" height="5" rx="2.5" fill="#2563EB"/>
+    <rect x="140" y="234" width="56" height="56" rx="18" fill="#EFF6FF" stroke="#2563EB" stroke-opacity="0.35" stroke-width="1.8"/>
+    <text x="168" y="271" text-anchor="middle" fill="#2563EB" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="800">01</text>
+    <text x="168" y="328" text-anchor="middle" fill="#0F1E36" font-size="21" font-weight="700">인지 프레임</text>
+    <text x="168" y="356" text-anchor="middle" fill="#475569" font-size="18">고전을 읽어</text>
+    <text x="168" y="379" text-anchor="middle" fill="#475569" font-size="18">기준을 세운다</text>
+    <rect x="82" y="408" width="172" height="34" rx="17" fill="#EFF6FF"/>
+    <text x="168" y="430" text-anchor="middle" fill="#2563EB" font-size="16" font-weight="600">좌표계 구축</text>
+    <!-- Card 2 -->
+    <rect x="304" y="202" width="224" height="266" rx="22" fill="#0F1E36" fill-opacity="0.045"/>
+    <rect x="304" y="196" width="224" height="266" rx="22" fill="#FFFFFF" stroke="#DCE6F4" stroke-width="1.8"/>
+    <rect x="328" y="214" width="44" height="5" rx="2.5" fill="#F97316"/>
+    <rect x="388" y="234" width="56" height="56" rx="18" fill="#FFF7ED" stroke="#F97316" stroke-opacity="0.35" stroke-width="1.8"/>
+    <text x="416" y="271" text-anchor="middle" fill="#F97316" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="800">02</text>
+    <text x="416" y="328" text-anchor="middle" fill="#0F1E36" font-size="21" font-weight="700">날카로운 질문</text>
+    <text x="416" y="356" text-anchor="middle" fill="#475569" font-size="18">깊은 추론의</text>
+    <text x="416" y="379" text-anchor="middle" fill="#475569" font-size="18">흐름을 연다</text>
+    <rect x="330" y="408" width="172" height="34" rx="17" fill="#FFF7ED"/>
+    <text x="416" y="430" text-anchor="middle" fill="#F97316" font-size="16" font-weight="600">본질 질문</text>
+    <!-- Card 3 -->
+    <rect x="552" y="202" width="224" height="266" rx="22" fill="#0F1E36" fill-opacity="0.045"/>
+    <rect x="552" y="196" width="224" height="266" rx="22" fill="#FFFFFF" stroke="#DCE6F4" stroke-width="1.8"/>
+    <rect x="576" y="214" width="44" height="5" rx="2.5" fill="#0D9488"/>
+    <rect x="636" y="234" width="56" height="56" rx="18" fill="#F0FDFA" stroke="#0D9488" stroke-opacity="0.35" stroke-width="1.8"/>
+    <text x="664" y="271" text-anchor="middle" fill="#0D9488" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="800">03</text>
+    <text x="664" y="328" text-anchor="middle" fill="#0F1E36" font-size="21" font-weight="700">가치 판단</text>
+    <text x="664" y="356" text-anchor="middle" fill="#475569" font-size="18">사실과 경계를</text>
+    <text x="664" y="379" text-anchor="middle" fill="#475569" font-size="18">직접 검증한다</text>
+    <rect x="578" y="408" width="172" height="34" rx="17" fill="#F0FDFA"/>
+    <text x="664" y="430" text-anchor="middle" fill="#0D9488" font-size="16" font-weight="600">판단력 유지</text>
+    <!-- Card 4 -->
+    <rect x="800" y="202" width="224" height="266" rx="22" fill="#0F1E36" fill-opacity="0.045"/>
+    <rect x="800" y="196" width="224" height="266" rx="22" fill="#FFFFFF" stroke="#DCE6F4" stroke-width="1.8"/>
+    <rect x="824" y="214" width="44" height="5" rx="2.5" fill="#4F46E5"/>
+    <rect x="884" y="234" width="56" height="56" rx="18" fill="#EEF2FF" stroke="#4F46E5" stroke-opacity="0.35" stroke-width="1.8"/>
+    <text x="912" y="271" text-anchor="middle" fill="#4F46E5" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="800">Δ</text>
+    <text x="912" y="328" text-anchor="middle" fill="#0F1E36" font-size="21" font-weight="700">Δ 증분 창출</text>
+    <text x="912" y="356" text-anchor="middle" fill="#475569" font-size="18">반복으로 평균을</text>
+    <text x="912" y="379" text-anchor="middle" fill="#475569" font-size="18">넘어선다</text>
+    <rect x="826" y="408" width="172" height="34" rx="17" fill="#EEF2FF"/>
+    <text x="912" y="430" text-anchor="middle" fill="#4F46E5" font-size="16" font-weight="600">인간의 창조</text>
 
-    <line x1="64" y1="588" x2="836" y2="588" stroke="#7E8FD5" stroke-width="3" stroke-linecap="round"/>
-    <text x="64" y="648" fill="#292A5A" font-size="22" font-weight="600">진짜 가치 있는 결과는 첫 질문이 아니라 3~5번째 검증과 재질문에서 나온다</text>
-  </g>
+    <!-- Feedback Iteration Loop Arc (Card 3 -> Card 2) -->
+    <path d="M664 466 V514 Q664 532 646 532 H434 Q416 532 416 514 V474" fill="none" stroke="#E85D4A" stroke-width="2.6" stroke-dasharray="7 6" stroke-linecap="round"/>
+    <path d="M408 484 L416 471 L424 484" fill="none" stroke="#E85D4A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="278" y="510" width="524" height="42" rx="21" fill="#FFF7F5" stroke="#E85D4A" stroke-opacity="0.55" stroke-width="1.8"/>
+    <text x="540" y="537" text-anchor="middle" fill="#B43425" font-size="17.5" font-weight="700">오차 발견 → 제약 정교화 → 추가 질문과 반복</text>
 
-  <g aria-label="오리지널 캐릭터 윈저우">
-    <circle cx="940" cy="653" r="92" fill="#FFF8EC" stroke="#292A5A" stroke-width="3"/>
-    <image href="mascot-yunzhou-avatar-v4.png" x="851" y="564" width="178" height="178" preserveAspectRatio="xMidYMid slice" clip-path="url(#mascotBubble)"/>
+    <!-- Full-Width Balanced Editorial Takeaway Bar -->
+    <rect x="56" y="586" width="968" height="66" rx="18" fill="#0F1E36"/>
+    <rect x="74" y="605" width="5" height="28" rx="2.5" fill="#38BDF8"/>
+    <text x="96" y="626" fill="#FFFFFF" font-size="19.5" font-weight="600">진짜 가치 있는 결과는 첫 질문이 아니라 3~5번째 검증과 재질문에서 나온다</text>
   </g>
-  <rect width="1080" height="760" fill="url(#paper)" pointer-events="none"/>
 </svg>
