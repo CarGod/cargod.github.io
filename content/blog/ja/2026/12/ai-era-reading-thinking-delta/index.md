@@ -1,6 +1,6 @@
 ---
-title: "AI が1秒で答えを出す時代、なぜ読書と思考がいっそう重要になるのか？"
-seoTitle: "AI 時代に読書と思考が重要な理由 | Luffy Liu"
+title: "AI時代、私たちはまだ学ぶ必要があるのか？"
+seoTitle: "AI時代、私たちはまだ学ぶ必要があるのか？ | Luffy Liu"
 slug: "ai-era-reading-thinking-delta"
 contentKey: "blog.ai-era-reading-thinking-delta"
 translation_of: "/blog/ai-era-reading-thinking-delta/"
@@ -20,7 +20,7 @@ tags:
   - id: "reading"
     label: "読書"
 cover: "assets/cover-ai-reading-ja-v1.png"
-cover_alt: "AI が1秒で答えを出す時代、なぜ読書と思考がいっそう重要になるのか？"
+cover_alt: "AI時代、私たちはまだ学ぶ必要があるのか？"
 media_base: "shared:ai-era-reading-thinking-delta"
 draft: false
 ---

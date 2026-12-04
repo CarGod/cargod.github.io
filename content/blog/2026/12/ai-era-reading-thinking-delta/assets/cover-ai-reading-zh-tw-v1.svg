@@ -1,5 +1,5 @@
 <svg lang="zh-TW" data-locale="zh-TW" xmlns="http://www.w3.org/2000/svg" width="1410" height="600" viewBox="0 0 1410 600" role="img" aria-labelledby="cover-title cover-desc">
-  <title id="cover-title">AI 一秒就能給出答案，為什麼反而更要讀書和思考？</title>
+  <title id="cover-title">AI時代，我們還需要學習嗎？</title>
   <desc id="cover-desc">現代編輯風幾何封面：左側為文章標題，右側以層疊書頁、推理路徑與核心 Δ 增量幾何徽章展現人機協同。</desc>
   <defs>
     <linearGradient id="bgNavy" x1="0" y1="0" x2="1" y2="1">
@@ -113,9 +113,9 @@
   <g font-family="PingFang TC, Noto Sans CJK TC, Microsoft JhengHei, sans-serif" text-rendering="geometricPrecision">
     <rect x="84" y="102" width="38" height="5" rx="2.5" fill="#F97316"/>
     <text x="136" y="111" fill="#93C5FD" font-size="18" font-weight="700" letter-spacing="2.6">劉路飛 · ESSAY</text>
-    <text x="84" y="244" fill="#FFFFFF" font-size="48" font-weight="800" letter-spacing="0.2">AI 一秒就能給出答案，</text>
-    <text x="84" y="318" fill="#FFFFFF" font-size="48" font-weight="800" letter-spacing="0.2">為什麼反而更要讀書和思考？</text>
-    <text x="84" y="382" fill="#94B4D8" font-size="22" font-weight="500">認知框架 · 價值判斷 · 屬於人的 Δ 增量</text>
+    <text x="84" y="244" fill="#FFFFFF" font-size="56" font-weight="800" letter-spacing="0.2">AI時代，</text>
+    <text x="84" y="326" fill="#FFFFFF" font-size="56" font-weight="800" letter-spacing="0.2">我們還需要學習嗎？</text>
+    <text x="84" y="392" fill="#94B4D8" font-size="22" font-weight="500">認知框架 · 價值判斷 · 屬於人的 Δ 增量</text>
 
     <!-- Minimal editorial bottom metadata strip -->
     <line x1="84" y1="496" x2="660" y2="496" stroke="#93C5FD" stroke-opacity="0.22" stroke-width="1.2"/>

@@ -31,15 +31,15 @@ export const localeData = {
     fileLocale: "zh-cn",
     cover: {
       brand: "刘路飞 · ESSAY",
-      title: "AI 一秒就能给出答案，为什么反而更要读书和思考？",
+      title: "AI时代，我们还需要学习吗？",
       description: "现代编辑风几何封面：左侧为文章标题，右侧以层叠书页、推理路径与核心 Δ 增量几何徽章展现人机协同。",
-      lines: ["AI 一秒就能给出答案，", "为什么反而更要读书和思考？"],
+      lines: ["AI时代，", "我们还需要学习吗？"],
       subtitle: "认知框架 · 价值判断 · 属于人的 Δ 增量",
       meta: "2026.12 · READING & AI LITERACY",
-      titleSize: 48,
+      titleSize: 56,
       titleY: 244,
-      lineHeight: 74,
-      subY: 382
+      lineHeight: 82,
+      subY: 392
     },
     diagram01: {
       indexTag: "01 / DELTA LOOP",
@@ -119,15 +119,15 @@ export const localeData = {
     fileLocale: "zh-tw",
     cover: {
       brand: "劉路飛 · ESSAY",
-      title: "AI 一秒就能給出答案，為什麼反而更要讀書和思考？",
+      title: "AI時代，我們還需要學習嗎？",
       description: "現代編輯風幾何封面：左側為文章標題，右側以層疊書頁、推理路徑與核心 Δ 增量幾何徽章展現人機協同。",
-      lines: ["AI 一秒就能給出答案，", "為什麼反而更要讀書和思考？"],
+      lines: ["AI時代，", "我們還需要學習嗎？"],
       subtitle: "認知框架 · 價值判斷 · 屬於人的 Δ 增量",
       meta: "2026.12 · READING & AI LITERACY",
-      titleSize: 48,
+      titleSize: 56,
       titleY: 244,
-      lineHeight: 74,
-      subY: 382
+      lineHeight: 82,
+      subY: 392
     },
     diagram01: {
       indexTag: "01 / DELTA LOOP",
@@ -207,15 +207,15 @@ export const localeData = {
     fileLocale: "en",
     cover: {
       brand: "LUFFY LIU · ESSAY",
-      title: "When AI Answers in a Second, Why Read and Think Even Harder?",
+      title: "In the Age of AI, Do We Still Need to Learn?",
       description: "Modern editorial geometric cover with the title on the left and layered pages, reasoning curves, and a focal Delta emblem on the right.",
-      lines: ["When AI Answers in a Second,", "Why Read and Think", "Even Harder?"],
+      lines: ["In the Age of AI,", "Do We Still Need", "to Learn?"],
       subtitle: "Mental Models · Value Judgment · The Human Δ",
       meta: "2026.12 · READING & AI LITERACY",
-      titleSize: 42,
+      titleSize: 48,
       titleY: 214,
-      lineHeight: 58,
-      subY: 400
+      lineHeight: 62,
+      subY: 404
     },
     diagram01: {
       indexTag: "01 / DELTA LOOP",
@@ -295,15 +295,15 @@ export const localeData = {
     fileLocale: "ja",
     cover: {
       brand: "LUFFY LIU · ESSAY",
-      title: "AI が1秒で答えを出す時代、なぜ読書と思考がいっそう重要になるのか？",
+      title: "AI時代、私たちはまだ学ぶ必要があるのか？",
       description: "モダンな幾何学エディトリアルカバー。左側にタイトル、右側に重なるページと推論経路、Δ 増分の象徴を配置。",
-      lines: ["AI が1秒で答えを出す時代、", "なぜ読書と思考が", "いっそう重要になるのか？"],
+      lines: ["AI時代、私たちはまだ", "学ぶ必要があるのか？"],
       subtitle: "認知の枠組み · 価値判断 · 人ならではの Δ 増分",
       meta: "2026.12 · READING & AI LITERACY",
-      titleSize: 40,
-      titleY: 214,
-      lineHeight: 60,
-      subY: 404
+      titleSize: 48,
+      titleY: 246,
+      lineHeight: 76,
+      subY: 390
     },
     diagram01: {
       indexTag: "01 / DELTA LOOP",
@@ -383,15 +383,15 @@ export const localeData = {
     fileLocale: "ko",
     cover: {
       brand: "LUFFY LIU · ESSAY",
-      title: "AI가 1초 만에 답을 주는 시대, 왜 독서와 사고가 더 중요해졌을까?",
+      title: "AI 시대, 우리는 여전히 배워야 할까?",
       description: "모던 에디토리얼 기하학 커버. 왼쪽에 제목, 오른쪽에 책 레이어와 추론 곡선, Δ 증분 엠블럼을 배치했습니다.",
-      lines: ["AI가 1초 만에 답을 주는 시대,", "왜 독서와 사고가", "더 중요해졌을까?"],
+      lines: ["AI 시대,", "우리는 여전히 배워야 할까?"],
       subtitle: "인지 프레임 · 가치 판단 · 인간만의 Δ 증분",
       meta: "2026.12 · READING & AI LITERACY",
-      titleSize: 42,
-      titleY: 214,
-      lineHeight: 60,
-      subY: 404
+      titleSize: 50,
+      titleY: 246,
+      lineHeight: 78,
+      subY: 390
     },
     diagram01: {
       indexTag: "01 / DELTA LOOP",
@@ -471,15 +471,15 @@ export const localeData = {
     fileLocale: "es",
     cover: {
       brand: "LUFFY LIU · ESSAY",
-      title: "Si la IA responde en un segundo, ¿por qué leer y pensar importa aún más?",
+      title: "En la era de la IA, ¿seguimos necesitando aprender?",
       description: "Portada editorial geométrica con el título a la izquierda y capas de lectura, curvas de razonamiento y emblema Delta a la derecha.",
-      lines: ["Si la IA responde en un segundo,", "¿por qué leer y pensar", "importa aún más?"],
+      lines: ["En la era de la IA,", "¿seguimos necesitando", "aprender?"],
       subtitle: "Marcos mentales · Criterio · El Δ humano",
       meta: "2026.12 · READING & AI LITERACY",
-      titleSize: 40,
-      titleY: 214,
-      lineHeight: 58,
-      subY: 400
+      titleSize: 46,
+      titleY: 216,
+      lineHeight: 62,
+      subY: 404
     },
     diagram01: {
       indexTag: "01 / DELTA LOOP",
@@ -1029,10 +1029,11 @@ const renderers = {
   diagram03: renderDiagram03
 };
 
-export function generateAiReadingVisuals({ svgOnly = false } = {}) {
+export function generateAiReadingVisuals({ svgOnly = false, coversOnly = false } = {}) {
   const generated = [];
+  const entries = coversOnly ? [["cover", assets.cover]] : Object.entries(assets);
   for (const [locale, data] of Object.entries(localeData)) {
-    for (const [assetKey, spec] of Object.entries(assets)) {
+    for (const [assetKey, spec] of entries) {
       const stem = `${spec.output}-${data.fileLocale}-v1`;
       const svgPath = path.join(ASSET_ROOT, `${stem}.svg`);
       const pngPath = path.join(ASSET_ROOT, `${stem}.png`);
@@ -1075,6 +1076,7 @@ export function generateAiReadingVisuals({ svgOnly = false } = {}) {
 
 if (path.resolve(process.argv[1] ?? "") === fileURLToPath(import.meta.url)) {
   const svgOnly = process.argv.includes("--svg-only");
-  const generated = generateAiReadingVisuals({ svgOnly });
+  const coversOnly = process.argv.includes("--covers-only");
+  const generated = generateAiReadingVisuals({ svgOnly, coversOnly });
   console.log(`Generated ${generated.length} localized SVG${svgOnly ? "" : "/PNG"} pairs.`);
 }

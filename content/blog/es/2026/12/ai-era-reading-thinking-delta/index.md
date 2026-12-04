@@ -1,6 +1,6 @@
 ---
-title: "Si la IA responde en un segundo, ¿por qué leer y pensar importa aún más?"
-seoTitle: "Por qué leer y pensar importa más en la era de la IA | Luffy Liu"
+title: "En la era de la IA, ¿seguimos necesitando aprender?"
+seoTitle: "En la era de la IA, ¿seguimos necesitando aprender? | Luffy Liu"
 slug: "ai-era-reading-thinking-delta"
 contentKey: "blog.ai-era-reading-thinking-delta"
 translation_of: "/blog/ai-era-reading-thinking-delta/"
@@ -20,7 +20,7 @@ tags:
   - id: "reading"
     label: "Lectura"
 cover: "assets/cover-ai-reading-es-v1.png"
-cover_alt: "Si la IA responde en un segundo, ¿por qué leer y pensar importa aún más?"
+cover_alt: "En la era de la IA, ¿seguimos necesitando aprender?"
 media_base: "shared:ai-era-reading-thinking-delta"
 draft: false
 ---

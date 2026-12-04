@@ -1,5 +1,5 @@
 <svg lang="ko" data-locale="ko" xmlns="http://www.w3.org/2000/svg" width="1410" height="600" viewBox="0 0 1410 600" role="img" aria-labelledby="cover-title cover-desc">
-  <title id="cover-title">AI가 1초 만에 답을 주는 시대, 왜 독서와 사고가 더 중요해졌을까?</title>
+  <title id="cover-title">AI 시대, 우리는 여전히 배워야 할까?</title>
   <desc id="cover-desc">모던 에디토리얼 기하학 커버. 왼쪽에 제목, 오른쪽에 책 레이어와 추론 곡선, Δ 증분 엠블럼을 배치했습니다.</desc>
   <defs>
     <linearGradient id="bgNavy" x1="0" y1="0" x2="1" y2="1">
@@ -113,10 +113,9 @@
   <g font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Malgun Gothic, sans-serif" text-rendering="geometricPrecision">
     <rect x="84" y="102" width="38" height="5" rx="2.5" fill="#F97316"/>
     <text x="136" y="111" fill="#93C5FD" font-size="18" font-weight="700" letter-spacing="2.6">LUFFY LIU · ESSAY</text>
-    <text x="84" y="214" fill="#FFFFFF" font-size="42" font-weight="800" letter-spacing="0.2">AI가 1초 만에 답을 주는 시대,</text>
-    <text x="84" y="274" fill="#FFFFFF" font-size="42" font-weight="800" letter-spacing="0.2">왜 독서와 사고가</text>
-    <text x="84" y="334" fill="#FFFFFF" font-size="42" font-weight="800" letter-spacing="0.2">더 중요해졌을까?</text>
-    <text x="84" y="404" fill="#94B4D8" font-size="22" font-weight="500">인지 프레임 · 가치 판단 · 인간만의 Δ 증분</text>
+    <text x="84" y="246" fill="#FFFFFF" font-size="50" font-weight="800" letter-spacing="0.2">AI 시대,</text>
+    <text x="84" y="324" fill="#FFFFFF" font-size="50" font-weight="800" letter-spacing="0.2">우리는 여전히 배워야 할까?</text>
+    <text x="84" y="390" fill="#94B4D8" font-size="22" font-weight="500">인지 프레임 · 가치 판단 · 인간만의 Δ 증분</text>
 
     <!-- Minimal editorial bottom metadata strip -->
     <line x1="84" y1="496" x2="660" y2="496" stroke="#93C5FD" stroke-opacity="0.22" stroke-width="1.2"/>

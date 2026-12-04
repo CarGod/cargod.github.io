@@ -1,5 +1,5 @@
 <svg lang="ja" data-locale="ja" xmlns="http://www.w3.org/2000/svg" width="1410" height="600" viewBox="0 0 1410 600" role="img" aria-labelledby="cover-title cover-desc">
-  <title id="cover-title">AI が1秒で答えを出す時代、なぜ読書と思考がいっそう重要になるのか？</title>
+  <title id="cover-title">AI時代、私たちはまだ学ぶ必要があるのか？</title>
   <desc id="cover-desc">モダンな幾何学エディトリアルカバー。左側にタイトル、右側に重なるページと推論経路、Δ 増分の象徴を配置。</desc>
   <defs>
     <linearGradient id="bgNavy" x1="0" y1="0" x2="1" y2="1">
@@ -113,10 +113,9 @@
   <g font-family="Hiragino Sans, Yu Gothic, Noto Sans CJK JP, sans-serif" text-rendering="geometricPrecision">
     <rect x="84" y="102" width="38" height="5" rx="2.5" fill="#F97316"/>
     <text x="136" y="111" fill="#93C5FD" font-size="18" font-weight="700" letter-spacing="2.6">LUFFY LIU · ESSAY</text>
-    <text x="84" y="214" fill="#FFFFFF" font-size="40" font-weight="800" letter-spacing="0.2">AI が1秒で答えを出す時代、</text>
-    <text x="84" y="274" fill="#FFFFFF" font-size="40" font-weight="800" letter-spacing="0.2">なぜ読書と思考が</text>
-    <text x="84" y="334" fill="#FFFFFF" font-size="40" font-weight="800" letter-spacing="0.2">いっそう重要になるのか？</text>
-    <text x="84" y="404" fill="#94B4D8" font-size="22" font-weight="500">認知の枠組み · 価値判断 · 人ならではの Δ 増分</text>
+    <text x="84" y="246" fill="#FFFFFF" font-size="48" font-weight="800" letter-spacing="0.2">AI時代、私たちはまだ</text>
+    <text x="84" y="322" fill="#FFFFFF" font-size="48" font-weight="800" letter-spacing="0.2">学ぶ必要があるのか？</text>
+    <text x="84" y="390" fill="#94B4D8" font-size="22" font-weight="500">認知の枠組み · 価値判断 · 人ならではの Δ 増分</text>
 
     <!-- Minimal editorial bottom metadata strip -->
     <line x1="84" y1="496" x2="660" y2="496" stroke="#93C5FD" stroke-opacity="0.22" stroke-width="1.2"/>

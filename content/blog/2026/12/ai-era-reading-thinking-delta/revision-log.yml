@@ -10,7 +10,8 @@
     "translation-sync",
     "localized-visuals",
     "privacy-sanitization",
-    "case-generalization"
+    "case-generalization",
+    "title-and-cover-update"
   ],
   "locale_status": {
     "zh-CN": "synced",

@@ -1,5 +1,5 @@
 <svg lang="es" data-locale="es" xmlns="http://www.w3.org/2000/svg" width="1410" height="600" viewBox="0 0 1410 600" role="img" aria-labelledby="cover-title cover-desc">
-  <title id="cover-title">Si la IA responde en un segundo, ¿por qué leer y pensar importa aún más?</title>
+  <title id="cover-title">En la era de la IA, ¿seguimos necesitando aprender?</title>
   <desc id="cover-desc">Portada editorial geométrica con el título a la izquierda y capas de lectura, curvas de razonamiento y emblema Delta a la derecha.</desc>
   <defs>
     <linearGradient id="bgNavy" x1="0" y1="0" x2="1" y2="1">
@@ -113,10 +113,10 @@
   <g font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" text-rendering="geometricPrecision">
     <rect x="84" y="102" width="38" height="5" rx="2.5" fill="#F97316"/>
     <text x="136" y="111" fill="#93C5FD" font-size="18" font-weight="700" letter-spacing="2.6">LUFFY LIU · ESSAY</text>
-    <text x="84" y="214" fill="#FFFFFF" font-size="40" font-weight="800" letter-spacing="0.2">Si la IA responde en un segundo,</text>
-    <text x="84" y="272" fill="#FFFFFF" font-size="40" font-weight="800" letter-spacing="0.2">¿por qué leer y pensar</text>
-    <text x="84" y="330" fill="#FFFFFF" font-size="40" font-weight="800" letter-spacing="0.2">importa aún más?</text>
-    <text x="84" y="400" fill="#94B4D8" font-size="22" font-weight="500">Marcos mentales · Criterio · El Δ humano</text>
+    <text x="84" y="216" fill="#FFFFFF" font-size="46" font-weight="800" letter-spacing="0.2">En la era de la IA,</text>
+    <text x="84" y="278" fill="#FFFFFF" font-size="46" font-weight="800" letter-spacing="0.2">¿seguimos necesitando</text>
+    <text x="84" y="340" fill="#FFFFFF" font-size="46" font-weight="800" letter-spacing="0.2">aprender?</text>
+    <text x="84" y="404" fill="#94B4D8" font-size="22" font-weight="500">Marcos mentales · Criterio · El Δ humano</text>
 
     <!-- Minimal editorial bottom metadata strip -->
     <line x1="84" y1="496" x2="660" y2="496" stroke="#93C5FD" stroke-opacity="0.22" stroke-width="1.2"/>

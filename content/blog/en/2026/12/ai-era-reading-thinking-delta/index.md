@@ -1,6 +1,6 @@
 ---
-title: "When AI Answers in a Second, Why Read and Think Even Harder?"
-seoTitle: "Why Reading & Thinking Matter More in the AI Era | Luffy Liu"
+title: "In the Age of AI, Do We Still Need to Learn?"
+seoTitle: "In the Age of AI, Do We Still Need to Learn? | Luffy Liu"
 slug: "ai-era-reading-thinking-delta"
 contentKey: "blog.ai-era-reading-thinking-delta"
 translation_of: "/blog/ai-era-reading-thinking-delta/"
@@ -20,7 +20,7 @@ tags:
   - id: "reading"
     label: "Reading"
 cover: "assets/cover-ai-reading-en-v1.png"
-cover_alt: "When AI Answers in a Second, Why Read and Think Even Harder?"
+cover_alt: "In the Age of AI, Do We Still Need to Learn?"
 media_base: "shared:ai-era-reading-thinking-delta"
 draft: false
 ---

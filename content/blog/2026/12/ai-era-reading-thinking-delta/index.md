@@ -1,6 +1,6 @@
 ---
-title: "AI 一秒就能给出答案，为什么反而更要读书和思考？"
-seoTitle: "AI 时代为什么更要读书和思考？ | 刘路飞"
+title: "AI时代，我们还需要学习吗？"
+seoTitle: "AI时代，我们还需要学习吗？ | 刘路飞"
 slug: "ai-era-reading-thinking-delta"
 contentKey: "blog.ai-era-reading-thinking-delta"
 translation_of: "/blog/ai-era-reading-thinking-delta/"
@@ -20,7 +20,7 @@ tags:
   - id: "reading"
     label: "阅读"
 cover: "assets/cover-ai-reading-zh-cn-v1.png"
-cover_alt: "AI 一秒就能给出答案，为什么反而更要读书和思考？"
+cover_alt: "AI时代，我们还需要学习吗？"
 media_base: "local"
 draft: false
 ---

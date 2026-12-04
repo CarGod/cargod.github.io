@@ -1,6 +1,6 @@
 ---
-title: "AI가 1초 만에 답을 주는 시대, 왜 독서와 사고가 더 중요해졌을까?"
-seoTitle: "AI 시대에 독서와 사고가 더 중요한 이유 | Luffy Liu"
+title: "AI 시대, 우리는 여전히 배워야 할까?"
+seoTitle: "AI 시대, 우리는 여전히 배워야 할까? | Luffy Liu"
 slug: "ai-era-reading-thinking-delta"
 contentKey: "blog.ai-era-reading-thinking-delta"
 translation_of: "/blog/ai-era-reading-thinking-delta/"
@@ -20,7 +20,7 @@ tags:
   - id: "reading"
     label: "독서"
 cover: "assets/cover-ai-reading-ko-v1.png"
-cover_alt: "AI가 1초 만에 답을 주는 시대, 왜 독서와 사고가 더 중요해졌을까?"
+cover_alt: "AI 시대, 우리는 여전히 배워야 할까?"
 media_base: "shared:ai-era-reading-thinking-delta"
 draft: false
 ---
