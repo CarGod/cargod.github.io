@@ -1,0 +1,64 @@
+<svg lang="ja" data-locale="ja" xmlns="http://www.w3.org/2000/svg" width="1080" height="880" viewBox="0 0 1080 880">
+  <title>実践的な AI リテラシーの三層モデル</title>
+  <defs>
+    <pattern id="paper" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="5" r="1" fill="#FFFFFF" opacity="0.20"/>
+      <circle cx="20" cy="18" r="0.8" fill="#29305F" opacity="0.035"/>
+    </pattern>
+    <clipPath id="mascotBubble"><circle cx="942" cy="778" r="82"/></clipPath>
+  </defs>
+
+  <rect width="1080" height="880" fill="#EAF6FF"/>
+  <g fill="#FFF8EC">
+    <circle cx="905" cy="34" r="66"/><circle cx="970" cy="32" r="92"/><circle cx="1054" cy="61" r="70"/>
+    <circle cx="-14" cy="846" r="74"/><circle cx="58" cy="870" r="94"/><circle cx="150" cy="888" r="64"/>
+  </g>
+  <g fill="#BDE9DC" opacity="0.78">
+    <circle cx="950" cy="76" r="35"/><circle cx="1002" cy="80" r="45"/><circle cx="1064" cy="94" r="38"/>
+  </g>
+
+  <path d="M64 58 H118" stroke="#F47F70" stroke-width="7" stroke-linecap="round"/>
+  <g font-family="Hiragino Sans, Yu Gothic, Noto Sans CJK JP, sans-serif" text-rendering="geometricPrecision">
+    <text x="64" y="116" fill="#292A5A" font-size="38" font-weight="700">実践的な AI リテラシーの三層</text>
+    <text x="64" y="156" fill="#4B527C" font-size="20">恐れず触る土台から、境界の実測、AI 前提の課題分解へ</text>
+
+    
+    <rect x="64" y="196" width="952" height="134" rx="26" fill="#FFFFFF" fill-opacity="0.88" stroke="#C5D8F2" stroke-width="2.5"/>
+    <rect x="82" y="213" width="184" height="100" rx="20" fill="#929FE5" stroke="#292A5A" stroke-width="2.5"/>
+    <text x="174" y="251" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="600" opacity="0.92">第3層</text>
+    <text x="174" y="286" text-anchor="middle" fill="#FFFFFF" font-size="23" font-weight="700">思考の中心</text>
+    <text x="292" y="249" fill="#292A5A" font-size="23" font-weight="700">問題分解の前提に AI を組み込む</text>
+    <text x="292" y="291" fill="#4B527C" font-size="18">役割を分ける：AI は探索と実行を広げ、人は目的・制約・合格基準を決める</text>
+    <rect x="854" y="217" width="140" height="34" rx="17" fill="#ECEFFF" stroke="#929FE5" stroke-width="1.5"/>
+    <text x="924" y="240" text-anchor="middle" fill="#292A5A" font-size="15" font-weight="600">枠組みと判断</text>
+    <rect x="64" y="352" width="952" height="134" rx="26" fill="#FFFFFF" fill-opacity="0.88" stroke="#C5D8F2" stroke-width="2.5"/>
+    <rect x="82" y="369" width="184" height="100" rx="20" fill="#BDE9DC" stroke="#292A5A" stroke-width="2.5"/>
+    <text x="174" y="407" text-anchor="middle" fill="#292A5A" font-size="17" font-weight="600" opacity="0.92">第2層</text>
+    <text x="174" y="442" text-anchor="middle" fill="#292A5A" font-size="23" font-weight="700">実務の選定</text>
+    <text x="292" y="405" fill="#292A5A" font-size="23" font-weight="700">自分の領域で効くツールを試し、盲従しない</text>
+    <text x="292" y="447" fill="#4B527C" font-size="18">実案件で限界を測る：設計思想は活かし、工程上の弱点は自分で補う</text>
+    <rect x="854" y="373" width="140" height="34" rx="17" fill="#E3F6EF" stroke="#929FE5" stroke-width="1.5"/>
+    <text x="924" y="396" text-anchor="middle" fill="#292A5A" font-size="15" font-weight="600">実測と取捨</text>
+    <rect x="64" y="508" width="952" height="134" rx="26" fill="#FFFFFF" fill-opacity="0.88" stroke="#C5D8F2" stroke-width="2.5"/>
+    <rect x="82" y="525" width="184" height="100" rx="20" fill="#3E97E8" stroke="#292A5A" stroke-width="2.5"/>
+    <text x="174" y="563" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="600" opacity="0.92">第1層</text>
+    <text x="174" y="598" text-anchor="middle" fill="#FFFFFF" font-size="23" font-weight="700">姿勢の土台</text>
+    <text x="292" y="561" fill="#292A5A" font-size="23" font-weight="700">恐れを手放し、日々の仕事でまず使う</text>
+    <text x="292" y="603" fill="#4B527C" font-size="18">記者の Word や写真家の Photoshop と同じ。不安は手を動かしてこそ薄れる</text>
+    <rect x="854" y="529" width="140" height="34" rx="17" fill="#E1F1FD" stroke="#929FE5" stroke-width="1.5"/>
+    <text x="924" y="552" text-anchor="middle" fill="#292A5A" font-size="15" font-weight="600">実践と手触り</text>
+
+    <!-- Subtle upward progression ticks on left edge -->
+    <path d="M40 580 V260" stroke="#7E8FD5" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M32 272 L40 258 L48 272" fill="none" stroke="#7E8FD5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <line x1="64" y1="704" x2="836" y2="704" stroke="#7E8FD5" stroke-width="3" stroke-linecap="round"/>
+    <text x="64" y="784" fill="#292A5A" font-size="22" font-weight="600">答えは安くなる一方、良い問いと確かな判断はいっそう高価になる</text>
+  </g>
+
+  <g aria-label="オリジナルキャラクター雲舟">
+    <circle cx="942" cy="778" r="85" fill="#FFF8EC" stroke="#292A5A" stroke-width="3"/>
+    <image href="mascot-yunzhou-avatar-v4.png" x="860" y="696" width="164" height="164" preserveAspectRatio="xMidYMid slice" clip-path="url(#mascotBubble)"/>
+  </g>
+  <rect width="1080" height="880" fill="url(#paper)" pointer-events="none"/>
+</svg>

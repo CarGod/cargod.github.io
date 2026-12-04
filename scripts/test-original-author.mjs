@@ -31,11 +31,12 @@ for (const prefix of ["", "zh-tw", "en", "ja", "ko", "es"]) {
   const feed = readFileSync(path.join(SITE, prefix, "index.xml"), "utf8");
   assert.match(feed, /xmlns:dc="http:\/\/purl.org\/dc\/elements\/1.1\/"/);
   const items = [...feed.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((match) => match[1]);
-  assert.ok(items[0].includes("/blog/hunger-beats-tenure/"), `${prefix}: republication must be first`);
-  assert.match(items[0], /<dc:creator>Felix Rieseberg<\/dc:creator>/);
-  assert.doesNotMatch(items[0], /<author>/);
+  const republicationItem = items.find((entry) => entry.includes("/blog/hunger-beats-tenure/"));
+  assert.ok(republicationItem, `${prefix}: republication must appear in RSS feed`);
+  assert.match(republicationItem, /<dc:creator>Felix Rieseberg<\/dc:creator>/);
+  assert.doesNotMatch(republicationItem, /<author>/);
 
-  for (const slug of ["escaping-ai-anxiety", "enterprise-ai-four-stages"]) {
+  for (const slug of ["ai-era-reading-thinking-delta", "escaping-ai-anxiety", "enterprise-ai-four-stages"]) {
     const existing = readFileSync(path.join(SITE, prefix, `blog/${slug}/index.html`), "utf8");
     assert.deepEqual(articleData(existing).author, { "@id": "https://luffyliu.com/#person" });
     assert.match(existing, /<meta name="author" content="Luffy Liu">/);
@@ -48,4 +49,4 @@ for (const prefix of ["", "zh-tw", "en", "ja", "ko", "es"]) {
   }
 }
 
-console.log("Original-author attribution passed for six republications, RSS feeds, and twelve existing articles.");
+console.log("Original-author attribution passed for six republications, RSS feeds, and eighteen original articles.");

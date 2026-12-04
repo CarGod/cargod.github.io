@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import matter from "gray-matter";
 
 import { localeData, originals } from "./generate-enterprise-ai-localized-visuals.mjs";
+import { assets as aiReadingAssets, localeData as aiReadingLocaleData } from "./generate-ai-reading-localized-visuals.mjs";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SOURCE_ROOT = path.join(REPO_ROOT, "content/blog");
@@ -139,4 +140,71 @@ for (const locale of ["en", "ja", "ko", "es"]) {
   assert.ok(!cover.includes(">刘路飞<"), `${locale} cover still exposes the Chinese author name`);
 }
 
-console.log(`Localized visual validation passed: ${Object.keys(localeData).length} locales × ${Object.keys(originals).length} assets.`);
+console.log(`Localized visual validation passed: ${Object.keys(localeData).length} locales × ${Object.keys(originals).length} assets (enterprise-ai-four-stages).`);
+
+const AI_READING_ASSET_ROOT = path.join(SOURCE_ROOT, "2026/12/ai-era-reading-thinking-delta/assets");
+const aiReadingSourcePaths = {
+  "zh-CN": path.join(SOURCE_ROOT, "2026/12/ai-era-reading-thinking-delta/index.md"),
+  "zh-TW": path.join(SOURCE_ROOT, "zh-TW/2026/12/ai-era-reading-thinking-delta/index.md"),
+  en: path.join(SOURCE_ROOT, "en/2026/12/ai-era-reading-thinking-delta/index.md"),
+  ja: path.join(SOURCE_ROOT, "ja/2026/12/ai-era-reading-thinking-delta/index.md"),
+  ko: path.join(SOURCE_ROOT, "ko/2026/12/ai-era-reading-thinking-delta/index.md"),
+  es: path.join(SOURCE_ROOT, "es/2026/12/ai-era-reading-thinking-delta/index.md")
+};
+const aiReadingGeneratedPaths = {
+  "zh-CN": "blog/ai-era-reading-thinking-delta/index.html",
+  "zh-TW": "zh-tw/blog/ai-era-reading-thinking-delta/index.html",
+  en: "en/blog/ai-era-reading-thinking-delta/index.html",
+  ja: "ja/blog/ai-era-reading-thinking-delta/index.html",
+  ko: "ko/blog/ai-era-reading-thinking-delta/index.html",
+  es: "es/blog/ai-era-reading-thinking-delta/index.html"
+};
+
+for (const [locale, data] of Object.entries(aiReadingLocaleData)) {
+  const parsed = matter(readFileSync(aiReadingSourcePaths[locale], "utf8"));
+  const expectedCover = `assets/cover-ai-reading-${data.fileLocale}-v1.png`;
+  assert.equal(parsed.data.cover, expectedCover, `${locale} ai-reading cover must use its localized asset`);
+
+  const markdownImageUrls = [...parsed.content.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)].map((match) => match[1]);
+  const expectedDiagrams = [
+    `diagram-01-delta-loop-${data.fileLocale}-v1.png`,
+    `diagram-02-outsourcing-vs-driving-${data.fileLocale}-v1.png`,
+    `diagram-03-ai-literacy-layers-${data.fileLocale}-v1.png`
+  ];
+  for (const filename of expectedDiagrams) {
+    assert.ok(
+      markdownImageUrls.some((url) => url.endsWith(`/${filename}`) || url === `assets/${filename}`),
+      `${locale} ai-reading article is missing ${filename}`
+    );
+  }
+  assert.equal(markdownImageUrls.length, 3, `${locale} ai-reading article must reference exactly three localized diagrams`);
+
+  for (const [assetKey, spec] of Object.entries(aiReadingAssets)) {
+    const stem = `${spec.output}-${data.fileLocale}-v1`;
+    const svgPath = path.join(AI_READING_ASSET_ROOT, `${stem}.svg`);
+    const pngPath = path.join(AI_READING_ASSET_ROOT, `${stem}.png`);
+    assert.ok(existsSync(svgPath), `${locale} ai-reading SVG is missing: ${stem}`);
+    assert.ok(existsSync(pngPath), `${locale} ai-reading PNG is missing: ${stem}`);
+    assert.deepEqual(readPngDimensions(pngPath), [spec.width, spec.height], `${stem} dimensions changed`);
+    const svg = readFileSync(svgPath, "utf8");
+    assert.match(svg, new RegExp(`<svg lang="${locale}" data-locale="${locale}"`), `${stem} has wrong locale metadata`);
+    const text = visibleSvgText(svg);
+    assert.ok(text.includes(normalizeWhitespace(data[assetKey].title)), `${stem} is missing localized title`);
+  }
+
+  const generatedPath = path.join(GENERATED_ROOT, aiReadingGeneratedPaths[locale]);
+  assert.ok(existsSync(generatedPath), `${locale} generated ai-reading article is missing`);
+  const generatedHtml = readFileSync(generatedPath, "utf8");
+  assert.ok(
+    generatedHtml.includes(`/assets/blog/ai-era-reading-thinking-delta/${path.basename(expectedCover)}`),
+    `${locale} generated ai-reading cover is wrong`
+  );
+  for (const filename of expectedDiagrams) {
+    assert.ok(
+      generatedHtml.includes(`/assets/blog/ai-era-reading-thinking-delta/${filename}`),
+      `${locale} generated ai-reading article is missing ${filename}`
+    );
+  }
+}
+
+console.log(`Localized visual validation passed: ${Object.keys(aiReadingLocaleData).length} locales × ${Object.keys(aiReadingAssets).length} assets (ai-era-reading-thinking-delta).`);

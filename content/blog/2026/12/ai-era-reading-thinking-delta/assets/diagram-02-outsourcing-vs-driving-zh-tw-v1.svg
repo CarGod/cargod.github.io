@@ -1,0 +1,87 @@
+<svg lang="zh-TW" data-locale="zh-TW" xmlns="http://www.w3.org/2000/svg" width="1080" height="860" viewBox="0 0 1080 860">
+  <title>外包思考與駕馭 AI 的兩種路徑對比</title>
+  <defs>
+    <pattern id="paper" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="5" r="1" fill="#FFFFFF" opacity="0.20"/>
+      <circle cx="20" cy="18" r="0.8" fill="#29305F" opacity="0.035"/>
+    </pattern>
+    <clipPath id="mascotBubble"><circle cx="942" cy="760" r="82"/></clipPath>
+  </defs>
+
+  <rect width="1080" height="860" fill="#EAF6FF"/>
+  <g fill="#FFF8EC">
+    <circle cx="906" cy="34" r="66"/><circle cx="972" cy="30" r="94"/><circle cx="1056" cy="66" r="70"/>
+    <circle cx="-14" cy="828" r="74"/><circle cx="58" cy="852" r="94"/><circle cx="150" cy="870" r="64"/>
+  </g>
+  <g fill="#BDE9DC" opacity="0.78">
+    <circle cx="958" cy="77" r="36"/><circle cx="1010" cy="80" r="45"/><circle cx="1068" cy="92" r="36"/>
+  </g>
+
+  <path d="M64 58 H118" stroke="#F47F70" stroke-width="7" stroke-linecap="round"/>
+  <g font-family="PingFang TC, Noto Sans CJK TC, Microsoft JhengHei, sans-serif" text-rendering="geometricPrecision">
+    <text x="64" y="116" fill="#292A5A" font-size="38" font-weight="700">外包思考 vs 駕馭 AI</text>
+    <text x="64" y="156" fill="#4B527C" font-size="20">同一套大模型，為什麼拉開了兩種完全不同的結果</text>
+
+    <!-- Left Panel -->
+    <rect x="64" y="196" width="446" height="456" rx="26" fill="#FFFFFF" fill-opacity="0.72" stroke="#F47F70" stroke-width="2.5"/>
+    <text x="92" y="242" fill="#292A5A" font-size="29" font-weight="700">外包思考</text>
+    <text x="92" y="274" fill="#B84A3E" font-size="18" font-weight="600">圖省力，由直覺「系統 1」接管</text>
+
+    <line x1="196" y1="342" x2="230" y2="342" stroke="#E5A299" stroke-width="4" stroke-linecap="round"/>
+    <line x1="342" y1="342" x2="376" y2="342" stroke="#E5A299" stroke-width="4" stroke-linecap="round"/>
+    <rect x="86" y="316" width="108" height="52" rx="26" fill="#FFF8EC" stroke="#292A5A" stroke-width="2.5"/>
+    <text x="140" y="348" text-anchor="middle" fill="#292A5A" font-size="16" font-weight="600">模糊提問</text>
+    <rect x="232" y="316" width="108" height="52" rx="26" fill="#FFDCC2" stroke="#292A5A" stroke-width="2.5"/>
+    <text x="286" y="348" text-anchor="middle" fill="#292A5A" font-size="16" font-weight="600">照單全收</text>
+    <rect x="378" y="316" width="108" height="52" rx="26" fill="#F47F70" stroke="#292A5A" stroke-width="2.5"/>
+    <text x="432" y="348" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="700">隱性風險</text>
+
+    
+    <circle cx="100" cy="436" r="6" fill="#F47F70"/>
+    <text x="116" y="441" fill="#292A5A" font-size="19">只問表面問題，拿到大眾平均解</text>
+    <circle cx="100" cy="500" r="6" fill="#F47F70"/>
+    <text x="116" y="505" fill="#292A5A" font-size="19">缺乏領域框架，看不出前沿外報錯</text>
+    <circle cx="100" cy="564" r="6" fill="#F47F70"/>
+    <text x="116" y="569" fill="#292A5A" font-size="19">長期跳過核驗，累積「認知負債」</text>
+
+    <rect x="92" y="592" width="390" height="42" rx="21" fill="#FDE8E4" stroke="#F47F70" stroke-width="2"/>
+    <text x="287" y="619" text-anchor="middle" fill="#8C2F24" font-size="17" font-weight="700">省了今天力氣，丟了明天判斷力</text>
+
+    <!-- Center Divider -->
+    <line x1="540" y1="208" x2="540" y2="642" stroke="#7E8FD5" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round"/>
+
+    <!-- Right Panel -->
+    <rect x="570" y="196" width="446" height="456" rx="26" fill="#FFFFFF" fill-opacity="0.88" stroke="#3E97E8" stroke-width="2.5"/>
+    <text x="598" y="242" fill="#292A5A" font-size="29" font-weight="700">駕馭 AI</text>
+    <text x="598" y="274" fill="#2172BA" font-size="18" font-weight="600">帶框架，用清醒「系統 2」把關</text>
+
+    <line x1="704" y1="342" x2="738" y2="342" stroke="#7E8FD5" stroke-width="4" stroke-linecap="round"/>
+    <line x1="850" y1="342" x2="884" y2="342" stroke="#7E8FD5" stroke-width="4" stroke-linecap="round"/>
+    <rect x="594" y="316" width="108" height="52" rx="26" fill="#EAF6FF" stroke="#292A5A" stroke-width="2.5"/>
+    <text x="648" y="348" text-anchor="middle" fill="#292A5A" font-size="16" font-weight="600">框架提問</text>
+    <rect x="740" y="316" width="108" height="52" rx="26" fill="#BDE9DC" stroke="#292A5A" stroke-width="2.5"/>
+    <text x="794" y="348" text-anchor="middle" fill="#292A5A" font-size="16" font-weight="600">核驗取捨</text>
+    <rect x="886" y="316" width="108" height="52" rx="26" fill="#929FE5" stroke="#292A5A" stroke-width="2.5"/>
+    <text x="940" y="348" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="700">Δ 增量</text>
+
+    
+    <circle cx="606" cy="436" r="6" fill="#3E97E8"/>
+    <text x="622" y="441" fill="#292A5A" font-size="19">帶著真問題讀書，建立清晰座標系</text>
+    <circle cx="606" cy="500" r="6" fill="#3E97E8"/>
+    <text x="622" y="505" fill="#292A5A" font-size="19">用專業標尺核驗，識別技術前沿邊界</text>
+    <circle cx="606" cy="564" r="6" fill="#3E97E8"/>
+    <text x="622" y="569" fill="#292A5A" font-size="19">多輪追問收斂，把判斷沉澱為成果</text>
+
+    <rect x="598" y="592" width="390" height="42" rx="21" fill="#E1F4EC" stroke="#3E97E8" stroke-width="2"/>
+    <text x="793" y="619" text-anchor="middle" fill="#103B70" font-size="17" font-weight="700">AI 放大吞吐量，人守住方向與上限</text>
+
+    <line x1="64" y1="692" x2="836" y2="692" stroke="#7E8FD5" stroke-width="3" stroke-linecap="round"/>
+    <text x="64" y="766" fill="#292A5A" font-size="25" font-weight="600">工具能力幾乎拉平，決定差距的是螢幕前的人</text>
+  </g>
+
+  <g aria-label="原創雲舟人物主持人">
+    <circle cx="942" cy="760" r="85" fill="#FFF8EC" stroke="#292A5A" stroke-width="3"/>
+    <image href="mascot-yunzhou-avatar-v4.png" x="860" y="678" width="164" height="164" preserveAspectRatio="xMidYMid slice" clip-path="url(#mascotBubble)"/>
+  </g>
+  <rect width="1080" height="860" fill="url(#paper)" pointer-events="none"/>
+</svg>

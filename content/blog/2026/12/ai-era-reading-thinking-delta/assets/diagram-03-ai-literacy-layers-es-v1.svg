@@ -1,0 +1,68 @@
+<svg lang="es" data-locale="es" xmlns="http://www.w3.org/2000/svg" width="1080" height="880" viewBox="0 0 1080 880">
+  <title>Modelo de tres capas de alfabetización práctica en IA</title>
+  <defs>
+    <pattern id="paper" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="5" r="1" fill="#FFFFFF" opacity="0.20"/>
+      <circle cx="20" cy="18" r="0.8" fill="#29305F" opacity="0.035"/>
+    </pattern>
+    <clipPath id="mascotBubble"><circle cx="942" cy="778" r="82"/></clipPath>
+  </defs>
+
+  <rect width="1080" height="880" fill="#EAF6FF"/>
+  <g fill="#FFF8EC">
+    <circle cx="905" cy="34" r="66"/><circle cx="970" cy="32" r="92"/><circle cx="1054" cy="61" r="70"/>
+    <circle cx="-14" cy="846" r="74"/><circle cx="58" cy="870" r="94"/><circle cx="150" cy="888" r="64"/>
+  </g>
+  <g fill="#BDE9DC" opacity="0.78">
+    <circle cx="950" cy="76" r="35"/><circle cx="1002" cy="80" r="45"/><circle cx="1064" cy="94" r="38"/>
+  </g>
+
+  <path d="M64 58 H118" stroke="#F47F70" stroke-width="7" stroke-linecap="round"/>
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" text-rendering="geometricPrecision">
+    <text x="64" y="116" fill="#292A5A" font-size="36" font-weight="700">Tres capas de alfabetización en IA</text>
+    <text x="64" y="156" fill="#4B527C" font-size="18">De perder el miedo practicando a medir límites y diseñar desde la IA</text>
+
+    
+    <rect x="64" y="196" width="952" height="134" rx="26" fill="#FFFFFF" fill-opacity="0.88" stroke="#C5D8F2" stroke-width="2.5"/>
+    <rect x="82" y="213" width="184" height="100" rx="20" fill="#929FE5" stroke="#292A5A" stroke-width="2.5"/>
+    <text x="174" y="251" text-anchor="middle" fill="#FFFFFF" font-size="15.5" font-weight="600" opacity="0.92">Capa 3</text>
+    <text x="174" y="286" text-anchor="middle" fill="#FFFFFF" font-size="18.5" font-weight="700">Centro mental</text>
+    <text x="292" y="249" fill="#292A5A" font-size="20.5" font-weight="700">Poner la IA en el centro al descomponer problemas</text>
+    <text x="292" y="279" fill="#4B527C" font-size="15.5">Reparto claro: la IA amplía exploración y ritmo; la persona define</text>
+    <text x="292" y="302" fill="#4B527C" font-size="15.5">objetivos, restricciones y verificación</text>
+    <rect x="854" y="217" width="140" height="34" rx="17" fill="#ECEFFF" stroke="#929FE5" stroke-width="1.5"/>
+    <text x="924" y="240" text-anchor="middle" fill="#292A5A" font-size="14" font-weight="600">Marco y juicio</text>
+    <rect x="64" y="352" width="952" height="134" rx="26" fill="#FFFFFF" fill-opacity="0.88" stroke="#C5D8F2" stroke-width="2.5"/>
+    <rect x="82" y="369" width="184" height="100" rx="20" fill="#BDE9DC" stroke="#292A5A" stroke-width="2.5"/>
+    <text x="174" y="407" text-anchor="middle" fill="#292A5A" font-size="15.5" font-weight="600" opacity="0.92">Capa 2</text>
+    <text x="174" y="442" text-anchor="middle" fill="#292A5A" font-size="18.5" font-weight="700">Uso pragmático</text>
+    <text x="292" y="405" fill="#292A5A" font-size="20.5" font-weight="700">Adoptar herramientas útiles sin copiar a ciegas</text>
+    <text x="292" y="435" fill="#4B527C" font-size="15.5">Probar en casos reales: conservar el buen método y corregir por</text>
+    <text x="292" y="458" fill="#4B527C" font-size="15.5">cuenta propia los puntos débiles</text>
+    <rect x="854" y="373" width="140" height="34" rx="17" fill="#E3F6EF" stroke="#929FE5" stroke-width="1.5"/>
+    <text x="924" y="396" text-anchor="middle" fill="#292A5A" font-size="14" font-weight="600">Probar y elegir</text>
+    <rect x="64" y="508" width="952" height="134" rx="26" fill="#FFFFFF" fill-opacity="0.88" stroke="#C5D8F2" stroke-width="2.5"/>
+    <rect x="82" y="525" width="184" height="100" rx="20" fill="#3E97E8" stroke="#292A5A" stroke-width="2.5"/>
+    <text x="174" y="563" text-anchor="middle" fill="#FFFFFF" font-size="15.5" font-weight="600" opacity="0.92">Capa 1</text>
+    <text x="174" y="598" text-anchor="middle" fill="#FFFFFF" font-size="18.5" font-weight="700">Base serena</text>
+    <text x="292" y="561" fill="#292A5A" font-size="20.5" font-weight="700">Dejar atrás el miedo y practicar a diario</text>
+    <text x="292" y="591" fill="#4B527C" font-size="15.5">Como Word para periodistas o Photoshop para fotógrafos, la ansiedad</text>
+    <text x="292" y="614" fill="#4B527C" font-size="15.5">cede cuando empiezas a usarlo</text>
+    <rect x="854" y="529" width="140" height="34" rx="17" fill="#E1F1FD" stroke="#929FE5" stroke-width="1.5"/>
+    <text x="924" y="552" text-anchor="middle" fill="#292A5A" font-size="14" font-weight="600">Práctica real</text>
+
+    <!-- Subtle upward progression ticks on left edge -->
+    <path d="M40 580 V260" stroke="#7E8FD5" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M32 272 L40 258 L48 272" fill="none" stroke="#7E8FD5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <line x1="64" y1="704" x2="836" y2="704" stroke="#7E8FD5" stroke-width="3" stroke-linecap="round"/>
+    <text x="64" y="764" fill="#292A5A" font-size="22" font-weight="600">Las respuestas son cada vez más baratas; las buenas</text>
+    <text x="64" y="796" fill="#292A5A" font-size="22" font-weight="600">preguntas y el criterio valen cada vez más</text>
+  </g>
+
+  <g aria-label="Mascota original Yunzhou">
+    <circle cx="942" cy="778" r="85" fill="#FFF8EC" stroke="#292A5A" stroke-width="3"/>
+    <image href="mascot-yunzhou-avatar-v4.png" x="860" y="696" width="164" height="164" preserveAspectRatio="xMidYMid slice" clip-path="url(#mascotBubble)"/>
+  </g>
+  <rect width="1080" height="880" fill="url(#paper)" pointer-events="none"/>
+</svg>
