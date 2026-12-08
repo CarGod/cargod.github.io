@@ -3,6 +3,27 @@
   const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   const prefersReducedMotion = () => reducedMotionQuery.matches;
 
+  // Reference-counted zero-jitter scroll lock (Δx === 0.00px under persistent scrollbars)
+  let scrollLockDepth = 0;
+  const lockPageScroll = () => {
+    const root = document.documentElement;
+    if (scrollLockDepth++ > 0) return;
+    const beforeBodyW = document.body.getBoundingClientRect().width;
+    const fixedBarW = Math.max(0, window.innerWidth - beforeBodyW);
+    root.dataset.scrollLocked = "true";
+    const afterBodyW = document.body.getBoundingClientRect().width;
+    const layoutDelta = Math.max(0, afterBodyW - beforeBodyW);
+    root.style.setProperty("--scrollbar-comp", `${layoutDelta.toFixed(2)}px`);
+    root.style.setProperty("--fixed-scrollbar-comp", `${fixedBarW.toFixed(2)}px`);
+  };
+  const unlockPageScroll = () => {
+    if (scrollLockDepth <= 0 || --scrollLockDepth > 0) return;
+    const root = document.documentElement;
+    delete root.dataset.scrollLocked;
+    root.style.removeProperty("--scrollbar-comp");
+    root.style.removeProperty("--fixed-scrollbar-comp");
+  };
+
   const rawLang = (docEl.getAttribute("lang") || "zh-CN").trim();
   const detectLocale = () => {
     const lower = rawLang.toLowerCase();
@@ -37,15 +58,17 @@
       badgeWork: "WORK",
       badgeTutorial: "GUIDE",
       badgeBlog: "BLOG",
-      part2Title: "当企业迈向 AI 型组织，Agent 平台该怎么建？",
+      part2Title: "如何构建AI型组织的底层Agent平台？",
       part2Sub: "AI 型组织双姊妹篇（下）· 四层平台架构与治理边界",
-      part1Title: "如何构建 AI 型组织？从 Chatbot 到 Agent 的四个阶段",
+      part1Title: "如何构建AI型组织？",
       part1Sub: "AI 型组织双姊妹篇（上）· 组织演进路线图",
-      work1Title: "01 · 翻翻词卡 (FanFan Cards)",
+      work0Title: "01 · LayQ",
+      work0Sub: "230+ 精选 UI 微交互与动效组件 · 源码一键复制与 AI Agent Skill",
+      work1Title: "02 · 翻翻词卡 (FanFan Cards)",
       work1Sub: "Chrome 英语阅读扩展 · 收藏词高亮、语境解释与双语字幕",
-      work2Title: "02 · 产品顾问团 (Product Advisory Council)",
-      work2Sub: "18 位产品与 AI 顾问视角 · 72 张可翻转思维方法卡",
-      work3Title: "03 · Luffy 视频下载 (Video Downloader)",
+      work2Title: "03 · 产品顾问团 (Product Advisory Council)",
+      work2Sub: "18 位产品与 AI 顾问视角 · 255 张可翻转思维方法卡",
+      work3Title: "04 · Luffy 视频下载 (Video Downloader)",
       work3Sub: "Chrome / Edge 视频嗅探下载与本地 Agent MCP 调用",
       guideTitle: "提示工程系统指南 (Prompt Engineering)",
       guideSub: "9 章实战方法论 · 从第一轮对话到复杂任务拆解",
@@ -76,15 +99,17 @@
       badgeWork: "WORK",
       badgeTutorial: "GUIDE",
       badgeBlog: "BLOG",
-      part2Title: "當企業邁向 AI 型組織，Agent 平台該怎麼建？",
+      part2Title: "如何構建AI型組織的底層Agent平台？",
       part2Sub: "AI 型組織雙姊妹篇（下）· 四層平台架構與治理邊界",
-      part1Title: "如何構建 AI 型組織？從 Chatbot 到 Agent 的四個階段",
+      part1Title: "如何構建AI型組織？",
       part1Sub: "AI 型組織雙姊妹篇（上）· 組織演進路線圖",
-      work1Title: "01 · 翻翻詞卡 (FanFan Cards)",
+      work0Title: "01 · LayQ",
+      work0Sub: "230+ 精選 UI 微互動與動效元件 · 原始碼一鍵複製與 AI Agent Skill",
+      work1Title: "02 · 翻翻詞卡 (FanFan Cards)",
       work1Sub: "Chrome 英語閱讀擴充功能 · 收藏詞高亮與雙語字幕",
-      work2Title: "02 · 產品顧問團 (Product Advisory Council)",
-      work2Sub: "18 位產品與 AI 顧問視角 · 72 張方法卡",
-      work3Title: "03 · Luffy 影片下載 (Video Downloader)",
+      work2Title: "03 · 產品顧問團 (Product Advisory Council)",
+      work2Sub: "18 位產品與 AI 顧問視角 · 255 張方法卡",
+      work3Title: "04 · Luffy 影片下載 (Video Downloader)",
       work3Sub: "Chrome / Edge 影片探索下載與本機 MCP 呼叫",
       guideTitle: "提示工程系統指南 (Prompt Engineering)",
       guideSub: "9 章實戰方法論 · 建立可落地的 AI 工作流",
@@ -115,15 +140,17 @@
       badgeWork: "WORK",
       badgeTutorial: "GUIDE",
       badgeBlog: "BLOG",
-      part2Title: "Building an Enterprise Agent Platform for AI-Native Orgs",
+      part2Title: "How to Build the Agent Platform Behind an AI-Native Organization?",
       part2Sub: "Part II · Four-layer Agent architecture & governance boundaries",
-      part1Title: "How to Build an AI-Native Organization: Four Stages",
+      part1Title: "How to Build an AI-Native Organization?",
       part1Sub: "Part I · From Chatbot and Copilot to autonomous Agents",
-      work1Title: "01 · FanFan Cards",
+      work0Title: "01 · LayQ",
+      work0Sub: "230+ curated UI micro-interactions & motion components · One-click copy & AI Skill",
+      work1Title: "02 · FanFan Cards",
       work1Sub: "Local-first Chrome English reading companion & bilingual captions",
-      work2Title: "02 · Product Advisory Council",
-      work2Sub: "18 product & AI perspectives with 72 mental-model cards",
-      work3Title: "03 · Luffy Video Downloader",
+      work2Title: "03 · Product Advisory Council",
+      work2Sub: "18 product & AI perspectives with 255 mental-model cards",
+      work3Title: "04 · Luffy Video Downloader",
       work3Sub: "Browser video discovery, HLS merge & local Agent MCP bridge",
       guideTitle: "Prompt Engineering Practical Guide",
       guideSub: "9-chapter curriculum for reliable AI workflows",
@@ -154,15 +181,17 @@
       badgeWork: "WORK",
       badgeTutorial: "GUIDE",
       badgeBlog: "BLOG",
-      part2Title: "AI型組織へ向かう企業のエージェント基盤設計",
+      part2Title: "AI型組織を支える基盤Agentプラットフォームをどう構築するか？",
       part2Sub: "第2部 · 4層アーキテクチャとガバナンス境界",
-      part1Title: "AI型組織のつくり方：ChatbotからAgentまでの4段階",
+      part1Title: "AI型組織をどう構築するか？",
       part1Sub: "第1部 · 企業AI導入の進化ロードマップ",
-      work1Title: "01 · FanFan Cards（翻翻詞卡）",
+      work0Title: "01 · LayQ",
+      work0Sub: "230+ 厳選UIマイクロインタラクション＆モーション集 · AI Agent Skill 連携",
+      work1Title: "02 · FanFan Cards（翻翻詞卡）",
       work1Sub: "Chrome 英語リーディング拡張・AI文脈解説と二言語字幕",
-      work2Title: "02 · プロダクト顧問団 (Product Advisory Council)",
-      work2Sub: "18の視点と72の思考メソッドカード",
-      work3Title: "03 · Luffy 動画ダウンローダー",
+      work2Title: "03 · プロダクト顧問団 (Product Advisory Council)",
+      work2Sub: "18の視点と255の思考メソッドカード",
+      work3Title: "04 · Luffy 動画ダウンローダー",
       work3Sub: "MP4 / HLS 保存とローカル Agent MCP 連携",
       guideTitle: "プロンプトエンジニアリング実践ガイド",
       guideSub: "全9章の体系的チュートリアル",
@@ -193,15 +222,17 @@
       badgeWork: "WORK",
       badgeTutorial: "GUIDE",
       badgeBlog: "BLOG",
-      part2Title: "기업이 AI 조직으로 나아갈 때, 에이전트 플랫폼 구축법",
+      part2Title: "AI형 조직의 기반 Agent 플랫폼은 어떻게 구축할까?",
       part2Sub: "2부 · 4계층 플랫폼 아키텍처와 거버넌스",
-      part1Title: "AI 조직을 구축하는 법: 챗봇에서 에이전트까지 4단계",
+      part1Title: "AI형 조직은 어떻게 구축할까?",
       part1Sub: "1부 · 기업 AI 역량 진화 로드맵",
-      work1Title: "01 · FanFan Cards",
+      work0Title: "01 · LayQ",
+      work0Sub: "230+ 엄선된 UI 마이크로 인터랙션·모션 컴포넌트 · 원클릭 복사 및 AI Skill",
+      work1Title: "02 · FanFan Cards",
       work1Sub: "Chrome 영어 읽기 확장 · 문맥 해설 및 이중 자막",
-      work2Title: "02 · 제품 자문단 (Product Advisory Council)",
-      work2Sub: "18가지 제품·AI 관점과 72장의 방법론 카드",
-      work3Title: "03 · Luffy 동영상 다운로더",
+      work2Title: "03 · 제품 자문단 (Product Advisory Council)",
+      work2Sub: "18가지 제품·AI 관점과 255장의 방법론 카드",
+      work3Title: "04 · Luffy 동영상 다운로더",
       work3Sub: "브라우저 비디오 저장 및 로컬 Agent MCP 연동",
       guideTitle: "프롬프트 엔지니어링 실전 가이드",
       guideSub: "9장 구성의 실무 AI 워크플로 커리큘럼",
@@ -232,15 +263,17 @@
       badgeWork: "WORK",
       badgeTutorial: "GUIDE",
       badgeBlog: "BLOG",
-      part2Title: "Cómo construir una plataforma de agentes para organizaciones IA",
+      part2Title: "¿Cómo construir la plataforma de Agents de una organización impulsada por IA?",
       part2Sub: "Parte II · Arquitectura de cuatro capas y gobernanza",
-      part1Title: "¿Cómo construir una organización nativa de IA? Cuatro etapas",
+      part1Title: "¿Cómo construir una organización impulsada por IA?",
       part1Sub: "Parte I · Del Chatbot y Copilot a los Agentes",
-      work1Title: "01 · FanFan Cards",
+      work0Title: "01 · LayQ",
+      work0Sub: "230+ componentes UI animados · Copia en un clic e integración AI Skill",
+      work1Title: "02 · FanFan Cards",
       work1Sub: "Extensión Chrome de lectura en inglés y subtítulos bilingües",
-      work2Title: "02 · Consejo de Producto (Product Advisory Council)",
-      work2Sub: "18 perspectivas de producto e IA con 72 tarjetas",
-      work3Title: "03 · Luffy Video Downloader",
+      work2Title: "03 · Consejo de Producto (Product Advisory Council)",
+      work2Sub: "18 perspectivas de producto e IA con 255 tarjetas",
+      work3Title: "04 · Luffy Video Downloader",
       work3Sub: "Descarga MP4 / HLS y puente local MCP para Agentes",
       guideTitle: "Guía práctica de ingeniería de prompts",
       guideSub: "Curso de 9 capítulos para flujos reales con IA",
@@ -1064,15 +1097,15 @@
     img.alt = alt || "";
     cap.textContent = caption || alt || "";
     lb.dataset.open = "true";
+    if (!lightboxOpen) lockPageScroll();
     lightboxOpen = true;
-    document.body.style.overflow = "hidden";
   };
 
   const closeLightbox = () => {
     if (!lightboxEl || !lightboxOpen) return;
     lightboxEl.dataset.open = "false";
     lightboxOpen = false;
-    document.body.style.overflow = "";
+    unlockPageScroll();
   };
 
   zoomables.forEach((figure) => {
@@ -1180,20 +1213,28 @@
       items: [
         {
           icon: "01",
+          title: t.work0Title,
+          sub: t.work0Sub,
+          badge: t.badgeWork,
+          url: "https://layq.dev",
+          external: true
+        },
+        {
+          icon: "02",
           title: t.work1Title,
           sub: t.work1Sub,
           badge: t.badgeWork,
           url: fanfanUrl
         },
         {
-          icon: "02",
+          icon: "03",
           title: t.work2Title,
           sub: t.work2Sub,
           badge: t.badgeWork,
           url: councilUrl
         },
         {
-          icon: "03",
+          icon: "04",
           title: t.work3Title,
           sub: t.work3Sub,
           badge: t.badgeWork,
@@ -1229,9 +1270,15 @@
       item.action();
     } else if (item.url) {
       closeCmdk();
-      window.location.href = item.url;
+      if (item.external || /^https?:\/\//i.test(item.url)) {
+        window.open(item.url, "_blank", "noopener,noreferrer");
+      } else {
+        window.location.href = item.url;
+      }
     }
   };
+
+  const cmdkFallbackIconSvg = '<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8h9"/><path d="m8.75 4.25 3.75 3.75-3.75 3.75"/></svg>';
 
   const renderCmdkGroups = (groups) => {
     if (!cmdkBody) return;
@@ -1260,7 +1307,11 @@
 
         const icon = document.createElement("span");
         icon.className = "cmdk-item-icon tnum";
-        icon.textContent = item.icon || "→";
+        if (item.icon) {
+          icon.textContent = item.icon;
+        } else {
+          icon.innerHTML = cmdkFallbackIconSvg;
+        }
 
         const main = document.createElement("span");
         main.className = "cmdk-item-main";
@@ -1382,8 +1433,15 @@
         <div class="cmdk-body"></div>
         <div class="cmdk-footer">
           <div class="cmdk-hints">
-            <span><kbd>↑</kbd><kbd>↓</kbd> ${t.hintMove}</span>
-            <span><kbd>↵</kbd> ${t.hintOpen}</span>
+            <span>
+              <kbd aria-label="Up"><svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5v-7"/><path d="M3 5.2 6 2.2l3 3"/></svg></kbd>
+              <kbd aria-label="Down"><svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5v7"/><path d="M3 6.8 6 9.8l3-3"/></svg></kbd>
+              ${t.hintMove}
+            </span>
+            <span>
+              <kbd aria-label="Enter"><svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5v4a1.5 1.5 0 0 1-1.5 1.5H2.8"/><path d="M5 5.8 2.6 8 5 10.2"/></svg></kbd>
+              ${t.hintOpen}
+            </span>
             <span><kbd>ESC</kbd> ${t.hintClose}</span>
           </div>
           <span class="cmdk-brand-tag">LUFFY · COMMAND</span>
@@ -1427,9 +1485,9 @@
 
   const openCmdk = (initialQuery = "") => {
     ensureCmdk();
+    if (!cmdkOpen) lockPageScroll();
     cmdkOpen = true;
     cmdkBackdrop.dataset.open = "true";
-    document.body.style.overflow = "hidden";
     cmdkInput.value = initialQuery;
     runCmdkQuery(initialQuery);
     requestAnimationFrame(() => cmdkInput.focus());
@@ -1439,7 +1497,7 @@
     if (!cmdkBackdrop || !cmdkOpen) return;
     cmdkOpen = false;
     cmdkBackdrop.dataset.open = "false";
-    document.body.style.overflow = "";
+    unlockPageScroll();
   };
 
   window.__luffyOpenCmdk = openCmdk;
