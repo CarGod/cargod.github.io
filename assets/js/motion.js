@@ -1514,7 +1514,7 @@
   });
 
   /* ========================================================================
-     9b. Article Share Bar: Copy Link + Offline WeChat QR Dialog
+     9b. Article Share Bar: Copy Link + WeChat / Xiaohongshu Dialogs
      ======================================================================== */
   const writeClipboard = async (text) => {
     try {
@@ -1535,11 +1535,12 @@
     }
   };
 
-  const bindShareCopy = (btn, getUrl) => {
+  const bindShareCopy = (btn, getText, onCopied) => {
     let timer = 0;
     btn.addEventListener("click", async () => {
-      if (!await writeClipboard(getUrl())) return;
+      if (!await writeClipboard(getText())) return;
       btn.dataset.copied = "true";
+      onCopied?.();
       clearTimeout(timer);
       timer = window.setTimeout(() => { btn.dataset.copied = "false"; }, 1800);
     });
@@ -1548,54 +1549,76 @@
   document.querySelectorAll("[data-share-copy]").forEach((btn) => bindShareCopy(btn, () => btn.dataset.shareUrl));
 
   const wechatTriggers = [...document.querySelectorAll("[data-share-wechat]")];
-  // Fetched up front (same origin) so the dialog opens instantly, even if the network drops later.
-  const qrModule = wechatTriggers.length ? import("./qr.js") : null;
+  const xhsTriggers = [...document.querySelectorAll("[data-share-xhs]")];
+  // Fetched up front (same origin) so a dialog opens instantly, even if the network drops later.
+  const qrModule = wechatTriggers.length || xhsTriggers.length ? import("./qr.js") : null;
   qrModule?.catch(() => {});
-  let wechatEl = null;
-  let wechatOpen = false;
-  let wechatReturnFocus = null;
+  const shareDialogs = new Map();
+  let shareDialog = null; // the one currently open
+  let shareReturnFocus = null;
 
-  const ensureWechatDialog = (trigger) => {
-    if (wechatEl) return wechatEl;
-    wechatEl = document.createElement("div");
-    wechatEl.className = "wechat-qr-backdrop";
-    wechatEl.dataset.open = "false";
-    wechatEl.setAttribute("data-pagefind-ignore", "");
-    wechatEl.innerHTML = `
-      <div class="wechat-qr-dialog" role="dialog" aria-modal="true" aria-labelledby="wechat-qr-heading" tabindex="-1">
-        <div class="wechat-qr-head">
-          <span class="wechat-qr-heading" id="wechat-qr-heading"><span>微信扫码分享</span></span>
-          <button type="button" class="wechat-qr-close" aria-label="关闭"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  const shareGlyph = (body, size = 15) => `<svg class="share-icon" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+
+  // Dialog copy buttons reuse the build-time icons and labels of the share bar's copy button.
+  const fillCopyButton = (btn, idleText) => {
+    const barCopy = document.querySelector("[data-share-copy]");
+    if (!barCopy) return;
+    btn.append(...[...barCopy.children].map((node) => node.cloneNode(true)));
+    btn.querySelector(".share-copy-idle").textContent = idleText;
+  };
+
+  const closeShareDialog = () => {
+    if (!shareDialog) return;
+    shareDialog.dataset.open = "false";
+    shareDialog = null;
+    unlockPageScroll();
+    shareReturnFocus?.focus({ preventScroll: true });
+  };
+
+  const createShareDialog = (name, heading, trigger, bodyHtml) => {
+    const el = document.createElement("div");
+    el.className = `share-backdrop ${name}-backdrop`;
+    el.dataset.open = "false";
+    el.setAttribute("data-pagefind-ignore", "");
+    el.innerHTML = `
+      <div class="share-dialog ${name}-dialog" role="dialog" aria-modal="true" aria-labelledby="${name}-heading" tabindex="-1">
+        <div class="share-dialog-head">
+          <span class="share-dialog-heading" id="${name}-heading"><span>${heading}</span></span>
+          <button type="button" class="share-dialog-close" aria-label="关闭">${shareGlyph('<path d="M6 6l12 12M18 6 6 18"/>', 14)}</button>
         </div>
-        <div class="wechat-qr-canvas"></div>
-        <p class="wechat-qr-title"></p>
-        <p class="wechat-qr-hint">打开微信「扫一扫」，分享至好友或朋友圈</p>
-        <button type="button" class="share-btn wechat-qr-copy" data-share="copy" data-copied="false"></button>
+        ${bodyHtml}
       </div>
     `;
-    // Reuse the build-time icons from the share bar so each glyph has a single source.
-    wechatEl.querySelector(".wechat-qr-heading").prepend(trigger.querySelector(".share-icon").cloneNode(true));
-    const copyBtn = wechatEl.querySelector(".wechat-qr-copy");
-    const barCopy = document.querySelector("[data-share-copy]");
-    if (barCopy) copyBtn.append(...[...barCopy.children].map((node) => node.cloneNode(true)));
-    const idle = copyBtn.querySelector(".share-copy-idle");
-    if (idle) idle.textContent = "复制文章链接";
-    bindShareCopy(copyBtn, () => wechatEl.dataset.url);
-
-    wechatEl.addEventListener("click", (event) => {
-      if (event.target === wechatEl) closeWechat();
+    el.querySelector(".share-dialog-heading").prepend(trigger.querySelector(".share-icon").cloneNode(true));
+    el.addEventListener("click", (event) => {
+      if (event.target === el) closeShareDialog();
     });
-    wechatEl.querySelector(".wechat-qr-close").addEventListener("click", () => closeWechat());
-    wechatEl.addEventListener("keydown", (event) => {
+    el.querySelector(".share-dialog-close").addEventListener("click", closeShareDialog);
+    el.addEventListener("keydown", (event) => {
       if (event.key !== "Tab") return;
-      const stops = [...wechatEl.querySelectorAll("button")];
+      const stops = [...el.querySelectorAll("button, a[href]")];
       const index = stops.indexOf(document.activeElement);
       const next = event.shiftKey ? (index <= 0 ? stops.length - 1 : index - 1) : (index + 1) % stops.length;
       event.preventDefault();
       stops[next].focus();
     });
-    document.body.append(wechatEl);
-    return wechatEl;
+    document.body.append(el);
+    shareDialogs.set(name, el);
+    return el;
+  };
+
+  const showShareDialog = (el, trigger) => {
+    shareReturnFocus = trigger;
+    shareDialog = el;
+    lockPageScroll();
+    // Browsers that honour scrollbar-gutter already keep fixed boxes out of the gutter, so the
+    // page-wide value would pad twice and push the card 7.5px off the page axis.
+    const bodyContentWidth = document.body.getBoundingClientRect().width - parseFloat(getComputedStyle(document.body).paddingRight);
+    const overhang = Math.max(0, el.getBoundingClientRect().width - bodyContentWidth);
+    el.style.setProperty("--fixed-scrollbar-comp", `${overhang.toFixed(2)}px`);
+    void el.offsetWidth; // commit the closed state so the first open animates too
+    el.dataset.open = "true";
+    el.querySelector(".share-dialog").focus({ preventScroll: true });
   };
 
   const openWechat = async (trigger) => {
@@ -1605,35 +1628,81 @@
       document.querySelector("[data-share-copy]")?.click();
       return;
     }
-    if (wechatOpen) return;
-    const dialog = ensureWechatDialog(trigger);
+    if (shareDialog) return;
     const { shareUrl, shareTitle } = trigger.dataset;
-    dialog.dataset.url = shareUrl;
-    dialog.querySelector(".wechat-qr-canvas").innerHTML = encoder.createQrSvg(shareUrl, { label: `${shareTitle} 的微信分享二维码` });
-    dialog.querySelector(".wechat-qr-title").textContent = shareTitle;
-    dialog.querySelector(".wechat-qr-copy").dataset.copied = "false";
-    wechatReturnFocus = trigger;
-    wechatOpen = true;
-    lockPageScroll();
-    // Browsers that honour scrollbar-gutter already keep fixed boxes out of the gutter, so the
-    // page-wide value would pad twice and push the card 7.5px off the page axis.
-    const bodyContentWidth = document.body.getBoundingClientRect().width - parseFloat(getComputedStyle(document.body).paddingRight);
-    const overhang = Math.max(0, dialog.getBoundingClientRect().width - bodyContentWidth);
-    dialog.style.setProperty("--fixed-scrollbar-comp", `${overhang.toFixed(2)}px`);
-    void dialog.offsetWidth; // commit the closed state so the first open animates too
-    dialog.dataset.open = "true";
-    dialog.querySelector(".wechat-qr-dialog").focus({ preventScroll: true });
+    let el = shareDialogs.get("wechat-qr");
+    if (!el) {
+      el = createShareDialog("wechat-qr", "微信扫码分享", trigger, `
+        <div class="share-qr wechat-qr-canvas"></div>
+        <p class="share-dialog-title"></p>
+        <p class="share-dialog-hint">打开微信「扫一扫」，分享至好友或朋友圈</p>
+        <button type="button" class="share-btn wechat-qr-copy" data-share="copy" data-copied="false"></button>`);
+      const copyBtn = el.querySelector(".wechat-qr-copy");
+      fillCopyButton(copyBtn, "复制文章链接");
+      bindShareCopy(copyBtn, () => trigger.dataset.shareUrl);
+      el.querySelector(".share-qr").innerHTML = encoder.createQrSvg(shareUrl, { label: `${shareTitle} 的微信分享二维码` });
+      el.querySelector(".share-dialog-title").textContent = shareTitle;
+    }
+    el.querySelector(".wechat-qr-copy").dataset.copied = "false";
+    showShareDialog(el, trigger);
   };
 
-  const closeWechat = () => {
-    if (!wechatEl || !wechatOpen) return;
-    wechatOpen = false;
-    wechatEl.dataset.open = "false";
-    unlockPageScroll();
-    wechatReturnFocus?.focus({ preventScroll: true });
+  // Xiaohongshu has no web share URL: copy a ready-to-paste note, then offer the cover and a QR.
+  const setXhsStatus = (el, copied) => {
+    const status = el.querySelector(".xhs-status");
+    status.dataset.state = copied ? "ok" : "error";
+    status.querySelector("span").textContent = copied ? "已复制推荐文案与链接，打开小红书粘贴即可" : "没能自动复制，请点「重新复制文案」";
+  };
+
+  const openXhs = async (trigger) => {
+    const { shareUrl, shareTitle, shareDesc, shareCover } = trigger.dataset;
+    const note = `📌 ${shareTitle}\n\n${shareDesc}\n\n🔗 全文链接：${shareUrl}`;
+    const copying = writeClipboard(note); // started first, while the click still grants clipboard access
+    const encoder = await qrModule.catch(() => null);
+    const copied = await copying;
+    if (shareDialog) return;
+    let el = shareDialogs.get("xhs");
+    if (!el) {
+      const recopy = '<button type="button" class="share-btn xhs-recopy" data-share="copy" data-copied="false"></button>';
+      const status = `<p class="xhs-status" role="status">${shareGlyph('<path d="M20 6 9 17l-5-5"/>', 14)}<span></span></p>`;
+      el = createShareDialog("xhs", "分享到小红书", trigger, shareCover ? `
+        ${status}
+        <img class="xhs-cover" width="1410" height="600" alt="">
+        <div class="xhs-actions">
+          <a class="share-btn xhs-download" data-share="download">${shareGlyph('<path d="M12 4v11m-5-4 5 5 5-5M5 20h14"/>')}<span>下载高清封面图</span></a>
+          ${recopy}
+        </div>
+        <div class="xhs-scan"><div class="share-qr"></div><p>手机扫码打开本文<br>在手机上配图发布</p></div>` : `
+        ${status}
+        <div class="share-qr"></div>
+        <p class="share-dialog-hint">手机扫码打开本文，在手机上发布</p>
+        <p class="xhs-preview"></p>
+        ${recopy}`);
+      const recopyBtn = el.querySelector(".xhs-recopy");
+      fillCopyButton(recopyBtn, "重新复制文案");
+      bindShareCopy(recopyBtn, () => note, () => setXhsStatus(el, true));
+      if (shareCover) {
+        const img = el.querySelector(".xhs-cover");
+        img.src = shareCover;
+        img.alt = `${shareTitle} 封面图`;
+        const download = el.querySelector(".xhs-download");
+        download.href = shareCover;
+        const slug = new URL(shareUrl).pathname.split("/").filter(Boolean).pop();
+        download.download = `${slug}-cover.${shareCover.split(".").pop()}`;
+      } else {
+        el.querySelector(".xhs-preview").textContent = note;
+      }
+      const qr = el.querySelector(".share-qr");
+      if (encoder) qr.innerHTML = encoder.createQrSvg(shareUrl, { label: `${shareTitle} 的文章二维码` });
+      else (qr.closest(".xhs-scan") || qr).hidden = true;
+    }
+    el.querySelector(".xhs-recopy").dataset.copied = "false";
+    setXhsStatus(el, copied);
+    showShareDialog(el, trigger);
   };
 
   wechatTriggers.forEach((trigger) => trigger.addEventListener("click", () => openWechat(trigger)));
+  xhsTriggers.forEach((trigger) => trigger.addEventListener("click", () => openXhs(trigger)));
 
   // Global keyboard shortcut: ⌘K / Ctrl+K & ESC
   window.addEventListener("keydown", (event) => {
@@ -1650,9 +1719,9 @@
       } else if (cmdkOpen) {
         event.preventDefault();
         closeCmdk();
-      } else if (wechatOpen) {
+      } else if (shareDialog) {
         event.preventDefault();
-        closeWechat();
+        closeShareDialog();
       }
     }
   });

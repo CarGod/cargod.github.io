@@ -688,7 +688,7 @@ function renderArticle(post, siblingPosts = []) {
   const seriesNav = seriesNavigation(post);
   const blogDossier = blogPostNavigation(post, siblingPosts);
   const readTime = formatReadingTime(post.locale, post.readingMinutes || 5);
-  const shareBar = renderShareBar(post);
+  const shareBar = renderShareBar(post, { coverAbsolute });
   const breadcrumbItems = [
     { "@type": "ListItem", position: 1, name: LOCALES[post.locale].home, item: localeUrl(post.locale, "/") },
     { "@type": "ListItem", position: 2, name: LOCALES[post.locale][post.section], item: localeUrl(post.locale, `/${post.section}/`) }

@@ -35,7 +35,14 @@ for (const file of (await walk(OUT)).filter((name) => name.endsWith(".html"))) {
   for (const later of ['class="series-pagination"', 'class="post-dossier-wrap"', 'class="author-card"']) {
     if (article.includes(later)) assert.ok(article.indexOf(later) > article.indexOf('class="article-share-bar"'), `${file}: share bar must precede ${later}`);
   }
-  if (actions.includes("data-share-wechat")) createQrMatrix(canonical); // throws if the URL outgrows version 10
+  if (actions.includes("data-share-wechat")) {
+    createQrMatrix(canonical); // throws if the URL outgrows version 10
+    const cover = actions.match(/data-share-cover="([^"]+)"/)?.[1];
+    const weibo = new URL(actions.match(/href="(https:\/\/service\.weibo\.com[^"]+)"/)[1].replaceAll("&amp;", "&"));
+    assert.equal(weibo.searchParams.get("pic"), cover ? `https://luffyliu.com${cover}` : null, `${file}: weibo pic must match the cover`);
+    if (cover) await fs.access(path.join(OUT, cover));
+    assert.match(actions, /data-share-xhs[^>]+data-share-desc="[^"]+"/, `${file}: xiaohongshu note needs the description`);
+  }
 }
 assert.ok(pages > 0, "no article pages found");
 
