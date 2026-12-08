@@ -1,12 +1,12 @@
 ---
 locale: en
-title: "How Should Legacy Enterprise Systems Adopt AI? Start with These Four Stages"
-seoTitle: "Four Stages for Adding AI to Legacy Systems | Luffy Liu"
-description: "A four-stage framework for bringing AI into legacy enterprise systems: Chatbot, AI + Tools, Copilot, and Agent—and the data, tools, workflows, and governance each stage requires."
+title: "How to Build an AI-Native Organization?"
+seoTitle: "How to Build an AI-Native Organization? | Luffy Liu"
+description: "How to build an AI-native organization: a four-stage capability framework spanning Chatbot, AI + Tools, Copilot, and Agent—covering data, tools, workflows, and governance."
 slug: enterprise-ai-four-stages
 contentKey: blog.enterprise-ai-four-stages
 published: 2026-08-20
-updated: 2026-08-31
+updated: 2026-12-08
 tags:
   - id: ai
     label: AI
@@ -19,8 +19,8 @@ tags:
   - id: ai-customer-service
     label: customer service
 translation_of: "/blog/enterprise-ai-four-stages/"
-cover: "assets/cover-liu-lufei-en-v1.png"
-cover_alt: "How legacy enterprise systems can adopt AI in four stages"
+cover: "assets/cover-enterprise-ai-en-v1.png"
+cover_alt: "How to Build an AI-Native Organization? Four capability layers across data, tools, workflows, and governance"
 media_base: "shared:enterprise-ai-four-stages"
 draft: false
 ---
@@ -31,11 +31,11 @@ After finishing the gptpmt tutorials, I stayed busy with all kinds of work and d
 
 I first encountered ChatGPT in 2022, began writing gptpmt in 2023, and later took part in enterprise AI projects. More than three years have passed. I have tried many things and seen many of the problems companies face when putting AI into practice.
 
-Recently, more and more friends have asked me the same question: companies already have many business systems, so how should they connect those systems to AI?
+Recently, more and more friends have asked me the same question: how do you actually build an AI-native organization?
 
-It sounds like a technical question: Which model should we choose? Which framework? How should we call the APIs?
+At first glance, many people treat it as a procurement or integration exercise: Which model should we choose? Which framework? How should we wire APIs into our existing business systems?
 
-But once the work starts, the model turns out to be only a small piece. Can internal data be used? Are the existing interfaces understandable? How do multiple business processes connect? Who handles the outcome when AI makes a mistake? These issues appear at the same time.
+But once you start building, the model turns out to be only a small piece. Can internal data be used? Are the interfaces buried in legacy systems understandable? How do multiple business processes connect? Who handles the outcome when AI makes a mistake? These issues appear at the same time.
 
 Start with a familiar customer-service scenario. A customer opens the support window and asks:
 
@@ -51,11 +51,11 @@ The model may not be the problem. A system that can only answer questions has be
 
 It is like discussing the top-floor decoration before laying the foundation. The problem is not merely slow construction; halfway through, you discover that the structure below cannot support it.
 
-Bringing AI into legacy enterprise systems also requires capabilities to be added layer by layer. I divide the path into four broad stages: **Chatbot** (a conversational interface that answers questions), **AI + Tools** (AI connected to specific callable business capabilities), **Copilot** (an assistant that chains steps toward a goal while handing uncertainty back to people), and **Agent** (a system that can act autonomously within an agreed boundary).
+Building an AI-native organization also requires capabilities to be added layer by layer rather than bought in one stroke. Starting from frontline operations and existing systems, I divide the path into four broad stages: **Chatbot** (a conversational interface that answers questions), **AI + Tools** (AI connected to specific callable business capabilities), **Copilot** (an assistant that chains steps toward a goal while handing uncertainty back to people), and **Agent** (a system that can act autonomously within an agreed boundary).
 
-This is not an industry standard. It is a framework for checking capabilities. A company does not need to formally launch every intermediate version, but it cannot skip the underlying layers of data, tools, tasks, and governance.
+This is not an industry standard. It is a framework for checking organizational AI capabilities. A company does not need to formally launch every intermediate version, but it cannot skip the underlying layers of data, tools, tasks, and governance.
 
-![Four stages for integrating AI into enterprise systems and the capabilities required at each stage](/assets/blog/enterprise-ai-four-stages/diagram-01-four-stages-en-v1.png)
+![Four stages and four capability layers for building an AI-native organization](/assets/blog/enterprise-ai-four-stages/diagram-01-four-stages-en-v2.png)
 
 *Four stages, four layers of capability.*
 
@@ -200,7 +200,7 @@ A ride-hailing example makes this clearer. When a user says, “Take me to the a
 
 Intent governance is not about putting a label on one sentence. It gradually narrows what the user actually wants to accomplish into a task the system can execute.
 
-![A user request narrows through business domain and specific intent into the correct order workflow](/assets/blog/enterprise-ai-four-stages/diagram-02-intent-tree-en-v1.png)
+![A user request narrows through business domain and specific intent into the correct order workflow](/assets/blog/enterprise-ai-four-stages/diagram-02-intent-tree-en-v2.png)
 
 *From one sentence to an executable task.*
 
@@ -228,7 +228,7 @@ A Copilot therefore needs to handle several kinds of change:
 
 Intent governance determines whether the system chose the right road. State management determines whether it gets lost when the task changes.
 
-Only then does AI begin to participate in the business process rather than sitting as a chat box around a few tools.
+Only then does AI begin to become part of how the organization actually runs, rather than sitting as a chat box around a few tools.
 
 ## Stage Four: Agent—Who Owns the Outcome Within the Boundary?
 
@@ -256,7 +256,7 @@ Inside the boundary it may finish the task itself. Outside the boundary it must 
 
 When people stop checking each case, oversight does not disappear. It changes from “a person watches every step” to “the system automatically contains the risk.”
 
-![Copilot relies on human confirmation; Agent operates within agreed boundaries using system guardrails](/assets/blog/enterprise-ai-four-stages/diagram-03-governance-en-v1.png)
+![Copilot relies on human confirmation; Agent operates within agreed boundaries using system guardrails](/assets/blog/enterprise-ai-four-stages/diagram-03-governance-en-v2.png)
 
 *Unattended operation does not mean ungoverned operation.*
 
@@ -281,13 +281,13 @@ Evaluation cannot focus only on average accuracy. Even if normal orders are hand
 
 A reliable Agent needs more than a strong model. It needs a defined operating scope, continuous monitoring, human takeover, incident response, and recovery.
 
-Under this framework, Agent is not a fashionable new name for Copilot. It is a commitment to take responsibility for autonomous outcomes within a defined boundary.
+Under this framework, Agent is not a fashionable new name for Copilot. Once an organization makes its rules explicit, it is a commitment to take responsibility for autonomous outcomes within a defined boundary.
 
-## Where Should a Company Begin?
+## Where Should You Start Building an AI-Native Organization?
 
-Do not start by asking, “How do we build an Agent?” Look at what the current system lacks.
+Do not start by asking how to become an AI organization overnight or how to build an Agent. Look at what your organization and systems currently lack.
 
-![Companies can assess the next capability to build across knowledge, tools, workflows, and governance](/assets/blog/enterprise-ai-four-stages/diagram-04-upgrade-checklist-en-v1.png)
+![Diagnosing the next capability to build across knowledge, tools, workflows, and governance](/assets/blog/enterprise-ai-four-stages/diagram-04-upgrade-checklist-en-v2.png)
 
 *Find the weakest layer and start there.*
 
@@ -325,7 +325,7 @@ Nor does every company need to reach the final stage. Some businesses need only 
 
 Chatbot, AI + Tools, Copilot, and Agent are not an industry standard that every company must follow, and reaching stage four is not the definition of success.
 
-The framework is meant to answer a more practical question: when an AI project stalls, can we see what is actually missing?
+The framework is meant to answer a practical question when building an AI-native organization: when an AI project stalls, can we see what is actually missing?
 
 If answers are inaccurate, inspect knowledge and data. If tools are often chosen incorrectly, inspect interfaces and permissions. If workflows cannot finish, inspect intent and state. If the system cannot be trusted to run autonomously, inspect governance and responsibility.
 
@@ -337,7 +337,7 @@ Everyone is still exploring, and the boundaries of many concepts will keep chang
 
 Practice will show what is missing next.
 
-Identify the current layer and build it properly. That is how a legacy enterprise system adopts AI without merely adding a chat box that looks intelligent.
+Identify which layer your organization is on today and build it solidly. Once knowledge, tools, workflows, and governance are grounded layer by layer, AI becomes a real operating capability of the organization rather than another smart-looking chat box bolted onto old systems.
 
 ## References
 
@@ -348,8 +348,6 @@ Identify the current layer and build it properly. That is how a legacy enterpris
 ## Follow the WeChat Official Account
 
 If you are also thinking about enterprise AI, Agents, and deployment in real operations, you are welcome to follow the WeChat official account “刘路飞”. I will continue writing about these questions.
-
-![Yunzhou, the original mascot of the 刘路飞 WeChat official account](/assets/blog/enterprise-ai-four-stages/mascot-yunzhou-avatar-v4.png)
 
 **Luffy Liu · 刘路飞** is an independent product builder documenting enterprise AI, Agents, and real-world workflows.
 

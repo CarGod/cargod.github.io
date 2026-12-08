@@ -12,8 +12,8 @@ tags:
     label: "AI"
   - id: "software-engineering"
     label: "소프트웨어 엔지니어링"
-cover: "assets/cover-hunger-beats-tenure-v1.webp"
-cover_alt: "막대 인물이 아치 스케치를 들고 있고 옆 노트북에는 완성된 아치가 보인다"
+cover: "assets/cover-hunger-beats-tenure-ko-v1.png"
+cover_alt: "열의는 연차를 이긴다: 주니어 엔지니어에게 전하는 조언"
 media_base: "shared:hunger-beats-tenure"
 original_author:
   name: "Felix Rieseberg"
@@ -52,7 +52,7 @@ Notion에 입사할 때 치른 면접 중 하나는 오프라인 모드의 아�
 
 그런데 좋은 소식이 있다. 이제 실행에는 큰 비용이 들지 않는다.
 
-![두 막대 인물은 검은 블록을 정면으로 보고 다른 인물은 시점을 바꿔 블록 사이 통로를 살펴본다](assets/inline-01-fresh-perspective-v1.webp)
+![연차의 관성 vs 새로운 시각: 주니어가 장애물과 기회를 발견하는 이유](assets/diagram-01-fresh-perspective-ko-v1.png)
 
 ## 무엇을 해야 할까
 
@@ -68,7 +68,7 @@ Notion에 입사할 때 치른 면접 중 하나는 오프라인 모드의 아�
 
 인프라나 도구를 만들고 있다면, 어떤 일이 ‘불가능’하다고 여겨지는 온갖 이유를 아직 배우지 않았다는 이점이 있다.
 
-![주말 동안 하나의 아이디어를 작동하는 프로토타입으로 완성하고 그 가치를 보여주는 일러스트](assets/inline-02-weekend-prototype-v1.webp)
+![연차를 뛰어넘는 5단계 실행법: 사업 임팩트부터 주말 프로토타입까지](assets/diagram-02-five-step-playbook-ko-v1.png)
 
 ## 미래는 밝다
 

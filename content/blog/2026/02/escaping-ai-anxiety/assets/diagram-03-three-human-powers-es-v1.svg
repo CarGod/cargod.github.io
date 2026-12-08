@@ -1,0 +1,85 @@
+<svg lang="es" data-locale="es" xmlns="http://www.w3.org/2000/svg" width="1080" height="820" viewBox="0 0 1080 820">
+  <title>Tres fortalezas humanas en la era de la IA: creatividad, imaginación y expresión</title>
+  <defs>
+    <linearGradient id="canvasBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F8FBFF"/>
+      <stop offset="1" stop-color="#EEF4FC"/>
+    </linearGradient>
+    <linearGradient id="tierGrad3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#C2410C"/>
+      <stop offset="1" stop-color="#F97316"/>
+    </linearGradient>
+    <linearGradient id="tierGrad2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0F766E"/>
+      <stop offset="1" stop-color="#14B8A6"/>
+    </linearGradient>
+    <linearGradient id="tierGrad1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1D4ED8"/>
+      <stop offset="1" stop-color="#3B82F6"/>
+    </linearGradient>
+    <linearGradient id="railGrad" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#3B82F6"/>
+      <stop offset="0.5" stop-color="#14B8A6"/>
+      <stop offset="1" stop-color="#F97316"/>
+    </linearGradient>
+    <pattern id="dotMatrix" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.1" fill="#0F1E36" opacity="0.06"/>
+    </pattern>
+  </defs>
+
+  <rect width="1080" height="820" fill="url(#canvasBg)"/>
+  <rect width="1080" height="820" fill="url(#dotMatrix)"/>
+
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" text-rendering="geometricPrecision">
+    <rect x="56" y="48" width="42" height="5" rx="2.5" fill="#2563EB"/>
+    <rect x="104" y="48" width="14" height="5" rx="2.5" fill="#F97316"/>
+    <text x="1024" y="57" text-anchor="end" fill="#64748B" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700" letter-spacing="1.6">03 / CORE POWERS</text>
+    <text x="56" y="106" fill="#0F1E36" font-size="35" font-weight="800">Tres Capacidades Humanas Insustituibles</text>
+    <text x="56" y="144" fill="#475569" font-size="18">El potencial de la IA es el mismo para todos; la diferencia la marca quien la guía</text>
+
+    <line x1="62" y1="600" x2="62" y2="210" stroke="url(#railGrad)" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M53 222 L62 206 L71 222" fill="none" stroke="#EA580C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    
+    <circle cx="62" cy="262" r="7.5" fill="#FFFFFF" stroke="#EA580C" stroke-width="3.5"/>
+
+    <rect x="92" y="200" width="932" height="136" rx="22" fill="#0F1E36" fill-opacity="0.045"/>
+    <rect x="92" y="194" width="932" height="136" rx="22" fill="#FFFFFF" stroke="#DCE6F4" stroke-width="1.8"/>
+    <rect x="108" y="210" width="184" height="104" rx="18" fill="url(#tierGrad3)"/>
+    <text x="200" y="248" text-anchor="middle" fill="#E0F2FE" font-size="14" font-weight="600" letter-spacing="0.8">Clave 03</text>
+    <text x="200" y="284" text-anchor="middle" fill="#FFFFFF" font-size="19" font-weight="800">Expresión</text>
+    <text x="314" y="247" fill="#0F1E36" font-size="19.5" font-weight="700">Describe tu intención con claridad para que la IA construya</text>
+    <text x="314" y="277" fill="#475569" font-size="15">Diseñadores definen la estética y programadores la arquitectura</text>
+    <text x="314" y="300" fill="#475569" font-size="15">antes de pedir a la IA que genere paso a paso</text>
+    <rect x="862" y="214" width="142" height="34" rx="17" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1.4"/>
+    <text x="933" y="236" text-anchor="middle" fill="#EA580C" font-size="13" font-weight="700">Guiar bien</text>
+    <circle cx="62" cy="424" r="7.5" fill="#FFFFFF" stroke="#0D9488" stroke-width="3.5"/>
+
+    <rect x="92" y="362" width="932" height="136" rx="22" fill="#0F1E36" fill-opacity="0.045"/>
+    <rect x="92" y="356" width="932" height="136" rx="22" fill="#FFFFFF" stroke="#DCE6F4" stroke-width="1.8"/>
+    <rect x="108" y="372" width="184" height="104" rx="18" fill="url(#tierGrad2)"/>
+    <text x="200" y="410" text-anchor="middle" fill="#E0F2FE" font-size="14" font-weight="600" letter-spacing="0.8">Clave 02</text>
+    <text x="200" y="446" text-anchor="middle" fill="#FFFFFF" font-size="19" font-weight="800">Imaginación</text>
+    <text x="314" y="409" fill="#0F1E36" font-size="19.5" font-weight="700">Visualiza lo inédito antes de escribir el primer prompt</text>
+    <text x="314" y="439" fill="#475569" font-size="15">Diez mil prompts genéricos convergen en lo mismo; diez mil mentes</text>
+    <text x="314" y="462" fill="#475569" font-size="15">humanas producen hallazgos genuinos</text>
+    <rect x="862" y="376" width="142" height="34" rx="17" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.4"/>
+    <text x="933" y="398" text-anchor="middle" fill="#0D9488" font-size="13" font-weight="700">Ver antes</text>
+    <circle cx="62" cy="586" r="7.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="3.5"/>
+
+    <rect x="92" y="524" width="932" height="136" rx="22" fill="#0F1E36" fill-opacity="0.045"/>
+    <rect x="92" y="518" width="932" height="136" rx="22" fill="#FFFFFF" stroke="#DCE6F4" stroke-width="1.8"/>
+    <rect x="108" y="534" width="184" height="104" rx="18" fill="url(#tierGrad1)"/>
+    <text x="200" y="572" text-anchor="middle" fill="#E0F2FE" font-size="14" font-weight="600" letter-spacing="0.8">Clave 01</text>
+    <text x="200" y="608" text-anchor="middle" fill="#FFFFFF" font-size="19" font-weight="800">Creatividad</text>
+    <text x="314" y="571" fill="#0F1E36" font-size="19.5" font-weight="700">Protege la chispa que supera cualquier respuesta promedio</text>
+    <text x="314" y="601" fill="#475569" font-size="15">Pensar la esencia → explicarlo a la IA → revisar y volver a pensar</text>
+    <text x="314" y="624" fill="#475569" font-size="15">en ciclos pacientes de iteración</text>
+    <rect x="862" y="538" width="142" height="34" rx="17" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.4"/>
+    <text x="933" y="560" text-anchor="middle" fill="#2563EB" font-size="13" font-weight="700">Romper media</text>
+
+    <rect x="56" y="698" width="968" height="66" rx="18" fill="#0F1E36"/>
+    <rect x="74" y="717" width="5" height="28" rx="2.5" fill="#38BDF8"/>
+    <text x="96" y="738" fill="#FFFFFF" font-size="17.5" font-weight="600">Descubre, piensa y crea: usa paciencia y criterio propio para dirigir la IA</text>
+  </g>
+</svg>

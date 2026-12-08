@@ -1,0 +1,100 @@
+<svg lang="ko" data-locale="ko" xmlns="http://www.w3.org/2000/svg" width="1410" height="600" viewBox="0 0 1410 600" role="img" aria-labelledby="cover-title cover-desc">
+  <title id="cover-title">AI 불안에서 벗어나기: 발견하고, 생각하고, 창조하자</title>
+  <desc id="cover-desc">모던 에디토리얼 기하학 커버. 왼쪽에 제목, 오른쪽에 기계 그리드에서 세 궤도와 인간의 영감 스파크로 전환되는 기하학 구성을 배치했습니다.</desc>
+  <defs>
+    <linearGradient id="bgNavy" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0A1529"/>
+      <stop offset="0.52" stop-color="#112445"/>
+      <stop offset="1" stop-color="#173361"/>
+    </linearGradient>
+    <radialGradient id="glowTeal" cx="0.78" cy="0.52" r="0.40">
+      <stop offset="0" stop-color="#14B8A6" stop-opacity="0.24"/>
+      <stop offset="0.55" stop-color="#2563EB" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#0A1529" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowAmber" cx="0.86" cy="0.34" r="0.26">
+      <stop offset="0" stop-color="#F97316" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#0A1529" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sparkFlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#60A5FA" stop-opacity="0.35"/>
+      <stop offset="0.5" stop-color="#14B8A6" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#F97316" stop-opacity="0.98"/>
+    </linearGradient>
+    <pattern id="coordGrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#93C5FD" stroke-width="0.7" opacity="0.09"/>
+    </pattern>
+  </defs>
+
+  <rect width="1410" height="600" fill="url(#bgNavy)"/>
+  <rect x="690" y="0" width="720" height="600" fill="url(#coordGrid)"/>
+  <rect width="1410" height="600" fill="url(#glowTeal)"/>
+  <rect width="1410" height="600" fill="url(#glowAmber)"/>
+
+  <!-- Subtle vertical architectural separator -->
+  <line x1="742" y1="56" x2="742" y2="544" stroke="#93C5FD" stroke-width="1" opacity="0.16"/>
+
+  <!-- RIGHT SIDE: Mechanical Grid Matrix -> Prism Horizon -> Human Spark Triad -->
+  <g>
+    <!-- 1. Left-half Structured Mechanical Matrix (Repetitive Computation) -->
+    <g transform="translate(792, 186)" opacity="0.9">
+      <rect x="0" y="0" width="132" height="228" rx="16" fill="#0F2344" fill-opacity="0.55" stroke="#60A5FA" stroke-opacity="0.32" stroke-width="1.4"/>
+      <rect x="20" y="24" width="36" height="36" rx="8" fill="#1E3A8A" fill-opacity="0.55" stroke="#60A5FA" stroke-opacity="0.45"/>
+      <rect x="76" y="24" width="36" height="36" rx="8" fill="#1E3A8A" fill-opacity="0.35" stroke="#60A5FA" stroke-opacity="0.32"/>
+      <rect x="20" y="78" width="36" height="36" rx="8" fill="#1E3A8A" fill-opacity="0.35" stroke="#60A5FA" stroke-opacity="0.32"/>
+      <rect x="76" y="78" width="36" height="36" rx="8" fill="#0284C7" fill-opacity="0.45" stroke="#38BDF8" stroke-opacity="0.65"/>
+      <rect x="20" y="132" width="36" height="36" rx="8" fill="#1E3A8A" fill-opacity="0.35" stroke="#60A5FA" stroke-opacity="0.32"/>
+      <rect x="76" y="132" width="36" height="36" rx="8" fill="#1E3A8A" fill-opacity="0.55" stroke="#60A5FA" stroke-opacity="0.45"/>
+      <line x1="20" y1="196" x2="112" y2="196" stroke="#60A5FA" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="6 5"/>
+    </g>
+
+    <!-- 2. Flowing Transition Wave (Handing Off Repetition -> Igniting Creativity) -->
+    <g fill="none" stroke-linecap="round">
+      <path d="M924 236 C996 236, 1002 276, 1072 288" stroke="#60A5FA" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="6 6"/>
+      <path d="M924 300 C992 300, 1010 300, 1068 300" stroke="url(#sparkFlow)" stroke-width="3"/>
+      <path d="M924 364 C996 364, 1002 324, 1072 312" stroke="#14B8A6" stroke-opacity="0.65" stroke-width="2"/>
+    </g>
+
+    <!-- 3. Focal Radiant Three-Orbit Human Spark Emblem (Discover · Think · Create) -->
+    <g transform="translate(1188, 300)">
+      <circle cx="0" cy="0" r="144" fill="none" stroke="#93C5FD" stroke-opacity="0.16" stroke-width="1.2"/>
+      <line x1="0" y1="-156" x2="0" y2="-136" stroke="#93C5FD" stroke-opacity="0.5" stroke-width="1.5"/>
+      <line x1="0" y1="136" x2="0" y2="156" stroke="#93C5FD" stroke-opacity="0.5" stroke-width="1.5"/>
+      <line x1="-156" y1="0" x2="-136" y2="0" stroke="#93C5FD" stroke-opacity="0.5" stroke-width="1.5"/>
+      <line x1="136" y1="0" x2="156" y2="0" stroke="#93C5FD" stroke-opacity="0.5" stroke-width="1.5"/>
+
+      <!-- Three intersecting orbital ellipses (Creativity / Imagination / Expression) -->
+      <ellipse cx="0" cy="0" rx="116" ry="52" fill="none" stroke="#38BDF8" stroke-opacity="0.48" stroke-width="1.8" transform="rotate(-30)"/>
+      <ellipse cx="0" cy="0" rx="116" ry="52" fill="none" stroke="#14B8A6" stroke-opacity="0.55" stroke-width="1.8" transform="rotate(30)"/>
+      <ellipse cx="0" cy="0" rx="116" ry="52" fill="none" stroke="#F97316" stroke-opacity="0.52" stroke-width="1.8" transform="rotate(90)"/>
+
+      <!-- Illuminated core disc -->
+      <circle cx="0" cy="0" r="56" fill="#132B54" stroke="#93C5FD" stroke-opacity="0.55" stroke-width="1.8"/>
+
+      <!-- Precision 4-point Geometric Spark Star -->
+      <path d="M0 -42 C6 -12, 12 -6, 42 0 C12 6, 6 12, 0 42 C-6 12, -12 6, -42 0 C-12 -6, -6 -12, 0 -42 Z" fill="#F97316" fill-opacity="0.28" stroke="#FFF7ED" stroke-width="2.4" stroke-linejoin="round"/>
+      <circle cx="0" cy="0" r="7" fill="#F97316" stroke="#FFFFFF" stroke-width="2"/>
+
+      <!-- Three orbiting satellite beacons -->
+      <circle cx="0" cy="-116" r="5.5" fill="#F97316" stroke="#FFFFFF" stroke-width="1.6"/>
+      <circle cx="100" cy="58" r="5" fill="#14B8A6"/>
+      <circle cx="-100" cy="58" r="5" fill="#38BDF8"/>
+    </g>
+  </g>
+
+  <!-- LEFT SIDE: Crisp Editorial Typography -->
+  <g font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Malgun Gothic, sans-serif" text-rendering="geometricPrecision">
+    <rect x="84" y="102" width="38" height="5" rx="2.5" fill="#F97316"/>
+    <text x="136" y="111" fill="#93C5FD" font-size="18" font-weight="700" letter-spacing="2.6">LUFFY LIU · ESSAY</text>
+    <text x="84" y="204" fill="#FFFFFF" font-size="48" font-weight="800" letter-spacing="0.2">AI 불안에서 벗어나기:</text>
+    <text x="84" y="272" fill="#FFFFFF" font-size="48" font-weight="800" letter-spacing="0.2">발견하고, 생각하고,</text>
+    <text x="84" y="340" fill="#FFFFFF" font-size="48" font-weight="800" letter-spacing="0.2">창조하자</text>
+    <text x="84" y="422" fill="#94B4D8" font-size="19.5" font-weight="500">기계와의 경쟁을 내려놓고 창조력 · 상상력 · 표현력을 키우기</text>
+
+    <line x1="84" y1="496" x2="660" y2="496" stroke="#93C5FD" stroke-opacity="0.22" stroke-width="1.2"/>
+    <circle cx="90" cy="528" r="4" fill="#38BDF8"/>
+    <circle cx="106" cy="528" r="4" fill="#14B8A6"/>
+    <circle cx="122" cy="528" r="4" fill="#F97316"/>
+    <text x="142" y="534" fill="#7D9CC2" font-size="15" font-weight="600" letter-spacing="1.8">2026.10 · CREATIVITY &amp; AI</text>
+  </g>
+</svg>

@@ -1,0 +1,101 @@
+<svg lang="zh-CN" data-locale="zh-CN" xmlns="http://www.w3.org/2000/svg" width="1080" height="780" viewBox="0 0 1080 780">
+  <title>资深惯性盲区与新人视角的对比</title>
+  <defs>
+    <linearGradient id="canvasBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F8FBFF"/>
+      <stop offset="1" stop-color="#EEF4FC"/>
+    </linearGradient>
+    <pattern id="dotMatrix" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.1" fill="#0F1E36" opacity="0.06"/>
+    </pattern>
+  </defs>
+
+  <rect width="1080" height="780" fill="url(#canvasBg)"/>
+  <rect width="1080" height="780" fill="url(#dotMatrix)"/>
+
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-rendering="geometricPrecision">
+    <rect x="56" y="48" width="42" height="5" rx="2.5" fill="#2563EB"/>
+    <rect x="104" y="48" width="14" height="5" rx="2.5" fill="#F97316"/>
+    <text x="1024" y="57" text-anchor="end" fill="#64748B" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700" letter-spacing="1.6">01 / PERSPECTIVE</text>
+    <text x="56" y="106" fill="#0F1E36" font-size="37" font-weight="800">资深惯性 vs 新人视角</text>
+    <text x="56" y="144" fill="#475569" font-size="19.5">为什么缺乏话语权的新人，反而更容易看见被习以为常的阻力与机会</text>
+
+    <!-- LEFT PANEL -->
+    <rect x="56" y="196" width="466" height="466" rx="24" fill="#0F1E36" fill-opacity="0.045"/>
+    <rect x="56" y="190" width="466" height="466" rx="24" fill="#FFFFFF" stroke="#F4C7BF" stroke-width="1.8"/>
+    <path d="M57 214 Q57 191 80 191 H498 Q521 191 521 214 V276 H57 Z" fill="#FFF6F4"/>
+    <line x1="57" y1="276" x2="521" y2="276" stroke="#F9DBD5" stroke-width="1.2"/>
+    <text x="84" y="242" fill="#0F1E36" font-size="26" font-weight="800">资深惯性</text>
+    <rect x="352" y="216" width="144" height="32" rx="16" fill="#FDE4DF"/>
+    <text x="424" y="237" text-anchor="middle" fill="#B43425" font-size="14" font-weight="700">习以为常</text>
+
+    <line x1="200" y1="336" x2="226" y2="336" stroke="#E89A8E" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M219 330 L227 336 L219 342" fill="none" stroke="#E89A8E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="347" y1="336" x2="373" y2="336" stroke="#E89A8E" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M366 330 L374 336 L366 342" fill="none" stroke="#E89A8E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="84" y="312" width="116" height="48" rx="14" fill="#FFF7F5" stroke="#E89A8E" stroke-width="1.6"/>
+    <text x="142" y="341" text-anchor="middle" fill="#1E293B" font-size="15" font-weight="600">过往经验</text>
+    <rect x="231" y="312" width="116" height="48" rx="14" fill="#FEE4DC" stroke="#E89A8E" stroke-width="1.6"/>
+    <text x="289" y="341" text-anchor="middle" fill="#1E293B" font-size="15" font-weight="600">默认不可行</text>
+    <rect x="378" y="312" width="116" height="48" rx="14" fill="#DC4C3E"/>
+    <text x="436" y="341" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="700">不再核实</text>
+
+    
+    <circle cx="91" cy="434" r="4.5" fill="#DC4C3E"/>
+    <text x="106" y="439" fill="#1E293B" font-size="18.5">把早年的约束当成常识，默认“肯定不行”</text>
+    <line x1="84" y1="468" x2="494" y2="468" stroke="#E2E8F0" stroke-width="1"/>
+    <circle cx="91" cy="502" r="4.5" fill="#DC4C3E"/>
+    <text x="106" y="507" fill="#1E293B" font-size="18.5">对产品里的摩擦早已麻木，难以体会新用户感受</text>
+    <line x1="84" y1="536" x2="494" y2="536" stroke="#E2E8F0" stroke-width="1"/>
+    <circle cx="91" cy="570" r="4.5" fill="#DC4C3E"/>
+    <text x="106" y="575" fill="#1E293B" font-size="18.5">依赖层层审批与漫长 PRD，才敢启动一次尝试</text>
+    
+
+    <rect x="84" y="602" width="410" height="38" rx="12" fill="#FFF1EE" stroke="#F4C7BF" stroke-width="1.4"/>
+    <text x="289" y="627" text-anchor="middle" fill="#9F2B1E" font-size="15.5" font-weight="700">懂的越多，有时反而越谨慎、越容易止步</text>
+
+    <!-- VS -->
+    <circle cx="540" cy="422" r="22" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+    <text x="540" y="427" text-anchor="middle" fill="#64748B" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="800" letter-spacing="0.8">VS</text>
+
+    <!-- RIGHT PANEL -->
+    <rect x="558" y="196" width="466" height="466" rx="24" fill="#0F1E36" fill-opacity="0.045"/>
+    <rect x="558" y="190" width="466" height="466" rx="24" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.8"/>
+    <path d="M559 214 Q559 191 582 191 H1000 Q1023 191 1023 214 V276 H559 Z" fill="#F2F8FF"/>
+    <line x1="559" y1="276" x2="1023" y2="276" stroke="#DBEAFE" stroke-width="1.2"/>
+    <text x="586" y="242" fill="#0F1E36" font-size="26" font-weight="800">新人视角</text>
+    <rect x="854" y="216" width="144" height="32" rx="16" fill="#DBEAFE"/>
+    <text x="926" y="237" text-anchor="middle" fill="#1D4ED8" font-size="14" font-weight="700">低成本验证</text>
+
+    <line x1="702" y1="336" x2="728" y2="336" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M721 330 L729 336 L721 342" fill="none" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="849" y1="336" x2="875" y2="336" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M868 330 L876 336 L868 342" fill="none" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="586" y="312" width="116" height="48" rx="14" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.6"/>
+    <text x="644" y="341" text-anchor="middle" fill="#0F1E36" font-size="15" font-weight="600">保持好奇</text>
+    <rect x="733" y="312" width="116" height="48" rx="14" fill="#CCFBF1" stroke="#5EEAD4" stroke-width="1.6"/>
+    <text x="791" y="341" text-anchor="middle" fill="#0F1E36" font-size="15" font-weight="600">直接求证</text>
+    <rect x="880" y="312" width="116" height="48" rx="14" fill="#2563EB"/>
+    <text x="938" y="341" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="700">原型说话</text>
+
+    
+    <circle cx="593" cy="434" r="4.5" fill="#2563EB"/>
+    <text x="608" y="439" fill="#1E293B" font-size="18.5">没背过“为什么不可能”的包袱，敢直接去问</text>
+    <line x1="586" y1="468" x2="996" y2="468" stroke="#E2E8F0" stroke-width="1"/>
+    <circle cx="593" cy="502" r="4.5" fill="#2563EB"/>
+    <text x="608" y="507" fill="#1E293B" font-size="18.5">自带外部用户同理心，一眼看到体验痛点</text>
+    <line x1="586" y1="536" x2="996" y2="536" stroke="#E2E8F0" stroke-width="1"/>
+    <circle cx="593" cy="570" r="4.5" fill="#2563EB"/>
+    <text x="608" y="575" fill="#1E293B" font-size="18.5">借助 AI 降低执行成本，用可运行成果赢得信任</text>
+    
+
+    <rect x="586" y="602" width="410" height="38" rx="12" fill="#ECFEFF" stroke="#A5F3FC" stroke-width="1.4"/>
+    <text x="791" y="627" text-anchor="middle" fill="#0F4C81" font-size="15.5" font-weight="700">组织变化很慢，但好消息是：执行不再昂贵</text>
+
+    <rect x="56" y="684" width="968" height="66" rx="18" fill="#0F1E36"/>
+    <rect x="74" y="703" width="5" height="28" rx="2.5" fill="#14B8A6"/>
+    <text x="96" y="724" fill="#FFFFFF" font-size="21" font-weight="600">你的影响力，越来越不受你在旧框架上积累了多少年资历的限制</text>
+  </g>
+</svg>

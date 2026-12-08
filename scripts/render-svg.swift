@@ -19,39 +19,7 @@ else {
   exit(64)
 }
 
-var renderURL = inputURL
-var temporarySVG: URL?
-
-if
-  var svg = try? String(contentsOf: inputURL, encoding: .utf8),
-  svg.contains("mascot-yunzhou-avatar-v4.png")
-{
-  let avatarURL = inputURL.deletingLastPathComponent().appendingPathComponent("mascot-yunzhou-avatar-v4.png")
-  guard let avatar = try? Data(contentsOf: avatarURL) else {
-    fputs("Unable to load SVG image dependency: \(avatarURL.path)\n", stderr)
-    exit(66)
-  }
-  let dataURL = "data:image/png;base64,\(avatar.base64EncodedString())"
-  svg = svg.replacingOccurrences(of: "mascot-yunzhou-avatar-v4.png", with: dataURL)
-  let temporaryURL = FileManager.default.temporaryDirectory
-    .appendingPathComponent("render-svg-\(UUID().uuidString).svg")
-  do {
-    try svg.write(to: temporaryURL, atomically: true, encoding: .utf8)
-  } catch {
-    fputs("Unable to prepare SVG for rendering: \(error)\n", stderr)
-    exit(74)
-  }
-  temporarySVG = temporaryURL
-  renderURL = temporaryURL
-}
-
-defer {
-  if let temporarySVG {
-    try? FileManager.default.removeItem(at: temporarySVG)
-  }
-}
-
-guard let source = NSImage(contentsOf: renderURL) else {
+guard let source = NSImage(contentsOf: inputURL) else {
   fputs("Unable to load SVG: \(inputURL.path)\n", stderr)
   exit(65)
 }

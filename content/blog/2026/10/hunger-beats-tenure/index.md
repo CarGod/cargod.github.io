@@ -9,10 +9,10 @@ published: "2026-10-28"
 updated: "2026-10-28"
 original_author: {"name":"Felix Rieseberg","url":"https://felixrieseberg.com/"}
 source_url: "https://felixrieseberg.com/hunger-beats-tenure-advice-for-junior-engineers/"
-cover: "assets/cover-hunger-beats-tenure-v1.webp"
+cover: "assets/cover-hunger-beats-tenure-zh-cn-v1.png"
 draft: false
 tags: [{"id":"ai","label":"AI"},{"id":"software-engineering","label":"软件工程"}]
-cover_alt: "火柴人举着纸上的拱形草图，旁边的笔记本屏幕显示实心拱形"
+cover_alt: "进取心胜过资历：给初级工程师的建议"
 media_base: "local"
 ---
 
@@ -46,7 +46,7 @@ media_base: "local"
 
 不过，好消息来了：执行已经不再昂贵。
 
-![两个火柴人正对黑色方块，另一人换个角度观察方块之间的通道](assets/inline-01-fresh-perspective-v1.webp)
+![资深惯性 vs 新人视角：为什么缺乏话语权的新人更容易看见机会与痛点](assets/diagram-01-fresh-perspective-zh-cn-v1.png)
 
 ## 该怎么做
 
@@ -62,7 +62,7 @@ media_base: "local"
 
 如果你做的是基础设施或工具，你的优势在于：你从未学过那些事情为什么被认为“不可能”的种种理由。
 
-![围绕一个业务目标做出聚焦的周末原型，再向团队演示它的价值](assets/inline-02-weekend-prototype-v1.webp)
+![跨越资历限制的五步行动：从业务影响到周末原型](assets/diagram-02-five-step-playbook-zh-cn-v1.png)
 
 ## 未来是光明的
 

@@ -12,8 +12,8 @@ tags:
     label: "AI"
   - id: "creativity"
     label: "創造力"
-cover: "assets/cover-wechat-original.jpg"
-cover_alt: "乱れた線の中で、帽子をかぶった人物が遠くの線描の人影を見つめる白黒の手描き表紙"
+cover: "assets/cover-escaping-ai-anxiety-ja-v1.png"
+cover_alt: "AIへの不安から抜け出す：発見し、考え、創造しよう"
 media_base: "shared:escaping-ai-anxiety"
 draft: false
 ---
@@ -52,7 +52,7 @@ AIがどう自分を置き換えるかばかり考えず、自分がどうAIを�
 
 そのうえで、人にしかない代えがたさを探すべきなのかもしれません。
 
-![道端に止まる人力車と、同じ道を進む車。新しい道具の使い方を学ぶことを表している。](assets/inline-01-work-transformation-v2.webp)
+![機械と力比べせず新しい道具を操る：代替への不安とAIを乗りこなす比較](assets/diagram-01-work-transformation-ja-v1.png)
 
 ## 二、代わりのいない「人」
 
@@ -126,7 +126,7 @@ AIは人類文明の誕生以来のあらゆる知識を持ち、最速で最強
 
 あの日のひらめきと、その後の再検証が、人類の物理学の土台を築いたのです。
 
-![木の下に座る人が、落ちてくるリンゴを見つめて考えている。](assets/inline-02-apple-curiosity-v2.webp)
+![一瞬の閃きから法則を書き換えるまで：ニュートンの21年間の歩み](assets/diagram-02-human-spark-ja-v1.png)
 
 もし1666年に戻り、リンゴが落ちるのを見たのがニュートンではなく、AIだったとしたら。
 
@@ -182,7 +182,7 @@ AIは運用担当者に取って代わることができます。でも、人間
 
 弁護士は、事件記録の裏にあるかすかな手がかりを考え、AIに伝え、見つけてもらえばいい。
 
-![紙に独自の宇宙人を描く人と、同じアイデアの完成形を映すノートパソコン。](assets/inline-03-imagination-collaboration-v2.webp)
+![AIには模倣できない三つの人間力：創造力・想像力・表現力の三層モデル](assets/diagram-03-three-human-powers-ja-v1.png)
 
 皆さん、ここまで読んでくださったのなら、自分に「ありがとう」と言ってほしいのです。
 

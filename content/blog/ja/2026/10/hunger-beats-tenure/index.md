@@ -12,8 +12,8 @@ tags:
     label: "AI"
   - id: "software-engineering"
     label: "ソフトウェアエンジニアリング"
-cover: "assets/cover-hunger-beats-tenure-v1.webp"
-cover_alt: "棒人間がアーチの下絵を持ち、隣のノートパソコンに塗りつぶされたアーチが映っている"
+cover: "assets/cover-hunger-beats-tenure-ja-v1.png"
+cover_alt: "意欲は年功に勝る：若手エンジニアへの助言"
 media_base: "shared:hunger-beats-tenure"
 original_author:
   name: "Felix Rieseberg"
@@ -52,7 +52,7 @@ draft: false
 
 でも、いい知らせがあります。実行には、もう大きなコストはかかりません。
 
-![二人の棒人間が黒いブロックに向き合い、別の一人が角度を変えて間の通り道を見ている](assets/inline-01-fresh-perspective-v1.webp)
+![古参の慣性 vs 新鮮な視点：発言権の少ない若手が好機に気づける理由](assets/diagram-01-fresh-perspective-ja-v1.png)
 
 ## 何をすればいいか
 
@@ -68,7 +68,7 @@ draft: false
 
 インフラやツールに取り組んでいるなら、物事が「不可能」とされる理由を、まだ一つ残らず学んでしまってはいないという利点があります。
 
-![一つのアイデアを週末に動くプロトタイプへと仕上げ、その価値を示すイラスト](assets/inline-02-weekend-prototype-v1.webp)
+![年功を超えるための5ステップ：事業インパクトから週末プロトタイプまで](assets/diagram-02-five-step-playbook-ja-v1.png)
 
 ## 未来は明るい
 

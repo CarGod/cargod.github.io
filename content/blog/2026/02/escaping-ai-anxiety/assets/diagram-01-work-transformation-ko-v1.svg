@@ -1,0 +1,101 @@
+<svg lang="ko" data-locale="ko" xmlns="http://www.w3.org/2000/svg" width="1080" height="780" viewBox="0 0 1080 780">
+  <title>기계와 힘겨루기하는 불안과 AI 도구를 다루는 전환 비교</title>
+  <defs>
+    <linearGradient id="canvasBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F8FBFF"/>
+      <stop offset="1" stop-color="#EEF4FC"/>
+    </linearGradient>
+    <pattern id="dotMatrix" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.1" fill="#0F1E36" opacity="0.06"/>
+    </pattern>
+  </defs>
+
+  <rect width="1080" height="780" fill="url(#canvasBg)"/>
+  <rect width="1080" height="780" fill="url(#dotMatrix)"/>
+
+  <g font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Malgun Gothic, sans-serif" text-rendering="geometricPrecision">
+    <rect x="56" y="48" width="42" height="5" rx="2.5" fill="#2563EB"/>
+    <rect x="104" y="48" width="14" height="5" rx="2.5" fill="#F97316"/>
+    <text x="1024" y="57" text-anchor="end" fill="#64748B" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700" letter-spacing="1.6">01 / SHIFT</text>
+    <text x="56" y="106" fill="#0F1E36" font-size="37" font-weight="800">기계와 힘겨루지 말고, 새 도구를 다루자</text>
+    <text x="56" y="144" fill="#475569" font-size="19.5">인력거가 택시로, 수작업이 굴착기로 바뀌듯 일의 방식이 진화한다</text>
+
+    <!-- LEFT PANEL -->
+    <rect x="56" y="196" width="466" height="466" rx="24" fill="#0F1E36" fill-opacity="0.045"/>
+    <rect x="56" y="190" width="466" height="466" rx="24" fill="#FFFFFF" stroke="#F4C7BF" stroke-width="1.8"/>
+    <path d="M57 214 Q57 191 80 191 H498 Q521 191 521 214 V276 H57 Z" fill="#FFF6F4"/>
+    <line x1="57" y1="276" x2="521" y2="276" stroke="#F9DBD5" stroke-width="1.2"/>
+    <text x="84" y="242" fill="#0F1E36" font-size="26" font-weight="800">대체 불안에 갇힘</text>
+    <rect x="352" y="216" width="144" height="32" rx="16" fill="#FDE4DF"/>
+    <text x="424" y="237" text-anchor="middle" fill="#B43425" font-size="14" font-weight="700">기계와 정면승부</text>
+
+    <line x1="200" y1="336" x2="226" y2="336" stroke="#E89A8E" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M219 330 L227 336 L219 342" fill="none" stroke="#E89A8E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="347" y1="336" x2="373" y2="336" stroke="#E89A8E" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M366 330 L374 336 L366 342" fill="none" stroke="#E89A8E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="84" y="312" width="116" height="48" rx="14" fill="#FFF7F5" stroke="#E89A8E" stroke-width="1.6"/>
+    <text x="142" y="341" text-anchor="middle" fill="#1E293B" font-size="15" font-weight="600">대체 걱정</text>
+    <rect x="231" y="312" width="116" height="48" rx="14" fill="#FEE4DC" stroke="#E89A8E" stroke-width="1.6"/>
+    <text x="289" y="341" text-anchor="middle" fill="#1E293B" font-size="15" font-weight="600">반복 경쟁</text>
+    <rect x="378" y="312" width="116" height="48" rx="14" fill="#DC4C3E"/>
+    <text x="436" y="341" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="700">소진</text>
+
+    
+    <circle cx="91" cy="434" r="4.5" fill="#DC4C3E"/>
+    <text x="106" y="439" fill="#1E293B" font-size="17">과거 '좋은 기계'로 익힌 기술만 유일한 무기로 여김</text>
+    <line x1="84" y1="468" x2="494" y2="468" stroke="#E2E8F0" stroke-width="1"/>
+    <circle cx="91" cy="502" r="4.5" fill="#DC4C3E"/>
+    <text x="106" y="507" fill="#1E293B" font-size="17">지치지 않는 연산력과 제한된 체력·기억력으로 대결</text>
+    <line x1="84" y1="536" x2="494" y2="536" stroke="#E2E8F0" stroke-width="1"/>
+    <circle cx="91" cy="570" r="4.5" fill="#DC4C3E"/>
+    <text x="106" y="575" fill="#1E293B" font-size="17">익숙한 방식을 잃을까 두려워 새 도구에 손대지 못함</text>
+    
+
+    <rect x="84" y="602" width="410" height="38" rx="12" fill="#FFF1EE" stroke="#F4C7BF" stroke-width="1.4"/>
+    <text x="289" y="627" text-anchor="middle" fill="#9F2B1E" font-size="15.5" font-weight="700">굴착기와 팔씨름할수록 불안과 피로만 커진다</text>
+
+    <!-- VS -->
+    <circle cx="540" cy="422" r="22" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+    <text x="540" y="427" text-anchor="middle" fill="#64748B" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="800" letter-spacing="0.8">VS</text>
+
+    <!-- RIGHT PANEL -->
+    <rect x="558" y="196" width="466" height="466" rx="24" fill="#0F1E36" fill-opacity="0.045"/>
+    <rect x="558" y="190" width="466" height="466" rx="24" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.8"/>
+    <path d="M559 214 Q559 191 582 191 H1000 Q1023 191 1023 214 V276 H559 Z" fill="#F2F8FF"/>
+    <line x1="559" y1="276" x2="1023" y2="276" stroke="#DBEAFE" stroke-width="1.2"/>
+    <text x="586" y="242" fill="#0F1E36" font-size="26" font-weight="800">AI를 주도해 활용</text>
+    <rect x="854" y="216" width="144" height="32" rx="16" fill="#DBEAFE"/>
+    <text x="926" y="237" text-anchor="middle" fill="#1D4ED8" font-size="14" font-weight="700">생산성 도약</text>
+
+    <line x1="702" y1="336" x2="728" y2="336" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M721 330 L729 336 L721 342" fill="none" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="849" y1="336" x2="875" y2="336" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M868 330 L876 336 L868 342" fill="none" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="586" y="312" width="116" height="48" rx="14" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.6"/>
+    <text x="644" y="341" text-anchor="middle" fill="#0F1E36" font-size="15" font-weight="600">한계 파악</text>
+    <rect x="733" y="312" width="116" height="48" rx="14" fill="#CCFBF1" stroke="#5EEAD4" stroke-width="1.6"/>
+    <text x="791" y="341" text-anchor="middle" fill="#0F1E36" font-size="15" font-weight="600">반복 위임</text>
+    <rect x="880" y="312" width="116" height="48" rx="14" fill="#2563EB"/>
+    <text x="938" y="341" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="700">창조 집중</text>
+
+    
+    <circle cx="593" cy="434" r="4.5" fill="#2563EB"/>
+    <text x="608" y="439" fill="#1E293B" font-size="17">반복적이고 기계적인 일은 과감히 기계에 맡김</text>
+    <line x1="586" y1="468" x2="996" y2="468" stroke="#E2E8F0" stroke-width="1"/>
+    <circle cx="593" cy="502" r="4.5" fill="#2563EB"/>
+    <text x="608" y="507" fill="#1E293B" font-size="17">운전을 배우듯 AI가 잘하는 일과 한계를 정확히 파악</text>
+    <line x1="586" y1="536" x2="996" y2="536" stroke="#E2E8F0" stroke-width="1"/>
+    <circle cx="593" cy="570" r="4.5" fill="#2563EB"/>
+    <text x="608" y="575" fill="#1E293B" font-size="17">오직 사람만이 할 수 있는 대체 불가한 영역에 집중</text>
+    
+
+    <rect x="586" y="602" width="410" height="38" rx="12" fill="#ECFEFF" stroke="#A5F3FC" stroke-width="1.4"/>
+    <text x="791" y="627" text-anchor="middle" fill="#0F4C81" font-size="15.5" font-weight="700">운전을 배우면 예전엔 못 가던 곳까지 나아간다</text>
+
+    <rect x="56" y="684" width="968" height="66" rx="18" fill="#0F1E36"/>
+    <rect x="74" y="703" width="5" height="28" rx="2.5" fill="#14B8A6"/>
+    <text x="96" y="724" fill="#FFFFFF" font-size="19" font-weight="600">AI가 나를 어떻게 대체할지가 아니라, 내가 AI를 어떻게 다룰지 고민하자</text>
+  </g>
+</svg>

@@ -11,8 +11,8 @@ updated: "2026-10-28"
 tags: [{"id":"ai","label":"IA"},{"id":"software-engineering","label":"Ingeniería de software"}]
 original_author: {"name":"Felix Rieseberg","url":"https://felixrieseberg.com/"}
 source_url: "https://felixrieseberg.com/hunger-beats-tenure-advice-for-junior-engineers/"
-cover: "assets/cover-hunger-beats-tenure-v1.webp"
-cover_alt: "Una figura de palitos sostiene un boceto de un arco junto a un portátil que muestra su forma sólida"
+cover: "assets/cover-hunger-beats-tenure-es-v1.png"
+cover_alt: "Las ganas de avanzar pesan más que la antigüedad: consejos para ingenieros júnior"
 media_base: "shared:hunger-beats-tenure"
 draft: false
 ---
@@ -47,7 +47,7 @@ El único problema de todo ese poder de la ignorancia es que a nadie le importa 
 
 Pues bien, buenas noticias: ejecutar ya no es caro.
 
-![Dos figuras miran de frente unos bloques oscuros mientras otra cambia de perspectiva para ver el paso entre ellos](assets/inline-01-fresh-perspective-v1.webp)
+![Inercia de antigüedad frente a mirada nueva: por qué quienes recién llegan ven oportunidades ocultas](assets/diagram-01-fresh-perspective-es-v1.png)
 
 ## Qué hacer
 
@@ -63,7 +63,7 @@ Pues bien, buenas noticias: ejecutar ya no es caro.
 
 Si trabajas en infraestructura o herramientas, tienes la ventaja de no haber aprendido nunca todas las razones por las que se consideran «imposibles» ciertas cosas.
 
-![Un prototipo de fin de semana centrado en una idea conecta un objetivo de negocio con una demostración que funciona](assets/inline-02-weekend-prototype-v1.webp)
+![Cinco pasos para superar la antigüedad: del impacto de negocio al prototipo de fin de semana](assets/diagram-02-five-step-playbook-es-v1.png)
 
 ## El futuro es prometedor
 

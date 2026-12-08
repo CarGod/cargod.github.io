@@ -6,14 +6,14 @@
   "original_author": "Felix Rieseberg",
   "original_source_published": "2026-10-27",
   "website_published": "2026-10-28",
-  "revision_date": "2026-10-28",
+  "revision_date": "2026-12-08",
   "policy": "authorized-full-republication-and-translation",
   "permission_record": "用户于2026-10-28自述已获得此文翻译转载许可。本站未独立审验授权合同或邮件；此记录不声明通用开放许可证，也不扩展至其他文章或网站。",
   "correction_categories": [
     "source-preserving-republication",
     "original-author-attribution",
     "translation-sync",
-    "illustration-insertion",
+    "localized-visuals",
     "website-publication-date"
   ],
   "source_paragraphs": {
@@ -32,62 +32,31 @@
   },
   "illustrations": [
     {
-      "file": "cover-hunger-beats-tenure-v1.webp",
+      "pattern": "cover-hunger-beats-tenure-<locale>-v1.png",
       "type": "cover",
-      "text_free": true,
-      "dimensions": [
-        1774,
-        887
-      ],
-      "sha256": "686a80e05156ba485a2bb1d2de94607bdcc7613cc0b240c3e6b2f8f0bb67c477",
-      "bytes": 191036,
-      "encoding": {
-        "format": "WebP",
-        "quality": 88,
-        "original_dimensions_preserved": true,
-        "original_png_archived": true
-      }
+      "text_free": false,
+      "localized_locales": ["zh-CN", "zh-TW", "en", "ja", "ko", "es"],
+      "dimensions": [1410, 600],
+      "generator": "scripts/generate-hunger-beats-tenure-visuals.mjs"
     },
     {
-      "file": "inline-01-fresh-perspective-v1.webp",
+      "pattern": "diagram-01-fresh-perspective-<locale>-v1.png",
       "placement_after_original_paragraph": "P13",
-      "text_free": true,
-      "dimensions": [
-        1774,
-        887
-      ],
-      "sha256": "c24f47954dde44b5160c7e57ba46e2b3c66a45bb9f8a64fe6e145ec78dbb0d57",
-      "bytes": 173206,
-      "encoding": {
-        "format": "WebP",
-        "quality": 88,
-        "original_dimensions_preserved": true,
-        "original_png_archived": true
-      }
+      "type": "inline-diagram",
+      "text_free": false,
+      "localized_locales": ["zh-CN", "zh-TW", "en", "ja", "ko", "es"],
+      "dimensions": [1080, 780],
+      "generator": "scripts/generate-hunger-beats-tenure-visuals.mjs"
     },
     {
-      "file": "inline-02-weekend-prototype-v1.webp",
+      "pattern": "diagram-02-five-step-playbook-<locale>-v1.png",
       "placement_after_original_paragraph": "P19",
-      "text_free": true,
-      "dimensions": [
-        1774,
-        887
-      ],
-      "sha256": "9e8df98cc9ce4724c6f720829bfcb9e6489746e2442dfc5f7cb50626988ca6d4",
-      "bytes": 175274,
-      "encoding": {
-        "format": "WebP",
-        "quality": 88,
-        "original_dimensions_preserved": true,
-        "original_png_archived": true
-      }
+      "type": "inline-diagram",
+      "text_free": false,
+      "localized_locales": ["zh-CN", "zh-TW", "en", "ja", "ko", "es"],
+      "dimensions": [1080, 880],
+      "generator": "scripts/generate-hunger-beats-tenure-visuals.mjs"
     }
   ],
-  "validation": {
-    "build": "passed",
-    "validate": "passed",
-    "original_author_regression": "passed across six locales and twelve existing articles",
-    "six_locale_desktop_mobile_qa": "passed, 1440px desktop / 390px mobile, no horizontal overflow",
-    "paragraph_review": "23 source argument paragraphs preserved in every locale; English paragraphs match original exactly"
-  }
+  "notes": "2026-12-08: Replaced legacy stick-figure cover and inline images with six-locale clean editorial geometric visuals crediting Felix Rieseberg."
 }

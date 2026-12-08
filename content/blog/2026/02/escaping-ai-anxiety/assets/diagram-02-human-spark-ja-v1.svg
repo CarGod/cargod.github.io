@@ -1,0 +1,80 @@
+<svg lang="ja" data-locale="ja" xmlns="http://www.w3.org/2000/svg" width="1080" height="720" viewBox="0 0 1080 720">
+  <title>ニュートンの林檎の閃きから万有引力証明までの21年</title>
+  <defs>
+    <linearGradient id="canvasBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F8FBFF"/>
+      <stop offset="1" stop-color="#EEF4FC"/>
+    </linearGradient>
+    <pattern id="dotMatrix" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.1" fill="#0F1E36" opacity="0.06"/>
+    </pattern>
+  </defs>
+
+  <rect width="1080" height="720" fill="url(#canvasBg)"/>
+  <rect width="1080" height="720" fill="url(#dotMatrix)"/>
+
+  <g font-family="Hiragino Sans, Yu Gothic, Noto Sans CJK JP, sans-serif" text-rendering="geometricPrecision">
+    <rect x="56" y="48" width="42" height="5" rx="2.5" fill="#2563EB"/>
+    <rect x="104" y="48" width="14" height="5" rx="2.5" fill="#F97316"/>
+    <text x="1024" y="57" text-anchor="end" fill="#64748B" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700" letter-spacing="1.6">02 / HUMAN SPARK</text>
+    <text x="56" y="106" fill="#0F1E36" font-size="37" font-weight="800">一瞬の閃きから、法則を書き換えるまで</text>
+    <text x="56" y="144" fill="#475569" font-size="19.5">AI は既存知識の演算に強く、人間は当たり前を疑う問いから始める</text>
+
+    
+    <line x1="282" y1="335" x2="302" y2="335" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M294 328 L303 335 L294 342" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="530" y1="335" x2="550" y2="335" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M542 328 L551 335 L542 342" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="778" y1="335" x2="798" y2="335" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M790 328 L799 335 L790 342" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    
+    <rect x="56" y="202" width="224" height="278" rx="22" fill="#0F1E36" fill-opacity="0.045"/>
+    <rect x="56" y="196" width="224" height="278" rx="22" fill="#FFFFFF" stroke="#DCE6F4" stroke-width="1.8"/>
+    <rect x="80" y="214" width="44" height="5" rx="2.5" fill="#2563EB"/>
+    <rect x="140" y="234" width="56" height="56" rx="18" fill="#EFF6FF" stroke="#2563EB" stroke-opacity="0.35" stroke-width="1.8"/>
+    <text x="168" y="271" text-anchor="middle" fill="#2563EB" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="800">01</text>
+    <text x="168" y="328" text-anchor="middle" fill="#0F1E36" font-size="20" font-weight="700">常識を疑う</text>
+    <text x="168" y="360" text-anchor="middle" fill="#475569" font-size="17.5">なぜ林檎は空へ</text>
+    <text x="168" y="383" text-anchor="middle" fill="#475569" font-size="17.5">飛ばず落ちる？</text>
+    <rect x="82" y="418" width="172" height="34" rx="17" fill="#EFF6FF"/>
+    <text x="168" y="440" text-anchor="middle" fill="#2563EB" font-size="15.5" font-weight="600">人の好奇心</text>
+    <rect x="304" y="202" width="224" height="278" rx="22" fill="#0F1E36" fill-opacity="0.045"/>
+    <rect x="304" y="196" width="224" height="278" rx="22" fill="#FFFFFF" stroke="#DCE6F4" stroke-width="1.8"/>
+    <rect x="328" y="214" width="44" height="5" rx="2.5" fill="#F97316"/>
+    <rect x="388" y="234" width="56" height="56" rx="18" fill="#FFF7ED" stroke="#F97316" stroke-opacity="0.35" stroke-width="1.8"/>
+    <text x="416" y="271" text-anchor="middle" fill="#F97316" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="800">02</text>
+    <text x="416" y="328" text-anchor="middle" fill="#0F1E36" font-size="20" font-weight="700">第一原理の仮説</text>
+    <text x="416" y="360" text-anchor="middle" fill="#475569" font-size="17.5">地球の引力と</text>
+    <text x="416" y="383" text-anchor="middle" fill="#475569" font-size="17.5">逆二乗則を着想</text>
+    <rect x="330" y="418" width="172" height="34" rx="17" fill="#FFF7ED"/>
+    <text x="416" y="440" text-anchor="middle" fill="#F97316" font-size="15.5" font-weight="600">閃きの瞬間</text>
+    <rect x="552" y="202" width="224" height="278" rx="22" fill="#0F1E36" fill-opacity="0.045"/>
+    <rect x="552" y="196" width="224" height="278" rx="22" fill="#FFFFFF" stroke="#DCE6F4" stroke-width="1.8"/>
+    <rect x="576" y="214" width="44" height="5" rx="2.5" fill="#0D9488"/>
+    <rect x="636" y="234" width="56" height="56" rx="18" fill="#F0FDFA" stroke="#0D9488" stroke-opacity="0.35" stroke-width="1.8"/>
+    <text x="664" y="271" text-anchor="middle" fill="#0D9488" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="800">03</text>
+    <text x="664" y="328" text-anchor="middle" fill="#0F1E36" font-size="20" font-weight="700">時を超えた検証</text>
+    <text x="664" y="360" text-anchor="middle" fill="#475569" font-size="17.5">21年後に新測地で</text>
+    <text x="664" y="383" text-anchor="middle" fill="#475569" font-size="17.5">過去の誤りを修正</text>
+    <rect x="578" y="418" width="172" height="34" rx="17" fill="#F0FDFA"/>
+    <text x="664" y="440" text-anchor="middle" fill="#0D9488" font-size="15.5" font-weight="600">粘り強い探求</text>
+    <rect x="800" y="202" width="224" height="278" rx="22" fill="#0F1E36" fill-opacity="0.045"/>
+    <rect x="800" y="196" width="224" height="278" rx="22" fill="#FFFFFF" stroke="#DCE6F4" stroke-width="1.8"/>
+    <rect x="824" y="214" width="44" height="5" rx="2.5" fill="#0284C7"/>
+    <rect x="884" y="234" width="56" height="56" rx="18" fill="#F0F9FF" stroke="#0284C7" stroke-opacity="0.35" stroke-width="1.8"/>
+    <text x="912" y="271" text-anchor="middle" fill="#0284C7" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="800">04</text>
+    <text x="912" y="328" text-anchor="middle" fill="#0F1E36" font-size="20" font-weight="700">新しい土台</text>
+    <text x="912" y="360" text-anchor="middle" fill="#475569" font-size="17.5">『プリンキピア』が</text>
+    <text x="912" y="383" text-anchor="middle" fill="#475569" font-size="17.5">物理学の基礎に</text>
+    <rect x="826" y="418" width="172" height="34" rx="17" fill="#F0F9FF"/>
+    <text x="912" y="440" text-anchor="middle" fill="#0284C7" font-size="15.5" font-weight="600">真の創造</text>
+
+    <!-- Contrast Callout Pill -->
+    <rect x="116" y="514" width="848" height="44" rx="22" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.6"/>
+    <text x="540" y="542" text-anchor="middle" fill="#9A3412" font-size="16.5" font-weight="700">AI は既存の知を再構成する · 常識の外から問う力は人間に宿る</text>
+
+    <rect x="56" y="602" width="968" height="66" rx="18" fill="#0F1E36"/>
+    <rect x="74" y="621" width="5" height="28" rx="2.5" fill="#F97316"/>
+    <text x="96" y="642" fill="#FFFFFF" font-size="19.5" font-weight="600">代替されるのは「機械の仕事」をする人であり、人間そのものではない</text>
+  </g>
+</svg>

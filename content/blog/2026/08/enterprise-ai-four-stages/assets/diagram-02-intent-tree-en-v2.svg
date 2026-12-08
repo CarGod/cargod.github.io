@@ -1,0 +1,68 @@
+<svg lang="en" data-locale="en" xmlns="http://www.w3.org/2000/svg" width="1080" height="780" viewBox="0 0 1080 780">
+  <title>A user request narrows into an executable order task</title>
+  <defs>
+    <linearGradient id="canvasBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F8FBFF"/>
+      <stop offset="1" stop-color="#EEF4FC"/>
+    </linearGradient>
+    <pattern id="dotMatrix" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.1" fill="#0F1E36" opacity="0.06"/>
+    </pattern>
+  </defs>
+
+  <rect width="1080" height="780" fill="url(#canvasBg)"/>
+  <rect width="1080" height="780" fill="url(#dotMatrix)"/>
+
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" text-rendering="geometricPrecision">
+    <rect x="56" y="48" width="42" height="5" rx="2.5" fill="#2563EB"/>
+    <rect x="104" y="48" width="14" height="5" rx="2.5" fill="#F97316"/>
+    <text x="1024" y="57" text-anchor="end" fill="#64748B" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700" letter-spacing="1.6">02 / INTENT ROUTING</text>
+    <text x="56" y="106" fill="#0F1E36" font-size="35" font-weight="800">From One Sentence to an Executable Task</text>
+    <text x="56" y="144" fill="#475569" font-size="18">Route by business domain first, split intents, then order execution by dependency</text>
+
+    
+    <line x1="164" y1="282" x2="164" y2="306" stroke="#94A3B8" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M157 298 L164 307 L171 298" fill="none" stroke="#94A3B8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="56" y="199" width="968" height="86" rx="20" fill="#0F1E36" fill-opacity="0.045"/>
+    <rect x="56" y="194" width="968" height="86" rx="20" fill="#FFFFFF" stroke="#DCE6F4" stroke-width="1.8"/>
+    <rect x="70" y="208" width="188" height="58" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.4"/>
+    <text x="92" y="243" fill="#2563EB" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="800">01</text>
+    <text x="122" y="243" fill="#0F1E36" font-size="16" font-weight="700">User Request</text>
+    <text x="284" y="244" fill="#0F1E36" font-size="18" font-weight="600">“Tracking stalled for 3 days. I want to complain and get a refund.”</text>
+    <rect x="866" y="220" width="138" height="34" rx="17" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.3"/>
+    <text x="935" y="242" text-anchor="middle" fill="#2563EB" font-size="13" font-weight="700">Raw Input</text>
+    <line x1="164" y1="396" x2="164" y2="420" stroke="#94A3B8" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M157 412 L164 421 L171 412" fill="none" stroke="#94A3B8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="56" y="313" width="968" height="86" rx="20" fill="#0F1E36" fill-opacity="0.045"/>
+    <rect x="56" y="308" width="968" height="86" rx="20" fill="#FFFFFF" stroke="#DCE6F4" stroke-width="1.8"/>
+    <rect x="70" y="322" width="188" height="58" rx="14" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="1.4"/>
+    <text x="92" y="357" fill="#0284C7" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="800">02</text>
+    <text x="122" y="357" fill="#0F1E36" font-size="16" font-weight="700">Domain</text>
+    <text x="284" y="358" fill="#0F1E36" font-size="18" font-weight="800">Order After-Sales</text>
+    <rect x="866" y="334" width="138" height="34" rx="17" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="1.3"/>
+    <text x="935" y="356" text-anchor="middle" fill="#0284C7" font-size="13" font-weight="700">Top Routing</text>
+    <line x1="164" y1="510" x2="164" y2="534" stroke="#94A3B8" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M157 526 L164 535 L171 526" fill="none" stroke="#94A3B8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="56" y="427" width="968" height="86" rx="20" fill="#0F1E36" fill-opacity="0.045"/>
+    <rect x="56" y="422" width="968" height="86" rx="20" fill="#FFFFFF" stroke="#DCE6F4" stroke-width="1.8"/>
+    <rect x="70" y="436" width="188" height="58" rx="14" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.4"/>
+    <text x="92" y="471" fill="#0D9488" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="800">03</text>
+    <text x="122" y="471" fill="#0F1E36" font-size="16" font-weight="700">Intents</text>
+    <text x="284" y="472" fill="#0F1E36" font-size="18" font-weight="600">Logistics Exception  +  Complaint  +  Refund Request</text>
+    <rect x="866" y="448" width="138" height="34" rx="17" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.3"/>
+    <text x="935" y="470" text-anchor="middle" fill="#0D9488" font-size="13" font-weight="700">Decompose</text>
+    
+    <rect x="56" y="541" width="968" height="86" rx="20" fill="#0F1E36" fill-opacity="0.045"/>
+    <rect x="56" y="536" width="968" height="86" rx="20" fill="#FFFFFF" stroke="#DCE6F4" stroke-width="1.8"/>
+    <rect x="70" y="550" width="188" height="58" rx="14" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1.4"/>
+    <text x="92" y="585" fill="#EA580C" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="800">04</text>
+    <text x="122" y="585" fill="#0F1E36" font-size="16" font-weight="700">Sequence</text>
+    <text x="284" y="586" fill="#0F1E36" font-size="18" font-weight="600">Check logistics first → assess refund → open complaint flow</text>
+    <rect x="866" y="562" width="138" height="34" rx="17" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1.3"/>
+    <text x="935" y="584" text-anchor="middle" fill="#EA580C" font-size="13" font-weight="700">Orchestrate</text>
+
+    <rect x="56" y="664" width="968" height="66" rx="18" fill="#0F1E36"/>
+    <rect x="74" y="683" width="5" height="28" rx="2.5" fill="#14B8A6"/>
+    <text x="96" y="704" fill="#FFFFFF" font-size="18.5" font-weight="600">Entering the wrong workflow makes flawless downstream execution meaningless</text>
+  </g>
+</svg>

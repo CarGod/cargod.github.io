@@ -12,8 +12,8 @@ tags:
     label: "AI"
   - id: "creativity"
     label: "창조력"
-cover: "assets/cover-wechat-original.jpg"
-cover_alt: "거친 선들 사이에서 모자를 쓴 인물이 멀리 선으로 그린 사람을 바라보는 흑백 손그림 표지"
+cover: "assets/cover-escaping-ai-anxiety-ko-v1.png"
+cover_alt: "AI 불안에서 벗어나기: 발견하고, 생각하고, 창조하자"
 media_base: "shared:escaping-ai-anxiety"
 draft: false
 ---
@@ -52,7 +52,7 @@ AI가 나를 어떻게 대체할지만 생각하지 말고, 내가 AI를 어떻�
 
 그다음 사람만이 지닌 대체 불가능함을 찾아야 하는지도 모른다.
 
-![길가의 인력거와 같은 길을 따라 나아가는 자동차가 새로운 도구를 배우는 모습을 상징한다.](assets/inline-01-work-transformation-v2.webp)
+![기계와 힘겨루지 말고 새 도구를 다루자: 대체 불안과 AI 주도 활용 비교](assets/diagram-01-work-transformation-ko-v1.png)
 
 ## 2. 대체할 수 없는 ‘사람’
 
@@ -126,7 +126,7 @@ AI는 인류 문명이 시작된 이래의 모든 지식을 지녔고, 가장 �
 
 그날의 번뜩임과 이후의 재검증이 인류 물리학의 토대를 세운 것이다.
 
-![나무 아래에 앉은 사람이 떨어지는 사과를 바라보며 생각에 잠긴다.](assets/inline-02-apple-curiosity-v2.webp)
+![한 번의 번뜩임이 법칙을 바꾸기까지: 뉴턴의 21년 여정](assets/diagram-02-human-spark-ko-v1.png)
 
 1666년으로 돌아가, 떨어지는 사과를 본 것이 뉴턴이 아니라 AI였다고 가정해 보자.
 
@@ -182,7 +182,7 @@ AI는 운영 담당자를 대체할 수 있다. 하지만 인간 운영 담당�
 
 변호사는 사건 기록 뒤에 숨어 있는 미세한 단서를 생각하고, AI에게 말해 찾아내게 해야 한다.
 
-![종이에 독특한 외계인을 구상하는 사람과 같은 아이디어의 완성본을 보여 주는 노트북.](assets/inline-03-imagination-collaboration-v2.webp)
+![인간 유전자에 새겨진 세 가지 핵심 역량: 창조력, 상상력, 표현력](assets/diagram-03-three-human-powers-ko-v1.png)
 
 여러분이 여기까지 읽었다면, 스스로에게 “고맙다”는 말을 해주면 좋겠다.
 

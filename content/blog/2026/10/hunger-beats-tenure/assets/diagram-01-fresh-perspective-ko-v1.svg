@@ -1,0 +1,101 @@
+<svg lang="ko" data-locale="ko" xmlns="http://www.w3.org/2000/svg" width="1080" height="780" viewBox="0 0 1080 780">
+  <title>연차의 관성과 신입의 새로운 시각 비교</title>
+  <defs>
+    <linearGradient id="canvasBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F8FBFF"/>
+      <stop offset="1" stop-color="#EEF4FC"/>
+    </linearGradient>
+    <pattern id="dotMatrix" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.1" fill="#0F1E36" opacity="0.06"/>
+    </pattern>
+  </defs>
+
+  <rect width="1080" height="780" fill="url(#canvasBg)"/>
+  <rect width="1080" height="780" fill="url(#dotMatrix)"/>
+
+  <g font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Malgun Gothic, sans-serif" text-rendering="geometricPrecision">
+    <rect x="56" y="48" width="42" height="5" rx="2.5" fill="#2563EB"/>
+    <rect x="104" y="48" width="14" height="5" rx="2.5" fill="#F97316"/>
+    <text x="1024" y="57" text-anchor="end" fill="#64748B" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700" letter-spacing="1.6">01 / PERSPECTIVE</text>
+    <text x="56" y="106" fill="#0F1E36" font-size="37" font-weight="800">연차의 관성 vs 새로운 시각</text>
+    <text x="56" y="144" fill="#475569" font-size="19.5">발언권이 적은 주니어가 오히려 익숙해진 장애물과 기회를 발견하는 이유</text>
+
+    <!-- LEFT PANEL -->
+    <rect x="56" y="196" width="466" height="466" rx="24" fill="#0F1E36" fill-opacity="0.045"/>
+    <rect x="56" y="190" width="466" height="466" rx="24" fill="#FFFFFF" stroke="#F4C7BF" stroke-width="1.8"/>
+    <path d="M57 214 Q57 191 80 191 H498 Q521 191 521 214 V276 H57 Z" fill="#FFF6F4"/>
+    <line x1="57" y1="276" x2="521" y2="276" stroke="#F9DBD5" stroke-width="1.2"/>
+    <text x="84" y="242" fill="#0F1E36" font-size="26" font-weight="800">연차의 관성</text>
+    <rect x="352" y="216" width="144" height="32" rx="16" fill="#FDE4DF"/>
+    <text x="424" y="237" text-anchor="middle" fill="#B43425" font-size="14" font-weight="700">익숙한 한계</text>
+
+    <line x1="200" y1="336" x2="226" y2="336" stroke="#E89A8E" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M219 330 L227 336 L219 342" fill="none" stroke="#E89A8E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="347" y1="336" x2="373" y2="336" stroke="#E89A8E" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M366 330 L374 336 L366 342" fill="none" stroke="#E89A8E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="84" y="312" width="116" height="48" rx="14" fill="#FFF7F5" stroke="#E89A8E" stroke-width="1.6"/>
+    <text x="142" y="341" text-anchor="middle" fill="#1E293B" font-size="15" font-weight="600">옛 제약</text>
+    <rect x="231" y="312" width="116" height="48" rx="14" fill="#FEE4DC" stroke="#E89A8E" stroke-width="1.6"/>
+    <text x="289" y="341" text-anchor="middle" fill="#1E293B" font-size="15" font-weight="600">불가능 단정</text>
+    <rect x="378" y="312" width="116" height="48" rx="14" fill="#DC4C3E"/>
+    <text x="436" y="341" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="700">확인 생략</text>
+
+    
+    <circle cx="91" cy="434" r="4.5" fill="#DC4C3E"/>
+    <text x="106" y="439" fill="#1E293B" font-size="17">예전 제약을 상식으로 굳혀 '원래 안 된다'고 단정</text>
+    <line x1="84" y1="468" x2="494" y2="468" stroke="#E2E8F0" stroke-width="1"/>
+    <circle cx="91" cy="502" r="4.5" fill="#DC4C3E"/>
+    <text x="106" y="507" fill="#1E293B" font-size="17">제품에 너무 익숙해져 외부 사용자 불편에 무뎌짐</text>
+    <line x1="84" y1="536" x2="494" y2="536" stroke="#E2E8F0" stroke-width="1"/>
+    <circle cx="91" cy="570" r="4.5" fill="#DC4C3E"/>
+    <text x="106" y="575" fill="#1E293B" font-size="17">긴 PRD와 단계별 승인을 기다리느라 시도가 늦어짐</text>
+    
+
+    <rect x="84" y="602" width="410" height="38" rx="12" fill="#FFF1EE" stroke="#F4C7BF" stroke-width="1.4"/>
+    <text x="289" y="627" text-anchor="middle" fill="#9F2B1E" font-size="15.5" font-weight="700">업계를 많이 알수록 조심스러워지고 먼저 포기하기 쉽다</text>
+
+    <!-- VS -->
+    <circle cx="540" cy="422" r="22" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+    <text x="540" y="427" text-anchor="middle" fill="#64748B" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="800" letter-spacing="0.8">VS</text>
+
+    <!-- RIGHT PANEL -->
+    <rect x="558" y="196" width="466" height="466" rx="24" fill="#0F1E36" fill-opacity="0.045"/>
+    <rect x="558" y="190" width="466" height="466" rx="24" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.8"/>
+    <path d="M559 214 Q559 191 582 191 H1000 Q1023 191 1023 214 V276 H559 Z" fill="#F2F8FF"/>
+    <line x1="559" y1="276" x2="1023" y2="276" stroke="#DBEAFE" stroke-width="1.2"/>
+    <text x="586" y="242" fill="#0F1E36" font-size="26" font-weight="800">새로운 시각</text>
+    <rect x="854" y="216" width="144" height="32" rx="16" fill="#DBEAFE"/>
+    <text x="926" y="237" text-anchor="middle" fill="#1D4ED8" font-size="14" font-weight="700">실행 비용 급감</text>
+
+    <line x1="702" y1="336" x2="728" y2="336" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M721 330 L729 336 L721 342" fill="none" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="849" y1="336" x2="875" y2="336" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M868 330 L876 336 L868 342" fill="none" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="586" y="312" width="116" height="48" rx="14" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.6"/>
+    <text x="644" y="341" text-anchor="middle" fill="#0F1E36" font-size="15" font-weight="600">이상함 포착</text>
+    <rect x="733" y="312" width="116" height="48" rx="14" fill="#CCFBF1" stroke="#5EEAD4" stroke-width="1.6"/>
+    <text x="791" y="341" text-anchor="middle" fill="#0F1E36" font-size="15" font-weight="600">직접 확인</text>
+    <rect x="880" y="312" width="116" height="48" rx="14" fill="#2563EB"/>
+    <text x="938" y="341" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="700">프로토타입</text>
+
+    
+    <circle cx="593" cy="434" r="4.5" fill="#2563EB"/>
+    <text x="608" y="439" fill="#1E293B" font-size="17">'안 되는 이유'를 배우지 않아 편견 없이 직접 묻는다</text>
+    <line x1="586" y1="468" x2="996" y2="468" stroke="#E2E8F0" stroke-width="1"/>
+    <circle cx="593" cy="502" r="4.5" fill="#2563EB"/>
+    <text x="608" y="507" fill="#1E293B" font-size="17">외부 사용자에 가까운 공감력으로 제품 결함을 본다</text>
+    <line x1="586" y1="536" x2="996" y2="536" stroke="#E2E8F0" stroke-width="1"/>
+    <circle cx="593" cy="570" r="4.5" fill="#2563EB"/>
+    <text x="608" y="575" fill="#1E293B" font-size="17">AI로 실행 비용이 낮아져 작동하는 결과물로 설득한다</text>
+    
+
+    <rect x="586" y="602" width="410" height="38" rx="12" fill="#ECFEFF" stroke="#A5F3FC" stroke-width="1.4"/>
+    <text x="791" y="627" text-anchor="middle" fill="#0F4C81" font-size="15.5" font-weight="700">조직은 천천히 변하지만, 실행은 더 이상 비싸지 않다</text>
+
+    <rect x="56" y="684" width="968" height="66" rx="18" fill="#0F1E36"/>
+    <rect x="74" y="703" width="5" height="28" rx="2.5" fill="#14B8A6"/>
+    <text x="96" y="724" fill="#FFFFFF" font-size="19" font-weight="600">당신이 낼 수 있는 영향력은 프레임워크 연차에 점점 덜 묶이고 있다</text>
+  </g>
+</svg>

@@ -1,0 +1,108 @@
+<svg lang="es" data-locale="es" xmlns="http://www.w3.org/2000/svg" width="1080" height="790" viewBox="0 0 1080 790">
+  <title>Confirmación humana de Copilot frente a barreras del sistema de Agent</title>
+  <defs>
+    <linearGradient id="canvasBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F8FBFF"/>
+      <stop offset="1" stop-color="#EEF4FC"/>
+    </linearGradient>
+    <pattern id="dotMatrix" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.1" fill="#0F1E36" opacity="0.06"/>
+    </pattern>
+  </defs>
+
+  <rect width="1080" height="790" fill="url(#canvasBg)"/>
+  <rect width="1080" height="790" fill="url(#dotMatrix)"/>
+
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" text-rendering="geometricPrecision">
+    <rect x="56" y="48" width="42" height="5" rx="2.5" fill="#2563EB"/>
+    <rect x="104" y="48" width="14" height="5" rx="2.5" fill="#F97316"/>
+    <text x="1024" y="57" text-anchor="end" fill="#64748B" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700" letter-spacing="1.6">03 / GOVERNANCE</text>
+    <text x="56" y="106" fill="#0F1E36" font-size="34" font-weight="800">Revisión Humana vs. Barreras del Sistema</text>
+    <text x="56" y="144" fill="#475569" font-size="17.5">Operación desatendida no es falta de control: la experiencia se vuelve regla</text>
+
+    <!-- LEFT PANEL: Copilot -->
+    <rect x="56" y="196" width="466" height="466" rx="24" fill="#0F1E36" fill-opacity="0.045"/>
+    <rect x="56" y="190" width="466" height="466" rx="24" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1.8"/>
+    <path d="M57 214 Q57 191 80 191 H498 Q521 191 521 214 V276 H57 Z" fill="#FFF7ED"/>
+    <line x1="57" y1="276" x2="521" y2="276" stroke="#FFEDD5" stroke-width="1.2"/>
+    <text x="84" y="242" fill="#0F1E36" font-family="Inter, Arial, sans-serif" font-size="27" font-weight="800">Copilot</text>
+    <rect x="336" y="216" width="160" height="32" rx="16" fill="#FFEDD5"/>
+    <text x="416" y="237" text-anchor="middle" fill="#C2410C" font-size="13" font-weight="700">Control Humano</text>
+
+    <line x1="200" y1="336" x2="226" y2="336" stroke="#FB923C" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M219 330 L227 336 L219 342" fill="none" stroke="#FB923C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="347" y1="336" x2="373" y2="336" stroke="#FB923C" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M366 330 L374 336 L366 342" fill="none" stroke="#FB923C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="84" y="312" width="116" height="48" rx="14" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.6"/>
+    <text x="142" y="341" text-anchor="middle" fill="#1E293B" font-size="13.5" font-weight="600">Objetivo</text>
+    <rect x="231" y="312" width="116" height="48" rx="14" fill="#FFEDD5" stroke="#FB923C" stroke-width="1.6"/>
+    <text x="289" y="341" text-anchor="middle" fill="#1E293B" font-size="13.5" font-weight="600">Ejecutar</text>
+    <rect x="378" y="312" width="116" height="48" rx="14" fill="#EA580C"/>
+    <text x="436" y="341" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="700">Persona</text>
+
+    
+    <circle cx="91" cy="434" r="4.5" fill="#EA580C"/>
+    <text x="106" y="428" fill="#1E293B" font-size="16">Se detiene en hitos clave para confirmar</text>
+    <text x="106" y="450" fill="#1E293B" font-size="16">caso por caso</text>
+    <line x1="84" y1="468" x2="494" y2="468" stroke="#E2E8F0" stroke-width="1"/>
+    <circle cx="91" cy="502" r="4.5" fill="#EA580C"/>
+    <text x="106" y="496" fill="#1E293B" font-size="16">Depende del criterio humano para revisar,</text>
+    <text x="106" y="518" fill="#1E293B" font-size="16">rechazar o tomar el control</text>
+    <line x1="84" y1="536" x2="494" y2="536" stroke="#E2E8F0" stroke-width="1"/>
+    <circle cx="91" cy="570" r="4.5" fill="#EA580C"/>
+    <text x="106" y="564" fill="#1E293B" font-size="16">El riesgo sigue recayendo en quien revisa</text>
+    <text x="106" y="586" fill="#1E293B" font-size="16">cada operación</text>
+    
+
+    <rect x="84" y="602" width="410" height="38" rx="12" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1.4"/>
+    <text x="289" y="627" text-anchor="middle" fill="#9A3412" font-size="13.5" font-weight="700">La IA avanza; la persona mantiene el pie en el freno</text>
+
+    <!-- CENTER VS BADGE -->
+    <circle cx="540" cy="422" r="22" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+    <text x="540" y="427" text-anchor="middle" fill="#64748B" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="800" letter-spacing="0.8">VS</text>
+
+    <!-- RIGHT PANEL: Agent -->
+    <rect x="558" y="196" width="466" height="466" rx="24" fill="#0F1E36" fill-opacity="0.045"/>
+    <rect x="558" y="190" width="466" height="466" rx="24" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.8"/>
+    <path d="M559 214 Q559 191 582 191 H1000 Q1023 191 1023 214 V276 H559 Z" fill="#F2F8FF"/>
+    <line x1="559" y1="276" x2="1023" y2="276" stroke="#DBEAFE" stroke-width="1.2"/>
+    <text x="586" y="242" fill="#0F1E36" font-family="Inter, Arial, sans-serif" font-size="27" font-weight="800">Agent</text>
+    <rect x="838" y="216" width="160" height="32" rx="16" fill="#DBEAFE"/>
+    <text x="918" y="237" text-anchor="middle" fill="#1D4ED8" font-size="13" font-weight="700">Barreras Activas</text>
+
+    <line x1="702" y1="336" x2="728" y2="336" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M721 330 L729 336 L721 342" fill="none" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="849" y1="336" x2="875" y2="336" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M868 330 L876 336 L868 342" fill="none" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="586" y="312" width="116" height="48" rx="14" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.6"/>
+    <text x="644" y="341" text-anchor="middle" fill="#0F1E36" font-size="13.5" font-weight="600">Objetivo</text>
+    <rect x="733" y="312" width="116" height="48" rx="14" fill="#CCFBF1" stroke="#5EEAD4" stroke-width="1.6"/>
+    <text x="791" y="341" text-anchor="middle" fill="#0F1E36" font-size="13.5" font-weight="600">Ejecutar</text>
+    <rect x="880" y="312" width="116" height="48" rx="14" fill="#2563EB"/>
+    <text x="938" y="341" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="700">Resultado</text>
+
+    
+    <circle cx="593" cy="434" r="4.5" fill="#2563EB"/>
+    <text x="608" y="428" fill="#1E293B" font-size="16">Permisos, presupuesto y monitorización</text>
+    <text x="608" y="450" fill="#1E293B" font-size="16">fijan el alcance operativo</text>
+    <line x1="586" y1="468" x2="996" y2="468" stroke="#E2E8F0" stroke-width="1"/>
+    <circle cx="593" cy="502" r="4.5" fill="#2563EB"/>
+    <text x="608" y="496" fill="#1E293B" font-size="16">Riesgos, interrupción y reversión contienen</text>
+    <text x="608" y="518" fill="#1E293B" font-size="16">fallos automáticamente</text>
+    <line x1="586" y1="536" x2="996" y2="536" stroke="#E2E8F0" stroke-width="1"/>
+    <circle cx="593" cy="570" r="4.5" fill="#2563EB"/>
+    <text x="608" y="564" fill="#1E293B" font-size="16">Auditoría, pruebas y responsables cubren</text>
+    <text x="608" y="586" fill="#1E293B" font-size="16">los resultados en alcance</text>
+    
+
+    <rect x="586" y="602" width="410" height="38" rx="12" fill="#ECFEFF" stroke="#A5F3FC" stroke-width="1.4"/>
+    <text x="791" y="627" text-anchor="middle" fill="#0F4C81" font-size="13.5" font-weight="700">Autónomo dentro del límite; deriva fuera de alcance</text>
+
+    <!-- Bottom Takeaway Bar -->
+    <rect x="56" y="688" width="968" height="66" rx="18" fill="#0F1E36"/>
+    <rect x="74" y="707" width="5" height="28" rx="2.5" fill="#F97316"/>
+    <text x="96" y="728" fill="#FFFFFF" font-size="17.5" font-weight="600">Un Agent no es un nombre de moda: es un compromiso de responsabilidad en alcance</text>
+  </g>
+</svg>

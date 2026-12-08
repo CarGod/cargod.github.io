@@ -1,0 +1,88 @@
+<svg lang="ja" data-locale="ja" xmlns="http://www.w3.org/2000/svg" width="1080" height="880" viewBox="0 0 1080 880">
+  <title>若手エンジニアのための5ステップ実践ガイド</title>
+  <defs>
+    <linearGradient id="canvasBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F8FBFF"/>
+      <stop offset="1" stop-color="#EEF4FC"/>
+    </linearGradient>
+    <linearGradient id="railGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2563EB"/>
+      <stop offset="0.5" stop-color="#0D9488"/>
+      <stop offset="1" stop-color="#EA580C"/>
+    </linearGradient>
+    <pattern id="dotMatrix" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.1" fill="#0F1E36" opacity="0.06"/>
+    </pattern>
+  </defs>
+
+  <rect width="1080" height="880" fill="url(#canvasBg)"/>
+  <rect width="1080" height="880" fill="url(#dotMatrix)"/>
+
+  <g font-family="Hiragino Sans, Yu Gothic, Noto Sans CJK JP, sans-serif" text-rendering="geometricPrecision">
+    <rect x="56" y="48" width="42" height="5" rx="2.5" fill="#2563EB"/>
+    <rect x="104" y="48" width="14" height="5" rx="2.5" fill="#F97316"/>
+    <text x="1024" y="57" text-anchor="end" fill="#64748B" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700" letter-spacing="1.6">02 / PLAYBOOK</text>
+    <text x="56" y="106" fill="#0F1E36" font-size="37" font-weight="800">年功を超えるための5ステップ</text>
+    <text x="56" y="144" fill="#475569" font-size="19.5">肩書きを待たず、一つの週末プロトタイプで事業価値を直接示す</text>
+
+    <!-- Descending Action Rail -->
+    <line x1="62" y1="226" x2="62" y2="718" stroke="url(#railGrad)" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M53 706 L62 720 L71 706" fill="none" stroke="#EA580C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    
+    <circle cx="62" cy="236" r="7" fill="#FFFFFF" stroke="#2563EB" stroke-width="3.2"/>
+
+    <rect x="92" y="195" width="932" height="92" rx="18" fill="#0F1E36" fill-opacity="0.045"/>
+    <rect x="92" y="190" width="932" height="92" rx="18" fill="#FFFFFF" stroke="#DCE6F4" stroke-width="1.7"/>
+    <rect x="108" y="208" width="56" height="56" rx="15" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.6"/>
+    <text x="136" y="243" text-anchor="middle" fill="#2563EB" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="800">01</text>
+    <text x="184" y="230" fill="#0F1E36" font-size="19.5" font-weight="700">作業消化より事業インパクトを優先</text>
+    <text x="184" y="260" fill="#475569" font-size="15.5">会社が価値を生む現場に近づき、上司の上司が追う目標を理解する。</text>
+    <rect x="866" y="219" width="138" height="34" rx="17" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.3"/>
+    <text x="935" y="241" text-anchor="middle" fill="#2563EB" font-size="14" font-weight="700">事業目線</text>
+    <circle cx="62" cy="346" r="7" fill="#FFFFFF" stroke="#0284C7" stroke-width="3.2"/>
+
+    <rect x="92" y="305" width="932" height="92" rx="18" fill="#0F1E36" fill-opacity="0.045"/>
+    <rect x="92" y="300" width="932" height="92" rx="18" fill="#FFFFFF" stroke="#DCE6F4" stroke-width="1.7"/>
+    <rect x="108" y="318" width="56" height="56" rx="15" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="1.6"/>
+    <text x="136" y="353" text-anchor="middle" fill="#0284C7" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="800">02</text>
+    <text x="184" y="340" fill="#0F1E36" font-size="19.5" font-weight="700">大胆なアイデアを選ぶ</text>
+    <text x="184" y="370" fill="#475569" font-size="15.5">うまくいけば組織の目標達成を大きく押し上げる野心的な案を出す。</text>
+    <rect x="866" y="329" width="138" height="34" rx="17" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="1.3"/>
+    <text x="935" y="351" text-anchor="middle" fill="#0284C7" font-size="14" font-weight="700">大胆な挑戦</text>
+    <circle cx="62" cy="456" r="7" fill="#FFFFFF" stroke="#0D9488" stroke-width="3.2"/>
+
+    <rect x="92" y="415" width="932" height="92" rx="18" fill="#0F1E36" fill-opacity="0.045"/>
+    <rect x="92" y="410" width="932" height="92" rx="18" fill="#FFFFFF" stroke="#DCE6F4" stroke-width="1.7"/>
+    <rect x="108" y="428" width="56" height="56" rx="15" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.6"/>
+    <text x="136" y="463" text-anchor="middle" fill="#0D9488" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="800">03</text>
+    <text x="184" y="450" fill="#0F1E36" font-size="19.5" font-weight="700">週末ひとつで動く試作を作る</text>
+    <text x="184" y="480" fill="#475569" font-size="15.5">AI を活かして試作を完成させ、長い PRD や根回しの工程を飛び越える。</text>
+    <rect x="866" y="439" width="138" height="34" rx="17" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.3"/>
+    <text x="935" y="461" text-anchor="middle" fill="#0D9488" font-size="14" font-weight="700">週末試作</text>
+    <circle cx="62" cy="566" r="7" fill="#FFFFFF" stroke="#F97316" stroke-width="3.2"/>
+
+    <rect x="92" y="525" width="932" height="92" rx="18" fill="#0F1E36" fill-opacity="0.045"/>
+    <rect x="92" y="520" width="932" height="92" rx="18" fill="#FFFFFF" stroke="#DCE6F4" stroke-width="1.7"/>
+    <rect x="108" y="538" width="56" height="56" rx="15" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1.6"/>
+    <text x="136" y="573" text-anchor="middle" fill="#F97316" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="800">04</text>
+    <text x="184" y="560" fill="#0F1E36" font-size="19.5" font-weight="700">良いアイデア一つに絞る</text>
+    <text x="184" y="590" fill="#475569" font-size="15.5">3つの良案を20の凡案に埋めない。好機を一目で伝える明快さを保つ。</text>
+    <rect x="866" y="549" width="138" height="34" rx="17" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1.3"/>
+    <text x="935" y="571" text-anchor="middle" fill="#F97316" font-size="14" font-weight="700">一点集中</text>
+    <circle cx="62" cy="676" r="7" fill="#FFFFFF" stroke="#EA580C" stroke-width="3.2"/>
+
+    <rect x="92" y="635" width="932" height="92" rx="18" fill="#0F1E36" fill-opacity="0.045"/>
+    <rect x="92" y="630" width="932" height="92" rx="18" fill="#FFFFFF" stroke="#DCE6F4" stroke-width="1.7"/>
+    <rect x="108" y="648" width="56" height="56" rx="15" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.6"/>
+    <text x="136" y="683" text-anchor="middle" fill="#EA580C" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="800">05</text>
+    <text x="184" y="670" fill="#0F1E36" font-size="19.5" font-weight="700">新人ならではの視点を活かす</text>
+    <text x="184" y="700" fill="#475569" font-size="15.5">製品ではユーザー共感、基盤では「不可能」の前提を疑う強みを使う。</text>
+    <rect x="866" y="659" width="138" height="34" rx="17" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.3"/>
+    <text x="935" y="681" text-anchor="middle" fill="#EA580C" font-size="14" font-weight="700">新鮮な目</text>
+
+    <rect x="56" y="762" width="968" height="66" rx="18" fill="#0F1E36"/>
+    <rect x="74" y="781" width="5" height="28" rx="2.5" fill="#F97316"/>
+    <text x="96" y="802" fill="#FFFFFF" font-size="18.5" font-weight="600">週末の Claude Code GUI 試作のように、動くプロトタイプでセンスと実行力を示す</text>
+  </g>
+</svg>

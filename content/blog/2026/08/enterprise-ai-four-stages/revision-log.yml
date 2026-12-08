@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "contentKey": "blog.enterprise-ai-four-stages",
+  "slug": "enterprise-ai-four-stages",
+  "website_published": "2026-08-20",
+  "revision_date": "2026-12-08",
+  "policy": "original-six-locale-publication",
+  "correction_categories": [
+    "title-and-cover-update",
+    "editorial-alignment",
+    "translation-sync",
+    "localized-visuals",
+    "mascot-removal"
+  ],
+  "locale_status": {
+    "zh-CN": "synced",
+    "zh-TW": "synced",
+    "en": "synced",
+    "ja": "synced",
+    "ko": "synced",
+    "es": "synced"
+  },
+  "illustrations": [
+    {
+      "pattern": "cover-enterprise-ai-<locale>-v1.png",
+      "type": "cover",
+      "text_free": false,
+      "localized_locales": ["zh-CN", "zh-TW", "en", "ja", "ko", "es"],
+      "dimensions": [1410, 600],
+      "generator": "scripts/generate-enterprise-ai-localized-visuals.mjs"
+    },
+    {
+      "pattern": "diagram-01-four-stages-<locale>-v2.png",
+      "type": "inline-diagram",
+      "text_free": false,
+      "localized_locales": ["zh-CN", "zh-TW", "en", "ja", "ko", "es"],
+      "dimensions": [1080, 720],
+      "generator": "scripts/generate-enterprise-ai-localized-visuals.mjs"
+    },
+    {
+      "pattern": "diagram-02-intent-tree-<locale>-v2.png",
+      "type": "inline-diagram",
+      "text_free": false,
+      "localized_locales": ["zh-CN", "zh-TW", "en", "ja", "ko", "es"],
+      "dimensions": [1080, 780],
+      "generator": "scripts/generate-enterprise-ai-localized-visuals.mjs"
+    },
+    {
+      "pattern": "diagram-03-governance-<locale>-v2.png",
+      "type": "inline-diagram",
+      "text_free": false,
+      "localized_locales": ["zh-CN", "zh-TW", "en", "ja", "ko", "es"],
+      "dimensions": [1080, 790],
+      "generator": "scripts/generate-enterprise-ai-localized-visuals.mjs"
+    },
+    {
+      "pattern": "diagram-04-upgrade-checklist-<locale>-v2.png",
+      "type": "inline-diagram",
+      "text_free": false,
+      "localized_locales": ["zh-CN", "zh-TW", "en", "ja", "ko", "es"],
+      "dimensions": [1080, 860],
+      "generator": "scripts/generate-enterprise-ai-localized-visuals.mjs"
+    }
+  ],
+  "notes": "2026-12-08: Retitled to '如何构建AI型组织？' across six locales while keeping slug /blog/enterprise-ai-four-stages/, aligned opening/transitions/closing with the new framing, redesigned cover and all four diagrams in the clean editorial geometric template, and removed mascot-yunzhou-avatar-v4.png."
+}

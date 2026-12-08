@@ -9,10 +9,10 @@ published: "2026-10-28"
 updated: "2026-10-28"
 original_author: {"name":"Felix Rieseberg","url":"https://felixrieseberg.com/"}
 source_url: "https://felixrieseberg.com/hunger-beats-tenure-advice-for-junior-engineers/"
-cover: "assets/cover-hunger-beats-tenure-v1.webp"
+cover: "assets/cover-hunger-beats-tenure-en-v1.png"
 draft: false
 tags: [{"id":"ai","label":"AI"},{"id":"software-engineering","label":"Software engineering"}]
-cover_alt: "A stick figure holds an arch sketch beside a laptop showing its solid form"
+cover_alt: "Hunger beats tenure: Advice for junior engineers"
 media_base: "shared:hunger-beats-tenure"
 ---
 
@@ -46,7 +46,7 @@ The only problem with all that ignorant power: Nobody cares what you think. Most
 
 Well, good news: Execution isn’t expensive anymore.
 
-![Two stick figures face dark blocks while a third changes viewpoint to see the passage between them](assets/inline-01-fresh-perspective-v1.webp)
+![Tenure inertia versus fresh perspective: why newcomers spot opportunities veterans stop questioning](assets/diagram-01-fresh-perspective-en-v1.png)
 
 ## What to do
 
@@ -62,7 +62,7 @@ Well, good news: Execution isn’t expensive anymore.
 
 If you’re working on infrastructure or tooling, you have the benefit of never having learned all the reasons things are considered “impossible”.
 
-![A focused weekend prototype connects one business goal with a working demonstration](assets/inline-02-weekend-prototype-v1.webp)
+![Five steps to outrun tenure: from business impact to a focused weekend prototype](assets/diagram-02-five-step-playbook-en-v1.png)
 
 ## The future is bright
 

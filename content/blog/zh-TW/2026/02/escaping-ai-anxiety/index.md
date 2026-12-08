@@ -12,8 +12,8 @@ tags:
     label: "AI"
   - id: "creativity"
     label: "創造力"
-cover: "assets/cover-wechat-original.jpg"
-cover_alt: "黑白手繪封面：一位戴帽人物在凌亂筆觸間望向遠處的線條人形"
+cover: "assets/cover-escaping-ai-anxiety-zh-tw-v1.png"
+cover_alt: "走出AI焦慮：去發現，去思考，去創造"
 media_base: "shared:escaping-ai-anxiety"
 draft: false
 ---
@@ -52,7 +52,7 @@ AI也是一樣的，它帶來的是生產力指數級提升，以及工作模式
 
 再去尋找屬於人的不可替代性。
 
-![黃包車停在路旁，駕車的人沿著同一條道路前行，象徵人學習使用新工具。](assets/inline-01-work-transformation-v2.webp)
+![別和機器比臂力，學會駕馭新工具：陷入替代焦慮與駕馭 AI 提效的對比](assets/diagram-01-work-transformation-zh-tw-v1.png)
 
 ## 二、無法替代的“人”
 
@@ -126,7 +126,7 @@ AI太強了，強到有時候我也會感到害怕。
 
 那一天的靈光乍現，以及後來的再次驗證，建立了人類物理學的根基。
 
-![樹下的人注視一顆正在落下的蘋果，陷入思考。](assets/inline-02-apple-curiosity-v2.webp)
+![從一次靈光乍現到改寫規律：牛頓跨越21年提出並驗證萬有引力的四步歷程](assets/diagram-02-human-spark-zh-tw-v1.png)
 
 假如我們回到1666年，看到蘋果落下的不是牛頓，而是AI。
 
@@ -182,7 +182,7 @@ AI可以取代營運，但它取代不了人類營運靈光乍現的一個想法
 
 律師應該思考卷宗背後的蛛絲馬跡，告訴AI，讓它找出來。
 
-![人先在紙上構思獨特的外星人，電腦螢幕呈現同一想法的完成稿。](assets/inline-03-imagination-collaboration-v2.webp)
+![刻在基因裡的三種核心競爭力：創造力、想像力與表達力三層模型](assets/diagram-03-three-human-powers-zh-tw-v1.png)
 
 朋友們，如果你能看到這裡。我想請你對自己說一聲 “感謝”。
 

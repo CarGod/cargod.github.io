@@ -1,0 +1,119 @@
+<svg lang="zh-TW" data-locale="zh-TW" xmlns="http://www.w3.org/2000/svg" width="1410" height="600" viewBox="0 0 1410 600" role="img" aria-labelledby="cover-title cover-desc">
+  <title id="cover-title">如何構建AI型組織？</title>
+  <desc id="cover-desc">現代編輯風幾何封面：左側為文章標題，右側以四層遞進架構模組與軌道護欄徽章展現 AI 型組織的能力躍遷。</desc>
+  <defs>
+    <linearGradient id="bgNavy" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0A1529"/>
+      <stop offset="0.52" stop-color="#112445"/>
+      <stop offset="1" stop-color="#173361"/>
+    </linearGradient>
+    <radialGradient id="glowBlue" cx="0.80" cy="0.50" r="0.42">
+      <stop offset="0" stop-color="#38BDF8" stop-opacity="0.26"/>
+      <stop offset="0.55" stop-color="#2563EB" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#0A1529" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowCoral" cx="0.88" cy="0.24" r="0.24">
+      <stop offset="0" stop-color="#F97316" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#0A1529" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tierBlock1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#60A5FA" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#1E3A8A" stop-opacity="0.10"/>
+    </linearGradient>
+    <linearGradient id="tierBlock2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#38BDF8" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#0284C7" stop-opacity="0.14"/>
+    </linearGradient>
+    <linearGradient id="tierBlock3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2DD4BF" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#0F766E" stop-opacity="0.16"/>
+    </linearGradient>
+    <linearGradient id="arcLine" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#60A5FA" stop-opacity="0.5"/>
+      <stop offset="0.55" stop-color="#14B8A6" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#F97316" stop-opacity="0.98"/>
+    </linearGradient>
+    <pattern id="coordGrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#93C5FD" stroke-width="0.7" opacity="0.09"/>
+    </pattern>
+  </defs>
+
+  <rect width="1410" height="600" fill="url(#bgNavy)"/>
+  <rect x="690" y="0" width="720" height="600" fill="url(#coordGrid)"/>
+  <rect width="1410" height="600" fill="url(#glowBlue)"/>
+  <rect width="1410" height="600" fill="url(#glowCoral)"/>
+
+  <!-- Subtle vertical architectural separator -->
+  <line x1="742" y1="56" x2="742" y2="544" stroke="#93C5FD" stroke-width="1" opacity="0.16"/>
+
+  <!-- RIGHT SIDE: Four Ascending Architectural Capability Tiers -> Governance Shield Crest -->
+  <g>
+    <!-- Precision baseline axis -->
+    <line x1="792" y1="454" x2="1328" y2="454" stroke="#93C5FD" stroke-opacity="0.22" stroke-width="1.2"/>
+
+    <!-- Tier 1: Knowledge / Data Foundation -->
+    <g transform="translate(804, 372)">
+      <polygon points="0,42 54,16 108,42 54,68" fill="url(#tierBlock1)" stroke="#60A5FA" stroke-opacity="0.55" stroke-width="1.6"/>
+      <polygon points="0,42 54,68 54,82 0,56" fill="#1E3A8A" fill-opacity="0.55" stroke="#60A5FA" stroke-opacity="0.35" stroke-width="1.2"/>
+      <polygon points="108,42 54,68 54,82 108,56" fill="#0F2344" fill-opacity="0.65" stroke="#60A5FA" stroke-opacity="0.35" stroke-width="1.2"/>
+      <circle cx="54" cy="42" r="4.5" fill="#60A5FA"/>
+    </g>
+
+    <!-- Tier 2: Tools / Capability Interfaces -->
+    <g transform="translate(906, 304)">
+      <polygon points="0,42 54,16 108,42 54,68" fill="url(#tierBlock2)" stroke="#38BDF8" stroke-opacity="0.68" stroke-width="1.7"/>
+      <polygon points="0,42 54,68 54,104 0,78" fill="#1D4ED8" fill-opacity="0.45" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1.2"/>
+      <polygon points="108,42 54,68 54,104 108,78" fill="#10294E" fill-opacity="0.68" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1.2"/>
+      <circle cx="54" cy="42" r="4.5" fill="#38BDF8"/>
+    </g>
+
+    <!-- Tier 3: Copilot / Closed-Loop Workflows -->
+    <g transform="translate(1008, 236)">
+      <polygon points="0,42 54,16 108,42 54,68" fill="url(#tierBlock3)" stroke="#2DD4BF" stroke-opacity="0.78" stroke-width="1.8"/>
+      <polygon points="0,42 54,68 54,126 0,100" fill="#0F766E" fill-opacity="0.45" stroke="#2DD4BF" stroke-opacity="0.38" stroke-width="1.2"/>
+      <polygon points="108,42 54,68 54,126 108,100" fill="#0C2D48" fill-opacity="0.70" stroke="#2DD4BF" stroke-opacity="0.38" stroke-width="1.2"/>
+      <circle cx="54" cy="42" r="4.5" fill="#14B8A6"/>
+    </g>
+
+    <!-- Ascending progression curve connecting the 4 tiers -->
+    <path d="M858 414 C912 390, 916 364, 960 346 C1004 328, 1018 298, 1062 278 C1110 256, 1134 236, 1212 224" fill="none" stroke="url(#arcLine)" stroke-width="2.6" stroke-linecap="round"/>
+
+    <!-- Tier 4 Focal Emblem: Orbital Governance Compass & Bounded Autonomy Ring -->
+    <g transform="translate(1216, 224)">
+      <circle cx="0" cy="0" r="118" fill="none" stroke="#93C5FD" stroke-opacity="0.18" stroke-width="1.2"/>
+      <line x1="0" y1="-128" x2="0" y2="-112" stroke="#93C5FD" stroke-opacity="0.55" stroke-width="1.5"/>
+      <line x1="0" y1="112" x2="0" y2="128" stroke="#93C5FD" stroke-opacity="0.55" stroke-width="1.5"/>
+      <line x1="-128" y1="0" x2="-112" y2="0" stroke="#93C5FD" stroke-opacity="0.55" stroke-width="1.5"/>
+      <line x1="112" y1="0" x2="128" y2="0" stroke="#93C5FD" stroke-opacity="0.55" stroke-width="1.5"/>
+      <circle cx="0" cy="0" r="92" fill="none" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.8" stroke-dasharray="7 7"/>
+      <circle cx="0" cy="0" r="68" fill="#132B54" stroke="#60A5FA" stroke-opacity="0.6" stroke-width="1.8"/>
+      <!-- Precision Octagon / Bounded Scope Shield -->
+      <polygon points="0,-46 38,-22 38,22 0,46 -38,22 -38,-22" fill="#2563EB" fill-opacity="0.22" stroke="#E0F2FE" stroke-width="2.6" stroke-linejoin="round"/>
+      <polygon points="0,-24 20,-12 20,12 0,24 -20,12 -20,-12" fill="none" stroke="#14B8A6" stroke-width="1.8" stroke-linejoin="round"/>
+      <circle cx="0" cy="-46" r="6.5" fill="#F97316" stroke="#FFFFFF" stroke-width="2"/>
+      <circle cx="0" cy="0" r="5" fill="#38BDF8"/>
+      <circle cx="68" cy="-62" r="4.5" fill="#F97316" opacity="0.88"/>
+      <circle cx="-74" cy="54" r="3.5" fill="#14B8A6" opacity="0.85"/>
+    </g>
+
+    <!-- Vertical calibration guide below Tier 4 -->
+    <line x1="1216" y1="354" x2="1216" y2="454" stroke="#93C5FD" stroke-opacity="0.28" stroke-width="1.4" stroke-dasharray="4 5"/>
+    <circle cx="1216" cy="454" r="4" fill="#F97316"/>
+  </g>
+
+  <!-- LEFT SIDE: Crisp Editorial Typography -->
+  <g font-family="PingFang TC, Noto Sans CJK TC, Microsoft JhengHei, sans-serif" text-rendering="geometricPrecision">
+    <rect x="84" y="102" width="38" height="5" rx="2.5" fill="#F97316"/>
+    <text x="136" y="111" fill="#93C5FD" font-size="18" font-weight="700" letter-spacing="2.6">劉路飛 · ESSAY</text>
+    <text x="84" y="238" fill="#FFFFFF" font-size="64" font-weight="800" letter-spacing="0.2">如何構建</text>
+    <text x="84" y="326" fill="#FFFFFF" font-size="64" font-weight="800" letter-spacing="0.2">AI型組織？</text>
+    <text x="84" y="396" fill="#94B4D8" font-size="22" font-weight="500">資料治理 · 工具邊界 · 任務閉環 · 系統監管</text>
+
+    <!-- Minimal editorial bottom metadata strip -->
+    <line x1="84" y1="496" x2="660" y2="496" stroke="#93C5FD" stroke-opacity="0.22" stroke-width="1.2"/>
+    <circle cx="90" cy="528" r="4" fill="#38BDF8"/>
+    <circle cx="106" cy="528" r="4" fill="#14B8A6"/>
+    <circle cx="122" cy="528" r="4" fill="#F97316"/>
+    <text x="142" y="534" fill="#7D9CC2" font-size="15" font-weight="600" letter-spacing="1.8">2026.08 · AI ORGANIZATION</text>
+  </g>
+</svg>

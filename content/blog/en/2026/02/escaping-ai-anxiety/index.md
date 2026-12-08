@@ -12,8 +12,8 @@ tags:
     label: "AI"
   - id: "creativity"
     label: "Creativity"
-cover: "assets/cover-wechat-original.jpg"
-cover_alt: "Black-and-white hand-drawn cover with a figure in a hat facing a distant outlined person amid sweeping strokes"
+cover: "assets/cover-escaping-ai-anxiety-en-v1.png"
+cover_alt: "Moving Beyond AI Anxiety: Discover, Think, Create"
 media_base: "shared:escaping-ai-anxiety"
 draft: false
 ---
@@ -52,7 +52,7 @@ Perhaps we never needed to surpass anything. We need to learn to hand machines t
 
 then look for what makes human beings irreplaceable.
 
-![A rickshaw stands beside a curving road while a person drives along it, symbolizing learning to use new tools.](assets/inline-01-work-transformation-v2.webp)
+![Stop competing with machines and learn to drive them: comparing anxiety with AI leverage](assets/diagram-01-work-transformation-en-v1.png)
 
 ## 2. The Irreplaceable Human
 
@@ -126,7 +126,7 @@ From being hit by an apple in 1666 to completing the proof and publishing it, Ne
 
 That flash of inspiration, and the later verification, laid the foundations of human physics.
 
-![A person sitting under a tree watches a falling apple and reflects.](assets/inline-02-apple-curiosity-v2.webp)
+![From one spark to rewriting the rules: Newton's 21-year arc from a falling apple to Principia](assets/diagram-02-human-spark-en-v1.png)
 
 Imagine returning to 1666, with AI rather than Newton watching the apple fall.
 
@@ -182,7 +182,7 @@ Programmers should think of more robust architectures, describe them to AI, and 
 
 Lawyers should think about the clues hidden in case files, tell AI what they are looking for, and let it find them.
 
-![A person sketches an unusual alien on paper, while a laptop displays a finished version of the same idea.](assets/inline-03-imagination-collaboration-v2.webp)
+![Three human capabilities AI cannot copy: creativity, imagination, and expression](assets/diagram-03-three-human-powers-en-v1.png)
 
 Friends, if you have made it this far, I would like you to say “thank you” to yourself.
 

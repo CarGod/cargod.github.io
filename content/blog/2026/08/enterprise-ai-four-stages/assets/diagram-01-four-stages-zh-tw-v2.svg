@@ -1,0 +1,88 @@
+<svg lang="zh-TW" data-locale="zh-TW" xmlns="http://www.w3.org/2000/svg" width="1080" height="720" viewBox="0 0 1080 720">
+  <title>構建 AI 型組織的四個階段與四層能力</title>
+  <defs>
+    <linearGradient id="canvasBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F8FBFF"/>
+      <stop offset="1" stop-color="#EEF4FC"/>
+    </linearGradient>
+    <pattern id="dotMatrix" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.1" fill="#0F1E36" opacity="0.06"/>
+    </pattern>
+  </defs>
+
+  <rect width="1080" height="720" fill="url(#canvasBg)"/>
+  <rect width="1080" height="720" fill="url(#dotMatrix)"/>
+
+  <g font-family="PingFang TC, Noto Sans CJK TC, Microsoft JhengHei, sans-serif" text-rendering="geometricPrecision">
+    <rect x="56" y="48" width="42" height="5" rx="2.5" fill="#2563EB"/>
+    <rect x="104" y="48" width="14" height="5" rx="2.5" fill="#F97316"/>
+    <text x="1024" y="57" text-anchor="end" fill="#64748B" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700" letter-spacing="1.6">01 / FOUR STAGES</text>
+    <text x="56" y="106" fill="#0F1E36" font-size="37" font-weight="800">四個階段，四層能力</text>
+    <text x="56" y="144" fill="#475569" font-size="19.5">每向前一步，組織和系統都要多回答一個核心問題</text>
+
+    
+    <line x1="282" y1="378" x2="302" y2="378" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M294 371 L303 378 L294 385" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="530" y1="378" x2="550" y2="378" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M542 371 L551 378 L542 385" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="778" y1="378" x2="798" y2="378" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M790 371 L799 378 L790 385" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    
+    <!-- Stage Card 1 -->
+    <rect x="56" y="206" width="224" height="356" rx="22" fill="#0F1E36" fill-opacity="0.045"/>
+    <rect x="56" y="200" width="224" height="356" rx="22" fill="#FFFFFF" stroke="#DCE6F4" stroke-width="1.8"/>
+    <rect x="80" y="218" width="44" height="5" rx="2.5" fill="#2563EB"/>
+    <rect x="140" y="238" width="56" height="56" rx="18" fill="#EFF6FF" stroke="#2563EB" stroke-opacity="0.38" stroke-width="1.8"/>
+    <text x="168" y="274" text-anchor="middle" fill="#2563EB" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="800">01</text>
+    <text x="168" y="332" text-anchor="middle" fill="#0F1E36" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800">Chatbot</text>
+    <line x1="84" y1="350" x2="252" y2="350" stroke="#E2E8F0" stroke-width="1.2"/>
+    <text x="168" y="390" text-anchor="middle" fill="#0F1E36" font-size="19" font-weight="700">知道多少？</text>
+    <text x="168" y="444" text-anchor="middle" fill="#475569" font-size="16.5">依據有效企業知識</text>
+    <text x="168" y="466" text-anchor="middle" fill="#475569" font-size="16.5">回答通用問題</text>
+    <rect x="78" y="498" width="180" height="36" rx="18" fill="#EFF6FF" stroke="#2563EB" stroke-opacity="0.28" stroke-width="1.2"/>
+    <text x="168" y="521" text-anchor="middle" fill="#2563EB" font-size="15.5" font-weight="700">資料治理</text>
+    <!-- Stage Card 2 -->
+    <rect x="304" y="206" width="224" height="356" rx="22" fill="#0F1E36" fill-opacity="0.045"/>
+    <rect x="304" y="200" width="224" height="356" rx="22" fill="#FFFFFF" stroke="#DCE6F4" stroke-width="1.8"/>
+    <rect x="328" y="218" width="44" height="5" rx="2.5" fill="#0284C7"/>
+    <rect x="388" y="238" width="56" height="56" rx="18" fill="#F0F9FF" stroke="#0284C7" stroke-opacity="0.38" stroke-width="1.8"/>
+    <text x="416" y="274" text-anchor="middle" fill="#0284C7" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="800">02</text>
+    <text x="416" y="332" text-anchor="middle" fill="#0F1E36" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800">AI + Tools</text>
+    <line x1="332" y1="350" x2="500" y2="350" stroke="#E2E8F0" stroke-width="1.2"/>
+    <text x="416" y="390" text-anchor="middle" fill="#0F1E36" font-size="19" font-weight="700">能做多少？</text>
+    <text x="416" y="444" text-anchor="middle" fill="#475569" font-size="16.5">透過清楚介面入口</text>
+    <text x="416" y="466" text-anchor="middle" fill="#475569" font-size="16.5">操作真實業務</text>
+    <rect x="326" y="498" width="180" height="36" rx="18" fill="#F0F9FF" stroke="#0284C7" stroke-opacity="0.28" stroke-width="1.2"/>
+    <text x="416" y="521" text-anchor="middle" fill="#0284C7" font-size="15.5" font-weight="700">工具治理</text>
+    <!-- Stage Card 3 -->
+    <rect x="552" y="206" width="224" height="356" rx="22" fill="#0F1E36" fill-opacity="0.045"/>
+    <rect x="552" y="200" width="224" height="356" rx="22" fill="#FFFFFF" stroke="#DCE6F4" stroke-width="1.8"/>
+    <rect x="576" y="218" width="44" height="5" rx="2.5" fill="#0D9488"/>
+    <rect x="636" y="238" width="56" height="56" rx="18" fill="#F0FDFA" stroke="#0D9488" stroke-opacity="0.38" stroke-width="1.8"/>
+    <text x="664" y="274" text-anchor="middle" fill="#0D9488" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="800">03</text>
+    <text x="664" y="332" text-anchor="middle" fill="#0F1E36" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800">Copilot</text>
+    <line x1="580" y1="350" x2="748" y2="350" stroke="#E2E8F0" stroke-width="1.2"/>
+    <text x="664" y="390" text-anchor="middle" fill="#0F1E36" font-size="19" font-weight="700">能否自行推進？</text>
+    <text x="664" y="444" text-anchor="middle" fill="#475569" font-size="16.5">圍繞目標串接步驟</text>
+    <text x="664" y="466" text-anchor="middle" fill="#475569" font-size="16.5">遇風險交給人</text>
+    <rect x="574" y="498" width="180" height="36" rx="18" fill="#F0FDFA" stroke="#0D9488" stroke-opacity="0.28" stroke-width="1.2"/>
+    <text x="664" y="521" text-anchor="middle" fill="#0D9488" font-size="15.5" font-weight="700">意圖與狀態</text>
+    <!-- Stage Card 4 -->
+    <rect x="800" y="206" width="224" height="356" rx="22" fill="#0F1E36" fill-opacity="0.045"/>
+    <rect x="800" y="200" width="224" height="356" rx="22" fill="#FFFFFF" stroke="#DCE6F4" stroke-width="1.8"/>
+    <rect x="824" y="218" width="44" height="5" rx="2.5" fill="#EA580C"/>
+    <rect x="884" y="238" width="56" height="56" rx="18" fill="#FFF7ED" stroke="#EA580C" stroke-opacity="0.38" stroke-width="1.8"/>
+    <text x="912" y="274" text-anchor="middle" fill="#EA580C" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="800">04</text>
+    <text x="912" y="332" text-anchor="middle" fill="#0F1E36" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800">Agent</text>
+    <line x1="828" y1="350" x2="996" y2="350" stroke="#E2E8F0" stroke-width="1.2"/>
+    <text x="912" y="390" text-anchor="middle" fill="#0F1E36" font-size="19" font-weight="700">誰為結果負責？</text>
+    <text x="912" y="444" text-anchor="middle" fill="#475569" font-size="16.5">在約定運行邊界內</text>
+    <text x="912" y="466" text-anchor="middle" fill="#475569" font-size="16.5">自主執行擔責</text>
+    <rect x="822" y="498" width="180" height="36" rx="18" fill="#FFF7ED" stroke="#EA580C" stroke-opacity="0.28" stroke-width="1.2"/>
+    <text x="912" y="521" text-anchor="middle" fill="#EA580C" font-size="15.5" font-weight="700">系統化監管</text>
+
+    <rect x="56" y="604" width="968" height="66" rx="18" fill="#0F1E36"/>
+    <rect x="74" y="623" width="5" height="28" rx="2.5" fill="#38BDF8"/>
+    <text x="96" y="644" fill="#FFFFFF" font-size="21" font-weight="600">可以跳過中間版本上線，不能跳過底層能力建設與驗證</text>
+  </g>
+</svg>

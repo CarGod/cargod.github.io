@@ -9,10 +9,10 @@ published: "2026-10-28"
 updated: "2026-10-28"
 original_author: {"name":"Felix Rieseberg","url":"https://felixrieseberg.com/"}
 source_url: "https://felixrieseberg.com/hunger-beats-tenure-advice-for-junior-engineers/"
-cover: "assets/cover-hunger-beats-tenure-v1.webp"
+cover: "assets/cover-hunger-beats-tenure-zh-tw-v1.png"
 draft: false
 tags: [{"id":"ai","label":"AI"},{"id":"software-engineering","label":"軟體工程"}]
-cover_alt: "火柴人舉著紙上的拱形草圖，旁邊的筆記型電腦螢幕顯示實心拱形"
+cover_alt: "進取心勝過資歷：給初級工程師的建議"
 media_base: "shared:hunger-beats-tenure"
 ---
 
@@ -46,7 +46,7 @@ media_base: "shared:hunger-beats-tenure"
 
 不過，好消息來了：執行已經不再昂貴。
 
-![兩個火柴人正對黑色方塊，另一人換個角度觀察方塊之間的通道](assets/inline-01-fresh-perspective-v1.webp)
+![資深慣性 vs 新人視角：為什麼缺乏話語權的新人更容易看見機會與痛點](assets/diagram-01-fresh-perspective-zh-tw-v1.png)
 
 ## 該怎麼做
 
@@ -62,7 +62,7 @@ media_base: "shared:hunger-beats-tenure"
 
 如果你做的是基礎設施或工具，你的優勢在於：你從未學過那些事情為什麼被認為“不可能”的種種理由。
 
-![圍繞一個業務目標做出聚焦的週末原型，再向團隊演示它的價值](assets/inline-02-weekend-prototype-v1.webp)
+![跨越資歷限制的五步行動：從業務影響到週末原型](assets/diagram-02-five-step-playbook-zh-tw-v1.png)
 
 ## 未來是光明的
 

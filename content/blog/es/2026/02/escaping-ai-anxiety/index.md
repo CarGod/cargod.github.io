@@ -13,8 +13,8 @@ tags:
     label: "IA"
   - id: "creativity"
     label: "Creatividad"
-cover: "assets/cover-wechat-original.jpg"
-cover_alt: "Portada dibujada en blanco y negro: una figura con sombrero frente a una persona trazada a lo lejos, entre pinceladas agitadas"
+cover: "assets/cover-escaping-ai-anxiety-es-v1.png"
+cover_alt: "Salir de la ansiedad por la IA: descubrir, pensar, crear"
 media_base: "shared:escaping-ai-anxiety"
 draft: false
 ---
@@ -53,7 +53,7 @@ Quizá nunca hayamos necesitado superar a nada. Tenemos que aprender a dejar a l
 
 y después buscar aquello que hace insustituible al ser humano.
 
-![Un rickshaw está junto al camino mientras una persona avanza en coche por la misma vía, como símbolo de aprender a usar nuevas herramientas.](assets/inline-01-work-transformation-v2.webp)
+![No compitas con máquinas, aprende a dirigirlas: contraste entre ansiedad y palanca con IA](assets/diagram-01-work-transformation-es-v1.png)
 
 ## 2. El ser humano insustituible
 
@@ -127,7 +127,7 @@ Desde el golpe de la manzana en 1666 hasta completar la demostración y publicar
 
 El destello de inspiración de aquel día y su posterior verificación sentaron las bases de la física humana.
 
-![Una persona sentada bajo un árbol observa una manzana que cae y reflexiona.](assets/inline-02-apple-curiosity-v2.webp)
+![De una chispa a reescribir las leyes: los 21 años de Newton de la manzana a los Principia](assets/diagram-02-human-spark-es-v1.png)
 
 Imaginemos que volvemos a 1666 y que quien ve caer la manzana es una IA en lugar de Newton.
 
@@ -183,7 +183,7 @@ Los programadores deberían pensar en arquitecturas más robustas, describírsel
 
 Los abogados deberían pensar en los indicios ocultos en los expedientes, indicárselos a la IA y dejar que los encuentre.
 
-![Una persona esboza un extraterrestre singular en papel, y un portátil muestra una versión acabada de la misma idea.](assets/inline-03-imagination-collaboration-v2.webp)
+![Tres capacidades humanas insustituibles: creatividad, imaginación y expresión](assets/diagram-03-three-human-powers-es-v1.png)
 
 Amigos, si habéis llegado hasta aquí, me gustaría que os dijerais «gracias» a vosotros mismos.
 

@@ -1,0 +1,80 @@
+<svg lang="zh-CN" data-locale="zh-CN" xmlns="http://www.w3.org/2000/svg" width="1080" height="720" viewBox="0 0 1080 720">
+  <title>从牛顿看见苹果落地到发现万有引力的二十一年跨越</title>
+  <defs>
+    <linearGradient id="canvasBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F8FBFF"/>
+      <stop offset="1" stop-color="#EEF4FC"/>
+    </linearGradient>
+    <pattern id="dotMatrix" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.1" fill="#0F1E36" opacity="0.06"/>
+    </pattern>
+  </defs>
+
+  <rect width="1080" height="720" fill="url(#canvasBg)"/>
+  <rect width="1080" height="720" fill="url(#dotMatrix)"/>
+
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-rendering="geometricPrecision">
+    <rect x="56" y="48" width="42" height="5" rx="2.5" fill="#2563EB"/>
+    <rect x="104" y="48" width="14" height="5" rx="2.5" fill="#F97316"/>
+    <text x="1024" y="57" text-anchor="end" fill="#64748B" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700" letter-spacing="1.6">02 / HUMAN SPARK</text>
+    <text x="56" y="106" fill="#0F1E36" font-size="37" font-weight="800">从一次灵光乍现，到改写规律</text>
+    <text x="56" y="144" fill="#475569" font-size="19.5">AI 擅长在既有知识内高效运算，而人类能跳出常识提出第一性追问</text>
+
+    
+    <line x1="282" y1="335" x2="302" y2="335" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M294 328 L303 335 L294 342" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="530" y1="335" x2="550" y2="335" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M542 328 L551 335 L542 342" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="778" y1="335" x2="798" y2="335" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M790 328 L799 335 L790 342" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    
+    <rect x="56" y="202" width="224" height="278" rx="22" fill="#0F1E36" fill-opacity="0.045"/>
+    <rect x="56" y="196" width="224" height="278" rx="22" fill="#FFFFFF" stroke="#DCE6F4" stroke-width="1.8"/>
+    <rect x="80" y="214" width="44" height="5" rx="2.5" fill="#2563EB"/>
+    <rect x="140" y="234" width="56" height="56" rx="18" fill="#EFF6FF" stroke="#2563EB" stroke-opacity="0.35" stroke-width="1.8"/>
+    <text x="168" y="271" text-anchor="middle" fill="#2563EB" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="800">01</text>
+    <text x="168" y="328" text-anchor="middle" fill="#0F1E36" font-size="22" font-weight="700">打破习以为常</text>
+    <text x="168" y="360" text-anchor="middle" fill="#475569" font-size="17.5">苹果为何落地，</text>
+    <text x="168" y="383" text-anchor="middle" fill="#475569" font-size="17.5">而非飞向天空？</text>
+    <rect x="82" y="418" width="172" height="34" rx="17" fill="#EFF6FF"/>
+    <text x="168" y="440" text-anchor="middle" fill="#2563EB" font-size="15.5" font-weight="600">人的好奇心</text>
+    <rect x="304" y="202" width="224" height="278" rx="22" fill="#0F1E36" fill-opacity="0.045"/>
+    <rect x="304" y="196" width="224" height="278" rx="22" fill="#FFFFFF" stroke="#DCE6F4" stroke-width="1.8"/>
+    <rect x="328" y="214" width="44" height="5" rx="2.5" fill="#F97316"/>
+    <rect x="388" y="234" width="56" height="56" rx="18" fill="#FFF7ED" stroke="#F97316" stroke-opacity="0.35" stroke-width="1.8"/>
+    <text x="416" y="271" text-anchor="middle" fill="#F97316" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="800">02</text>
+    <text x="416" y="328" text-anchor="middle" fill="#0F1E36" font-size="22" font-weight="700">第一性猜想</text>
+    <text x="416" y="360" text-anchor="middle" fill="#475569" font-size="17.5">提出地球引力与</text>
+    <text x="416" y="383" text-anchor="middle" fill="#475569" font-size="17.5">平方反比假说</text>
+    <rect x="330" y="418" width="172" height="34" rx="17" fill="#FFF7ED"/>
+    <text x="416" y="440" text-anchor="middle" fill="#F97316" font-size="15.5" font-weight="600">灵光乍现</text>
+    <rect x="552" y="202" width="224" height="278" rx="22" fill="#0F1E36" fill-opacity="0.045"/>
+    <rect x="552" y="196" width="224" height="278" rx="22" fill="#FFFFFF" stroke="#DCE6F4" stroke-width="1.8"/>
+    <rect x="576" y="214" width="44" height="5" rx="2.5" fill="#0D9488"/>
+    <rect x="636" y="234" width="56" height="56" rx="18" fill="#F0FDFA" stroke="#0D9488" stroke-opacity="0.35" stroke-width="1.8"/>
+    <text x="664" y="271" text-anchor="middle" fill="#0D9488" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="800">03</text>
+    <text x="664" y="328" text-anchor="middle" fill="#0F1E36" font-size="22" font-weight="700">跨越时间验证</text>
+    <text x="664" y="360" text-anchor="middle" fill="#475569" font-size="17.5">历时21年借新数据</text>
+    <text x="664" y="383" text-anchor="middle" fill="#475569" font-size="17.5">修正当年偏差</text>
+    <rect x="578" y="418" width="172" height="34" rx="17" fill="#F0FDFA"/>
+    <text x="664" y="440" text-anchor="middle" fill="#0D9488" font-size="15.5" font-weight="600">长期求索</text>
+    <rect x="800" y="202" width="224" height="278" rx="22" fill="#0F1E36" fill-opacity="0.045"/>
+    <rect x="800" y="196" width="224" height="278" rx="22" fill="#FFFFFF" stroke="#DCE6F4" stroke-width="1.8"/>
+    <rect x="824" y="214" width="44" height="5" rx="2.5" fill="#0284C7"/>
+    <rect x="884" y="234" width="56" height="56" rx="18" fill="#F0F9FF" stroke="#0284C7" stroke-opacity="0.35" stroke-width="1.8"/>
+    <text x="912" y="271" text-anchor="middle" fill="#0284C7" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="800">04</text>
+    <text x="912" y="328" text-anchor="middle" fill="#0F1E36" font-size="22" font-weight="700">建立新坐标系</text>
+    <text x="912" y="360" text-anchor="middle" fill="#475569" font-size="17.5">《原理》奠定</text>
+    <text x="912" y="383" text-anchor="middle" fill="#475569" font-size="17.5">经典物理学根基</text>
+    <rect x="826" y="418" width="172" height="34" rx="17" fill="#F0F9FF"/>
+    <text x="912" y="440" text-anchor="middle" fill="#0284C7" font-size="15.5" font-weight="600">真正创造</text>
+
+    <!-- Contrast Callout Pill -->
+    <rect x="116" y="514" width="848" height="44" rx="22" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.6"/>
+    <text x="540" y="542" text-anchor="middle" fill="#9A3412" font-size="16.5" font-weight="700">AI 只能基于人类已有认知加工运算 · 跨越常识的提问源于人</text>
+
+    <rect x="56" y="602" width="968" height="66" rx="18" fill="#0F1E36"/>
+    <rect x="74" y="621" width="5" height="28" rx="2.5" fill="#F97316"/>
+    <text x="96" y="642" fill="#FFFFFF" font-size="21" font-weight="600">可以被替代的是做「机器」工作的人，而不可替代的是人本身</text>
+  </g>
+</svg>
