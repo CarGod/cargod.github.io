@@ -255,9 +255,31 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 
-:focus-visible {
-  outline: 2px solid var(--accent-hover);
-  outline-offset: 2px;
+:focus,
+:focus-visible,
+dialog:focus,
+dialog:focus-visible,
+[tabindex]:focus,
+[tabindex]:focus-visible,
+button:focus,
+button:focus-visible,
+a:focus,
+a:focus-visible,
+summary:focus,
+summary:focus-visible,
+select:focus,
+select:focus-visible {
+  outline: none !important;
+}
+
+input[type="text"]:focus,
+input[type="text"]:focus-visible,
+input[type="search"]:focus,
+input[type="search"]:focus-visible,
+textarea:focus,
+textarea:focus-visible {
+  outline: none !important;
+  box-shadow: none;
 }
 
 .tnum {
@@ -487,7 +509,6 @@ a.inline-icon-link:hover .ui-icon {
 }
 
 .nav > a.nav-cmdk-trigger:hover,
-.nav > a.nav-cmdk-trigger:focus-visible,
 .nav > a.nav-cmdk-trigger[aria-current="page"] {
   color: var(--ink-primary);
   border-color: rgba(56, 189, 248, 0.55);

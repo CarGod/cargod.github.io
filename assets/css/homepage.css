@@ -565,7 +565,6 @@ html.js-motion-ready .hero-char-group {
 }
 
 .toy-btn:hover,
-.toy-btn:focus-visible,
 .toy-btn.is-active {
   transform: translateY(-2.5px) scale(1.08);
   border-color: rgba(56, 189, 248, 0.55);
@@ -944,8 +943,7 @@ html.js-motion-ready .hero-char-group {
   box-shadow: var(--elev-2);
 }
 
-.essay-feature-card:hover,
-.essay-feature-card:focus-within {
+.essay-feature-card:hover {
   background: var(--bg-surface-hover);
   border-color: var(--accent-border);
   box-shadow: var(--elev-3);
@@ -1116,8 +1114,7 @@ html.js-motion-ready .hero-char-group {
   box-shadow: var(--elev-2);
 }
 
-.work-bento-card:hover,
-.work-bento-card:focus-within {
+.work-bento-card:hover {
   background: var(--bg-surface-hover);
   border-color: var(--accent-border);
   box-shadow: var(--elev-3);
