@@ -1,4 +1,5 @@
 import { videoHomeCard, renderVideo, videoPath, videoAlternates, videoCopy } from './lib/video.mjs';
+import { layqHomeCard } from './lib/layq.mjs';
 import { fingerprintStylesheets } from './lib/stylesheets.mjs';
 import { councilLocales, localizedCouncil, councilPath, councilAlternates } from './lib/council-i18n.mjs';
 import { createHash } from "node:crypto";
@@ -186,7 +187,7 @@ function estimateReadingMinutes(markdown = "") {
 function formatReadingTime(locale, minutes) {
   return EDITORIAL_COPY[locale].readingTime.replace("{min}", String(minutes));
 }
-const PERSON_LD = {"@type": "Person", "@id": "https://luffyliu.com/#person", "name": "Luffy Liu", "url": "https://luffyliu.com/", "image": "https://luffyliu.com/assets/luffy-avatar.png", "jobTitle": "Independent Product Builder", "knowsAbout": ["AI Agents", "Prompt Engineering", "Vibe Coding", "AI workflows", "Enterprise AI", "Model Context Protocol (MCP)", "Chrome extension development", "Product decision-making"], "sameAs": ["https://github.com/CarGod", "https://x.com/luffyliux"], "owns": [{"@id": "https://luffyliu.com/fanfan-cards/#app"}, {"@id": "https://luffyliu.com/product-advisory-council/#skill"}, {"@id": "https://luffyliu.com/luffy-video-download-helper/#app"}], "subjectOf": [{"@type": "SoftwareSourceCode", "name": "FanFan Cards", "codeRepository": "https://github.com/CarGod/fanfan-cards"}, {"@type": "SoftwareSourceCode", "name": "Product Advisory Council", "codeRepository": "https://github.com/CarGod/product-advisory-council"}, {"@type": "SoftwareSourceCode", "name": "Luffy Video Download Helper", "codeRepository": "https://github.com/CarGod/luffy-video-download-helper"}, {"@type": "SoftwareApplication", "name": "FanFan Cards (Chrome Web Store)", "url": "https://chromewebstore.google.com/detail/ejhmidlnfffkpolnaiflfaojgfbngjba"}]};
+const PERSON_LD = {"@type": "Person", "@id": "https://luffyliu.com/#person", "name": "Luffy Liu", "url": "https://luffyliu.com/", "image": "https://luffyliu.com/assets/luffy-avatar.png", "jobTitle": "Independent Product Builder", "knowsAbout": ["AI Agents", "Prompt Engineering", "Vibe Coding", "AI workflows", "Enterprise AI", "Model Context Protocol (MCP)", "Chrome extension development", "UI Micro-Interactions", "Product decision-making"], "sameAs": ["https://github.com/CarGod", "https://x.com/luffyliux"], "owns": [{"@id": "https://luffyliu.com/fanfan-cards/#app"}, {"@id": "https://luffyliu.com/product-advisory-council/#skill"}, {"@id": "https://luffyliu.com/luffy-video-download-helper/#app"}], "subjectOf": [{"@type": "SoftwareApplication", "name": "LayQ", "url": "https://layq.dev"}, {"@type": "SoftwareSourceCode", "name": "LayQ Skill", "codeRepository": "https://github.com/CarGod/layq-skill"}, {"@type": "SoftwareSourceCode", "name": "FanFan Cards", "codeRepository": "https://github.com/CarGod/fanfan-cards"}, {"@type": "SoftwareSourceCode", "name": "Product Advisory Council", "codeRepository": "https://github.com/CarGod/product-advisory-council"}, {"@type": "SoftwareSourceCode", "name": "Luffy Video Download Helper", "codeRepository": "https://github.com/CarGod/luffy-video-download-helper"}, {"@type": "SoftwareApplication", "name": "FanFan Cards (Chrome Web Store)", "url": "https://chromewebstore.google.com/detail/ejhmidlnfffkpolnaiflfaojgfbngjba"}]};
 const STATIC_ENTRIES = [
   "404.html", "CNAME", "apple-touch-icon.png", "assets", "categories", "en",
   "fanfan-cards", "favicon-16x16.png", "favicon-32x32.png", "favicon-48x48.png",
@@ -453,6 +454,8 @@ function baseHead({ title, description, canonical, locale = "zh-CN", alternates 
   <link rel="canonical" href="${canonical}">
   ${hreflangLinks(alternates)}
   <link rel="alternate" type="application/rss+xml" title="Luffy Liu Blog RSS" href="${SITE_URL}${feedPath(locale)}">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <meta property="og:type" content="${type}">
@@ -897,12 +900,13 @@ function entryHome(locale, content, alternates, localizedPosts = [], localizedTu
         </div>
       </div>
       <div class="work-bento-grid">
+        ${layqHomeCard(locale)}
         <article class="work-bento-card work-bento-featured">
           <div class="work-bento-body">
             <div class="work-bento-head">
               <img class="work-bento-icon" src="/assets/fanfan/icon-128.png" width="48" height="48" alt="${escapeHtml(content.work.productName)}">
               <div class="work-bento-title-wrap">
-                <span class="work-bento-type"><span class="tnum">01</span> · ${escapeHtml(content.work.productType)}</span>
+                <span class="work-bento-type"><span class="tnum">02</span> · ${escapeHtml(content.work.productType)}</span>
                 <h3><a href="${productPath}">${escapeHtml(content.work.productName)}</a></h3>
               </div>
             </div>

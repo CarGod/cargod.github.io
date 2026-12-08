@@ -753,6 +753,657 @@ html.js-motion-ready .hero-char-group {
   transform: scale(1.06);
 }
 
+/* ==========================================================================
+   LayQ Flagship Live 60fps Micro-Interaction Theater (Full-Bleed, Zero Box)
+   ========================================================================== */
+.layq-brand-icon {
+  display: inline-grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 0;
+  background: #071022;
+}
+
+.layq-brand-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.layq-bento-stage {
+  aspect-ratio: 16 / 10;
+  height: 100%;
+  min-height: 368px;
+  padding: 20px 22px 18px;
+  border-left: 1px solid var(--line-subtle);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background:
+    radial-gradient(ellipse 84% 68% at 50% 18%, rgba(56, 189, 248, 0.22), rgba(45, 212, 191, 0.08) 48%, transparent 74%),
+    radial-gradient(ellipse 56% 48% at 84% 88%, rgba(249, 115, 22, 0.11), transparent 68%),
+    linear-gradient(180deg, #09152c 0%, #050c1a 100%);
+  user-select: none;
+}
+
+:root[data-theme="light"] .layq-bento-stage {
+  background:
+    radial-gradient(ellipse 84% 68% at 50% 16%, rgba(56, 189, 248, 0.16), rgba(37, 99, 235, 0.05) 50%, transparent 74%),
+    radial-gradient(ellipse 52% 46% at 84% 86%, rgba(20, 184, 166, 0.10), transparent 68%),
+    linear-gradient(180deg, #f1f5fb 0%, #f7f6f1 100%);
+}
+
+.layq-stage-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(148, 179, 230, 0.16) 1px, transparent 1px);
+  background-size: 20px 20px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 48%, #000 45%, transparent 100%);
+  mask-image: radial-gradient(ellipse 85% 80% at 50% 48%, #000 45%, transparent 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+:root[data-theme="light"] .layq-stage-grid {
+  background-image: radial-gradient(rgba(15, 23, 42, 0.085) 1px, transparent 1px);
+}
+
+/* 1. Spring Segmented Control */
+.layq-seg-wrap {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.layq-seg-control {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(8, 16, 35, 0.72);
+  border: 1px solid rgba(148, 179, 230, 0.18);
+  box-shadow: 0 8px 22px -6px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+:root[data-theme="light"] .layq-seg-control {
+  background: rgba(255, 255, 255, 0.84);
+  border-color: rgba(15, 23, 42, 0.10);
+  box-shadow: 0 6px 18px -6px rgba(15, 23, 42, 0.10), inset 0 1px 0 #ffffff;
+}
+
+.layq-seg-thumb {
+  position: absolute;
+  top: 3px;
+  left: 0;
+  height: calc(100% - 6px);
+  width: var(--seg-w, 72px);
+  transform: translate3d(var(--seg-x, 3px), 0, 0);
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(45, 212, 191, 0.20));
+  border: 1px solid rgba(56, 189, 248, 0.48);
+  box-shadow: 0 4px 14px -3px rgba(56, 189, 248, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition:
+    transform 0.56s cubic-bezier(0.34, 1.48, 0.64, 1),
+    width 0.48s cubic-bezier(0.34, 1.42, 0.64, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+
+:root[data-theme="light"] .layq-seg-thumb {
+  background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%);
+  border-color: rgba(29, 78, 216, 0.45);
+  box-shadow: 0 6px 16px -4px rgba(29, 78, 216, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.layq-seg-btn {
+  position: relative;
+  z-index: 1;
+  border: 0;
+  background: transparent;
+  padding: 5px 12px;
+  border-radius: 999px;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 620;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.22s ease;
+}
+
+.layq-seg-btn[aria-selected="true"] {
+  color: #f8fafc;
+}
+
+:root[data-theme="light"] .layq-seg-btn:not([aria-selected="true"]):hover {
+  color: var(--ink-primary);
+}
+
+/* 2. 3D Editorial Fan Deck */
+.layq-fan-deck {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  flex: 1;
+  min-height: 188px;
+  display: grid;
+  place-items: center;
+  perspective: 920px;
+}
+
+.layq-deck-card {
+  position: absolute;
+  width: 174px;
+  padding: 13px 14px;
+  border-radius: 14px;
+  background: rgba(11, 22, 46, 0.88);
+  border: 1px solid rgba(125, 211, 252, 0.22);
+  box-shadow:
+    0 18px 36px -10px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    transform 0.64s cubic-bezier(0.22, 1.28, 0.36, 1),
+    box-shadow 0.35s ease,
+    border-color 0.28s ease;
+  will-change: transform;
+}
+
+:root[data-theme="light"] .layq-deck-card {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(15, 23, 42, 0.10);
+  box-shadow:
+    0 14px 32px -8px rgba(15, 23, 42, 0.14),
+    0 2px 6px rgba(15, 23, 42, 0.05),
+    inset 0 1px 0 #ffffff;
+}
+
+.layq-deck-card--center {
+  width: 212px;
+  padding: 14px 16px;
+  z-index: 3;
+  border-color: rgba(56, 189, 248, 0.38);
+  box-shadow:
+    0 22px 44px -10px rgba(0, 0, 0, 0.72),
+    0 0 28px -8px rgba(56, 189, 248, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.20);
+}
+
+:root[data-theme="light"] .layq-deck-card--center {
+  background: #ffffff;
+  border-color: rgba(37, 99, 235, 0.24);
+  box-shadow:
+    0 18px 38px -10px rgba(15, 23, 42, 0.16),
+    0 0 24px -8px rgba(37, 99, 235, 0.18),
+    inset 0 1px 0 #ffffff;
+}
+
+.layq-deck-card--left { z-index: 2; }
+.layq-deck-card--right { z-index: 2; }
+
+/* Mode 1: Motion — Sweeping 3D Fan */
+.layq-bento-stage[data-layq-mode="motion"] .layq-deck-card--left {
+  transform: translate3d(-132px, 10px, -16px) rotate(-10deg);
+}
+
+.layq-bento-stage[data-layq-mode="motion"] .layq-deck-card--center {
+  transform: translate3d(0, -6px, 20px) scale(1.03);
+}
+
+.layq-bento-stage[data-layq-mode="motion"] .layq-deck-card--right {
+  transform: translate3d(132px, 12px, -16px) rotate(10deg);
+}
+
+/* Mode 2: Components (230+) — Wide Editorial Gallery Spread */
+.layq-bento-stage[data-layq-mode="components"] .layq-deck-card--left {
+  transform: translate3d(-148px, 0, 0) rotate(-3deg) scale(0.97);
+}
+
+.layq-bento-stage[data-layq-mode="components"] .layq-deck-card--center {
+  transform: translate3d(0, -12px, 28px) scale(1.06);
+}
+
+.layq-bento-stage[data-layq-mode="components"] .layq-deck-card--right {
+  transform: translate3d(148px, 0, 0) rotate(3deg) scale(0.97);
+}
+
+/* Mode 3: AI Skill — Tight Focused Stack Highlighting Command Pill */
+.layq-bento-stage[data-layq-mode="skill"] .layq-deck-card--left {
+  transform: translate3d(-104px, 6px, -24px) rotate(-6deg) scale(0.93);
+}
+
+.layq-bento-stage[data-layq-mode="skill"] .layq-deck-card--center {
+  transform: translate3d(0, -10px, 16px) scale(1.01);
+}
+
+.layq-bento-stage[data-layq-mode="skill"] .layq-deck-card--right {
+  transform: translate3d(104px, 6px, -24px) rotate(6deg) scale(0.93);
+}
+
+/* Direct Interactive Hover Lift on Any Micro-UI Card */
+.layq-deck-card:hover {
+  z-index: 6 !important;
+  border-color: var(--accent-cobalt);
+  box-shadow:
+    0 24px 48px -10px rgba(15, 23, 42, 0.28),
+    0 0 28px -6px rgba(56, 189, 248, 0.36);
+}
+
+.layq-bento-stage .layq-deck-card--left:hover {
+  transform: translate3d(-138px, -12px, 34px) rotate(0deg) scale(1.06);
+}
+
+.layq-bento-stage .layq-deck-card--center:hover {
+  transform: translate3d(0, -16px, 38px) scale(1.08);
+}
+
+.layq-bento-stage .layq-deck-card--right:hover {
+  transform: translate3d(138px, -12px, 34px) rotate(0deg) scale(1.06);
+}
+
+/* Optical Specular Sheen inside Center Card */
+.layq-card-sheen {
+  position: absolute;
+  inset: -40% -70%;
+  background: linear-gradient(115deg, transparent 40%, rgba(125, 211, 252, 0.22) 50%, transparent 60%);
+  transform: translateX(-65%);
+  animation: layqSheenSweep 4.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+:root[data-theme="light"] .layq-card-sheen {
+  background: linear-gradient(115deg, transparent 40%, rgba(37, 99, 235, 0.09) 50%, transparent 60%);
+}
+
+@keyframes layqSheenSweep {
+  0%, 35% { transform: translateX(-65%); }
+  65%, 100% { transform: translateX(65%); }
+}
+
+.layq-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.layq-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.layq-dot--teal {
+  background: #2dd4bf;
+  box-shadow: 0 0 10px rgba(45, 212, 191, 0.75);
+}
+
+.layq-dot--blue {
+  background: #38bdf8;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.75);
+}
+
+.layq-card-label {
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.layq-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--accent-cobalt);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.layq-live-badge i {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #2dd4bf;
+  box-shadow: 0 0 8px #2dd4bf;
+}
+
+.layq-tier-pill {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--accent-tint);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-cobalt);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.layq-metric-row {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+}
+
+.layq-metric-num {
+  font-size: 26px;
+  line-height: 1;
+  font-weight: 780;
+  letter-spacing: -0.04em;
+  color: var(--ink-primary);
+}
+
+.layq-metric-sub {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.layq-eq-bars {
+  height: 32px;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  align-items: end;
+  justify-items: center;
+  gap: 6px;
+  padding: 2px 4px 0;
+}
+
+.layq-eq-bars span {
+  display: block;
+  width: 9px;
+  height: var(--bar-h, 60%);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #38bdf8 0%, #2563eb 100%);
+  transform-origin: bottom;
+  animation: layqBarBreathe 2.1s ease-in-out var(--bar-d, 0s) infinite alternate;
+}
+
+@keyframes layqBarBreathe {
+  0% { transform: scaleY(0.42); opacity: 0.68; }
+  100% { transform: scaleY(1); opacity: 1; }
+}
+
+.layq-center-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 27px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  color: var(--accent-cobalt);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+:root[data-theme="light"] .layq-center-cta {
+  background: #f1f5ff;
+  border-color: rgba(37, 99, 235, 0.22);
+}
+
+.layq-cta-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent-cobalt);
+}
+
+/* Magnetic Mini Toggle Switch */
+.layq-mini-toggle {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #1d4ed8, #0ea5e9);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25), 0 4px 12px -3px rgba(56, 189, 248, 0.5);
+  cursor: pointer;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.layq-mini-toggle[aria-checked="false"] {
+  background: rgba(100, 116, 139, 0.28);
+  border-color: var(--line-default);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.layq-mini-toggle-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.32);
+  transform: translate3d(20px, 0, 0);
+  transition: transform 0.44s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.layq-mini-toggle[aria-checked="false"] .layq-mini-toggle-knob {
+  transform: translate3d(0, 0, 0);
+}
+
+.layq-spring-wave {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.layq-swatches {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.layq-swatches span {
+  aspect-ratio: 1;
+  border-radius: 7px;
+  background: var(--sw);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 10px -3px rgba(15, 23, 42, 0.24);
+  transition: transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.layq-bento-stage[data-layq-mode="components"] .layq-swatches span:nth-child(2),
+.layq-bento-stage[data-layq-mode="components"] .layq-swatches span:nth-child(3) {
+  transform: translateY(-3px) scale(1.08);
+}
+
+.layq-slider-track {
+  position: relative;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.22);
+  margin-block: 6px;
+}
+
+.layq-slider-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 66%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #1d4ed8, #38bdf8, #2dd4bf);
+  transition: width 0.6s cubic-bezier(0.34, 1.48, 0.64, 1);
+}
+
+.layq-slider-thumb {
+  position: absolute;
+  top: 50%;
+  left: 66%;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid #2563eb;
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.38);
+  transform: translate(-50%, -50%);
+  transition: left 0.6s cubic-bezier(0.34, 1.48, 0.64, 1);
+}
+
+.layq-bento-stage[data-layq-mode="components"] .layq-slider-fill { width: 84%; }
+.layq-bento-stage[data-layq-mode="components"] .layq-slider-thumb { left: 84%; }
+.layq-bento-stage[data-layq-mode="skill"] .layq-slider-fill { width: 46%; }
+.layq-bento-stage[data-layq-mode="skill"] .layq-slider-thumb { left: 46%; }
+
+.layq-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  padding-top: 2px;
+  border-top: 1px solid var(--line-subtle);
+}
+
+/* 3. Live Skill Command Pill with Spring Checkmark Morph */
+.layq-skill-dock {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.layq-skill-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 6px 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  background: rgba(7, 15, 32, 0.86);
+  box-shadow: 0 10px 26px -8px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  color: #e2e8f0;
+  cursor: pointer;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-theme="light"] .layq-skill-pill {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #0f172a;
+  box-shadow: 0 8px 22px -8px rgba(15, 23, 42, 0.14), inset 0 1px 0 #ffffff;
+}
+
+.layq-skill-pill:hover,
+.layq-bento-stage[data-layq-mode="skill"] .layq-skill-pill {
+  border-color: rgba(45, 212, 191, 0.58);
+  box-shadow: 0 10px 28px -6px rgba(16, 185, 129, 0.28), 0 0 0 1px rgba(45, 212, 191, 0.18);
+  transform: translateY(-1px);
+}
+
+.layq-skill-pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22), 0 0 10px rgba(16, 185, 129, 0.85);
+}
+
+.layq-skill-cmd {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: inherit;
+}
+
+.layq-skill-state {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  min-width: 68px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.30);
+  color: var(--accent-cobalt);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 650;
+  overflow: hidden;
+  transition: background-color 0.28s ease, border-color 0.28s ease, color 0.28s ease;
+}
+
+.layq-skill-state[data-state="ready"] {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(16, 185, 129, 0.45);
+  color: #059669;
+}
+
+:root[data-theme="dark"] .layq-skill-state[data-state="ready"] {
+  color: #34d399;
+}
+
+.layq-skill-idle,
+.layq-skill-ready {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.22s ease;
+}
+
+.layq-skill-ready {
+  opacity: 0;
+  transform: translateY(10px) scale(0.8);
+}
+
+.layq-skill-state[data-state="ready"] .layq-skill-idle {
+  opacity: 0;
+  transform: translateY(-10px) scale(0.8);
+}
+
+.layq-skill-state[data-state="ready"] .layq-skill-ready {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layq-card-sheen,
+  .layq-eq-bars span {
+    animation: none;
+  }
+  .layq-deck-card,
+  .layq-seg-thumb,
+  .layq-mini-toggle-knob,
+  .layq-slider-fill,
+  .layq-slider-thumb {
+    transition: none;
+  }
+}
+
 .fanfan-bento-stage {
   aspect-ratio: 16 / 10;
   height: 100%;
@@ -1231,7 +1882,8 @@ html.js-motion-ready .hero-char-group {
     grid-template-columns: 1fr;
   }
 
-  .work-bento-featured .fanfan-bento-stage {
+  .work-bento-featured .fanfan-bento-stage,
+  .work-bento-featured .layq-bento-stage {
     order: -1;
     height: auto;
     border-left: 0;
@@ -1277,6 +1929,71 @@ html.js-motion-ready .hero-char-group {
 
   .council-home-portraits {
     gap: 8px 8px;
+  }
+
+  .layq-bento-stage {
+    aspect-ratio: auto;
+    min-height: 318px;
+    padding: 16px 12px 14px;
+  }
+
+  .layq-seg-btn {
+    padding: 4px 9px;
+    font-size: 10px;
+  }
+
+  .layq-fan-deck {
+    min-height: 164px;
+  }
+
+  .layq-deck-card {
+    width: 136px;
+    padding: 10px 11px;
+    gap: 7px;
+  }
+
+  .layq-deck-card--center {
+    width: 186px;
+    padding: 12px 13px;
+  }
+
+  .layq-metric-num {
+    font-size: 21px;
+  }
+
+  .layq-metric-sub {
+    font-size: 9.5px;
+  }
+
+  .layq-center-cta {
+    font-size: 8.8px;
+    padding: 0 8px;
+  }
+
+  .layq-eq-bars span {
+    width: 7px;
+  }
+
+  .layq-bento-stage[data-layq-mode="motion"] .layq-deck-card--left,
+  .layq-bento-stage[data-layq-mode="components"] .layq-deck-card--left {
+    transform: translate3d(-84px, 8px, -14px) rotate(-8deg) scale(0.92);
+  }
+
+  .layq-bento-stage[data-layq-mode="motion"] .layq-deck-card--right,
+  .layq-bento-stage[data-layq-mode="components"] .layq-deck-card--right {
+    transform: translate3d(84px, 8px, -14px) rotate(8deg) scale(0.92);
+  }
+
+  .layq-bento-stage[data-layq-mode="skill"] .layq-deck-card--left {
+    transform: translate3d(-66px, 6px, -20px) rotate(-5deg) scale(0.88);
+  }
+
+  .layq-bento-stage[data-layq-mode="skill"] .layq-deck-card--right {
+    transform: translate3d(66px, 6px, -20px) rotate(5deg) scale(0.88);
+  }
+
+  .layq-skill-cmd {
+    font-size: 10.5px;
   }
 
   .home-tutorial-volume {

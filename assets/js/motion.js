@@ -1473,4 +1473,127 @@
       }
     }
   });
+
+  /* ========================================================================
+     10. LayQ Live 60fps Micro-Interaction Theater (Spring Segmented + Fan Deck)
+     ======================================================================== */
+  document.querySelectorAll("[data-layq-stage]").forEach((stage) => {
+    const segControl = stage.querySelector(".layq-seg-control");
+    const segThumb = stage.querySelector(".layq-seg-thumb");
+    const tabs = [...stage.querySelectorAll("[data-layq-tab]")];
+    const toggleBtn = stage.querySelector("[data-layq-toggle]");
+    const copyBtn = stage.querySelector("[data-layq-copy]");
+    const copyState = stage.querySelector(".layq-skill-state");
+    const modes = ["motion", "components", "skill"];
+
+    let currentIdx = 0;
+    let isInteracting = false;
+    let manualReadyTimer = 0;
+    let autoTimer = 0;
+
+    const positionThumb = (btn) => {
+      if (!segControl || !segThumb || !btn) return;
+      const cRect = segControl.getBoundingClientRect();
+      const bRect = btn.getBoundingClientRect();
+      if (!bRect.width) return;
+      segThumb.style.setProperty("--seg-x", `${(bRect.left - cRect.left).toFixed(1)}px`);
+      segThumb.style.setProperty("--seg-w", `${bRect.width.toFixed(1)}px`);
+    };
+
+    const setMode = (mode, fromAuto = false) => {
+      const idx = Math.max(0, modes.indexOf(mode));
+      currentIdx = idx;
+      stage.dataset.layqMode = modes[idx];
+      tabs.forEach((tab) => {
+        const active = tab.dataset.layqTab === modes[idx];
+        tab.setAttribute("aria-selected", active ? "true" : "false");
+        if (active) positionThumb(tab);
+      });
+      if (toggleBtn && fromAuto) {
+        toggleBtn.setAttribute("aria-checked", idx !== 2 ? "true" : "false");
+      }
+      if (copyState && !manualReadyTimer) {
+        copyState.dataset.state = modes[idx] === "skill" ? "ready" : "idle";
+      }
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setMode(tab.dataset.layqTab, false);
+      });
+    });
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const checked = toggleBtn.getAttribute("aria-checked") === "true";
+        toggleBtn.setAttribute("aria-checked", checked ? "false" : "true");
+      });
+    }
+
+    if (copyBtn && copyState) {
+      copyBtn.addEventListener("click", async (e) => {
+        e.stopPropagation();
+        const cmd = copyBtn.dataset.copyText || "claude skill add layq";
+        try {
+          await navigator.clipboard?.writeText(cmd);
+        } catch (_) {
+          // Ignore clipboard permissions in headless or restricted contexts
+        }
+        copyState.dataset.state = "ready";
+        clearTimeout(manualReadyTimer);
+        manualReadyTimer = window.setTimeout(() => {
+          manualReadyTimer = 0;
+          if (stage.dataset.layqMode !== "skill") {
+            copyState.dataset.state = "idle";
+          }
+        }, 1800);
+      });
+    }
+
+    stage.querySelectorAll("[data-layq-card]").forEach((card) => {
+      card.addEventListener("click", () => {
+        const key = card.dataset.layqCard;
+        if (key === "left") setMode("motion", false);
+        else if (key === "center") setMode("components", false);
+        else if (key === "right") setMode("skill", false);
+      });
+    });
+
+    stage.addEventListener("pointerenter", () => { isInteracting = true; });
+    stage.addEventListener("pointerleave", () => { isInteracting = false; });
+    stage.addEventListener("focusin", () => { isInteracting = true; });
+    stage.addEventListener("focusout", () => { isInteracting = false; });
+
+    const syncActiveThumb = () => {
+      const active = tabs.find((t) => t.getAttribute("aria-selected") === "true") || tabs[0];
+      positionThumb(active);
+    };
+
+    requestAnimationFrame(() => {
+      setMode("motion", false);
+      syncActiveThumb();
+    });
+
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(syncActiveThumb);
+    }
+    if ("ResizeObserver" in window && segControl) {
+      new ResizeObserver(syncActiveThumb).observe(segControl);
+    } else {
+      window.addEventListener("resize", syncActiveThumb, { passive: true });
+    }
+
+    if (!prefersReducedMotion()) {
+      autoTimer = window.setInterval(() => {
+        if (isInteracting || document.hidden) return;
+        const rect = stage.getBoundingClientRect();
+        if (rect.bottom < -120 || rect.top > window.innerHeight + 120) return;
+        setMode(modes[(currentIdx + 1) % modes.length], true);
+      }, 2200);
+    }
+
+    window.addEventListener("pagehide", () => clearInterval(autoTimer), { once: true });
+  });
 })();

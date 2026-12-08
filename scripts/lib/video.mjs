@@ -24,7 +24,7 @@ export function videoHomeCard(locale='zh-CN'){
     <div class="work-bento-head">
       <img class="work-bento-icon" src="/assets/video/icon.png" width="44" height="44" alt="">
       <div class="work-bento-title-wrap">
-        <span class="work-bento-type"><span class="tnum">03</span> · Chrome / Edge · MCP</span>
+        <span class="work-bento-type"><span class="tnum">04</span> · Chrome / Edge · MCP</span>
         <h3><a href="${url}">${escAttr(name)}</a></h3>
       </div>
     </div>

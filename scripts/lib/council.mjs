@@ -24,7 +24,7 @@ export function councilHomeCard(locale='zh-CN') {
     <div class="work-bento-head">
       <img class="work-bento-icon" src="/assets/council/council.png" width="44" height="44" alt="">
       <div class="work-bento-title-wrap">
-        <span class="work-bento-type"><span class="tnum">02</span> · AI Skill</span>
+        <span class="work-bento-type"><span class="tnum">03</span> · AI Skill</span>
         <h3><a href="${councilPath(locale)}" hreflang="${locale}">${esc(title)}</a></h3>
       </div>
     </div>
