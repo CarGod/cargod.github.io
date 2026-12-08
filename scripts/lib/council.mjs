@@ -2,9 +2,10 @@ import { faqFor, faqPageLd, faqSection } from './product-faq.mjs';
 import { councilSeo, councilBreadcrumb } from './council-seo.mjs';
 import { council, councilLocales, localizedCouncil, councilPath, format, esc, clientConfig, installPrompt } from './council-i18n.mjs';
 import { iconArrowRight, iconArrowUpRight, iconArrowDown } from './icons.mjs';
+import { PERSON_LD, personRef } from './entity.mjs';
 export { council } from './council-i18n.mjs';
 const repo=council.source;
-const img=(a,size=88,ui=localizedCouncil('zh-CN').ui)=>`<img src="/assets/council/${a.id}.png" width="${size}" height="${size}" alt="${esc(a.name)} · ${esc(ui.illustration)}">`;
+const img=(a,size=88,ui=localizedCouncil('zh-CN').ui)=>`<img src="/assets/council/${a.id}.png" width="${size}" height="${size}" alt="${esc(a.name)} · ${esc(ui.illustration)}" loading="lazy" decoding="async">`;
 const homeCopy = {
  'zh-CN':['产品顾问团','把一个产品问题，交给不同的思考方式。18 位产品与 AI 顾问视角，帮你拆解假设、保留分歧，把建议变成可以验证的下一步。','认识顾问团','公开仓库'],
  'zh-TW':['產品顧問團','把一個產品問題，交給不同的思考方式。18 位產品與 AI 顧問視角，幫你拆解假設、保留分歧，把建議變成可以驗證的下一步。','認識顧問團','公開儲存庫'],
@@ -44,9 +45,10 @@ export function renderCouncil({header,footer,locale='zh-CN'}) {
  const guide=['zh-CN','zh-TW'].includes(locale)?`${repo}#安装一次即可`:`${repo}/blob/main/README.en.md#manual-installation`;
  return `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script>(()=>{try{const s=localStorage.getItem("luffy-theme");document.documentElement.dataset.theme=s==="dark"?"dark":"light";}catch(_){document.documentElement.dataset.theme="light";}})();</script>${councilSeo({title:t.seoTitle,description:t.seoDescription,path,locale,graph:[
  {'@type':'WebPage','@id':url+'#webpage',url,name:t.name,description:t.seoDescription,inLanguage:locale,isPartOf:{'@id':'https://luffyliu.com/#website'},mainEntity:{'@id':'https://luffyliu.com/product-advisory-council/#skill'},image:`https://luffyliu.com/assets/council/social-preview-${locale}.png`},
- {'@type':'SoftwareSourceCode','@id':'https://luffyliu.com/product-advisory-council/#skill',name:'Product Advisory Council',alternateName:t.name,description:t.seoDescription,codeRepository:repo,version:council.version,url:'https://luffyliu.com/product-advisory-council/',author:{'@type':'Person',name:'Luffy Liu',url:'https://luffyliu.com/'},runtimePlatform:t.runtime,inLanguage:'zh-CN'},
+ {'@type':'SoftwareSourceCode','@id':'https://luffyliu.com/product-advisory-council/#skill',name:'Product Advisory Council',alternateName:t.name,description:t.seoDescription,codeRepository:repo,version:council.version,url:'https://luffyliu.com/product-advisory-council/',author:{...personRef},creator:{...personRef},runtimePlatform:t.runtime,inLanguage:'zh-CN'},
  councilBreadcrumb([[t.home,`${councilLocales[locale].prefix}/`],[t.name,path]]),
- ...(faq?[faqPageLd(faq.items,url,locale)]:[])
+ ...(faq?[faqPageLd(faq.items,url,locale)]:[]),
+ PERSON_LD
 ]})}<meta name="theme-color" content="#faf9f6"><link rel="icon" href="/favicon-32x32.png"><link rel="stylesheet" href="/assets/css/site.css?v=20261208-2"><link rel="stylesheet" href="/assets/css/council.css?v=2"><script type="module" src="/assets/js/motion.js"></script></head><body class="council-page"><a class="skip-link" href="#main">${esc(t.skip)}</a>${header}<main id="main" class="council-shell" data-pagefind-body>
 <nav class="council-crumb" aria-label="${esc(t.breadcrumb)}"><a href="${councilLocales[locale].prefix}/#work">${esc(t.allWork)}</a><span>/</span><span>${esc(t.name)}</span></nav>
 <section class="council-hero"><div><p class="council-kicker"><span></span> PRODUCT ADVISORY COUNCIL <i>VOL. 01</i></p><h1>${esc(t.heroLead)}<br>${esc(t.heroBefore)}<em>${advisors.length}</em>${esc(t.heroAfter)}</h1><p class="council-lede">${esc(t.ledeOne)}<br>${esc(t.ledeTwo)}</p><div class="council-actions"><a class="council-primary" href="#meet"><span>${esc(t.choose)}</span>${iconArrowDown()}</a><a class="inline-icon-link" href="${repo}" target="_blank" rel="noreferrer"><span>${esc(t.github)}</span>${iconArrowUpRight()}</a></div></div><aside class="council-margin"><span class="council-mark" aria-hidden="true">§</span><p>${esc(t.marginOne)}<br>${esc(t.marginTwo)}</p><dl><div><dt>${esc(t.perspectives)}</dt><dd class="tnum">${advisors.length}</dd></div><div><dt>${esc(t.methods)}</dt><dd class="tnum">${council.methodCount}</dd></div><div><dt>${esc(t.package)}</dt><dd class="tnum">01</dd></div></dl></aside></section>

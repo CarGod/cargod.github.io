@@ -4,3 +4,5 @@ _site/
 .benchmark-site/
 benchmark-results/*.tmp
 .DS_Store
+.privacy-denylist
+.indexnow-state/

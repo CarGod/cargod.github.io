@@ -42,7 +42,8 @@ for (const prefix of ["", "zh-tw", "en", "ja", "ko", "es"]) {
     assert.match(existing, /<meta name="author" content="Luffy Liu">/);
     assert.match(existing, /<meta property="article:author" content="Luffy Liu">/);
     assert.match(existing, /<div class="content-meta"><span>Luffy Liu<\/span>/);
-    assert.match(existing, /<div class="author-card"[^>]*><img src="\/assets\/luffy-avatar.png"/);
+    // The avatar may be wrapped in a build-generated AVIF/WebP <picture>; the PNG <img> stays the fallback.
+    assert.match(existing, /<div class="author-card"[^>]*>(?:<picture>(?:<source [^>]*>)*)?<img src="\/assets\/luffy-avatar.png"/);
     const item = items.find((entry) => entry.includes(`/blog/${slug}/`));
     assert.match(item, /<author>luffyliux@gmail.com \(Luffy Liu\)<\/author>/);
     assert.doesNotMatch(item, /<dc:creator>/);

@@ -948,7 +948,8 @@ html.js-motion-ready .hero-char-group {
   box-shadow: var(--elev-3);
 }
 
-.essay-feature-card:hover .card-cover-frame > img {
+.essay-feature-card:hover .card-cover-frame > img,
+.essay-feature-card:hover .card-cover-frame > picture > img {
   transform: scale(1.018);
 }
 

@@ -220,7 +220,8 @@
   box-shadow: var(--elev-3);
 }
 
-.content-card:hover .card-cover-frame > img {
+.content-card:hover .card-cover-frame > img,
+.content-card:hover .card-cover-frame > picture > img {
   transform: scale(1.018);
 }
 
@@ -246,7 +247,8 @@
   justify-content: center;
 }
 
-.content-card-featured .card-cover-frame > img {
+.content-card-featured .card-cover-frame > img,
+.content-card-featured .card-cover-frame > picture > img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -1060,14 +1062,17 @@
 }
 
 .prose-figure-frame > img,
-.prose figure > img {
+.prose-figure-frame > picture > img,
+.prose figure > img,
+.prose figure > picture > img {
   display: block;
   width: 100%;
   height: auto;
   transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.prose-figure-frame:hover > img {
+.prose-figure-frame:hover > img,
+.prose-figure-frame:hover > picture > img {
   transform: scale(1.008);
 }
 

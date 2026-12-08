@@ -258,6 +258,16 @@ img {
   height: auto;
 }
 
+/* Build-generated AVIF/WebP <picture> wrappers must not create a box: the <img> keeps its layout.
+   <source> is not display:none by default, so it would otherwise become an empty flex/grid item. */
+picture {
+  display: contents;
+}
+
+picture > source {
+  display: none;
+}
+
 /* Automatic Monochrome Brand SVG Adaptation */
 :root:not([data-theme="light"]) img[src*="github-mark.svg"] {
   filter: invert(1) brightness(1.08);
@@ -999,7 +1009,8 @@ a.inline-icon-link:hover .ui-icon {
   z-index: 1;
 }
 
-.spotlight-card > * {
+.spotlight-card > *,
+.spotlight-card > picture > img {
   position: relative;
   z-index: 2;
 }
@@ -1108,7 +1119,8 @@ html.js-motion-ready [data-reveal].is-revealed {
   box-shadow: none;
 }
 
-.card-cover-frame > img {
+.card-cover-frame > img,
+.card-cover-frame > picture > img {
   display: block;
   width: 100%;
   height: 100%;

@@ -13,6 +13,8 @@ import { renderCouncil, councilHomeCard } from "./lib/council.mjs";
 import { createMarkdownRenderer } from "./lib/markdown.mjs";
 import { renderLlms } from "./lib/llms.mjs";
 import { renderShareBar } from "./lib/social-share.mjs";
+import { PERSON_LD, LAYQ_LD, personRef, isoDateTime } from "./lib/entity.mjs";
+import { optimizeImages, ensurePersonGraph } from "./lib/images.mjs";
 import { iconArrowRight, iconArrowLeft, iconArrowUpRight, iconSearch, iconRss } from "./lib/icons.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -193,7 +195,6 @@ function estimateReadingMinutes(markdown = "") {
 function formatReadingTime(locale, minutes) {
   return EDITORIAL_COPY[locale].readingTime.replace("{min}", String(minutes));
 }
-const PERSON_LD = {"@type": "Person", "@id": "https://luffyliu.com/#person", "name": "Luffy Liu", "url": "https://luffyliu.com/", "image": "https://luffyliu.com/assets/luffy-avatar.png", "jobTitle": "Independent Product Builder", "knowsAbout": ["AI Agents", "Prompt Engineering", "Vibe Coding", "AI workflows", "Enterprise AI", "Model Context Protocol (MCP)", "Chrome extension development", "UI Micro-Interactions", "Product decision-making"], "sameAs": ["https://github.com/CarGod", "https://x.com/luffyliux"], "owns": [{"@id": "https://luffyliu.com/fanfan-cards/#app"}, {"@id": "https://luffyliu.com/product-advisory-council/#skill"}, {"@id": "https://luffyliu.com/luffy-video-download-helper/#app"}], "subjectOf": [{"@type": "SoftwareApplication", "name": "LayQ", "url": "https://layq.dev"}, {"@type": "SoftwareSourceCode", "name": "LayQ Skill", "codeRepository": "https://github.com/CarGod/layq-skill"}, {"@type": "SoftwareSourceCode", "name": "FanFan Cards", "codeRepository": "https://github.com/CarGod/fanfan-cards"}, {"@type": "SoftwareSourceCode", "name": "Product Advisory Council", "codeRepository": "https://github.com/CarGod/product-advisory-council"}, {"@type": "SoftwareSourceCode", "name": "Luffy Video Download Helper", "codeRepository": "https://github.com/CarGod/luffy-video-download-helper"}, {"@type": "SoftwareApplication", "name": "FanFan Cards (Chrome Web Store)", "url": "https://chromewebstore.google.com/detail/ejhmidlnfffkpolnaiflfaojgfbngjba"}]};
 const STATIC_ENTRIES = [
   "404.html", "CNAME", "apple-touch-icon.png", "assets", "categories", "en",
   "fanfan-cards", "favicon-16x16.png", "favicon-32x32.png", "favicon-48x48.png",
@@ -201,6 +202,14 @@ const STATIC_ENTRIES = [
   "support", "tags", "f12ccf366cb74427b4136826edc61235.txt",
   "baidu_verify_codeva-6mj6cMYHtH.html"
 ];
+
+// Same-language full-text republications duplicate the original article: keep them readable on the
+// site (language switch, RSS, search) but out of search indexes, sitemaps and hreflang clusters.
+const NOINDEX_REPUBLICATIONS = new Set(["en:blog.hunger-beats-tenure"]);
+const isNoindexRepublication = (article) => NOINDEX_REPUBLICATIONS.has(`${article.locale}:${article.contentKey}`);
+const indexableAlternates = (article) => isNoindexRepublication(article)
+  ? {}
+  : Object.fromEntries([...article.translations].filter(([, translation]) => !isNoindexRepublication(translation)).map(([locale, translation]) => [locale, translation.absoluteUrl]));
 
 const escapeHtml = (value = "") => String(value)
   .replaceAll("&", "&amp;")
@@ -511,14 +520,14 @@ function postCard(post, { featured = false } = {}) {
   const readTime = formatReadingTime(post.locale, post.readingMinutes || 5);
   const badge = featured ? `<span class="card-badge">${escapeHtml(ed.leadBadge)}</span>` : "";
   const cover = post.coverUrl
-    ? `<a class="card-cover-frame" href="${post.url}" tabindex="-1" aria-hidden="true"><img src="${post.coverUrl}" alt="" loading="${featured ? "eager" : "lazy"}"></a>`
+    ? `<a class="card-cover-frame" href="${post.url}" tabindex="-1" aria-hidden="true"><img src="${post.coverUrl}" alt="" ${featured ? 'loading="eager" fetchpriority="high"' : 'loading="lazy" decoding="async"'}></a>`
     : "";
   return `<article class="content-card${featured ? " content-card-featured" : ""}${post.coverUrl ? " has-cover" : ""}">
     ${cover}
     <div class="content-card-body">
       <div class="card-meta-row">
         ${badge}
-        <time class="tnum" datetime="${post.published}">${post.published}</time>
+        <time class="tnum" datetime="${isoDateTime(post.published)}">${post.published}</time>
         <span class="meta-sep" aria-hidden="true">·</span>
         <span>${escapeHtml(post.tags[0].label)}</span>
         <span class="meta-sep" aria-hidden="true">·</span>
@@ -534,15 +543,23 @@ function postCard(post, { featured = false } = {}) {
 function collectionJsonLd({ canonical, name, posts, locale }) {
   return `<script type="application/ld+json">${json({
     "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "@id": `${canonical}#page`,
-    url: canonical,
-    name,
-    inLanguage: LOCALES[locale].html,
-    mainEntity: {
-      "@type": "ItemList",
-      itemListElement: posts.map((post, index) => ({ "@type": "ListItem", position: index + 1, url: post.absoluteUrl, name: post.title }))
-    }
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${canonical}#page`,
+        url: canonical,
+        name,
+        inLanguage: LOCALES[locale].html,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        author: { ...personRef },
+        publisher: { ...personRef },
+        mainEntity: {
+          "@type": "ItemList",
+          itemListElement: posts.map((post, index) => ({ "@type": "ListItem", position: index + 1, url: post.absoluteUrl, name: post.title }))
+        }
+      },
+      PERSON_LD
+    ]
   })}</script>`;
 }
 
@@ -637,7 +654,7 @@ function blogPostNavigation(post, siblingPosts = []) {
 
   const companionHtml = companion
     ? `<a class="companion-dossier-card${companion.coverUrl ? " has-companion-cover" : ""}" href="${companion.url}">
-        ${companion.coverUrl ? `<span class="companion-cover-preview" aria-hidden="true"><img src="${companion.coverUrl}" alt="" loading="lazy"></span>` : ""}
+        ${companion.coverUrl ? `<span class="companion-cover-preview" aria-hidden="true"><img src="${companion.coverUrl}" alt="" loading="lazy" decoding="async"></span>` : ""}
         <span class="companion-dossier-copy">
           <span class="companion-dossier-eyebrow">${escapeHtml(ed.companionLabel)} · ${escapeHtml(ed.sisterKicker)}</span>
           <strong class="companion-dossier-title">${escapeHtml(companion.title)}</strong>
@@ -664,7 +681,7 @@ function enhanceProseHtml(rawHtml) {
     .replace(/<p><img src="([^"]+)" alt="([^"]*)"(?:\s+title="([^"]*)")?><\/p>/g, (_, src, alt, title) => {
       const caption = title || alt;
       const titleAttr = title ? ` title="${title}"` : "";
-      return `<figure class="prose-figure"><div class="prose-figure-frame"><img src="${src}" alt="${alt}"${titleAttr} loading="lazy"><span class="figure-zoom-badge" aria-hidden="true" data-pagefind-ignore><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4v4M6 14H2v-4M14 2 9.5 6.5M2 14l4.5-4.5"/></svg></span></div>${caption ? `<figcaption data-pagefind-ignore>${caption}</figcaption>` : ""}</figure>`;
+      return `<figure class="prose-figure"><div class="prose-figure-frame"><img src="${src}" alt="${alt}"${titleAttr} loading="lazy" decoding="async"><span class="figure-zoom-badge" aria-hidden="true" data-pagefind-ignore><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4v4M6 14H2v-4M14 2 9.5 6.5M2 14l4.5-4.5"/></svg></span></div>${caption ? `<figcaption data-pagefind-ignore>${caption}</figcaption>` : ""}</figure>`;
     })
     .replace(/<pre><code(?:\s+class="language-([a-zA-Z0-9_-]+)")?>([\s\S]*?)<\/code><\/pre>/g, (full, lang) => {
       const label = (lang || "code").toUpperCase();
@@ -699,7 +716,7 @@ function renderArticle(post, siblingPosts = []) {
   const coverAbsolute = post.coverUrl ? (post.coverUrl.startsWith("http") ? post.coverUrl : `${SITE_URL}${post.coverUrl}`) : null;
   const originalAuthor = post.original_author;
   const authorName = originalAuthor?.name || "Luffy Liu";
-  const authorLd = originalAuthor ? { "@type": "Person", name: authorName, ...(originalAuthor.url ? { url: originalAuthor.url } : {}) } : { "@id": `${SITE_URL}/#person` };
+  const authorLd = originalAuthor ? { "@type": "Person", name: authorName, ...(originalAuthor.url ? { url: originalAuthor.url } : {}) } : { ...personRef };
   const sourceLabels = { "zh-CN": "原作者 · 原文", "zh-TW": "原作者 · 原文", en: "Original author · Original article", ja: "原著者 · 原文", ko: "원저자 · 원문", es: "Autor original · Artículo original" };
   const authorCard = originalAuthor
     ? `<div class="author-card" data-pagefind-ignore><div style="grid-column: 1 / -1"><strong>${originalAuthor.url ? `<a href="${escapeHtml(originalAuthor.url)}">${escapeHtml(authorName)}</a>` : escapeHtml(authorName)}</strong><p><a class="inline-icon-link" href="${escapeHtml(post.source_url)}"><span>${sourceLabels[post.locale]}</span>${iconArrowUpRight()}</a></p></div></div>`
@@ -709,7 +726,9 @@ function renderArticle(post, siblingPosts = []) {
   const mobileToc = headings.length
     ? `<details class="mobile-toc-drawer" data-pagefind-ignore><summary><span>${escapeHtml(TUTORIAL_COPY[post.locale].toc)}</span></summary><nav aria-label="${escapeHtml(TUTORIAL_COPY[post.locale].toc)}">${toc}</nav></details>`
     : "";
-  const alternates = Object.fromEntries([...post.translations].map(([locale, translation]) => [locale, translation.absoluteUrl]));
+  const switchAlternates = Object.fromEntries([...post.translations].map(([locale, translation]) => [locale, translation.absoluteUrl]));
+  const alternates = indexableAlternates(post);
+  const noindex = isNoindexRepublication(post);
   const seriesNav = seriesNavigation(post);
   const blogDossier = blogPostNavigation(post, siblingPosts);
   const readTime = formatReadingTime(post.locale, post.readingMinutes || 5);
@@ -723,22 +742,23 @@ function renderArticle(post, siblingPosts = []) {
   const articleLd = {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": post.section === "blog" ? "BlogPosting" : "TechArticle", "@id": `${post.absoluteUrl}#article`, url: post.absoluteUrl, mainEntityOfPage: post.absoluteUrl, headline: post.title, description: post.description, ...(coverAbsolute ? { image: coverAbsolute } : {}), datePublished: post.published, dateModified: post.updated, inLanguage: LOCALES[post.locale].html, author: authorLd, publisher: { "@id": `${SITE_URL}/#person` }, ...(post.source_url ? { isBasedOn: post.source_url } : {}), articleSection: post.tags[0].label, keywords: post.tags.map((tag) => tag.label) },
-      { "@type": "BreadcrumbList", itemListElement: breadcrumbItems }
+      { "@type": post.section === "blog" ? "BlogPosting" : "TechArticle", "@id": `${post.absoluteUrl}#article`, url: post.absoluteUrl, mainEntityOfPage: post.absoluteUrl, headline: post.title, description: post.description, ...(coverAbsolute ? { image: coverAbsolute } : {}), datePublished: isoDateTime(post.published), dateModified: isoDateTime(post.updated), inLanguage: LOCALES[post.locale].html, author: authorLd, publisher: { ...personRef }, ...(post.source_url ? { isBasedOn: post.source_url } : {}), articleSection: post.tags[0].label, keywords: post.tags.map((tag) => tag.label) },
+      { "@type": "BreadcrumbList", itemListElement: breadcrumbItems },
+      PERSON_LD
     ]
   };
-  const extra = `<meta property="article:published_time" content="${post.published}">
-  <meta property="article:modified_time" content="${post.updated}">
+  const extra = `<meta property="article:published_time" content="${isoDateTime(post.published)}">
+  <meta property="article:modified_time" content="${isoDateTime(post.updated)}">
   <meta property="article:author" content="${escapeHtml(authorName)}">
   ${post.tags.map((tag) => `<meta property="article:tag" content="${escapeHtml(tag.label)}">`).join("\n  ")}`;
 
   return `<!doctype html>
 <html lang="${LOCALES[post.locale].html}" data-theme="light"><head>
-  ${baseHead({ title: post.seoTitle || `${post.title} | Luffy Liu`, description: post.description, canonical: post.absoluteUrl, locale: post.locale, alternates, ...(coverAbsolute ? { image: coverAbsolute } : {}), type: "article", author: authorName, extra })}
+  ${baseHead({ title: post.seoTitle || `${post.title} | Luffy Liu`, description: post.description, canonical: post.absoluteUrl, locale: post.locale, alternates, ...(noindex ? { robots: "noindex, follow" } : {}), ...(coverAbsolute ? { image: coverAbsolute } : {}), type: "article", author: authorName, extra })}
   <script type="application/ld+json">${json(articleLd)}</script>
 </head><body>
   <a class="skip-link" href="#main">${escapeHtml(TUTORIAL_COPY[post.locale].skip)}</a>
-  ${siteHeader(post.locale, post.section, alternates)}
+  ${siteHeader(post.locale, post.section, switchAlternates)}
   <main id="main">
     <header class="content-header article-masthead content-shell">
       <div class="masthead-copy">
@@ -746,7 +766,7 @@ function renderArticle(post, siblingPosts = []) {
         <p class="eyebrow">${escapeHtml(post.series ? seriesNav.seriesTitle : `${LOCALES[post.locale][post.section]} · ${post.tags[0].label}`)}</p>
         <h1 data-pagefind-meta="title">${escapeHtml(post.title)}</h1>
         <p class="content-lede" data-pagefind-meta="description">${escapeHtml(post.description)}</p>
-        <div class="content-meta"><span>${escapeHtml(authorName)}</span><time class="tnum" datetime="${post.published}" data-pagefind-meta="date" data-pagefind-sort="date">${post.published}</time><span class="tnum">${escapeHtml(readTime)}</span>${post.section === "blog" ? `<a class="meta-year-filter" href="${localePath(post.locale, `/blog/archive/${post.year}/`)}" data-pagefind-filter="year:${post.year}">${post.year}</a>` : `<span class="meta-year-filter" data-pagefind-filter="year:${post.year}">${post.year}</span>`}<span>${tags}</span>${post.series ? `<span class="meta-year-filter" data-pagefind-filter="series:${escapeHtml(post.series)}" data-pagefind-meta="series">${escapeHtml(seriesNav.seriesTitle)}</span>` : ""}</div>
+        <div class="content-meta"><span>${escapeHtml(authorName)}</span><time class="tnum" datetime="${isoDateTime(post.published)}" data-pagefind-meta="date" data-pagefind-sort="date">${post.published}</time><span class="tnum">${escapeHtml(readTime)}</span>${post.section === "blog" ? `<a class="meta-year-filter" href="${localePath(post.locale, `/blog/archive/${post.year}/`)}" data-pagefind-filter="year:${post.year}">${post.year}</a>` : `<span class="meta-year-filter" data-pagefind-filter="year:${post.year}">${post.year}</span>`}<span>${tags}</span>${post.series ? `<span class="meta-year-filter" data-pagefind-filter="series:${escapeHtml(post.series)}" data-pagefind-meta="series">${escapeHtml(seriesNav.seriesTitle)}</span>` : ""}</div>
       </div>
       ${post.coverUrl ? `<figure class="article-cover"><img src="${post.coverUrl}" alt="${escapeHtml(post.cover_alt || post.title)}" fetchpriority="high"></figure>` : ""}
     </header>
@@ -797,7 +817,8 @@ function entryHome(locale, content, alternates, localizedPosts = [], localizedTu
   const homeGraph = [
     ...(locale === "zh-CN" ? [{ "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: `${SITE_URL}/`, name: "Luffy Liu", inLanguage: Object.values(LOCALES).map((item) => item.html) }] : []),
     { "@type": "WebPage", "@id": `${canonical}#webpage`, url: canonical, name: content.seo.title, description: content.seo.description, inLanguage: text.html, isPartOf: { "@id": `${SITE_URL}/#website` }, about: { "@id": `${SITE_URL}/#person` } },
-    PERSON_LD
+    PERSON_LD,
+    LAYQ_LD
   ];
   const homeLd = { "@context": "https://schema.org", "@graph": homeGraph };
   const homeHeader = siteHeader(locale, "home", alternates);
@@ -815,11 +836,11 @@ function entryHome(locale, content, alternates, localizedPosts = [], localizedTu
         : post.tags[0]?.label || text.blog;
     const readTime = formatReadingTime(locale, post.readingMinutes || 8);
     return `<article class="essay-feature-card">
-      ${post.coverUrl ? `<a class="card-cover-frame" href="${post.url}" tabindex="-1" aria-hidden="true"><img src="${post.coverUrl}" alt="" loading="lazy"></a>` : ""}
+      ${post.coverUrl ? `<a class="card-cover-frame" href="${post.url}" tabindex="-1" aria-hidden="true"><img src="${post.coverUrl}" alt="" loading="lazy" decoding="async"></a>` : ""}
       <div class="essay-feature-body">
         <div class="card-meta-row">
           <span class="card-badge">${escapeHtml(sisterLabel)}</span>
-          <time class="tnum" datetime="${post.published}">${post.published}</time>
+          <time class="tnum" datetime="${isoDateTime(post.published)}">${post.published}</time>
           <span class="meta-sep" aria-hidden="true">·</span>
           <span class="tnum">${escapeHtml(readTime)}</span>
         </div>
@@ -833,7 +854,7 @@ function entryHome(locale, content, alternates, localizedPosts = [], localizedTu
   const moreEssaysHtml = moreEssays.length
     ? `<div class="more-essays-strip" aria-label="${escapeHtml(ed.moreEssays)}">
         ${moreEssays.map((post) => `<a class="more-essay-item" href="${post.url}">
-          <div class="more-essay-meta"><time class="tnum" datetime="${post.published}">${post.published}</time><span class="meta-sep" aria-hidden="true">·</span><span class="tnum">${escapeHtml(formatReadingTime(locale, post.readingMinutes || 6))}</span></div>
+          <div class="more-essay-meta"><time class="tnum" datetime="${isoDateTime(post.published)}">${post.published}</time><span class="meta-sep" aria-hidden="true">·</span><span class="tnum">${escapeHtml(formatReadingTime(locale, post.readingMinutes || 6))}</span></div>
           <strong>${escapeHtml(post.title)}</strong>
           <span class="more-essay-cta inline-icon-link"><span>${escapeHtml(ed.readEssay)}</span>${iconArrowRight()}</span>
         </a>`).join("")}
@@ -939,7 +960,7 @@ function entryHome(locale, content, alternates, localizedPosts = [], localizedTu
             </div>
           </div>
           <a class="work-bento-stage fanfan-bento-stage" href="${productPath}" aria-label="${escapeHtml(content.work.primaryCta)}">
-            <img src="/assets/fanfan/fanfan-mode.png" width="1280" height="800" loading="lazy" alt="${escapeHtml(content.work.productName)}">
+            <img src="/assets/fanfan/fanfan-mode.png" width="1280" height="800" loading="lazy" decoding="async" alt="${escapeHtml(content.work.productName)}">
           </a>
         </article>
         <div class="work-bento-pair">
@@ -1063,6 +1084,7 @@ async function writeSitemaps(articles, generatedPages) {
       lastmod: article.updated,
       locale: article.locale,
       section: article.section,
+      indexable: !isNoindexRepublication(article),
       image: article.coverUrl ? (article.coverUrl.startsWith("http") ? article.coverUrl : `${SITE_URL}${article.coverUrl}`) : null
     }))
   ].filter((record) => record.indexable !== false);
@@ -1242,10 +1264,13 @@ async function build() {
     generatedPages.push({ url, lastmod: searchable[0]?.updated || "2026-08-30", locale, section: "blog-search", indexable: false });
     await writeRss(locale, localized);
   }
-  await write("llms.txt", renderLlms("en", articles));
-  await write("llms-zh.txt", renderLlms("zh-CN", articles));
+  const llmsArticles = articles.filter((article) => !isNoindexRepublication(article));
+  await write("llms.txt", renderLlms("en", llmsArticles));
+  await write("llms-zh.txt", renderLlms("zh-CN", llmsArticles));
   await writeSitemaps(articles, generatedPages);
+  await ensurePersonGraph(OUT);
   await fingerprintStylesheets(OUT);
+  await optimizeImages(OUT);
   await enforceSizeBudget();
   console.log(`Built ${posts.length} blog post(s), ${tutorials.length} tutorial(s), ${generatedPages.length} collection/search page(s) into ${path.relative(ROOT, OUT)}.`);
 }
