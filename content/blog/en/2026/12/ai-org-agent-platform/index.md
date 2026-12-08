@@ -25,7 +25,7 @@ media_base: "shared:ai-org-agent-platform"
 draft: false
 ---
 
-> **Series note**: This is the engineering architecture companion to [How to Build an AI-Native Organization?](/blog/enterprise-ai-four-stages/). Where the first essay maps the four organizational capability stages, this one goes under the hood to walk through how to build a shared enterprise Agent platform from scratch.
+> **Series note**: This is Part II (engineering architecture) of [How to Build an AI-Native Organization?](/blog/enterprise-ai-four-stages/). Where Part I maps the four organizational capability stages, this essay goes under the hood to walk through how to build a shared enterprise Agent platform from scratch.
 
 > **Summary**: Many companies kick off AI transformation by buying model APIs and launching a Q&A bot—only to stall right after the demo. Answers drift, complex workflows stay disconnected, nobody owns the downside when mistakes happen, and every new department rebuilds from zero. A real AI-native organization is not powered by scattered prompts and one-off bolt-ons; it runs on an enterprise Agent platform built around **LLMs as the brain, atomic skills as hands and feet, and workflows as execution paths**. This essay unpacks a production architecture born in high-frequency, complex customer support and designed to scale horizontally across every team—covering its four layers, gateway guardrails, human-like execution hub, dual self-evolution loops, and non-negotiable engineering rules.
 
@@ -219,5 +219,5 @@ Great architecture is never about showing off complexity. It hides the hard engi
 
 ## Continue Reading
 
-- Companion strategy essay: [How to Build an AI-Native Organization?](/blog/enterprise-ai-four-stages/)
+- Part I · Organizational strategy: [How to Build an AI-Native Organization?](/blog/enterprise-ai-four-stages/)
 - Hands-on fundamentals: [Prompt Engineering Guide](/tutorials/prompt-engineering/)

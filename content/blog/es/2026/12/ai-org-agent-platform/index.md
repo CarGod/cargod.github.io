@@ -25,7 +25,7 @@ media_base: "shared:ai-org-agent-platform"
 draft: false
 ---
 
-> **Nota de serie**: Este artículo es la pieza hermana de arquitectura de ingeniería de [¿Cómo construir una organización impulsada por IA?](/blog/enterprise-ai-four-stages/). Mientras el primer ensayo detalla las cuatro etapas de capacidad organizativa, aquí bajamos a la base técnica para explicar cómo construir una plataforma compartida de Agents reutilizable en toda la empresa.
+> **Nota de serie**: Este artículo es la Parte II (arquitectura de ingeniería) de [¿Cómo construir una organización impulsada por IA?](/blog/enterprise-ai-four-stages/). Mientras la Parte I detalla las cuatro etapas de capacidad organizativa, aquí bajamos a la base técnica para explicar cómo construir una plataforma compartida de Agents reutilizable en toda la empresa.
 
 > **Resumen**: Muchas empresas comienzan su transformación con IA contratando API de modelos y montando un bot de preguntas frecuentes, para estancarse justo después de la demostración: las respuestas varían sin control, los procesos complejos quedan desconectados, nadie respalda los riesgos y cada departamento vuelve a reinventar la rueda. Una verdadera organización impulsada por IA no se sostiene sobre prompts dispersos ni parches aislados, sino sobre una plataforma base de Agents diseñada bajo un principio claro: **modelos como cerebro, habilidades atómicas como manos y pies, y flujos de trabajo como ruta de ejecución**. Este artículo recorre una arquitectura probada en soporte de alta complejidad y pensada para escalar a toda la organización: sus cuatro capas, la pasarela de seguridad, el núcleo de ejecución de estilo humano, el doble bucle de autoevolución y tres leyes de ingeniería.
 
@@ -219,5 +219,5 @@ Una gran arquitectura nunca busca exhibirse: esconde la complejidad en una base 
 
 ## Seguir leyendo
 
-- Artículo hermano de estrategia: [¿Cómo construir una organización impulsada por IA?](/blog/enterprise-ai-four-stages/)
+- Parte I · Estrategia organizativa: [¿Cómo construir una organización impulsada por IA?](/blog/enterprise-ai-four-stages/)
 - Fundamentos prácticos: [Guía de ingeniería de prompts](/tutorials/prompt-engineering/)

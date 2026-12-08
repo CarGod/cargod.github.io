@@ -111,8 +111,8 @@ const TUTORIAL_COPY = {
 const EDITORIAL_COPY = {
   "zh-CN": {
     readingTime: "约 {min} 分钟阅读", readEssay: "阅读全文", leadBadge: "最新深度长文",
-    sisterKicker: "AI 型组织架构 · 双姊妹篇", sisterPart1: "上篇 · 组织四阶框架", sisterPart2: "下篇 · 底层 Agent 平台",
-    companionLabel: "专题姊妹篇", prevEssay: "上一篇", nextEssay: "下一篇", allEssays: "浏览全部文章",
+    sisterKicker: "AI 型组织架构 · 上下篇", sisterPart1: "上篇 · 组织四阶框架", sisterPart2: "下篇 · 底层 Agent 平台",
+    eyebrowPart1: "上篇 · AI 型组织架构", eyebrowPart2: "下篇 · AI 型组织架构", prevEssay: "上一篇", nextEssay: "下一篇", allEssays: "浏览全部文章",
     moreEssays: "更多文章与译注", tutorialsEyebrow: "实战教程 · 结构化课程",
     founderRole: "学习者 · 探索者 · 构建者",
     footerBio: "记录独立产品、企业级 Agent 平台架构与可落地的 AI 工作流。",
@@ -123,8 +123,8 @@ const EDITORIAL_COPY = {
   },
   "zh-TW": {
     readingTime: "約 {min} 分鐘閱讀", readEssay: "閱讀全文", leadBadge: "最新深度長文",
-    sisterKicker: "AI 型組織架構 · 雙姊妹篇", sisterPart1: "上篇 · 組織四階框架", sisterPart2: "下篇 · 底層 Agent 平台",
-    companionLabel: "專題姊妹篇", prevEssay: "上一篇", nextEssay: "下一篇", allEssays: "瀏覽全部網誌",
+    sisterKicker: "AI 型組織架構 · 上下篇", sisterPart1: "上篇 · 組織四階框架", sisterPart2: "下篇 · 底層 Agent 平台",
+    eyebrowPart1: "上篇 · AI 型組織架構", eyebrowPart2: "下篇 · AI 型組織架構", prevEssay: "上一篇", nextEssay: "下一篇", allEssays: "瀏覽全部網誌",
     moreEssays: "更多文章與譯註", tutorialsEyebrow: "實戰教學 · 結構化課程",
     founderRole: "學習者 · 探索者 · 構建者",
     footerBio: "記錄獨立產品、企業級 Agent 平台架構與可落地的 AI 工作流程。",
@@ -136,7 +136,7 @@ const EDITORIAL_COPY = {
   en: {
     readingTime: "{min} min read", readEssay: "Read essay", leadBadge: "Featured Essay",
     sisterKicker: "AI-Native Organization · Two-Part Series", sisterPart1: "Part I · Organizational Framework", sisterPart2: "Part II · Agent Platform Architecture",
-    companionLabel: "Companion Essay", prevEssay: "Previous essay", nextEssay: "Next essay", allEssays: "Browse all essays",
+    eyebrowPart1: "Part I · AI-Native Organization", eyebrowPart2: "Part II · AI-Native Organization", prevEssay: "Previous essay", nextEssay: "Next essay", allEssays: "Browse all essays",
     moreEssays: "More essays & notes", tutorialsEyebrow: "Tutorials · Structured Curriculum",
     founderRole: "Learner · Explorer · Builder",
     footerBio: "Long-form notes on independent products, enterprise agent architecture, and practical AI workflows.",
@@ -147,8 +147,8 @@ const EDITORIAL_COPY = {
   },
   ja: {
     readingTime: "約 {min} 分で読了", readEssay: "記事を読む", leadBadge: "最新特集論考",
-    sisterKicker: "AI型組織アーキテクチャ · 二部作", sisterPart1: "前編 · 組織進化フレームワーク", sisterPart2: "後編 · 基盤 Agent プラットフォーム",
-    companionLabel: "シリーズ関連論考", prevEssay: "前の記事", nextEssay: "次の記事", allEssays: "すべての記事を見る",
+    sisterKicker: "AI型組織アーキテクチャ · 前後編", sisterPart1: "前編 · 組織進化フレームワーク", sisterPart2: "後編 · 基盤 Agent プラットフォーム",
+    eyebrowPart1: "前編 · AI型組織アーキテクチャ", eyebrowPart2: "後編 · AI型組織アーキテクチャ", prevEssay: "前の記事", nextEssay: "次の記事", allEssays: "すべての記事を見る",
     moreEssays: "その他の論考・翻訳", tutorialsEyebrow: "チュートリアル · 体系的ガイド",
     founderRole: "学習者 · 探索者 · 構築者",
     footerBio: "独立プロダクト、企業向け Agent 基盤、実践的な AI ワークフローの記録。",
@@ -160,7 +160,7 @@ const EDITORIAL_COPY = {
   ko: {
     readingTime: "약 {min}분 분량", readEssay: "글 읽기", leadBadge: "최신 심층 아티클",
     sisterKicker: "AI형 조직 아키텍처 · 2부작 시리즈", sisterPart1: "1부 · 조직 역량 프레임워크", sisterPart2: "2부 · 기반 Agent 플랫폼",
-    companionLabel: "연작 자매편", prevEssay: "이전 글", nextEssay: "다음 글", allEssays: "모든 글 보기",
+    eyebrowPart1: "1부 · AI형 조직 아키텍처", eyebrowPart2: "2부 · AI형 조직 아키텍처", prevEssay: "이전 글", nextEssay: "다음 글", allEssays: "모든 글 보기",
     moreEssays: "더 많은 글과 번역", tutorialsEyebrow: "튜토리얼 · 체계적 커리큘럼",
     founderRole: "학습자 · 탐색자 · 빌더",
     footerBio: "독립 제품, 엔터프라이즈 Agent 플랫폼 아키텍처, 실용적인 AI 워크플로를 기록합니다.",
@@ -172,7 +172,7 @@ const EDITORIAL_COPY = {
   es: {
     readingTime: "{min} min de lectura", readEssay: "Leer ensayo", leadBadge: "Ensayo destacado",
     sisterKicker: "Organización impulsada por IA · Serie en dos partes", sisterPart1: "Parte I · Marco organizativo", sisterPart2: "Parte II · Plataforma base de agentes",
-    companionLabel: "Ensayo complementario", prevEssay: "Ensayo anterior", nextEssay: "Siguiente ensayo", allEssays: "Ver todos los ensayos",
+    eyebrowPart1: "Parte I · Organización impulsada por IA", eyebrowPart2: "Parte II · Organización impulsada por IA", prevEssay: "Ensayo anterior", nextEssay: "Siguiente ensayo", allEssays: "Ver todos los ensayos",
     moreEssays: "Más ensayos y notas", tutorialsEyebrow: "Tutoriales · Guía estructurada",
     founderRole: "Aprendiz · Explorador · Constructor",
     footerBio: "Ensayos sobre productos independientes, plataformas de agentes empresariales y flujos de trabajo con IA.",
@@ -656,7 +656,7 @@ function blogPostNavigation(post, siblingPosts = []) {
     ? `<a class="companion-dossier-card${companion.coverUrl ? " has-companion-cover" : ""}" href="${companion.url}">
         ${companion.coverUrl ? `<span class="companion-cover-preview" aria-hidden="true"><img src="${companion.coverUrl}" alt="" loading="lazy" decoding="async"></span>` : ""}
         <span class="companion-dossier-copy">
-          <span class="companion-dossier-eyebrow">${escapeHtml(ed.companionLabel)} · ${escapeHtml(ed.sisterKicker)}</span>
+          <span class="companion-dossier-eyebrow">${escapeHtml(companion.slug === "enterprise-ai-four-stages" ? ed.eyebrowPart1 : ed.eyebrowPart2)}</span>
           <strong class="companion-dossier-title">${escapeHtml(companion.title)}</strong>
           <span class="companion-dossier-desc">${escapeHtml(companion.description)}</span>
           <span class="companion-dossier-cta inline-icon-link"><span>${escapeHtml(ed.readEssay)}</span>${iconArrowRight()}</span>

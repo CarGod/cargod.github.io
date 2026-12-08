@@ -349,5 +349,5 @@ Chatbot、AI + Tools、Copilot、Agent，并不是一套所有企业都必须照
 
 ## 延伸阅读
 
-- 工程架构姊妹篇：[如何构建AI型组织的底层Agent平台？](/blog/ai-org-agent-platform/)
+- 下篇 · 工程架构：[如何构建AI型组织的底层Agent平台？](/blog/ai-org-agent-platform/)
 - 实践基础：[提示工程指南](/tutorials/prompt-engineering/)

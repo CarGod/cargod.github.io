@@ -353,5 +353,5 @@ Chatbot、AI + Tools、Copilot、Agent 不是所有企業都必須照做的業�
 
 ## 繼續閱讀
 
-- 工程架構姊妹篇：[如何構建AI型組織的底層Agent平台？](/blog/ai-org-agent-platform/)
+- 下篇 · 工程架構：[如何構建AI型組織的底層Agent平台？](/blog/ai-org-agent-platform/)
 - 實踐基礎：[提示工程指南](/tutorials/prompt-engineering/)

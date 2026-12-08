@@ -353,5 +353,5 @@ Chatbot, AI + Tools, Copilot, Agent는 모든 기업이 따라야 할 업계 표
 
 ## 이어서 읽기
 
-- 엔지니어링 아키텍처 자매편: [AI형 조직의 기반 Agent 플랫폼은 어떻게 구축할까?](/blog/ai-org-agent-platform/)
+- 2부 · 엔지니어링 아키텍처: [AI형 조직의 기반 Agent 플랫폼은 어떻게 구축할까?](/blog/ai-org-agent-platform/)
 - 실전 기초: [프롬프트 엔지니어링 가이드](/tutorials/prompt-engineering/)
