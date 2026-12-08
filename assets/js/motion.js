@@ -1513,6 +1513,128 @@
     });
   });
 
+  /* ========================================================================
+     9b. Article Share Bar: Copy Link + Offline WeChat QR Dialog
+     ======================================================================== */
+  const writeClipboard = async (text) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (_) {
+      const previous = document.activeElement;
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.append(area);
+      area.select();
+      const ok = document.execCommand("copy");
+      area.remove();
+      previous?.focus?.({ preventScroll: true });
+      return ok;
+    }
+  };
+
+  const bindShareCopy = (btn, getUrl) => {
+    let timer = 0;
+    btn.addEventListener("click", async () => {
+      if (!await writeClipboard(getUrl())) return;
+      btn.dataset.copied = "true";
+      clearTimeout(timer);
+      timer = window.setTimeout(() => { btn.dataset.copied = "false"; }, 1800);
+    });
+  };
+
+  document.querySelectorAll("[data-share-copy]").forEach((btn) => bindShareCopy(btn, () => btn.dataset.shareUrl));
+
+  const wechatTriggers = [...document.querySelectorAll("[data-share-wechat]")];
+  // Fetched up front (same origin) so the dialog opens instantly, even if the network drops later.
+  const qrModule = wechatTriggers.length ? import("./qr.js") : null;
+  qrModule?.catch(() => {});
+  let wechatEl = null;
+  let wechatOpen = false;
+  let wechatReturnFocus = null;
+
+  const ensureWechatDialog = (trigger) => {
+    if (wechatEl) return wechatEl;
+    wechatEl = document.createElement("div");
+    wechatEl.className = "wechat-qr-backdrop";
+    wechatEl.dataset.open = "false";
+    wechatEl.setAttribute("data-pagefind-ignore", "");
+    wechatEl.innerHTML = `
+      <div class="wechat-qr-dialog" role="dialog" aria-modal="true" aria-labelledby="wechat-qr-heading" tabindex="-1">
+        <div class="wechat-qr-head">
+          <span class="wechat-qr-heading" id="wechat-qr-heading"><span>微信扫码分享</span></span>
+          <button type="button" class="wechat-qr-close" aria-label="关闭"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        </div>
+        <div class="wechat-qr-canvas"></div>
+        <p class="wechat-qr-title"></p>
+        <p class="wechat-qr-hint">打开微信「扫一扫」，分享至好友或朋友圈</p>
+        <button type="button" class="share-btn wechat-qr-copy" data-share="copy" data-copied="false"></button>
+      </div>
+    `;
+    // Reuse the build-time icons from the share bar so each glyph has a single source.
+    wechatEl.querySelector(".wechat-qr-heading").prepend(trigger.querySelector(".share-icon").cloneNode(true));
+    const copyBtn = wechatEl.querySelector(".wechat-qr-copy");
+    const barCopy = document.querySelector("[data-share-copy]");
+    if (barCopy) copyBtn.append(...[...barCopy.children].map((node) => node.cloneNode(true)));
+    const idle = copyBtn.querySelector(".share-copy-idle");
+    if (idle) idle.textContent = "复制文章链接";
+    bindShareCopy(copyBtn, () => wechatEl.dataset.url);
+
+    wechatEl.addEventListener("click", (event) => {
+      if (event.target === wechatEl) closeWechat();
+    });
+    wechatEl.querySelector(".wechat-qr-close").addEventListener("click", () => closeWechat());
+    wechatEl.addEventListener("keydown", (event) => {
+      if (event.key !== "Tab") return;
+      const stops = [...wechatEl.querySelectorAll("button")];
+      const index = stops.indexOf(document.activeElement);
+      const next = event.shiftKey ? (index <= 0 ? stops.length - 1 : index - 1) : (index + 1) % stops.length;
+      event.preventDefault();
+      stops[next].focus();
+    });
+    document.body.append(wechatEl);
+    return wechatEl;
+  };
+
+  const openWechat = async (trigger) => {
+    const encoder = await qrModule.catch(() => null);
+    if (!encoder) {
+      // Encoder failed to load: still give the reader the link.
+      document.querySelector("[data-share-copy]")?.click();
+      return;
+    }
+    if (wechatOpen) return;
+    const dialog = ensureWechatDialog(trigger);
+    const { shareUrl, shareTitle } = trigger.dataset;
+    dialog.dataset.url = shareUrl;
+    dialog.querySelector(".wechat-qr-canvas").innerHTML = encoder.createQrSvg(shareUrl, { label: `${shareTitle} 的微信分享二维码` });
+    dialog.querySelector(".wechat-qr-title").textContent = shareTitle;
+    dialog.querySelector(".wechat-qr-copy").dataset.copied = "false";
+    wechatReturnFocus = trigger;
+    wechatOpen = true;
+    lockPageScroll();
+    // Browsers that honour scrollbar-gutter already keep fixed boxes out of the gutter, so the
+    // page-wide value would pad twice and push the card 7.5px off the page axis.
+    const bodyContentWidth = document.body.getBoundingClientRect().width - parseFloat(getComputedStyle(document.body).paddingRight);
+    const overhang = Math.max(0, dialog.getBoundingClientRect().width - bodyContentWidth);
+    dialog.style.setProperty("--fixed-scrollbar-comp", `${overhang.toFixed(2)}px`);
+    void dialog.offsetWidth; // commit the closed state so the first open animates too
+    dialog.dataset.open = "true";
+    dialog.querySelector(".wechat-qr-dialog").focus({ preventScroll: true });
+  };
+
+  const closeWechat = () => {
+    if (!wechatEl || !wechatOpen) return;
+    wechatOpen = false;
+    wechatEl.dataset.open = "false";
+    unlockPageScroll();
+    wechatReturnFocus?.focus({ preventScroll: true });
+  };
+
+  wechatTriggers.forEach((trigger) => trigger.addEventListener("click", () => openWechat(trigger)));
+
   // Global keyboard shortcut: ⌘K / Ctrl+K & ESC
   window.addEventListener("keydown", (event) => {
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
@@ -1528,6 +1650,9 @@
       } else if (cmdkOpen) {
         event.preventDefault();
         closeCmdk();
+      } else if (wechatOpen) {
+        event.preventDefault();
+        closeWechat();
       }
     }
   });

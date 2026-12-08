@@ -1873,3 +1873,330 @@
     padding: 18px;
   }
 }
+
+/* ==========================================================================
+   Article Share Bar (single line, no wrapper card) + WeChat QR Dialog
+   ========================================================================== */
+.article-share-bar {
+  margin: 48px 0 8px;
+  padding: 22px 0 4px;
+  border-top: 1px solid var(--line-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+}
+
+.article-share-label {
+  font-size: 13px;
+  font-weight: 560;
+  color: var(--ink-muted);
+}
+
+.article-share-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.share-btn {
+  --brand-ink: var(--accent-cobalt);
+}
+
+/* `:root` + two classes so the resting colour beats `.prose a:hover` on touch screens */
+:root .article-share-bar .share-btn,
+:root .wechat-qr-dialog .share-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 36px;
+  margin: 0;
+  padding: 0 13.5px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--ink-secondary);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 560;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    color 160ms cubic-bezier(0.2, 0, 0, 1),
+    background-color 160ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 160ms cubic-bezier(0.2, 0, 0, 1),
+    transform 160ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+:root[data-theme="light"] .article-share-bar .share-btn,
+:root[data-theme="light"] .wechat-qr-dialog .share-btn {
+  border-color: rgba(15, 23, 42, 0.09);
+  background: rgba(15, 23, 42, 0.035);
+}
+
+.share-btn[data-share="wechat"] { --brand-ink: #07c160; }
+.share-btn[data-share="weibo"] { --brand-ink: #e6162d; }
+.share-btn[data-share="line"] { --brand-ink: #06c755; }
+.share-btn[data-share="facebook"] { --brand-ink: #1877f2; }
+.share-btn[data-share="linkedin"] { --brand-ink: #0a66c2; }
+.share-btn[data-share="reddit"] { --brand-ink: #ff4500; }
+.share-btn[data-share="hatena"] { --brand-ink: #00a4de; }
+.share-btn[data-share="naver"] { --brand-ink: #03c75a; }
+.share-btn[data-share="whatsapp"] { --brand-ink: #25d366; }
+.article-share-bar .share-btn[data-share="x"],
+.article-share-bar .share-btn[data-share="threads"] { --brand-ink: #f8fafc; }
+:root[data-theme="light"] .article-share-bar .share-btn[data-share="x"],
+:root[data-theme="light"] .article-share-bar .share-btn[data-share="threads"] { --brand-ink: #0f172a; }
+
+@media (hover: hover) {
+  :root .article-share-bar .share-btn:hover,
+  :root .wechat-qr-dialog .share-btn:hover {
+    --brand-tint: color-mix(in srgb, var(--brand-ink) 9%, transparent);
+    --brand-border: color-mix(in srgb, var(--brand-ink) 32%, transparent);
+    color: var(--brand-ink);
+    background: var(--brand-tint);
+    border-color: var(--brand-border);
+    transform: translateY(-1.5px);
+  }
+}
+
+:root .article-share-bar .share-btn:active,
+:root .wechat-qr-dialog .share-btn:active {
+  transform: scale(0.97);
+}
+
+:root .article-share-bar .share-btn[data-copied="true"],
+:root .wechat-qr-dialog .share-btn[data-copied="true"] {
+  color: #10b981;
+  border-color: color-mix(in srgb, #10b981 36%, transparent);
+  background: color-mix(in srgb, #10b981 10%, transparent);
+}
+
+:root[data-theme="light"] .article-share-bar .share-btn[data-copied="true"],
+:root[data-theme="light"] .wechat-qr-dialog .share-btn[data-copied="true"] {
+  color: #059669;
+  border-color: color-mix(in srgb, #059669 32%, transparent);
+  background: color-mix(in srgb, #059669 8%, transparent);
+}
+
+.share-icon {
+  flex: none;
+}
+
+.share-swap {
+  display: inline-grid;
+  justify-items: center;
+  align-items: center;
+}
+
+.share-swap > * {
+  grid-area: 1 / 1;
+}
+
+.share-copy-done {
+  visibility: hidden;
+}
+
+.share-icon-check {
+  opacity: 0;
+  transform: scale(0.4);
+}
+
+[data-copied="true"] .share-copy-idle,
+[data-copied="true"] .share-icon-link {
+  visibility: hidden;
+}
+
+[data-copied="true"] .share-copy-done {
+  visibility: visible;
+}
+
+[data-copied="true"] .share-icon-check {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 120ms linear, transform 360ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* No focus rings. The dialog card only drops the outline: its box-shadow is elevation, not a ring. */
+.wechat-qr-dialog:focus,
+.wechat-qr-dialog:focus-visible {
+  outline: none !important;
+}
+
+:root .share-btn:focus,
+:root .share-btn:focus-visible,
+:root .wechat-qr-close:focus,
+:root .wechat-qr-close:focus-visible {
+  outline: none !important;
+  box-shadow: none;
+}
+
+/* Horizontal padding stays 0 so the card shares the page's centre axis while scroll is locked */
+.wechat-qr-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 210; /* above the header, below ⌘K so the palette can stack on top */
+  display: flex;
+  overflow-y: auto;
+  padding: 16px 0;
+  background: rgba(2, 6, 17, 0.68);
+  -webkit-backdrop-filter: blur(10px) saturate(130%);
+  backdrop-filter: blur(10px) saturate(130%);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 160ms cubic-bezier(0.4, 0, 1, 1), visibility 160ms;
+}
+
+:root[data-theme="light"] .wechat-qr-backdrop {
+  background: rgba(15, 23, 42, 0.36);
+}
+
+/* openWechat() sets the variable on this element to the width it really overhangs the page by */
+html[data-scroll-locked="true"] .wechat-qr-backdrop {
+  padding-right: var(--fixed-scrollbar-comp, 0px);
+}
+
+.wechat-qr-backdrop[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 240ms cubic-bezier(0.16, 1, 0.3, 1), visibility 0s;
+}
+
+.wechat-qr-dialog {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(320px, calc(100vw - 32px));
+  margin: auto;
+  padding: 22px 22px 20px;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 24px;
+  background: rgba(10, 18, 36, 0.86);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+  box-shadow: 0 24px 64px rgba(2, 6, 17, 0.36);
+  color: var(--ink-primary);
+  text-align: center;
+  transform: translateY(8px) scale(0.97);
+  transition: transform 160ms cubic-bezier(0.4, 0, 1, 1);
+}
+
+:root[data-theme="light"] .wechat-qr-dialog {
+  border-color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 24px 64px rgba(15, 23, 42, 0.2);
+}
+
+.wechat-qr-backdrop[data-open="true"] .wechat-qr-dialog {
+  transform: none;
+  transition: transform 360ms cubic-bezier(0.28, 1.3, 0.36, 1);
+}
+
+.wechat-qr-head {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.wechat-qr-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 620;
+}
+
+.wechat-qr-heading .share-icon {
+  width: 18px;
+  height: 18px;
+  color: #07c160;
+}
+
+.wechat-qr-close {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(148, 163, 184, 0.14);
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: background-color 160ms cubic-bezier(0.2, 0, 0, 1), color 160ms cubic-bezier(0.2, 0, 0, 1), transform 100ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.wechat-qr-close:hover {
+  background: rgba(148, 163, 184, 0.26);
+  color: var(--ink-primary);
+}
+
+.wechat-qr-close:active {
+  transform: scale(0.97);
+}
+
+/* Always dark ink on white, in both themes, so phone cameras lock on instantly */
+.wechat-qr-canvas {
+  flex: none;
+  width: 192px;
+  height: 192px;
+  margin-top: 16px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.wechat-qr-canvas svg {
+  display: block;
+}
+
+.wechat-qr-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin: 14px 0 0;
+  font-size: 14px;
+  font-weight: 620;
+  line-height: 1.5;
+}
+
+.wechat-qr-hint {
+  margin: 6px 0 14px;
+  color: var(--ink-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+@media (pointer: coarse) {
+  .article-share-actions {
+    row-gap: 10px;
+  }
+
+  .article-share-bar .share-btn::after,
+  .wechat-qr-dialog .share-btn::after,
+  .wechat-qr-close::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 44px);
+    height: 44px;
+    transform: translate(-50%, -50%);
+  }
+}
+
+@media (max-width: 640px) {
+  .article-share-actions {
+    width: 100%;
+  }
+}

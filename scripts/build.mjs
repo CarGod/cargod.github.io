@@ -12,6 +12,7 @@ import { councilMethods, renderMethodCard } from "./lib/council-cards.mjs";
 import { renderCouncil, councilHomeCard } from "./lib/council.mjs";
 import { createMarkdownRenderer } from "./lib/markdown.mjs";
 import { renderLlms } from "./lib/llms.mjs";
+import { renderShareBar } from "./lib/social-share.mjs";
 import { iconArrowRight, iconArrowLeft, iconArrowUpRight, iconSearch, iconRss } from "./lib/icons.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -687,6 +688,7 @@ function renderArticle(post, siblingPosts = []) {
   const seriesNav = seriesNavigation(post);
   const blogDossier = blogPostNavigation(post, siblingPosts);
   const readTime = formatReadingTime(post.locale, post.readingMinutes || 5);
+  const shareBar = renderShareBar(post);
   const breadcrumbItems = [
     { "@type": "ListItem", position: 1, name: LOCALES[post.locale].home, item: localeUrl(post.locale, "/") },
     { "@type": "ListItem", position: 2, name: LOCALES[post.locale][post.section], item: localeUrl(post.locale, `/${post.section}/`) }
@@ -726,7 +728,7 @@ function renderArticle(post, siblingPosts = []) {
     <div class="content-layout content-shell${!toc && !seriesNav.sidebar ? " content-layout-single" : ""}">
       <div class="content-main">
         ${mobileToc}
-        <article class="prose" data-pagefind-body data-pagefind-filter="section:${post.section}">${body}${seriesNav.footer}${blogDossier}${authorCard}</article>
+        <article class="prose" data-pagefind-body data-pagefind-filter="section:${post.section}">${body}${shareBar}${seriesNav.footer}${blogDossier}${authorCard}</article>
       </div>
       ${toc || seriesNav.sidebar ? `<aside class="content-sidebar" data-pagefind-ignore>${seriesNav.sidebar}${toc ? `<nav class="content-toc" aria-label="${escapeHtml(TUTORIAL_COPY[post.locale].toc)}"><strong>${escapeHtml(TUTORIAL_COPY[post.locale].toc)}</strong>${toc}</nav>` : ""}</aside>` : ""}
     </div>
