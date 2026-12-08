@@ -1003,12 +1003,39 @@ html.js-motion-ready [data-reveal].is-revealed {
 .about h2,
 .contact h2 {
   margin: 0;
-  font-size: clamp(24px, 3vw, 35px);
-  line-height: 1.22;
-  letter-spacing: -0.025em;
+  max-width: 100%;
+  font-size: clamp(24px, 2.8vw, 34px);
+  line-height: 1.26;
+  letter-spacing: -0.024em;
   font-weight: 700;
   color: var(--ink-primary);
+  text-wrap: pretty;
+  word-break: auto-phrase;
+  overflow-wrap: break-word;
+}
+
+.about h2 {
+  font-size: clamp(24px, 2.75vw, 33px);
+}
+
+:lang(en) .section-split-head h2,
+:lang(en) .section-heading h2,
+:lang(en) .about h2,
+:lang(en) .contact h2,
+:lang(es) .section-split-head h2,
+:lang(es) .section-heading h2,
+:lang(es) .about h2,
+:lang(es) .contact h2 {
+  max-width: 36ch;
   text-wrap: balance;
+  word-break: normal;
+}
+
+:lang(ko) .section-split-head h2,
+:lang(ko) .section-heading h2,
+:lang(ko) .about h2,
+:lang(ko) .contact h2 {
+  word-break: keep-all;
 }
 
 .section-head-link {
@@ -1054,8 +1081,8 @@ html.js-motion-ready [data-reveal].is-revealed {
 /* About & Editorial Principles */
 .about {
   display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
-  gap: 48px;
+  grid-template-columns: 152px minmax(0, 1fr);
+  gap: 36px;
   border-top: 1px solid var(--line-subtle);
 }
 
@@ -1065,15 +1092,25 @@ html.js-motion-ready [data-reveal].is-revealed {
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.08em;
-  padding-top: 4px;
+  padding-top: 8px;
+}
+
+.about-copy {
+  min-width: 0;
 }
 
 .about-copy > p {
-  max-width: 66ch;
+  max-width: 44em;
   margin: 20px 0 0;
   color: var(--ink-secondary);
   font-size: 16px;
   line-height: 1.75;
+  text-wrap: pretty;
+}
+
+:lang(en) .about-copy > p,
+:lang(es) .about-copy > p {
+  max-width: 66ch;
 }
 
 /* Optical Glass Contact Panel */
@@ -1576,11 +1613,24 @@ html.js-motion-ready [data-reveal].is-revealed {
 
 .product-hero h1 {
   margin: 0 auto;
-  max-width: 22ch;
+  max-width: 24em;
   font-size: clamp(32px, 4.5vw, 48px);
   letter-spacing: -0.025em;
+  line-height: 1.18;
+  text-wrap: pretty;
+  word-break: auto-phrase;
+}
+
+:lang(en) .product-hero h1,
+:lang(es) .product-hero h1 {
+  max-width: 24ch;
   line-height: 1.16;
   text-wrap: balance;
+  word-break: normal;
+}
+
+:lang(ko) .product-hero h1 {
+  word-break: keep-all;
 }
 
 .product-hero .tagline {

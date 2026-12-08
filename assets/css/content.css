@@ -41,28 +41,41 @@
 }
 
 .content-header h1 {
-  max-width: 26ch;
+  max-width: 100%;
   margin: 0;
   font-size: clamp(28px, 3.6vw, 43px);
-  line-height: 1.2;
+  line-height: 1.22;
   letter-spacing: -0.026em;
   font-weight: 740;
   color: var(--ink-primary);
-  text-wrap: balance;
+  text-wrap: pretty;
+  word-break: auto-phrase;
 }
 
 :lang(en) .content-header h1,
 :lang(es) .content-header h1 {
-  max-width: 30ch;
+  max-width: 32ch;
   line-height: 1.16;
+  text-wrap: balance;
+  word-break: normal;
+}
+
+:lang(ko) .content-header h1 {
+  word-break: keep-all;
 }
 
 .content-header .content-lede {
-  max-width: 66ch;
+  max-width: 44em;
   margin: 18px 0 0;
   color: var(--ink-secondary);
   font-size: 17px;
   line-height: 1.74;
+  text-wrap: pretty;
+}
+
+:lang(en) .content-header .content-lede,
+:lang(es) .content-header .content-lede {
+  max-width: 66ch;
 }
 
 .content-actions {
@@ -153,9 +166,15 @@
 }
 
 .listing-intro {
-  max-width: 66ch;
+  max-width: 44em;
   margin-bottom: 32px;
   color: var(--ink-secondary);
+  text-wrap: pretty;
+}
+
+:lang(en) .listing-intro,
+:lang(es) .listing-intro {
+  max-width: 66ch;
 }
 
 .listing-lead {
@@ -272,7 +291,21 @@
   letter-spacing: -0.015em;
   font-weight: 650;
   color: var(--ink-primary);
+  text-wrap: pretty;
+  word-break: auto-phrase;
+}
+
+:lang(en) .content-card h2,
+:lang(en) .content-card h3,
+:lang(es) .content-card h2,
+:lang(es) .content-card h3 {
   text-wrap: balance;
+  word-break: normal;
+}
+
+:lang(ko) .content-card h2,
+:lang(ko) .content-card h3 {
+  word-break: keep-all;
 }
 
 .content-card-featured h2 {
@@ -295,6 +328,7 @@
   -webkit-line-clamp: 2;
   overflow: hidden;
   min-height: 44px;
+  text-wrap: pretty;
 }
 
 .content-card-featured .card-summary {
