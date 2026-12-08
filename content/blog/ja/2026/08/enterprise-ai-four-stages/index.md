@@ -353,4 +353,5 @@ Chatbot、AI + Tools、Copilot、Agent は、全企業が従う業界標準で�
 
 ## 続けて読む
 
-[プロンプトエンジニアリング・ガイド](/tutorials/prompt-engineering/)
+- エンジニアリング設計の姉妹編：[AI型組織を支える基盤Agentプラットフォームをどう構築するか？](/blog/ai-org-agent-platform/)
+- 実践の基礎：[プロンプトエンジニアリング・ガイド](/tutorials/prompt-engineering/)

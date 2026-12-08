@@ -8,6 +8,7 @@ import { assets as enterpriseAiAssets, localeData as enterpriseAiLocaleData } fr
 import { assets as aiReadingAssets, localeData as aiReadingLocaleData } from "./generate-ai-reading-localized-visuals.mjs";
 import { assets as anxietyAssets, localeData as anxietyLocaleData } from "./generate-escaping-ai-anxiety-visuals.mjs";
 import { assets as hungerAssets, localeData as hungerLocaleData } from "./generate-hunger-beats-tenure-visuals.mjs";
+import { assets as agentPlatformAssets, localeData as agentPlatformLocaleData } from "./generate-ai-org-agent-platform-visuals.mjs";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SOURCE_ROOT = path.join(REPO_ROOT, "content/blog");
@@ -82,6 +83,12 @@ const blogSuites = [
     relativePostPath: "2026/10/hunger-beats-tenure",
     assets: hungerAssets,
     localeData: hungerLocaleData
+  },
+  {
+    slug: "ai-org-agent-platform",
+    relativePostPath: "2026/12/ai-org-agent-platform",
+    assets: agentPlatformAssets,
+    localeData: agentPlatformLocaleData
   }
 ];
 

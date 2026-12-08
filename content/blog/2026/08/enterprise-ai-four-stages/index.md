@@ -346,3 +346,8 @@ Chatbot、AI + Tools、Copilot、Agent，并不是一套所有企业都必须照
 ## 关注公众号
 
 如果你也在关注企业 AI、Agent 和真实业务落地，欢迎关注公众号「刘路飞」。后面还会继续聊这些问题。
+
+## 延伸阅读
+
+- 工程架构姊妹篇：[如何构建AI型组织的底层Agent平台？](/blog/ai-org-agent-platform/)
+- 实践基础：[提示工程指南](/tutorials/prompt-engineering/)

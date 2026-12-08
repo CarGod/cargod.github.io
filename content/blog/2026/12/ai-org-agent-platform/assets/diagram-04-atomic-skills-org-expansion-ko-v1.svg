@@ -1,0 +1,199 @@
+<svg lang="ko" data-locale="ko" xmlns="http://www.w3.org/2000/svg" width="1440" height="960" viewBox="0 0 1440 960">
+  <title>하나의 기반이 전사를 지원: 원자 스킬 분리와 직무 횡단 재사용 모델</title>
+  <defs>
+    <linearGradient id="canvasBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F9FBFF"/>
+      <stop offset="1" stop-color="#EEF4FC"/>
+    </linearGradient>
+    <pattern id="dotMatrix" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.1" fill="#0F1E36" opacity="0.055"/>
+    </pattern>
+  </defs>
+
+  <rect width="1440" height="960" fill="url(#canvasBg)"/>
+  <rect width="1440" height="960" fill="url(#dotMatrix)"/>
+
+  <g font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Malgun Gothic, sans-serif" text-rendering="geometricPrecision">
+    <rect x="56" y="42" width="44" height="5" rx="2.5" fill="#2563EB"/>
+    <rect x="108" y="42" width="16" height="5" rx="2.5" fill="#F97316"/>
+    <text x="1384" y="51" text-anchor="end" fill="#64748B" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="1.8">04 / ATOMIC SKILLS &amp; ORG EXPANSION</text>
+    <text x="56" y="96" fill="#0F1E36" font-size="36" font-weight="800">하나의 기반으로 전사 확장: 원자 스킬 분리와 직무 횡단 재사용</text>
+    <text x="56" y="130" fill="#475569" font-size="17.5">‘최소 입도 + 통일 JSON 계약 + 하위 호환’ 3대 철칙으로 스킬만 늘려 전사 AI 직무를 확장</text>
+
+    <!-- TOP LEFT CARD: ATOMIC SKILLS PRINCIPLE -->
+    <rect x="56" y="166" width="648" height="354" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="80" y="202" fill="#0F1E36" font-size="20" font-weight="800">왜 스킬은 반드시 ‘최소 입도’로 분리해야 할까?</text>
+    <text x="80" y="226" fill="#64748B" font-size="14">스킬은 단일 원자 동작만 맡고 비즈니스 흐름을 섞지 않는다</text>
+
+    <!-- Anti-pattern box -->
+    <rect x="80" y="242" width="600" height="98" rx="14" fill="#FFF5F5" stroke="#FCA5A5" stroke-width="1.4"/>
+    <rect x="96" y="254" width="96" height="24" rx="12" fill="#DC2626"/>
+    <text x="144" y="270" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">× 결합 실패 사례</text>
+    <text x="204" y="271" fill="#991B1B" font-size="14.5" font-weight="800">업무 흐름을 하나의 블랙박스 스킬로 묶음 (예: 미성년자 환불)</text>
+    <text x="96" y="302" fill="#7F1D1D" font-size="13">‘선 환불 → 후 제한’ 하드코딩: 단독 환불이나 선 제한 업무에서 전혀 재사용 불가.</text>
+    <text x="96" y="324" fill="#7F1D1D" font-size="13">순서가 바뀌면 개발자가 하부 스킬 코드를 고쳐 재배포해야 함.</text>
+
+    <!-- Correct atomic box -->
+    <rect x="80" y="352" width="600" height="102" rx="14" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.4"/>
+    <rect x="96" y="364" width="96" height="24" rx="12" fill="#0F766E"/>
+    <text x="144" y="380" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">✓ 원자화 정답</text>
+    <text x="204" y="381" fill="#0F766E" font-size="14.5" font-weight="800">단일 책임 원자 스킬로 분해하고, 순서는 워크플로에서 자유 조합</text>
+    <rect x="96" y="400" width="106" height="36" rx="10" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.4"/>
+      <text x="149" y="423" text-anchor="middle" fill="#0F766E" font-size="13" font-weight="700">원결제 환불</text>
+    <rect x="212" y="400" width="106" height="36" rx="10" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.4"/>
+      <text x="265" y="423" text-anchor="middle" fill="#0F766E" font-size="13" font-weight="700">계정 리스크</text>
+    <rect x="328" y="400" width="106" height="36" rx="10" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.4"/>
+      <text x="381" y="423" text-anchor="middle" fill="#0F766E" font-size="13" font-weight="700">음성 발신</text>
+    <rect x="444" y="400" width="106" height="36" rx="10" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.4"/>
+      <text x="497" y="423" text-anchor="middle" fill="#0F766E" font-size="13" font-weight="700">증빙 검증</text>
+    <rect x="560" y="400" width="106" height="36" rx="10" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.4"/>
+      <text x="613" y="423" text-anchor="middle" fill="#0F766E" font-size="13" font-weight="700">상담원 이관</text>
+
+    <rect x="80" y="468" width="194" height="34" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+      <text x="177" y="490" text-anchor="middle" fill="#1E293B" font-size="12.5" font-weight="700">① RESTful 증분 추가+버전화</text>
+    <rect x="284" y="468" width="194" height="34" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+      <text x="381" y="490" text-anchor="middle" fill="#1E293B" font-size="12.5" font-weight="700">② 단일 원자 책임·로직 분리</text>
+    <rect x="488" y="468" width="194" height="34" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+      <text x="585" y="490" text-anchor="middle" fill="#1E293B" font-size="12.5" font-weight="700">③ 통일 표준 JSON 엔벨로프</text>
+
+    <!-- TOP RIGHT CARD: REAL DISPUTE FLOW -->
+    <rect x="726" y="166" width="658" height="354" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="750" y="202" fill="#0F1E36" font-size="20" font-weight="800">실전 사례: 고난도 민원 전 자동 종결 흐름</text>
+    <text x="750" y="226" fill="#64748B" font-size="14">결제 분쟁 / 미성년자 오결제 환불로 멀티모달 검증·음성 발신·사람 이관을 연결</text>
+
+    
+    <rect x="750" y="244" width="188" height="106" rx="14" fill="#F0F7FF" stroke="#93C5FD" stroke-width="1.4"/>
+    <rect x="762" y="258" width="26" height="20" rx="6" fill="#1D4ED8"/>
+    <text x="775" y="272" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="800">01</text>
+    <text x="794" y="273" fill="#0F1E36" font-size="14" font-weight="800">정기 순찰·등록</text>
+    <text x="764" y="306" fill="#334155" font-size="13">미해결 민원 정기 스캔</text>
+    <text x="764" y="330" fill="#475569" font-size="13">연관 계정 조회 및 저장</text>
+
+    <rect x="960" y="244" width="188" height="106" rx="14" fill="#F0F7FF" stroke="#93C5FD" stroke-width="1.4"/>
+    <rect x="972" y="258" width="26" height="20" rx="6" fill="#1D4ED8"/>
+    <text x="985" y="272" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="800">02</text>
+    <text x="1004" y="273" fill="#0F1E36" font-size="14" font-weight="800">규정 시간창 대기</text>
+    <text x="974" y="306" fill="#334155" font-size="13">주간 적합 시간대까지 대기</text>
+    <text x="974" y="330" fill="#475569" font-size="13">심야 발신 민원 방지</text>
+
+    <rect x="1170" y="244" width="188" height="106" rx="14" fill="#F0F7FF" stroke="#93C5FD" stroke-width="1.4"/>
+    <rect x="1182" y="258" width="26" height="20" rx="6" fill="#1D4ED8"/>
+    <text x="1195" y="272" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="800">03</text>
+    <text x="1214" y="273" fill="#0F1E36" font-size="14" font-weight="800">음성 다회차 소통</text>
+    <text x="1184" y="306" fill="#334155" font-size="13">AI 발신으로 요구 확인</text>
+    <text x="1184" y="330" fill="#475569" font-size="13">합의까지 맥락 유지 소통</text>
+
+    <rect x="750" y="386" width="188" height="106" rx="14" fill="#FFF7F5" stroke="#FCA5A5" stroke-width="1.4"/>
+    <rect x="762" y="400" width="26" height="20" rx="6" fill="#DC2626"/>
+    <text x="775" y="414" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="800">06</text>
+    <text x="794" y="415" fill="#0F1E36" font-size="14" font-weight="800">안내 / 예외 이관</text>
+    <text x="764" y="448" fill="#334155" font-size="13">성공: 입금·배려 메시지 안내</text>
+    <text x="764" y="472" fill="#475569" font-size="13">실패: 즉시 상담원 이관</text>
+
+    <rect x="960" y="386" width="188" height="106" rx="14" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.4"/>
+    <rect x="972" y="400" width="26" height="20" rx="6" fill="#0F766E"/>
+    <text x="985" y="414" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="800">05</text>
+    <text x="1004" y="415" fill="#0F1E36" font-size="14" font-weight="800">잔액 확인·환불</text>
+    <text x="974" y="448" fill="#334155" font-size="13">잔액·환불 비율 검산</text>
+    <text x="974" y="472" fill="#475569" font-size="13">원결제 환불 스킬 실행</text>
+
+    <rect x="1170" y="386" width="188" height="106" rx="14" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.4"/>
+    <rect x="1182" y="400" width="26" height="20" rx="6" fill="#0F766E"/>
+    <text x="1195" y="414" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="800">04</text>
+    <text x="1214" y="415" fill="#0F1E36" font-size="14" font-weight="800">멀티모달 검증</text>
+    <text x="1184" y="448" fill="#334155" font-size="13">신분 증명 자동 파싱</text>
+    <text x="1184" y="472" fill="#475569" font-size="13">결제 캡처와 청구서 대조</text>
+
+    <!-- Snaking Flow Arrows: 01->02->03->04->05->06 -->
+    <line x1="940" y1="297" x2="956" y2="297" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M950 291 L957 297 L950 303" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="1150" y1="297" x2="1166" y2="297" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M1160 291 L1167 297 L1160 303" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="1264" y1="352" x2="1264" y2="381" stroke="#0F766E" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M1258 375 L1264 383 L1270 375" fill="none" stroke="#0F766E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="1168" y1="439" x2="1152" y2="439" stroke="#0F766E" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M1158 433 L1151 439 L1158 445" fill="none" stroke="#0F766E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="958" y1="439" x2="942" y2="439" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M948 433 L941 439 L948 445" fill="none" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- BOTTOM CARD: HORIZONTAL ORG EXPANSION -->
+    <rect x="56" y="544" width="1328" height="314" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="80" y="578" fill="#0F1E36" font-size="19" font-weight="800">가로 확장: 하나의 기반 Agent 플랫폼에 스킬을 더해 전사 직무로 확산</text>
+
+    
+    <rect x="80" y="596" width="304" height="134" rx="16" fill="#F0F7FF" stroke="#60A5FA" stroke-width="1.5"/>
+    <text x="96" y="627" fill="#0F1E36" font-size="16" font-weight="800">고객 지원·민원</text>
+    <rect x="260" y="610" width="110" height="24" rx="12" fill="#1D4ED8"/>
+    <text x="315" y="626" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">선발 · 80% 절감</text>
+    <rect x="96" y="648" width="132" height="30" rx="8" fill="#FFFFFF" stroke="#60A5FA" stroke-opacity="0.7" stroke-width="1.2"/>
+          <text x="162" y="668" text-anchor="middle" fill="#1E293B" font-size="13" font-weight="600">멀티모달 접수</text>
+    <rect x="236" y="648" width="132" height="30" rx="8" fill="#FFFFFF" stroke="#60A5FA" stroke-opacity="0.7" stroke-width="1.2"/>
+          <text x="302" y="668" text-anchor="middle" fill="#1E293B" font-size="13" font-weight="600">음성 발신</text>
+    <rect x="96" y="686" width="132" height="30" rx="8" fill="#FFFFFF" stroke="#60A5FA" stroke-opacity="0.7" stroke-width="1.2"/>
+          <text x="162" y="706" text-anchor="middle" fill="#1E293B" font-size="13" font-weight="600">증빙 검증</text>
+    <rect x="236" y="686" width="132" height="30" rx="8" fill="#FFFFFF" stroke="#60A5FA" stroke-opacity="0.7" stroke-width="1.2"/>
+          <text x="302" y="706" text-anchor="middle" fill="#1E293B" font-size="13" font-weight="600">자동 환불</text>
+    <line x1="232" y1="774" x2="232" y2="736" stroke="#1D4ED8" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M226 743 L232 734 L238 743" fill="none" stroke="#1D4ED8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="404" y="596" width="304" height="134" rx="16" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.5"/>
+    <text x="420" y="627" fill="#0F1E36" font-size="16" font-weight="800">운영·그로스 팀</text>
+    <rect x="616" y="610" width="78" height="24" rx="12" fill="#0F766E"/>
+    <text x="655" y="626" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">가로 재사용</text>
+    <rect x="420" y="648" width="132" height="30" rx="8" fill="#FFFFFF" stroke="#5EEAD4" stroke-opacity="0.7" stroke-width="1.2"/>
+          <text x="486" y="668" text-anchor="middle" fill="#1E293B" font-size="13" font-weight="600">데이터 순찰</text>
+    <rect x="560" y="648" width="132" height="30" rx="8" fill="#FFFFFF" stroke="#5EEAD4" stroke-opacity="0.7" stroke-width="1.2"/>
+          <text x="626" y="668" text-anchor="middle" fill="#1E293B" font-size="13" font-weight="600">이상 원인분석</text>
+    <rect x="420" y="686" width="132" height="30" rx="8" fill="#FFFFFF" stroke="#5EEAD4" stroke-opacity="0.7" stroke-width="1.2"/>
+          <text x="486" y="706" text-anchor="middle" fill="#1E293B" font-size="13" font-weight="600">콘텐츠 검수</text>
+    <rect x="560" y="686" width="132" height="30" rx="8" fill="#FFFFFF" stroke="#5EEAD4" stroke-opacity="0.7" stroke-width="1.2"/>
+          <text x="626" y="706" text-anchor="middle" fill="#1E293B" font-size="13" font-weight="600">캠페인 복기</text>
+    <line x1="556" y1="774" x2="556" y2="736" stroke="#0F766E" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M550 743 L556 734 L562 743" fill="none" stroke="#0F766E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="728" y="596" width="304" height="134" rx="16" fill="#FFF7F2" stroke="#FDBA74" stroke-width="1.5"/>
+    <text x="744" y="627" fill="#0F1E36" font-size="16" font-weight="800">개발·SRE 팀</text>
+    <rect x="940" y="610" width="78" height="24" rx="12" fill="#C2410C"/>
+    <text x="979" y="626" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">가로 재사용</text>
+    <rect x="744" y="648" width="132" height="30" rx="8" fill="#FFFFFF" stroke="#FDBA74" stroke-opacity="0.7" stroke-width="1.2"/>
+          <text x="810" y="668" text-anchor="middle" fill="#1E293B" font-size="13" font-weight="600">로그 진단</text>
+    <rect x="884" y="648" width="132" height="30" rx="8" fill="#FFFFFF" stroke="#FDBA74" stroke-opacity="0.7" stroke-width="1.2"/>
+          <text x="950" y="668" text-anchor="middle" fill="#1E293B" font-size="13" font-weight="600">알림 분석</text>
+    <rect x="744" y="686" width="132" height="30" rx="8" fill="#FFFFFF" stroke="#FDBA74" stroke-opacity="0.7" stroke-width="1.2"/>
+          <text x="810" y="706" text-anchor="middle" fill="#1E293B" font-size="13" font-weight="600">변경 검증</text>
+    <rect x="884" y="686" width="132" height="30" rx="8" fill="#FFFFFF" stroke="#FDBA74" stroke-opacity="0.7" stroke-width="1.2"/>
+          <text x="950" y="706" text-anchor="middle" fill="#1E293B" font-size="13" font-weight="600">지식 검색</text>
+    <line x1="880" y1="774" x2="880" y2="736" stroke="#C2410C" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M874 743 L880 734 L886 743" fill="none" stroke="#C2410C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="1052" y="596" width="304" height="134" rx="16" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.5"/>
+    <text x="1068" y="627" fill="#0F1E36" font-size="16" font-weight="800">재무 / 법무 / HR</text>
+    <rect x="1264" y="610" width="78" height="24" rx="12" fill="#B45309"/>
+    <text x="1303" y="626" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">가로 재사용</text>
+    <rect x="1068" y="648" width="132" height="30" rx="8" fill="#FFFFFF" stroke="#FCD34D" stroke-opacity="0.7" stroke-width="1.2"/>
+          <text x="1134" y="668" text-anchor="middle" fill="#1E293B" font-size="13" font-weight="600">영수증 OCR</text>
+    <rect x="1208" y="648" width="132" height="30" rx="8" fill="#FFFFFF" stroke="#FCD34D" stroke-opacity="0.7" stroke-width="1.2"/>
+          <text x="1274" y="668" text-anchor="middle" fill="#1E293B" font-size="13" font-weight="600">계약 초심</text>
+    <rect x="1068" y="686" width="132" height="30" rx="8" fill="#FFFFFF" stroke="#FCD34D" stroke-opacity="0.7" stroke-width="1.2"/>
+          <text x="1134" y="706" text-anchor="middle" fill="#1E293B" font-size="13" font-weight="600">규정 대조</text>
+    <rect x="1208" y="686" width="132" height="30" rx="8" fill="#FFFFFF" stroke="#FCD34D" stroke-opacity="0.7" stroke-width="1.2"/>
+          <text x="1274" y="706" text-anchor="middle" fill="#1E293B" font-size="13" font-weight="600">결재 연동</text>
+    <line x1="1204" y1="774" x2="1204" y2="736" stroke="#B45309" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M1198 743 L1204 734 L1210 743" fill="none" stroke="#B45309" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Unified Dark Navy Org Base Bar -->
+    <rect x="80" y="772" width="1280" height="66" rx="14" fill="#122646"/>
+    <text x="108" y="811" fill="#FFFFFF" font-size="18" font-weight="800">전사 통합 Agent 기반</text>
+    <rect x="342" y="786" width="322" height="38" rx="10" fill="#1E3A5F" stroke="#38BDF8" stroke-opacity="0.4" stroke-width="1.2"/>
+      <text x="503" y="810" text-anchor="middle" fill="#E0F2FE" font-size="13.5" font-weight="600">LLM = 두뇌 (통합 추론·계획)</text>
+    <rect x="680" y="786" width="322" height="38" rx="10" fill="#1E3A5F" stroke="#38BDF8" stroke-opacity="0.4" stroke-width="1.2"/>
+      <text x="841" y="810" text-anchor="middle" fill="#E0F2FE" font-size="13.5" font-weight="600">원자 스킬 = 손발 (JSON 조립)</text>
+    <rect x="1018" y="786" width="322" height="38" rx="10" fill="#1E3A5F" stroke="#38BDF8" stroke-opacity="0.4" stroke-width="1.2"/>
+      <text x="1179" y="810" text-anchor="middle" fill="#E0F2FE" font-size="13.5" font-weight="600">워크플로 = 경로 (자유 편성)</text>
+
+    <!-- Editorial Takeaway Bar -->
+    <rect x="56" y="876" width="1328" height="58" rx="16" fill="#0F1E36"/>
+    <rect x="74" y="892" width="5" height="26" rx="2.5" fill="#14B8A6"/>
+    <text x="96" y="911" fill="#FFFFFF" font-size="17.5" font-weight="600">‘두뇌 + 손발 + 경로’ 추상화가 완성되면 새 문제마다 플랫폼을 다시 짓지 않고 조직에 새 스킬만 더하면 된다</text>
+  </g>
+</svg>

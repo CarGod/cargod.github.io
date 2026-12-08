@@ -1,0 +1,199 @@
+<svg lang="zh-TW" data-locale="zh-TW" xmlns="http://www.w3.org/2000/svg" width="1440" height="960" viewBox="0 0 1440 960">
+  <title>一套底座賦能全公司：原子化技能解耦與跨崗位複用模型</title>
+  <defs>
+    <linearGradient id="canvasBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F9FBFF"/>
+      <stop offset="1" stop-color="#EEF4FC"/>
+    </linearGradient>
+    <pattern id="dotMatrix" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.1" fill="#0F1E36" opacity="0.055"/>
+    </pattern>
+  </defs>
+
+  <rect width="1440" height="960" fill="url(#canvasBg)"/>
+  <rect width="1440" height="960" fill="url(#dotMatrix)"/>
+
+  <g font-family="PingFang TC, Noto Sans CJK TC, Microsoft JhengHei, sans-serif" text-rendering="geometricPrecision">
+    <rect x="56" y="42" width="44" height="5" rx="2.5" fill="#2563EB"/>
+    <rect x="108" y="42" width="16" height="5" rx="2.5" fill="#F97316"/>
+    <text x="1384" y="51" text-anchor="end" fill="#64748B" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="1.8">04 / ATOMIC SKILLS &amp; ORG EXPANSION</text>
+    <text x="56" y="96" fill="#0F1E36" font-size="36" font-weight="800">一套底座賦能全公司：原子化技能解耦與跨崗位複用模型</text>
+    <text x="56" y="130" fill="#475569" font-size="17.5">嚴守「最小顆粒度 + 統一 JSON 契約 + 版本相容」三大工程鐵律，靠擴展技能橫向長出全組織 AI 崗位</text>
+
+    <!-- TOP LEFT CARD: ATOMIC SKILLS PRINCIPLE -->
+    <rect x="56" y="166" width="648" height="354" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="80" y="202" fill="#0F1E36" font-size="20" font-weight="800">為什麼技能必須「最小顆粒度」解耦？</text>
+    <text x="80" y="226" fill="#64748B" font-size="14">技能只做單一原子動作，絕不夾帶業務流程編排</text>
+
+    <!-- Anti-pattern box -->
+    <rect x="80" y="242" width="600" height="98" rx="14" fill="#FFF5F5" stroke="#FCA5A5" stroke-width="1.4"/>
+    <rect x="96" y="254" width="96" height="24" rx="12" fill="#DC2626"/>
+    <text x="144" y="270" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">× 耦合反例</text>
+    <text x="204" y="271" fill="#991B1B" font-size="14.5" font-weight="800">把業務流程打包成一個黑盒技能（如「未成年人退款」）</text>
+    <text x="96" y="302" fill="#7F1D1D" font-size="13">內部硬編碼「先退款 → 再封鎖」邏輯：其他僅需退款或僅需風控的情境完全無法複用；</text>
+    <text x="96" y="324" fill="#7F1D1D" font-size="13">業務順序一調整，研發必須改底層技能程式碼重新發版。</text>
+
+    <!-- Correct atomic box -->
+    <rect x="80" y="352" width="600" height="102" rx="14" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.4"/>
+    <rect x="96" y="364" width="96" height="24" rx="12" fill="#0F766E"/>
+    <text x="144" y="380" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">✓ 原子正解</text>
+    <text x="204" y="381" fill="#0F766E" font-size="14.5" font-weight="800">拆分為單一職責原子技能，執行順序交由工作流程自由編排</text>
+    <rect x="96" y="400" width="106" height="36" rx="10" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.4"/>
+      <text x="149" y="423" text-anchor="middle" fill="#0F766E" font-size="13" font-weight="700">原路退款</text>
+    <rect x="212" y="400" width="106" height="36" rx="10" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.4"/>
+      <text x="265" y="423" text-anchor="middle" fill="#0F766E" font-size="13" font-weight="700">帳號風控</text>
+    <rect x="328" y="400" width="106" height="36" rx="10" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.4"/>
+      <text x="381" y="423" text-anchor="middle" fill="#0F766E" font-size="13" font-weight="700">語音外撥</text>
+    <rect x="444" y="400" width="106" height="36" rx="10" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.4"/>
+      <text x="497" y="423" text-anchor="middle" fill="#0F766E" font-size="13" font-weight="700">憑證核驗</text>
+    <rect x="560" y="400" width="106" height="36" rx="10" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.4"/>
+      <text x="613" y="423" text-anchor="middle" fill="#0F766E" font-size="13" font-weight="700">轉接人工</text>
+
+    <rect x="80" y="468" width="194" height="34" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+      <text x="177" y="490" text-anchor="middle" fill="#1E293B" font-size="12.5" font-weight="700">① RESTful 只增不改+版本化</text>
+    <rect x="284" y="468" width="194" height="34" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+      <text x="381" y="490" text-anchor="middle" fill="#1E293B" font-size="12.5" font-weight="700">② 原子單一職責無業務邏輯</text>
+    <rect x="488" y="468" width="194" height="34" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+      <text x="585" y="490" text-anchor="middle" fill="#1E293B" font-size="12.5" font-weight="700">③ 出入參統一標準 JSON 結構</text>
+
+    <!-- TOP RIGHT CARD: REAL DISPUTE FLOW -->
+    <rect x="726" y="166" width="658" height="354" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="750" y="202" fill="#0F1E36" font-size="20" font-weight="800">實戰閉環：複雜客訴全自動編排示例</text>
+    <text x="750" y="226" fill="#64748B" font-size="14">以支付爭議 / 未成年人誤消費退款為例，串聯多模態核驗、語音外撥與人工兜底</text>
+
+    
+    <rect x="750" y="244" width="188" height="106" rx="14" fill="#F0F7FF" stroke="#93C5FD" stroke-width="1.4"/>
+    <rect x="762" y="258" width="26" height="20" rx="6" fill="#1D4ED8"/>
+    <text x="775" y="272" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="800">01</text>
+    <text x="794" y="273" fill="#0F1E36" font-size="14" font-weight="800">定時巡檢建檔</text>
+    <text x="764" y="306" fill="#334155" font-size="13">定時掃描未解決投訴單</text>
+    <text x="764" y="330" fill="#475569" font-size="13">拉取關聯帳號並落庫</text>
+
+    <rect x="960" y="244" width="188" height="106" rx="14" fill="#F0F7FF" stroke="#93C5FD" stroke-width="1.4"/>
+    <rect x="972" y="258" width="26" height="20" rx="6" fill="#1D4ED8"/>
+    <text x="985" y="272" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="800">02</text>
+    <text x="1004" y="273" fill="#0F1E36" font-size="14" font-weight="800">合規時間窗觸發</text>
+    <text x="974" y="306" fill="#334155" font-size="13">等待至白天合適時段</text>
+    <text x="974" y="330" fill="#475569" font-size="13">避免深夜外撥打擾使用者</text>
+
+    <rect x="1170" y="244" width="188" height="106" rx="14" fill="#F0F7FF" stroke="#93C5FD" stroke-width="1.4"/>
+    <rect x="1182" y="258" width="26" height="20" rx="6" fill="#1D4ED8"/>
+    <text x="1195" y="272" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="800">03</text>
+    <text x="1214" y="273" fill="#0F1E36" font-size="14" font-weight="800">語音多輪溝通</text>
+    <text x="1184" y="306" fill="#334155" font-size="13">外撥核實投訴訴求</text>
+    <text x="1184" y="330" fill="#475569" font-size="13">循環互動直至達成共識</text>
+
+    <rect x="750" y="386" width="188" height="106" rx="14" fill="#FFF7F5" stroke="#FCA5A5" stroke-width="1.4"/>
+    <rect x="762" y="400" width="26" height="20" rx="6" fill="#DC2626"/>
+    <text x="775" y="414" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="800">06</text>
+    <text x="794" y="415" fill="#0F1E36" font-size="14" font-weight="800">回訪 / 失敗轉人工</text>
+    <text x="764" y="448" fill="#334155" font-size="13">成功：語音關懷通知到帳</text>
+    <text x="764" y="472" fill="#475569" font-size="13">失敗：立刻轉人工接管</text>
+
+    <rect x="960" y="386" width="188" height="106" rx="14" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.4"/>
+    <rect x="972" y="400" width="26" height="20" rx="6" fill="#0F766E"/>
+    <text x="985" y="414" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="800">05</text>
+    <text x="1004" y="415" fill="#0F1E36" font-size="14" font-weight="800">餘額校驗與退款</text>
+    <text x="974" y="448" fill="#334155" font-size="13">核對餘額與退款比例</text>
+    <text x="974" y="472" fill="#475569" font-size="13">呼叫原路退款原子技能</text>
+
+    <rect x="1170" y="386" width="188" height="106" rx="14" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.4"/>
+    <rect x="1182" y="400" width="26" height="20" rx="6" fill="#0F766E"/>
+    <text x="1195" y="414" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="800">04</text>
+    <text x="1214" y="415" fill="#0F1E36" font-size="14" font-weight="800">多模態憑證核驗</text>
+    <text x="1184" y="448" fill="#334155" font-size="13">自動解析身分證明</text>
+    <text x="1184" y="472" fill="#475569" font-size="13">比對消費截圖與帳單</text>
+
+    <!-- Snaking Flow Arrows: 01->02->03->04->05->06 -->
+    <line x1="940" y1="297" x2="956" y2="297" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M950 291 L957 297 L950 303" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="1150" y1="297" x2="1166" y2="297" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M1160 291 L1167 297 L1160 303" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="1264" y1="352" x2="1264" y2="381" stroke="#0F766E" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M1258 375 L1264 383 L1270 375" fill="none" stroke="#0F766E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="1168" y1="439" x2="1152" y2="439" stroke="#0F766E" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M1158 433 L1151 439 L1158 445" fill="none" stroke="#0F766E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="958" y1="439" x2="942" y2="439" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M948 433 L941 439 L948 445" fill="none" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- BOTTOM CARD: HORIZONTAL ORG EXPANSION -->
+    <rect x="56" y="544" width="1328" height="314" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="80" y="578" fill="#0F1E36" font-size="19" font-weight="800">橫向複用：一套底層 Agent 平台，靠擴展技能長出全組織 AI 崗位</text>
+
+    
+    <rect x="80" y="596" width="304" height="134" rx="16" fill="#F0F7FF" stroke="#60A5FA" stroke-width="1.5"/>
+    <text x="96" y="627" fill="#0F1E36" font-size="16" font-weight="800">智慧客服與客訴</text>
+    <rect x="260" y="610" width="110" height="24" rx="12" fill="#1D4ED8"/>
+    <text x="315" y="626" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">首發 · 提效 80%</text>
+    <rect x="96" y="648" width="132" height="30" rx="8" fill="#FFFFFF" stroke="#60A5FA" stroke-opacity="0.7" stroke-width="1.2"/>
+          <text x="162" y="668" text-anchor="middle" fill="#1E293B" font-size="13" font-weight="600">多模態受理</text>
+    <rect x="236" y="648" width="132" height="30" rx="8" fill="#FFFFFF" stroke="#60A5FA" stroke-opacity="0.7" stroke-width="1.2"/>
+          <text x="302" y="668" text-anchor="middle" fill="#1E293B" font-size="13" font-weight="600">語音外撥</text>
+    <rect x="96" y="686" width="132" height="30" rx="8" fill="#FFFFFF" stroke="#60A5FA" stroke-opacity="0.7" stroke-width="1.2"/>
+          <text x="162" y="706" text-anchor="middle" fill="#1E293B" font-size="13" font-weight="600">憑證核驗</text>
+    <rect x="236" y="686" width="132" height="30" rx="8" fill="#FFFFFF" stroke="#60A5FA" stroke-opacity="0.7" stroke-width="1.2"/>
+          <text x="302" y="706" text-anchor="middle" fill="#1E293B" font-size="13" font-weight="600">自動退款</text>
+    <line x1="232" y1="774" x2="232" y2="736" stroke="#1D4ED8" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M226 743 L232 734 L238 743" fill="none" stroke="#1D4ED8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="404" y="596" width="304" height="134" rx="16" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.5"/>
+    <text x="420" y="627" fill="#0F1E36" font-size="16" font-weight="800">營運與成長團隊</text>
+    <rect x="616" y="610" width="78" height="24" rx="12" fill="#0F766E"/>
+    <text x="655" y="626" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">橫向複用</text>
+    <rect x="420" y="648" width="132" height="30" rx="8" fill="#FFFFFF" stroke="#5EEAD4" stroke-opacity="0.7" stroke-width="1.2"/>
+          <text x="486" y="668" text-anchor="middle" fill="#1E293B" font-size="13" font-weight="600">資料巡檢</text>
+    <rect x="560" y="648" width="132" height="30" rx="8" fill="#FFFFFF" stroke="#5EEAD4" stroke-opacity="0.7" stroke-width="1.2"/>
+          <text x="626" y="668" text-anchor="middle" fill="#1E293B" font-size="13" font-weight="600">異動歸因</text>
+    <rect x="420" y="686" width="132" height="30" rx="8" fill="#FFFFFF" stroke="#5EEAD4" stroke-opacity="0.7" stroke-width="1.2"/>
+          <text x="486" y="706" text-anchor="middle" fill="#1E293B" font-size="13" font-weight="600">內容質檢</text>
+    <rect x="560" y="686" width="132" height="30" rx="8" fill="#FFFFFF" stroke="#5EEAD4" stroke-opacity="0.7" stroke-width="1.2"/>
+          <text x="626" y="706" text-anchor="middle" fill="#1E293B" font-size="13" font-weight="600">活動復盤</text>
+    <line x1="556" y1="774" x2="556" y2="736" stroke="#0F766E" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M550 743 L556 734 L562 743" fill="none" stroke="#0F766E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="728" y="596" width="304" height="134" rx="16" fill="#FFF7F2" stroke="#FDBA74" stroke-width="1.5"/>
+    <text x="744" y="627" fill="#0F1E36" font-size="16" font-weight="800">研發與維運團隊</text>
+    <rect x="940" y="610" width="78" height="24" rx="12" fill="#C2410C"/>
+    <text x="979" y="626" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">橫向複用</text>
+    <rect x="744" y="648" width="132" height="30" rx="8" fill="#FFFFFF" stroke="#FDBA74" stroke-opacity="0.7" stroke-width="1.2"/>
+          <text x="810" y="668" text-anchor="middle" fill="#1E293B" font-size="13" font-weight="600">日誌排障</text>
+    <rect x="884" y="648" width="132" height="30" rx="8" fill="#FFFFFF" stroke="#FDBA74" stroke-opacity="0.7" stroke-width="1.2"/>
+          <text x="950" y="668" text-anchor="middle" fill="#1E293B" font-size="13" font-weight="600">告警診斷</text>
+    <rect x="744" y="686" width="132" height="30" rx="8" fill="#FFFFFF" stroke="#FDBA74" stroke-opacity="0.7" stroke-width="1.2"/>
+          <text x="810" y="706" text-anchor="middle" fill="#1E293B" font-size="13" font-weight="600">變更核驗</text>
+    <rect x="884" y="686" width="132" height="30" rx="8" fill="#FFFFFF" stroke="#FDBA74" stroke-opacity="0.7" stroke-width="1.2"/>
+          <text x="950" y="706" text-anchor="middle" fill="#1E293B" font-size="13" font-weight="600">知識檢索</text>
+    <line x1="880" y1="774" x2="880" y2="736" stroke="#C2410C" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M874 743 L880 734 L886 743" fill="none" stroke="#C2410C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="1052" y="596" width="304" height="134" rx="16" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.5"/>
+    <text x="1068" y="627" fill="#0F1E36" font-size="16" font-weight="800">財務 / 法務 / HR</text>
+    <rect x="1264" y="610" width="78" height="24" rx="12" fill="#B45309"/>
+    <text x="1303" y="626" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">橫向複用</text>
+    <rect x="1068" y="648" width="132" height="30" rx="8" fill="#FFFFFF" stroke="#FCD34D" stroke-opacity="0.7" stroke-width="1.2"/>
+          <text x="1134" y="668" text-anchor="middle" fill="#1E293B" font-size="13" font-weight="600">票據 OCR</text>
+    <rect x="1208" y="648" width="132" height="30" rx="8" fill="#FFFFFF" stroke="#FCD34D" stroke-opacity="0.7" stroke-width="1.2"/>
+          <text x="1274" y="668" text-anchor="middle" fill="#1E293B" font-size="13" font-weight="600">合約初審</text>
+    <rect x="1068" y="686" width="132" height="30" rx="8" fill="#FFFFFF" stroke="#FCD34D" stroke-opacity="0.7" stroke-width="1.2"/>
+          <text x="1134" y="706" text-anchor="middle" fill="#1E293B" font-size="13" font-weight="600">合規比對</text>
+    <rect x="1208" y="686" width="132" height="30" rx="8" fill="#FFFFFF" stroke="#FCD34D" stroke-opacity="0.7" stroke-width="1.2"/>
+          <text x="1274" y="706" text-anchor="middle" fill="#1E293B" font-size="13" font-weight="600">流程簽核</text>
+    <line x1="1204" y1="774" x2="1204" y2="736" stroke="#B45309" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M1198 743 L1204 734 L1210 743" fill="none" stroke="#B45309" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Unified Dark Navy Org Base Bar -->
+    <rect x="80" y="772" width="1280" height="66" rx="14" fill="#122646"/>
+    <text x="108" y="811" fill="#FFFFFF" font-size="18" font-weight="800">統一組織級 Agent 底座</text>
+    <rect x="342" y="786" width="322" height="38" rx="10" fill="#1E3A5F" stroke="#38BDF8" stroke-opacity="0.4" stroke-width="1.2"/>
+      <text x="503" y="810" text-anchor="middle" fill="#E0F2FE" font-size="13.5" font-weight="600">大模型 = 大腦（統一推理與規劃）</text>
+    <rect x="680" y="786" width="322" height="38" rx="10" fill="#1E3A5F" stroke="#38BDF8" stroke-opacity="0.4" stroke-width="1.2"/>
+      <text x="841" y="810" text-anchor="middle" fill="#E0F2FE" font-size="13.5" font-weight="600">原子技能庫 = 手腳（標準 JSON 無限插拔）</text>
+    <rect x="1018" y="786" width="322" height="38" rx="10" fill="#1E3A5F" stroke="#38BDF8" stroke-opacity="0.4" stroke-width="1.2"/>
+      <text x="1179" y="810" text-anchor="middle" fill="#E0F2FE" font-size="13.5" font-weight="600">工作流程 = 執行路徑（業務自由編排複用）</text>
+
+    <!-- Editorial Takeaway Bar -->
+    <rect x="56" y="876" width="1328" height="58" rx="16" fill="#0F1E36"/>
+    <rect x="74" y="892" width="5" height="26" rx="2.5" fill="#14B8A6"/>
+    <text x="96" y="911" fill="#FFFFFF" font-size="17.5" font-weight="600">當系統完成「大腦 + 手腳 + 路徑」的類人化抽象，企業解決新問題不再重造輪子，而是為組織增添新技能</text>
+  </g>
+</svg>

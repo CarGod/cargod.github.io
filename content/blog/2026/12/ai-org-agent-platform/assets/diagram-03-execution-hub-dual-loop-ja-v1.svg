@@ -1,0 +1,186 @@
+<svg lang="ja" data-locale="ja" xmlns="http://www.w3.org/2000/svg" width="1440" height="950" viewBox="0 0 1440 950">
+  <title>実行ハブ：知覚・意思決定・実行の主経路と自己修正／フィードバック強化双ループ</title>
+  <defs>
+    <linearGradient id="canvasBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F9FBFF"/>
+      <stop offset="1" stop-color="#EEF4FC"/>
+    </linearGradient>
+    <pattern id="dotMatrix" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.1" fill="#0F1E36" opacity="0.055"/>
+    </pattern>
+  </defs>
+
+  <rect width="1440" height="950" fill="url(#canvasBg)"/>
+  <rect width="1440" height="950" fill="url(#dotMatrix)"/>
+
+  <g font-family="Hiragino Sans, Yu Gothic, Noto Sans CJK JP, sans-serif" text-rendering="geometricPrecision">
+    <rect x="56" y="42" width="44" height="5" rx="2.5" fill="#2563EB"/>
+    <rect x="108" y="42" width="16" height="5" rx="2.5" fill="#F97316"/>
+    <text x="1384" y="51" text-anchor="end" fill="#64748B" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="1.8">03 / EXECUTION HUB &amp; EVOLUTION LOOP</text>
+    <text x="56" y="96" fill="#0F1E36" font-size="36" font-weight="800">実行ハブ：三段実行と「自己修正＋フィードバック強化」双ループ</text>
+    <text x="56" y="130" fill="#475569" font-size="17.5">順方向で「知覚 → 意思決定 → 実行」を担い、逆方向で重み調整・自動 ABT・人手審査により進化</text>
+
+    <!-- Upper Forward Container -->
+    <rect x="56" y="168" width="1328" height="302" rx="20" fill="#F8FBFF" stroke="#BFDBFE" stroke-width="1.6"/>
+    <rect x="78" y="184" width="260" height="28" rx="14" fill="#DBEAFE"/>
+    <text x="208" y="203" text-anchor="middle" fill="#1D4ED8" font-size="12.5" font-weight="700">順方向の主経路 · 人間の仕事の流れを写像</text>
+    <text x="1360" y="203" text-anchor="end" fill="#64748B" font-size="13" font-weight="600">確定手順は静的編排 · 開放課題は重み付き動的判断</text>
+
+    
+    <rect x="78" y="226" width="292" height="222" rx="16" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.6"/>
+    <rect x="94" y="242" width="34" height="24" rx="8" fill="#1D4ED8"/>
+    <text x="111" y="259" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="800">01</text>
+    <text x="136" y="260" fill="#0F1E36" font-size="17" font-weight="800">知覚モジュール</text>
+    <text x="94" y="287" fill="#64748B" font-size="13">マルチモーダル情報を正規化</text>
+    <rect x="94" y="304" width="124" height="34" rx="9" fill="#F8FBFF" stroke="#BFDBFE" stroke-width="1.3"/>
+            <text x="156" y="326" text-anchor="middle" fill="#1E3A8A" font-size="13.5" font-weight="600">文章 / 文書</text>
+    <rect x="230" y="304" width="124" height="34" rx="9" fill="#F8FBFF" stroke="#BFDBFE" stroke-width="1.3"/>
+            <text x="292" y="326" text-anchor="middle" fill="#1E3A8A" font-size="13.5" font-weight="600">画像 / スクショ</text>
+    <rect x="94" y="348" width="124" height="34" rx="9" fill="#F8FBFF" stroke="#BFDBFE" stroke-width="1.3"/>
+            <text x="156" y="370" text-anchor="middle" fill="#1E3A8A" font-size="13.5" font-weight="600">音声 / 通話</text>
+    <rect x="230" y="348" width="124" height="34" rx="9" fill="#F8FBFF" stroke="#BFDBFE" stroke-width="1.3"/>
+            <text x="292" y="370" text-anchor="middle" fill="#1E3A8A" font-size="13.5" font-weight="600">動画 / 録画</text>
+    <rect x="94" y="394" width="260" height="38" rx="10" fill="#1D4ED8"/>
+    <text x="224" y="418" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="700">解析呼出 → 構造化文脈へ統合</text>
+    <line x1="375" y1="336" x2="394" y2="336" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round"/>
+             <path d="M387 329 L395 336 L387 343" fill="none" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="400" y="226" width="334" height="222" rx="16" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.4"/>
+    <rect x="416" y="242" width="34" height="24" rx="8" fill="#1D4ED8"/>
+    <text x="433" y="259" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="800">02</text>
+    <text x="458" y="260" fill="#0F1E36" font-size="17" font-weight="800">意思決定（頭脳）</text>
+    <text x="416" y="287" fill="#64748B" font-size="13">意図分析・重み選定・計画立案</text>
+    <rect x="416" y="304" width="145" height="34" rx="9" fill="#F8FBFF" stroke="#BFDBFE" stroke-width="1.3"/>
+            <text x="488.5" y="326" text-anchor="middle" fill="#1E3A8A" font-size="13.5" font-weight="600">① 意図を分析</text>
+    <rect x="573" y="304" width="145" height="34" rx="9" fill="#F8FBFF" stroke="#BFDBFE" stroke-width="1.3"/>
+            <text x="645.5" y="326" text-anchor="middle" fill="#1E3A8A" font-size="13.5" font-weight="600">② 必要データ整理</text>
+    <rect x="416" y="348" width="145" height="34" rx="9" fill="#F8FBFF" stroke="#BFDBFE" stroke-width="1.3"/>
+            <text x="488.5" y="370" text-anchor="middle" fill="#1E3A8A" font-size="13.5" font-weight="600">③ 許可スキル確認</text>
+    <rect x="573" y="348" width="145" height="34" rx="9" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.3"/>
+            <text x="645.5" y="370" text-anchor="middle" fill="#B45309" font-size="13.5" font-weight="700">④ MCP 重み選定</text>
+    <rect x="416" y="394" width="302" height="38" rx="10" fill="#1D4ED8"/>
+    <text x="567" y="418" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="700">実行可能ワークフローを動的生成</text>
+    <line x1="739" y1="336" x2="758" y2="336" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round"/>
+             <path d="M751 329 L759 336 L751 343" fill="none" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="764" y="226" width="306" height="222" rx="16" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.6"/>
+    <rect x="780" y="242" width="34" height="24" rx="8" fill="#1D4ED8"/>
+    <text x="797" y="259" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="800">03</text>
+    <text x="822" y="260" fill="#0F1E36" font-size="17" font-weight="800">実行モジュール</text>
+    <text x="780" y="287" fill="#64748B" font-size="13">手順通りに原子スキルを実行検証</text>
+    <rect x="780" y="304" width="131" height="34" rx="9" fill="#F8FBFF" stroke="#BFDBFE" stroke-width="1.3"/>
+            <text x="845.5" y="326" text-anchor="middle" fill="#1E3A8A" font-size="13.5" font-weight="600">引数抽出</text>
+    <rect x="923" y="304" width="131" height="34" rx="9" fill="#F8FBFF" stroke="#BFDBFE" stroke-width="1.3"/>
+            <text x="988.5" y="326" text-anchor="middle" fill="#1E3A8A" font-size="13.5" font-weight="600">原子スキル呼出</text>
+    <rect x="780" y="348" width="131" height="34" rx="9" fill="#F8FBFF" stroke="#BFDBFE" stroke-width="1.3"/>
+            <text x="845.5" y="370" text-anchor="middle" fill="#1E3A8A" font-size="13.5" font-weight="600">進捗検査・追跡</text>
+    <rect x="923" y="348" width="131" height="34" rx="9" fill="#F8FBFF" stroke="#BFDBFE" stroke-width="1.3"/>
+            <text x="988.5" y="370" text-anchor="middle" fill="#1E3A8A" font-size="13.5" font-weight="600">キャッシュ・再試行</text>
+    <rect x="780" y="394" width="274" height="38" rx="10" fill="#1D4ED8"/>
+    <text x="917" y="418" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="700">結果集約 → 標準構造化出力</text>
+    <line x1="1075" y1="336" x2="1094" y2="336" stroke="#0D9488" stroke-width="2.4" stroke-linecap="round"/>
+             <path d="M1087 329 L1095 336 L1087 343" fill="none" stroke="#0D9488" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="1100" y="226" width="262" height="222" rx="16" fill="#FFFFFF" stroke="#14B8A6" stroke-width="1.6"/>
+    <rect x="1116" y="242" width="34" height="24" rx="8" fill="#0F766E"/>
+    <text x="1133" y="259" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="800">04</text>
+    <text x="1158" y="260" fill="#0F1E36" font-size="17" font-weight="800">交付と評価収集</text>
+    <text x="1116" y="287" fill="#64748B" font-size="13">ゲートウェイ審査後に反応収集</text>
+    <rect x="1116" y="304" width="230" height="34" rx="9" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.3"/>
+            <text x="1231" y="326" text-anchor="middle" fill="#0F766E" font-size="13.5" font-weight="600">二重コンプライアンス通過</text>
+    <rect x="1116" y="348" width="230" height="34" rx="9" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.3"/>
+            <text x="1231" y="370" text-anchor="middle" fill="#0F766E" font-size="13.5" font-weight="600">明示・暗黙の評価を収集</text>
+    <rect x="1116" y="394" width="230" height="38" rx="10" fill="#0F766E"/>
+    <text x="1231" y="418" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="700">進化ループへサンプル還流 ↓</text>
+    
+
+    <!-- Lower Reverse Container (drawn beneath loop connectors for crisp z-order) -->
+    <rect x="56" y="518" width="1328" height="328" rx="20" fill="#FFFBEB" fill-opacity="0.72" stroke="#F59E0B" stroke-width="1.6" stroke-dasharray="6 5"/>
+    <rect x="264" y="534" width="300" height="30" rx="15" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.2"/>
+    <text x="414" y="554" text-anchor="middle" fill="#B45309" font-size="12.5" font-weight="700">逆方向ループ · 自己修正 ＋ 評価強化</text>
+    <text x="1196" y="554" text-anchor="end" fill="#92400E" font-size="13" font-weight="600">時計回りに検証結果を意思決定層へ還流</text>
+
+    <!-- Clockwise Return Connector (E4 -> Decision) -->
+    <path d="M 227 582 V 502 Q 227 492 237 492 H 557 Q 567 492 567 482 V 454" fill="none" stroke="#D97706" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M 559 462 L 567 451 L 575 462" fill="none" stroke="#D97706" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="292" y="478" width="234" height="28" rx="14" fill="#D97706"/>
+    <text x="409" y="497" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">↑ 決定重みを更新 / 最良経路を定着</text>
+
+    <!-- Clockwise Drop Connector (04 -> E1) -->
+    <line x1="1231" y1="450" x2="1231" y2="576" stroke="#D97706" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M 1223 568 L 1231 579 L 1239 568" fill="none" stroke="#D97706" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="1132" y="478" width="198" height="28" rx="14" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.3"/>
+    <text x="1231" y="497" text-anchor="middle" fill="#B45309" font-size="13" font-weight="700">実評価で振り返り ↓</text>
+
+    
+    <rect x="80" y="582" width="294" height="174" rx="16" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.6"/>
+    <rect x="96" y="598" width="32" height="24" rx="7" fill="#D97706"/>
+    <text x="112" y="615" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="800">E4</text>
+    <text x="136" y="616" fill="#0F1E36" font-size="16" font-weight="800">定着 / 降格淘汰</text>
+    <rect x="96" y="632" width="88" height="24" rx="12" fill="#FEF3C7"/>
+    <text x="140" y="648" text-anchor="middle" fill="#B45309" font-size="12" font-weight="700">適者生存</text>
+    <circle cx="100" cy="680" r="3.2" fill="#D97706"/>
+             <text x="111" y="685" fill="#334155" font-size="13.5">実測改善 → 変更を正式定着</text>
+    <circle cx="100" cy="708" r="3.2" fill="#D97706"/>
+             <text x="111" y="713" fill="#334155" font-size="13.5">期待未満 → 重みを段階削減</text>
+    <circle cx="100" cy="736" r="3.2" fill="#D97706"/>
+             <text x="111" y="741" fill="#334155" font-size="13.5">意思決定層の重みと経路を更新</text>
+    <line x1="404" y1="670" x2="381" y2="670" stroke="#D97706" stroke-width="2.4" stroke-linecap="round"/>
+             <path d="M388 663 L380 670 L388 677" fill="none" stroke="#D97706" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="410" y="582" width="294" height="174" rx="16" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.6"/>
+    <rect x="426" y="598" width="32" height="24" rx="7" fill="#D97706"/>
+    <text x="442" y="615" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="800">E3</text>
+    <text x="466" y="616" fill="#0F1E36" font-size="16" font-weight="800">自動 A/B テスト検証</text>
+    <rect x="426" y="632" width="88" height="24" rx="12" fill="#FEF3C7"/>
+    <text x="470" y="648" text-anchor="middle" fill="#B45309" font-size="12" font-weight="700">小流量実証</text>
+    <circle cx="430" cy="680" r="3.2" fill="#D97706"/>
+             <text x="441" y="685" fill="#334155" font-size="13.5">自己評価向上 → ABT を自動起票</text>
+    <circle cx="430" cy="708" r="3.2" fill="#D97706"/>
+             <text x="441" y="713" fill="#334155" font-size="13.5">実ユーザーの A/B 反応を比較</text>
+    <circle cx="430" cy="736" r="3.2" fill="#D97706"/>
+             <text x="441" y="741" fill="#334155" font-size="13.5">机上調整による本番劣化を防止</text>
+    <line x1="734" y1="670" x2="711" y2="670" stroke="#D97706" stroke-width="2.4" stroke-linecap="round"/>
+             <path d="M718 663 L710 670 L718 677" fill="none" stroke="#D97706" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="740" y="582" width="294" height="174" rx="16" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.6"/>
+    <rect x="756" y="598" width="32" height="24" rx="7" fill="#D97706"/>
+    <text x="772" y="615" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="800">E2</text>
+    <text x="796" y="616" fill="#0F1E36" font-size="16" font-weight="800">重み調整・試走</text>
+    <rect x="756" y="632" width="88" height="24" rx="12" fill="#FEF3C7"/>
+    <text x="800" y="648" text-anchor="middle" fill="#B45309" font-size="12" font-weight="700">方針修正</text>
+    <circle cx="760" cy="680" r="3.2" fill="#D97706"/>
+             <text x="771" y="685" fill="#334155" font-size="13.5">スキル重みや経路案を修正</text>
+    <circle cx="760" cy="708" r="3.2" fill="#D97706"/>
+             <text x="771" y="713" fill="#334155" font-size="13.5">サンドボックス再実行し再採点</text>
+    <circle cx="760" cy="736" r="3.2" fill="#D97706"/>
+             <text x="771" y="741" fill="#334155" font-size="13.5">低下時は即差し戻して再調査</text>
+    <line x1="1064" y1="670" x2="1041" y2="670" stroke="#D97706" stroke-width="2.4" stroke-linecap="round"/>
+             <path d="M1048 663 L1040 670 L1048 677" fill="none" stroke="#D97706" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="1070" y="582" width="294" height="174" rx="16" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.6"/>
+    <rect x="1086" y="598" width="32" height="24" rx="7" fill="#D97706"/>
+    <text x="1102" y="615" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="800">E1</text>
+    <text x="1126" y="616" fill="#0F1E36" font-size="16" font-weight="800">自動採点・原因特定</text>
+    <rect x="1086" y="632" width="88" height="24" rx="12" fill="#FEF3C7"/>
+    <text x="1130" y="648" text-anchor="middle" fill="#B45309" font-size="12" font-weight="700">自己診断</text>
+    <circle cx="1090" cy="680" r="3.2" fill="#D97706"/>
+             <text x="1101" y="685" fill="#334155" font-size="13.5">元入力と最終出力の整合を採点</text>
+    <circle cx="1090" cy="708" r="3.2" fill="#D97706"/>
+             <text x="1101" y="713" fill="#334155" font-size="13.5">各工程の中間入出力を遡及検査</text>
+    <circle cx="1090" cy="736" r="3.2" fill="#D97706"/>
+             <text x="1101" y="741" fill="#334155" font-size="13.5">意図・選定・引数のズレを特定</text>
+    
+
+    <!-- Human-in-the-Loop Gate Bar -->
+    <rect x="80" y="778" width="1280" height="48" rx="14" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>
+    <rect x="96" y="788" width="166" height="28" rx="14" fill="#B45309"/>
+    <text x="179" y="807" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">Human-in-the-Loop</text>
+    <text x="278" y="808" fill="#78350F" font-size="14.5" font-weight="700">人手審査ゲート：業務専門家が AI の原因分析と修正案を随時確認し、重みの手動修正・経路固定・高リスク変更停止が可能</text>
+
+    <!-- Editorial Takeaway Bar -->
+    <rect x="56" y="866" width="1328" height="58" rx="16" fill="#0F1E36"/>
+    <rect x="74" y="882" width="5" height="26" rx="2.5" fill="#38BDF8"/>
+    <text x="96" y="901" fill="#FFFFFF" font-size="17.5" font-weight="600">進化のフライホイール：AI が休まず原因分析と A/B 検証を回し、人間の専門家が業務常識と最終裁定を守る</text>
+  </g>
+</svg>

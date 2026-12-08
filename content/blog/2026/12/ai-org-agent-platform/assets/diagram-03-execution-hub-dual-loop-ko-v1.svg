@@ -1,0 +1,186 @@
+<svg lang="ko" data-locale="ko" xmlns="http://www.w3.org/2000/svg" width="1440" height="950" viewBox="0 0 1440 950">
+  <title>실행 허브: 인간형 3단계 실행과 자가 교정 및 피드백 강화 이중 루프</title>
+  <defs>
+    <linearGradient id="canvasBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F9FBFF"/>
+      <stop offset="1" stop-color="#EEF4FC"/>
+    </linearGradient>
+    <pattern id="dotMatrix" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.1" fill="#0F1E36" opacity="0.055"/>
+    </pattern>
+  </defs>
+
+  <rect width="1440" height="950" fill="url(#canvasBg)"/>
+  <rect width="1440" height="950" fill="url(#dotMatrix)"/>
+
+  <g font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Malgun Gothic, sans-serif" text-rendering="geometricPrecision">
+    <rect x="56" y="42" width="44" height="5" rx="2.5" fill="#2563EB"/>
+    <rect x="108" y="42" width="16" height="5" rx="2.5" fill="#F97316"/>
+    <text x="1384" y="51" text-anchor="end" fill="#64748B" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="1.8">03 / EXECUTION HUB &amp; EVOLUTION LOOP</text>
+    <text x="56" y="96" fill="#0F1E36" font-size="36" font-weight="800">실행 허브: 인간형 3단계 실행과 ‘자가 교정 + 피드백 강화’ 이중 루프</text>
+    <text x="56" y="130" fill="#475569" font-size="17.5">순방향은 ‘인지 → 의사결정 → 실행’, 역방향은 가중치 조정·자동 ABT·사람 검토로 지속 진화</text>
+
+    <!-- Upper Forward Container -->
+    <rect x="56" y="168" width="1328" height="302" rx="20" fill="#F8FBFF" stroke="#BFDBFE" stroke-width="1.6"/>
+    <rect x="78" y="184" width="260" height="28" rx="14" fill="#DBEAFE"/>
+    <text x="208" y="203" text-anchor="middle" fill="#1D4ED8" font-size="12.5" font-weight="700">순방향 주 경로 · 인간형 업무 흐름 매핑</text>
+    <text x="1360" y="203" text-anchor="end" fill="#64748B" font-size="13" font-weight="600">확정 절차는 정적 편성 · 개방 과제는 가중치 기반 동적 결정</text>
+
+    
+    <rect x="78" y="226" width="292" height="222" rx="16" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.6"/>
+    <rect x="94" y="242" width="34" height="24" rx="8" fill="#1D4ED8"/>
+    <text x="111" y="259" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="800">01</text>
+    <text x="136" y="260" fill="#0F1E36" font-size="17" font-weight="800">인지 모듈</text>
+    <text x="94" y="287" fill="#64748B" font-size="13">멀티모달 정보를 구조화 정규화</text>
+    <rect x="94" y="304" width="124" height="34" rx="9" fill="#F8FBFF" stroke="#BFDBFE" stroke-width="1.3"/>
+            <text x="156" y="326" text-anchor="middle" fill="#1E3A8A" font-size="13.5" font-weight="600">텍스트 / 문서</text>
+    <rect x="230" y="304" width="124" height="34" rx="9" fill="#F8FBFF" stroke="#BFDBFE" stroke-width="1.3"/>
+            <text x="292" y="326" text-anchor="middle" fill="#1E3A8A" font-size="13.5" font-weight="600">이미지 / 캡처</text>
+    <rect x="94" y="348" width="124" height="34" rx="9" fill="#F8FBFF" stroke="#BFDBFE" stroke-width="1.3"/>
+            <text x="156" y="370" text-anchor="middle" fill="#1E3A8A" font-size="13.5" font-weight="600">음성 / 통화</text>
+    <rect x="230" y="348" width="124" height="34" rx="9" fill="#F8FBFF" stroke="#BFDBFE" stroke-width="1.3"/>
+            <text x="292" y="370" text-anchor="middle" fill="#1E3A8A" font-size="13.5" font-weight="600">영상 / 녹화</text>
+    <rect x="94" y="394" width="260" height="38" rx="10" fill="#1D4ED8"/>
+    <text x="224" y="418" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="700">파싱 호출 → 구조화 맥락 통합</text>
+    <line x1="375" y1="336" x2="394" y2="336" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round"/>
+             <path d="M387 329 L395 336 L387 343" fill="none" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="400" y="226" width="334" height="222" rx="16" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.4"/>
+    <rect x="416" y="242" width="34" height="24" rx="8" fill="#1D4ED8"/>
+    <text x="433" y="259" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="800">02</text>
+    <text x="458" y="260" fill="#0F1E36" font-size="17" font-weight="800">의사결정 (두뇌)</text>
+    <text x="416" y="287" fill="#64748B" font-size="13">의도 분석·가중치 스킬 선정·계획</text>
+    <rect x="416" y="304" width="145" height="34" rx="9" fill="#F8FBFF" stroke="#BFDBFE" stroke-width="1.3"/>
+            <text x="488.5" y="326" text-anchor="middle" fill="#1E3A8A" font-size="13.5" font-weight="600">① 의도 분석</text>
+    <rect x="573" y="304" width="145" height="34" rx="9" fill="#F8FBFF" stroke="#BFDBFE" stroke-width="1.3"/>
+            <text x="645.5" y="326" text-anchor="middle" fill="#1E3A8A" font-size="13.5" font-weight="600">② 데이터·역량 점검</text>
+    <rect x="416" y="348" width="145" height="34" rx="9" fill="#F8FBFF" stroke="#BFDBFE" stroke-width="1.3"/>
+            <text x="488.5" y="370" text-anchor="middle" fill="#1E3A8A" font-size="13.5" font-weight="600">③ 스킬 목록 확인</text>
+    <rect x="573" y="348" width="145" height="34" rx="9" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.3"/>
+            <text x="645.5" y="370" text-anchor="middle" fill="#B45309" font-size="13.5" font-weight="700">④ MCP 가중치 선정</text>
+    <rect x="416" y="394" width="302" height="38" rx="10" fill="#1D4ED8"/>
+    <text x="567" y="418" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="700">실행 가능한 워크플로 동적 생성</text>
+    <line x1="739" y1="336" x2="758" y2="336" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round"/>
+             <path d="M751 329 L759 336 L751 343" fill="none" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="764" y="226" width="306" height="222" rx="16" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.6"/>
+    <rect x="780" y="242" width="34" height="24" rx="8" fill="#1D4ED8"/>
+    <text x="797" y="259" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="800">03</text>
+    <text x="822" y="260" fill="#0F1E36" font-size="17" font-weight="800">실행 모듈</text>
+    <text x="780" y="287" fill="#64748B" font-size="13">워크플로별 원자 스킬 실행·자체 점검</text>
+    <rect x="780" y="304" width="131" height="34" rx="9" fill="#F8FBFF" stroke="#BFDBFE" stroke-width="1.3"/>
+            <text x="845.5" y="326" text-anchor="middle" fill="#1E3A8A" font-size="13.5" font-weight="600">파라미터 추출</text>
+    <rect x="923" y="304" width="131" height="34" rx="9" fill="#F8FBFF" stroke="#BFDBFE" stroke-width="1.3"/>
+            <text x="988.5" y="326" text-anchor="middle" fill="#1E3A8A" font-size="13.5" font-weight="600">원자 스킬 호출</text>
+    <rect x="780" y="348" width="131" height="34" rx="9" fill="#F8FBFF" stroke="#BFDBFE" stroke-width="1.3"/>
+            <text x="845.5" y="370" text-anchor="middle" fill="#1E3A8A" font-size="13.5" font-weight="600">진행 점검·추적</text>
+    <rect x="923" y="348" width="131" height="34" rx="9" fill="#F8FBFF" stroke="#BFDBFE" stroke-width="1.3"/>
+            <text x="988.5" y="370" text-anchor="middle" fill="#1E3A8A" font-size="13.5" font-weight="600">캐시·재시도</text>
+    <rect x="780" y="394" width="274" height="38" rx="10" fill="#1D4ED8"/>
+    <text x="917" y="418" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="700">결과 취합 → 표준 구조화 출력</text>
+    <line x1="1075" y1="336" x2="1094" y2="336" stroke="#0D9488" stroke-width="2.4" stroke-linecap="round"/>
+             <path d="M1087 329 L1095 336 L1087 343" fill="none" stroke="#0D9488" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="1100" y="226" width="262" height="222" rx="16" fill="#FFFFFF" stroke="#14B8A6" stroke-width="1.6"/>
+    <rect x="1116" y="242" width="34" height="24" rx="8" fill="#0F766E"/>
+    <text x="1133" y="259" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="800">04</text>
+    <text x="1158" y="260" fill="#0F1E36" font-size="17" font-weight="800">전달과 피드백</text>
+    <text x="1116" y="287" fill="#64748B" font-size="13">게이트웨이 검수 후 현장 반응 수집</text>
+    <rect x="1116" y="304" width="230" height="34" rx="9" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.3"/>
+            <text x="1231" y="326" text-anchor="middle" fill="#0F766E" font-size="13.5" font-weight="600">게이트웨이 이중 규정 검수 통과</text>
+    <rect x="1116" y="348" width="230" height="34" rx="9" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.3"/>
+            <text x="1231" y="370" text-anchor="middle" fill="#0F766E" font-size="13.5" font-weight="600">명시적·암묵적 사용자 반응 수집</text>
+    <rect x="1116" y="394" width="230" height="38" rx="10" fill="#0F766E"/>
+    <text x="1231" y="418" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="700">진화 루프로 샘플 환류 ↓</text>
+    
+
+    <!-- Lower Reverse Container (drawn beneath loop connectors for crisp z-order) -->
+    <rect x="56" y="518" width="1328" height="328" rx="20" fill="#FFFBEB" fill-opacity="0.72" stroke="#F59E0B" stroke-width="1.6" stroke-dasharray="6 5"/>
+    <rect x="264" y="534" width="300" height="30" rx="15" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.2"/>
+    <text x="414" y="554" text-anchor="middle" fill="#B45309" font-size="12.5" font-weight="700">역방향 진화 루프 · 자가 교정 + 피드백 강화</text>
+    <text x="1196" y="554" text-anchor="end" fill="#92400E" font-size="13" font-weight="600">시계 방향 순환으로 검증 결과를 의사결정층에 환류</text>
+
+    <!-- Clockwise Return Connector (E4 -> Decision) -->
+    <path d="M 227 582 V 502 Q 227 492 237 492 H 557 Q 567 492 567 482 V 454" fill="none" stroke="#D97706" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M 559 462 L 567 451 L 575 462" fill="none" stroke="#D97706" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="292" y="478" width="234" height="28" rx="14" fill="#D97706"/>
+    <text x="409" y="497" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">↑ 결정 가중치 갱신 / 최적 경로 고정</text>
+
+    <!-- Clockwise Drop Connector (04 -> E1) -->
+    <line x1="1231" y1="450" x2="1231" y2="576" stroke="#D97706" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M 1223 568 L 1231 579 L 1239 568" fill="none" stroke="#D97706" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="1132" y="478" width="198" height="28" rx="14" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.3"/>
+    <text x="1231" y="497" text-anchor="middle" fill="#B45309" font-size="13" font-weight="700">실제 피드백이 자동 복기 구동 ↓</text>
+
+    
+    <rect x="80" y="582" width="294" height="174" rx="16" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.6"/>
+    <rect x="96" y="598" width="32" height="24" rx="7" fill="#D97706"/>
+    <text x="112" y="615" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="800">E4</text>
+    <text x="136" y="616" fill="#0F1E36" font-size="16" font-weight="800">최적 고정 / 하향 도태</text>
+    <rect x="96" y="632" width="88" height="24" rx="12" fill="#FEF3C7"/>
+    <text x="140" y="648" text-anchor="middle" fill="#B45309" font-size="12" font-weight="700">적자생존</text>
+    <circle cx="100" cy="680" r="3.2" fill="#D97706"/>
+             <text x="111" y="685" fill="#334155" font-size="13.5">실제 지표 개선 → 변경 공식 고정</text>
+    <circle cx="100" cy="708" r="3.2" fill="#D97706"/>
+             <text x="111" y="713" fill="#334155" font-size="13.5">기대 미달 → 점진 하향·도태</text>
+    <circle cx="100" cy="736" r="3.2" fill="#D97706"/>
+             <text x="111" y="741" fill="#334155" font-size="13.5">의사결정층 가중치와 경로 환류</text>
+    <line x1="404" y1="670" x2="381" y2="670" stroke="#D97706" stroke-width="2.4" stroke-linecap="round"/>
+             <path d="M388 663 L380 670 L388 677" fill="none" stroke="#D97706" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="410" y="582" width="294" height="174" rx="16" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.6"/>
+    <rect x="426" y="598" width="32" height="24" rx="7" fill="#D97706"/>
+    <text x="442" y="615" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="800">E3</text>
+    <text x="466" y="616" fill="#0F1E36" font-size="16" font-weight="800">자동 A/B 테스트 검증</text>
+    <rect x="426" y="632" width="88" height="24" rx="12" fill="#FEF3C7"/>
+    <text x="470" y="648" text-anchor="middle" fill="#B45309" font-size="12" font-weight="700">소량 실증</text>
+    <circle cx="430" cy="680" r="3.2" fill="#D97706"/>
+             <text x="441" y="685" fill="#334155" font-size="13.5">자체 점수 상승 → ABT 자동 발의</text>
+    <circle cx="430" cy="708" r="3.2" fill="#D97706"/>
+             <text x="441" y="713" fill="#334155" font-size="13.5">실제 사용자 A/B 반응 대조</text>
+    <circle cx="430" cy="736" r="3.2" fill="#D97706"/>
+             <text x="441" y="741" fill="#334155" font-size="13.5">탁상 튜닝으로 인한 품질 저하 방지</text>
+    <line x1="734" y1="670" x2="711" y2="670" stroke="#D97706" stroke-width="2.4" stroke-linecap="round"/>
+             <path d="M718 663 L710 670 L718 677" fill="none" stroke="#D97706" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="740" y="582" width="294" height="174" rx="16" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.6"/>
+    <rect x="756" y="598" width="32" height="24" rx="7" fill="#D97706"/>
+    <text x="772" y="615" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="800">E2</text>
+    <text x="796" y="616" fill="#0F1E36" font-size="16" font-weight="800">가중치 조정·샌드박스</text>
+    <rect x="756" y="632" width="88" height="24" rx="12" fill="#FEF3C7"/>
+    <text x="800" y="648" text-anchor="middle" fill="#B45309" font-size="12" font-weight="700">전략 수정</text>
+    <circle cx="760" cy="680" r="3.2" fill="#D97706"/>
+             <text x="771" y="685" fill="#334155" font-size="13.5">스킬 가중치나 실행 경로 수정</text>
+    <circle cx="760" cy="708" r="3.2" fill="#D97706"/>
+             <text x="771" y="713" fill="#334155" font-size="13.5">샌드박스 재실행 후 재채점</text>
+    <circle cx="760" cy="736" r="3.2" fill="#D97706"/>
+             <text x="771" y="741" fill="#334155" font-size="13.5">점수 하락 시 즉시 롤백·재분석</text>
+    <line x1="1064" y1="670" x2="1041" y2="670" stroke="#D97706" stroke-width="2.4" stroke-linecap="round"/>
+             <path d="M1048 663 L1040 670 L1048 677" fill="none" stroke="#D97706" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="1070" y="582" width="294" height="174" rx="16" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.6"/>
+    <rect x="1086" y="598" width="32" height="24" rx="7" fill="#D97706"/>
+    <text x="1102" y="615" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="800">E1</text>
+    <text x="1126" y="616" fill="#0F1E36" font-size="16" font-weight="800">자동 채점·원인 특정</text>
+    <rect x="1086" y="632" width="88" height="24" rx="12" fill="#FEF3C7"/>
+    <text x="1130" y="648" text-anchor="middle" fill="#B45309" font-size="12" font-weight="700">자가 진단</text>
+    <circle cx="1090" cy="680" r="3.2" fill="#D97706"/>
+             <text x="1101" y="685" fill="#334155" font-size="13.5">원입력과 최종 출력 정합도 채점</text>
+    <circle cx="1090" cy="708" r="3.2" fill="#D97706"/>
+             <text x="1101" y="713" fill="#334155" font-size="13.5">단계별 중간 입출력을 역추적</text>
+    <circle cx="1090" cy="736" r="3.2" fill="#D97706"/>
+             <text x="1101" y="741" fill="#334155" font-size="13.5">의도·스킬·파라미터 오차 특정</text>
+    
+
+    <!-- Human-in-the-Loop Gate Bar -->
+    <rect x="80" y="778" width="1280" height="48" rx="14" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>
+    <rect x="96" y="788" width="166" height="28" rx="14" fill="#B45309"/>
+    <text x="179" y="807" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">Human-in-the-Loop</text>
+    <text x="278" y="808" fill="#78350F" font-size="14.5" font-weight="700">사람 개입 검토 게이트: 업무 전문가가 언제든 AI의 원인 분석과 수정 제안을 검토하고 가중치 수동 조정·경로 고정·고위험 변경 중단 가능</text>
+
+    <!-- Editorial Takeaway Bar -->
+    <rect x="56" y="866" width="1328" height="58" rx="16" fill="#0F1E36"/>
+    <rect x="74" y="882" width="5" height="26" rx="2.5" fill="#38BDF8"/>
+    <text x="96" y="901" fill="#FFFFFF" font-size="17.5" font-weight="600">핵심 플라이휠: AI가 지치지 않고 진단·시뮬레이션·자동 ABT를 돌리고, 인간 전문가가 업무 상식과 최종 결정권을 지킨다</text>
+  </g>
+</svg>

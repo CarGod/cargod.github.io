@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "contentKey": "blog.ai-org-agent-platform",
+  "slug": "ai-org-agent-platform",
+  "website_published": "2026-12-08",
+  "revision_date": "2026-12-08",
+  "policy": "original-six-locale-publication",
+  "correction_categories": [
+    "new-original-article",
+    "translation-sync",
+    "localized-visuals",
+    "sister-post-cross-linking"
+  ],
+  "locale_status": {
+    "zh-CN": "synced",
+    "zh-TW": "synced",
+    "en": "synced",
+    "ja": "synced",
+    "ko": "synced",
+    "es": "synced"
+  },
+  "illustrations": [
+    {
+      "pattern": "cover-ai-org-agent-platform-<locale>-v1.png",
+      "type": "cover",
+      "text_free": false,
+      "localized_locales": ["zh-CN", "zh-TW", "en", "ja", "ko", "es"],
+      "dimensions": [1410, 600],
+      "generator": "scripts/generate-ai-org-agent-platform-visuals.mjs"
+    },
+    {
+      "pattern": "diagram-01-platform-layered-architecture-<locale>-v1.png",
+      "type": "inline-diagram",
+      "text_free": false,
+      "localized_locales": ["zh-CN", "zh-TW", "en", "ja", "ko", "es"],
+      "dimensions": [2160, 1728],
+      "generator": "scripts/generate-ai-org-agent-platform-visuals.mjs"
+    },
+    {
+      "pattern": "diagram-02-gateway-security-flow-<locale>-v1.png",
+      "type": "inline-diagram",
+      "text_free": false,
+      "localized_locales": ["zh-CN", "zh-TW", "en", "ja", "ko", "es"],
+      "dimensions": [2160, 1230],
+      "generator": "scripts/generate-ai-org-agent-platform-visuals.mjs"
+    },
+    {
+      "pattern": "diagram-03-execution-hub-dual-loop-<locale>-v1.png",
+      "type": "inline-diagram",
+      "text_free": false,
+      "localized_locales": ["zh-CN", "zh-TW", "en", "ja", "ko", "es"],
+      "dimensions": [2160, 1425],
+      "generator": "scripts/generate-ai-org-agent-platform-visuals.mjs"
+    },
+    {
+      "pattern": "diagram-04-atomic-skills-org-expansion-<locale>-v1.png",
+      "type": "inline-diagram",
+      "text_free": false,
+      "localized_locales": ["zh-CN", "zh-TW", "en", "ja", "ko", "es"],
+      "dimensions": [2160, 1440],
+      "generator": "scripts/generate-ai-org-agent-platform-visuals.mjs"
+    }
+  ],
+  "notes": "2026-12-08: Published engineering architecture companion to /blog/enterprise-ai-four-stages/ across six locales with clean editorial geometric cover and four localized architecture diagrams (zero Yunzhou)."
+}

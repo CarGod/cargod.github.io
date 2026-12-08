@@ -1,0 +1,210 @@
+<svg lang="ja" data-locale="ja" xmlns="http://www.w3.org/2000/svg" width="1440" height="820" viewBox="0 0 1440 820">
+  <title>企業向け安全防衛線：ゲートウェイ流量制御と入出力二重検査</title>
+  <defs>
+    <linearGradient id="canvasBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F9FBFF"/>
+      <stop offset="1" stop-color="#EEF4FC"/>
+    </linearGradient>
+    <pattern id="dotMatrix" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.1" fill="#0F1E36" opacity="0.055"/>
+    </pattern>
+  </defs>
+
+  <rect width="1440" height="820" fill="url(#canvasBg)"/>
+  <rect width="1440" height="820" fill="url(#dotMatrix)"/>
+
+  <g font-family="Hiragino Sans, Yu Gothic, Noto Sans CJK JP, sans-serif" text-rendering="geometricPrecision">
+    <rect x="56" y="42" width="44" height="5" rx="2.5" fill="#2563EB"/>
+    <rect x="108" y="42" width="16" height="5" rx="2.5" fill="#F97316"/>
+    <text x="1384" y="51" text-anchor="end" fill="#64748B" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="1.8">02 / GATEWAY &amp; SAFETY PIPELINE</text>
+    <text x="56" y="96" fill="#0F1E36" font-size="36" font-weight="800">企業向け安全防衛線：ゲートウェイ制御と入出力二重検査</text>
+    <text x="56" y="130" fill="#475569" font-size="17.5">全リクエストは認証、流量・遮断制御、入力インジェクション防御、出力二重コンプライアンス審査を通過</text>
+
+    <!-- Upper Main Lane Box -->
+    <rect x="56" y="168" width="1328" height="292" rx="20" fill="#FFFFFF" fill-opacity="0.88" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="80" y="198" fill="#1D4ED8" font-size="13" font-weight="700" letter-spacing="1">正常通過ルート · HAPPY PATH</text>
+
+    <!-- Lower Guardrail Lane Box -->
+    <rect x="56" y="492" width="1328" height="224" rx="20" fill="#FFF7F5" fill-opacity="0.72" stroke="#FDBA74" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <text x="80" y="700" fill="#C2410C" font-size="13" font-weight="700" letter-spacing="1">リスク遮断・過負荷縮退・安全フォールバック経路 · GUARDRAILS &amp; FALLBACK</text>
+
+    
+    <!-- Top Step 1 -->
+    <rect x="78" y="220" width="194" height="214" rx="16" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1.5"/>
+    <path d="M79 236 Q79 221 94 221 H256 Q271 221 271 236 V276 H79 Z" fill="#FFF4ED"/>
+    <line x1="79" y1="276" x2="271" y2="276" stroke="#FDBA74" stroke-opacity="0.55" stroke-width="1"/>
+    <rect x="92" y="236" width="32" height="24" rx="8" fill="#C2410C"/>
+    <text x="108" y="253" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="800">01</text>
+    <text x="132" y="254" fill="#0F1E36" font-size="15.5" font-weight="800">認証・認可</text>
+    <circle cx="96" cy="306" r="3.5" fill="#C2410C"/>
+             <text x="107" y="311" fill="#334155" font-size="14">呼び出し元を検証</text>
+    <circle cx="96" cy="342" r="3.5" fill="#C2410C"/>
+             <text x="107" y="347" fill="#334155" font-size="14">API 権限を確認</text>
+    <circle cx="96" cy="378" r="3.5" fill="#C2410C"/>
+             <text x="107" y="383" fill="#334155" font-size="14">不正アクセス遮断</text>
+    <line x1="276" y1="326" x2="291" y2="326" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>
+             <path d="M286 320 L293 326 L286 332" fill="none" stroke="#475569" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Vertical Drop Arrow & Pill -->
+    <line x1="175" y1="436" x2="175" y2="514" stroke="#DC2626" stroke-width="2" stroke-dasharray="5 4"/>
+    <path d="M169 507 L175 516 L181 507" fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="133" y="460" width="84" height="24" rx="12" fill="#FEE2E2"/>
+    <text x="175" y="476" text-anchor="middle" fill="#DC2626" font-size="12" font-weight="700">拒否</text>
+
+    <!-- Bottom Guardrail Card 1 -->
+    <rect x="78" y="520" width="194" height="150" rx="16" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.5"/>
+    <text x="175" y="556" text-anchor="middle" fill="#B91C1C" font-size="15.5" font-weight="800">不正アクセス遮断</text>
+    <line x1="100" y1="574" x2="250" y2="574" stroke="#FCA5A5" stroke-opacity="0.65" stroke-width="1.2"/>
+    <text x="175" y="606" text-anchor="middle" fill="#334155" font-size="13.5">未承認要求を即拒否</text>
+    <text x="175" y="636" text-anchor="middle" fill="#475569" font-size="13.5">監査アラートを記録</text>
+
+    <!-- Top Step 2 -->
+    <rect x="296" y="220" width="194" height="214" rx="16" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1.5"/>
+    <path d="M297 236 Q297 221 312 221 H474 Q489 221 489 236 V276 H297 Z" fill="#FFF4ED"/>
+    <line x1="297" y1="276" x2="489" y2="276" stroke="#FDBA74" stroke-opacity="0.55" stroke-width="1"/>
+    <rect x="310" y="236" width="32" height="24" rx="8" fill="#EA580C"/>
+    <text x="326" y="253" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="800">02</text>
+    <text x="350" y="254" fill="#0F1E36" font-size="15.5" font-weight="800">流量制御</text>
+    <circle cx="314" cy="306" r="3.5" fill="#EA580C"/>
+             <text x="325" y="311" fill="#334155" font-size="14">入力長・頻度制限</text>
+    <circle cx="314" cy="342" r="3.5" fill="#EA580C"/>
+             <text x="325" y="347" fill="#334155" font-size="14">最適振分・再試行</text>
+    <circle cx="314" cy="378" r="3.5" fill="#EA580C"/>
+             <text x="325" y="383" fill="#334155" font-size="14">過負荷で自動遮断</text>
+    <line x1="494" y1="326" x2="509" y2="326" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>
+             <path d="M504 320 L511 326 L504 332" fill="none" stroke="#475569" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Vertical Drop Arrow & Pill -->
+    <line x1="393" y1="436" x2="393" y2="514" stroke="#D97706" stroke-width="2" stroke-dasharray="5 4"/>
+    <path d="M387 507 L393 516 L399 507" fill="none" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="351" y="460" width="84" height="24" rx="12" fill="#FEF3C7"/>
+    <text x="393" y="476" text-anchor="middle" fill="#D97706" font-size="12" font-weight="700">過負荷</text>
+
+    <!-- Bottom Guardrail Card 2 -->
+    <rect x="296" y="520" width="194" height="150" rx="16" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.5"/>
+    <text x="393" y="556" text-anchor="middle" fill="#B45309" font-size="15.5" font-weight="800">連鎖障害の防止</text>
+    <line x1="318" y1="574" x2="468" y2="574" stroke="#FCD34D" stroke-opacity="0.65" stroke-width="1.2"/>
+    <text x="393" y="606" text-anchor="middle" fill="#334155" font-size="13.5">高頻度異常を制限</text>
+    <text x="393" y="636" text-anchor="middle" fill="#475569" font-size="13.5">安全な混雑案内を返却</text>
+
+    <!-- Top Step 3 -->
+    <rect x="514" y="220" width="194" height="214" rx="16" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.5"/>
+    <path d="M515 236 Q515 221 530 221 H692 Q707 221 707 236 V276 H515 Z" fill="#FFFBEB"/>
+    <line x1="515" y1="276" x2="707" y2="276" stroke="#FCD34D" stroke-opacity="0.55" stroke-width="1"/>
+    <rect x="528" y="236" width="32" height="24" rx="8" fill="#D97706"/>
+    <text x="544" y="253" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="800">03</text>
+    <text x="568" y="254" fill="#0F1E36" font-size="15.5" font-weight="800">入力安全検査</text>
+    <circle cx="532" cy="306" r="3.5" fill="#D97706"/>
+             <text x="543" y="311" fill="#334155" font-size="14">軽量 LLM 意味判定</text>
+    <circle cx="532" cy="342" r="3.5" fill="#D97706"/>
+             <text x="543" y="347" fill="#334155" font-size="14">インジェクション検知</text>
+    <circle cx="532" cy="378" r="3.5" fill="#D97706"/>
+             <text x="543" y="383" fill="#334155" font-size="14">悪意ある誘導を遮断</text>
+    <line x1="712" y1="326" x2="727" y2="326" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>
+             <path d="M722 320 L729 326 L722 332" fill="none" stroke="#475569" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Vertical Drop Arrow & Pill -->
+    <line x1="611" y1="436" x2="611" y2="514" stroke="#DC2626" stroke-width="2" stroke-dasharray="5 4"/>
+    <path d="M605 507 L611 516 L617 507" fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="569" y="460" width="84" height="24" rx="12" fill="#FEE2E2"/>
+    <text x="611" y="476" text-anchor="middle" fill="#DC2626" font-size="12" font-weight="700">遮断</text>
+
+    <!-- Bottom Guardrail Card 3 -->
+    <rect x="514" y="520" width="194" height="150" rx="16" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.5"/>
+    <text x="611" y="556" text-anchor="middle" fill="#B91C1C" font-size="15.5" font-weight="800">応答拒否＋リスク印</text>
+    <line x1="536" y1="574" x2="686" y2="574" stroke="#FCA5A5" stroke-opacity="0.65" stroke-width="1.2"/>
+    <text x="611" y="606" text-anchor="middle" fill="#334155" font-size="13.5">違反誘導を即時停止</text>
+    <text x="611" y="636" text-anchor="middle" fill="#475569" font-size="13.5">監視対象アカウント登録</text>
+
+    <!-- Top Step 4 -->
+    <rect x="732" y="220" width="194" height="214" rx="16" fill="#FFFFFF" stroke="#60A5FA" stroke-width="2"/>
+    <path d="M733 236 Q733 221 748 221 H910 Q925 221 925 236 V276 H733 Z" fill="#EFF6FF"/>
+    <line x1="733" y1="276" x2="925" y2="276" stroke="#60A5FA" stroke-opacity="0.55" stroke-width="1"/>
+    <rect x="746" y="236" width="32" height="24" rx="8" fill="#2563EB"/>
+    <text x="762" y="253" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="800">04</text>
+    <text x="786" y="254" fill="#0F1E36" font-size="15.5" font-weight="800">AI アプリ実行</text>
+    <circle cx="750" cy="306" r="3.5" fill="#2563EB"/>
+             <text x="761" y="311" fill="#334155" font-size="14">実行ハブへ投入</text>
+    <circle cx="750" cy="342" r="3.5" fill="#2563EB"/>
+             <text x="761" y="347" fill="#334155" font-size="14">知覚・決定・実行</text>
+    <circle cx="750" cy="378" r="3.5" fill="#2563EB"/>
+             <text x="761" y="383" fill="#334155" font-size="14">候補応答を生成</text>
+    <line x1="930" y1="326" x2="945" y2="326" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>
+             <path d="M940 320 L947 326 L940 332" fill="none" stroke="#475569" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Vertical Drop Arrow & Pill -->
+    <line x1="829" y1="436" x2="829" y2="514" stroke="#2563EB" stroke-width="2" stroke-dasharray="5 4"/>
+    <path d="M823 507 L829 516 L835 507" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="787" y="460" width="84" height="24" rx="12" fill="#DBEAFE"/>
+    <text x="829" y="476" text-anchor="middle" fill="#2563EB" font-size="12" font-weight="700">制御実行</text>
+
+    <!-- Bottom Guardrail Card 4 -->
+    <rect x="732" y="520" width="194" height="150" rx="16" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5"/>
+    <text x="829" y="556" text-anchor="middle" fill="#1D4ED8" font-size="15.5" font-weight="800">全経路監査トレース</text>
+    <line x1="754" y1="574" x2="904" y2="574" stroke="#93C5FD" stroke-opacity="0.65" stroke-width="1.2"/>
+    <text x="829" y="606" text-anchor="middle" fill="#334155" font-size="13.5">サンドボックスと枠隔離</text>
+    <text x="829" y="636" text-anchor="middle" fill="#475569" font-size="13.5">全ツール呼出を記録</text>
+
+    <!-- Top Step 5 -->
+    <rect x="950" y="220" width="194" height="214" rx="16" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.5"/>
+    <path d="M951 236 Q951 221 966 221 H1128 Q1143 221 1143 236 V276 H951 Z" fill="#FFFBEB"/>
+    <line x1="951" y1="276" x2="1143" y2="276" stroke="#FCD34D" stroke-opacity="0.55" stroke-width="1"/>
+    <rect x="964" y="236" width="32" height="24" rx="8" fill="#D97706"/>
+    <text x="980" y="253" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="800">05</text>
+    <text x="1004" y="254" fill="#0F1E36" font-size="15.5" font-weight="800">出力二重審査</text>
+    <circle cx="968" cy="306" r="3.5" fill="#D97706"/>
+             <text x="979" y="311" fill="#334155" font-size="14">① LLM 意味違反再検</text>
+    <circle cx="968" cy="342" r="3.5" fill="#D97706"/>
+             <text x="979" y="347" fill="#334155" font-size="14">② 公認第三者安全 API</text>
+    <circle cx="968" cy="378" r="3.5" fill="#D97706"/>
+             <text x="979" y="383" fill="#334155" font-size="14">両通過のみ公開</text>
+    <line x1="1148" y1="326" x2="1163" y2="326" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>
+             <path d="M1158 320 L1165 326 L1158 332" fill="none" stroke="#475569" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Vertical Drop Arrow & Pill -->
+    <line x1="1047" y1="436" x2="1047" y2="514" stroke="#DC2626" stroke-width="2" stroke-dasharray="5 4"/>
+    <path d="M1041 507 L1047 516 L1053 507" fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="1005" y="460" width="84" height="24" rx="12" fill="#FEE2E2"/>
+    <text x="1047" y="476" text-anchor="middle" fill="#DC2626" font-size="12" font-weight="700">違反検知</text>
+
+    <!-- Bottom Guardrail Card 5 -->
+    <rect x="950" y="520" width="194" height="150" rx="16" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.5"/>
+    <text x="1047" y="556" text-anchor="middle" fill="#B91C1C" font-size="15.5" font-weight="800">安全フォールバック</text>
+    <line x1="972" y1="574" x2="1122" y2="574" stroke="#FCA5A5" stroke-opacity="0.65" stroke-width="1.2"/>
+    <text x="1047" y="606" text-anchor="middle" fill="#334155" font-size="13.5">違反候補を即時遮断</text>
+    <text x="1047" y="636" text-anchor="middle" fill="#475569" font-size="13.5">定型安全メッセージを返却</text>
+
+    <!-- Top Step 6 -->
+    <rect x="1168" y="220" width="194" height="214" rx="16" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.5"/>
+    <path d="M1169 236 Q1169 221 1184 221 H1346 Q1361 221 1361 236 V276 H1169 Z" fill="#ECFDF5"/>
+    <line x1="1169" y1="276" x2="1361" y2="276" stroke="#6EE7B7" stroke-opacity="0.55" stroke-width="1"/>
+    <rect x="1182" y="236" width="32" height="24" rx="8" fill="#0D9488"/>
+    <text x="1198" y="253" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="800">06</text>
+    <text x="1222" y="254" fill="#0F1E36" font-size="15.5" font-weight="800">安全交付・還流</text>
+    <circle cx="1186" cy="306" r="3.5" fill="#0D9488"/>
+             <text x="1197" y="311" fill="#334155" font-size="14">検証済み結果を返却</text>
+    <circle cx="1186" cy="342" r="3.5" fill="#0D9488"/>
+             <text x="1197" y="347" fill="#334155" font-size="14">ユーザー評価を収集</text>
+    <circle cx="1186" cy="378" r="3.5" fill="#0D9488"/>
+             <text x="1197" y="383" fill="#334155" font-size="14">進化ループへ送出</text>
+    
+
+    <!-- Vertical Drop Arrow & Pill -->
+    <line x1="1265" y1="436" x2="1265" y2="514" stroke="#0D9488" stroke-width="2" stroke-dasharray="5 4"/>
+    <path d="M1259 507 L1265 516 L1271 507" fill="none" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="1223" y="460" width="84" height="24" rx="12" fill="#D1FAE5"/>
+    <text x="1265" y="476" text-anchor="middle" fill="#0D9488" font-size="12" font-weight="700">非同期</text>
+
+    <!-- Bottom Guardrail Card 6 -->
+    <rect x="1168" y="520" width="194" height="150" rx="16" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.5"/>
+    <text x="1265" y="556" text-anchor="middle" fill="#0F766E" font-size="15.5" font-weight="800">評価サンプル蓄積</text>
+    <line x1="1190" y1="574" x2="1340" y2="574" stroke="#6EE7B7" stroke-opacity="0.65" stroke-width="1.2"/>
+    <text x="1265" y="606" text-anchor="middle" fill="#334155" font-size="13.5">良否事例を自動格納</text>
+    <text x="1265" y="636" text-anchor="middle" fill="#475569" font-size="13.5">重みと経路を継続改善</text>
+
+    <!-- Editorial Takeaway Bar -->
+    <rect x="56" y="736" width="1328" height="58" rx="16" fill="#0F1E36"/>
+    <rect x="74" y="752" width="5" height="26" rx="2.5" fill="#F97316"/>
+    <text x="96" y="771" fill="#FFFFFF" font-size="17.5" font-weight="600">安全底線は第1期から妥協ゼロ：入力でインジェクションを止め、出力で LLM 再検＋第三者安全 API を二重適用</text>
+  </g>
+</svg>

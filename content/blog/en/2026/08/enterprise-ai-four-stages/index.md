@@ -353,4 +353,5 @@ If you are also thinking about enterprise AI, Agents, and deployment in real ope
 
 ## Continue Reading
 
-[Prompt Engineering Guide](/tutorials/prompt-engineering/)
+- Engineering architecture companion: [How to Build the Agent Platform Behind an AI-Native Organization?](/blog/ai-org-agent-platform/)
+- Hands-on fundamentals: [Prompt Engineering Guide](/tutorials/prompt-engineering/)

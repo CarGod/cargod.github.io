@@ -1,0 +1,186 @@
+<svg lang="es" data-locale="es" xmlns="http://www.w3.org/2000/svg" width="1440" height="950" viewBox="0 0 1440 950">
+  <title>Núcleo de ejecución: flujo directo estilo humano y doble bucle evolutivo</title>
+  <defs>
+    <linearGradient id="canvasBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F9FBFF"/>
+      <stop offset="1" stop-color="#EEF4FC"/>
+    </linearGradient>
+    <pattern id="dotMatrix" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.1" fill="#0F1E36" opacity="0.055"/>
+    </pattern>
+  </defs>
+
+  <rect width="1440" height="950" fill="url(#canvasBg)"/>
+  <rect width="1440" height="950" fill="url(#dotMatrix)"/>
+
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" text-rendering="geometricPrecision">
+    <rect x="56" y="42" width="44" height="5" rx="2.5" fill="#2563EB"/>
+    <rect x="108" y="42" width="16" height="5" rx="2.5" fill="#F97316"/>
+    <text x="1384" y="51" text-anchor="end" fill="#64748B" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="1.8">03 / EXECUTION HUB &amp; EVOLUTION LOOP</text>
+    <text x="56" y="96" fill="#0F1E36" font-size="33" font-weight="800">Núcleo de Ejecución: Flujo Directo y Doble Bucle Evolutivo</text>
+    <text x="56" y="130" fill="#475569" font-size="16">La ruta directa replica Percibir → Decidir → Ejecutar; la inversa evoluciona con pesos, ABT automático y revisión humana</text>
+
+    <!-- Upper Forward Container -->
+    <rect x="56" y="168" width="1328" height="302" rx="20" fill="#F8FBFF" stroke="#BFDBFE" stroke-width="1.6"/>
+    <rect x="78" y="184" width="344" height="28" rx="14" fill="#DBEAFE"/>
+    <text x="250" y="203" text-anchor="middle" fill="#1D4ED8" font-size="12.5" font-weight="700">RUTA DIRECTA · FLUJO DE TRABAJO ESTILO HUMANO</text>
+    <text x="1360" y="203" text-anchor="end" fill="#64748B" font-size="13" font-weight="600">Flujo estático para procesos críticos · Pesos dinámicos para tareas abiertas</text>
+
+    
+    <rect x="78" y="226" width="292" height="222" rx="16" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.6"/>
+    <rect x="94" y="242" width="34" height="24" rx="8" fill="#1D4ED8"/>
+    <text x="111" y="259" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="800">01</text>
+    <text x="136" y="260" fill="#0F1E36" font-size="15.5" font-weight="800">Percepción</text>
+    <text x="94" y="287" fill="#64748B" font-size="12">Normaliza entradas multimodales</text>
+    <rect x="94" y="304" width="124" height="34" rx="9" fill="#F8FBFF" stroke="#BFDBFE" stroke-width="1.3"/>
+            <text x="156" y="326" text-anchor="middle" fill="#1E3A8A" font-size="12" font-weight="600">Texto / Docs</text>
+    <rect x="230" y="304" width="124" height="34" rx="9" fill="#F8FBFF" stroke="#BFDBFE" stroke-width="1.3"/>
+            <text x="292" y="326" text-anchor="middle" fill="#1E3A8A" font-size="12" font-weight="600">Capturas</text>
+    <rect x="94" y="348" width="124" height="34" rx="9" fill="#F8FBFF" stroke="#BFDBFE" stroke-width="1.3"/>
+            <text x="156" y="370" text-anchor="middle" fill="#1E3A8A" font-size="12" font-weight="600">Audio / Voz</text>
+    <rect x="230" y="348" width="124" height="34" rx="9" fill="#F8FBFF" stroke="#BFDBFE" stroke-width="1.3"/>
+            <text x="292" y="370" text-anchor="middle" fill="#1E3A8A" font-size="12" font-weight="600">Vídeos</text>
+    <rect x="94" y="394" width="260" height="38" rx="10" fill="#1D4ED8"/>
+    <text x="224" y="418" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="700">Analizar → Contexto Estructurado</text>
+    <line x1="375" y1="336" x2="394" y2="336" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round"/>
+             <path d="M387 329 L395 336 L387 343" fill="none" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="400" y="226" width="334" height="222" rx="16" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.4"/>
+    <rect x="416" y="242" width="34" height="24" rx="8" fill="#1D4ED8"/>
+    <text x="433" y="259" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="800">02</text>
+    <text x="458" y="260" fill="#0F1E36" font-size="15.5" font-weight="800">Decisión (Cerebro)</text>
+    <text x="416" y="287" fill="#64748B" font-size="12">Analiza intención y elige habilidades</text>
+    <rect x="416" y="304" width="145" height="34" rx="9" fill="#F8FBFF" stroke="#BFDBFE" stroke-width="1.3"/>
+            <text x="488.5" y="326" text-anchor="middle" fill="#1E3A8A" font-size="12" font-weight="600">① Intención real</text>
+    <rect x="573" y="304" width="145" height="34" rx="9" fill="#F8FBFF" stroke="#BFDBFE" stroke-width="1.3"/>
+            <text x="645.5" y="326" text-anchor="middle" fill="#1E3A8A" font-size="12" font-weight="600">② Datos clave</text>
+    <rect x="416" y="348" width="145" height="34" rx="9" fill="#F8FBFF" stroke="#BFDBFE" stroke-width="1.3"/>
+            <text x="488.5" y="370" text-anchor="middle" fill="#1E3A8A" font-size="12" font-weight="600">③ Catálogo skills</text>
+    <rect x="573" y="348" width="145" height="34" rx="9" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.3"/>
+            <text x="645.5" y="370" text-anchor="middle" fill="#B45309" font-size="12" font-weight="700">④ MCP con pesos</text>
+    <rect x="416" y="394" width="302" height="38" rx="10" fill="#1D4ED8"/>
+    <text x="567" y="418" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="700">Generar Plan de Flujo Ejecutable</text>
+    <line x1="739" y1="336" x2="758" y2="336" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round"/>
+             <path d="M751 329 L759 336 L751 343" fill="none" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="764" y="226" width="306" height="222" rx="16" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.6"/>
+    <rect x="780" y="242" width="34" height="24" rx="8" fill="#1D4ED8"/>
+    <text x="797" y="259" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="800">03</text>
+    <text x="822" y="260" fill="#0F1E36" font-size="15.5" font-weight="800">Ejecución</text>
+    <text x="780" y="287" fill="#64748B" font-size="12">Ejecuta habilidades y valida estado</text>
+    <rect x="780" y="304" width="131" height="34" rx="9" fill="#F8FBFF" stroke="#BFDBFE" stroke-width="1.3"/>
+            <text x="845.5" y="326" text-anchor="middle" fill="#1E3A8A" font-size="12" font-weight="600">Extraer params</text>
+    <rect x="923" y="304" width="131" height="34" rx="9" fill="#F8FBFF" stroke="#BFDBFE" stroke-width="1.3"/>
+            <text x="988.5" y="326" text-anchor="middle" fill="#1E3A8A" font-size="12" font-weight="600">Llamar atómicas</text>
+    <rect x="780" y="348" width="131" height="34" rx="9" fill="#F8FBFF" stroke="#BFDBFE" stroke-width="1.3"/>
+            <text x="845.5" y="370" text-anchor="middle" fill="#1E3A8A" font-size="12" font-weight="600">Estado y traza</text>
+    <rect x="923" y="348" width="131" height="34" rx="9" fill="#F8FBFF" stroke="#BFDBFE" stroke-width="1.3"/>
+            <text x="988.5" y="370" text-anchor="middle" fill="#1E3A8A" font-size="12" font-weight="600">Caché / Reintento</text>
+    <rect x="780" y="394" width="274" height="38" rx="10" fill="#1D4ED8"/>
+    <text x="917" y="418" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="700">Consolidar → Salida JSON Estándar</text>
+    <line x1="1075" y1="336" x2="1094" y2="336" stroke="#0D9488" stroke-width="2.4" stroke-linecap="round"/>
+             <path d="M1087 329 L1095 336 L1087 343" fill="none" stroke="#0D9488" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="1100" y="226" width="262" height="222" rx="16" fill="#FFFFFF" stroke="#14B8A6" stroke-width="1.6"/>
+    <rect x="1116" y="242" width="34" height="24" rx="8" fill="#0F766E"/>
+    <text x="1133" y="259" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="800">04</text>
+    <text x="1158" y="260" fill="#0F1E36" font-size="15.5" font-weight="800">Entrega y Señal</text>
+    <text x="1116" y="287" fill="#64748B" font-size="12">Sale por pasarela y capta señales</text>
+    <rect x="1116" y="304" width="230" height="34" rx="9" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.3"/>
+            <text x="1231" y="326" text-anchor="middle" fill="#0F766E" font-size="12" font-weight="600">Doble filtro de cumplimiento</text>
+    <rect x="1116" y="348" width="230" height="34" rx="9" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.3"/>
+            <text x="1231" y="370" text-anchor="middle" fill="#0F766E" font-size="12" font-weight="600">Feedback explícito e implícito</text>
+    <rect x="1116" y="394" width="230" height="38" rx="10" fill="#0F766E"/>
+    <text x="1231" y="418" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="700">Enviar Muestras al Bucle ↓</text>
+    
+
+    <!-- Lower Reverse Container (drawn beneath loop connectors for crisp z-order) -->
+    <rect x="56" y="518" width="1328" height="328" rx="20" fill="#FFFBEB" fill-opacity="0.72" stroke="#F59E0B" stroke-width="1.6" stroke-dasharray="6 5"/>
+    <rect x="264" y="534" width="426" height="30" rx="15" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.2"/>
+    <text x="477" y="554" text-anchor="middle" fill="#B45309" font-size="12.5" font-weight="700">BUCLE INVERSO · AUTOCORRECCIÓN + REFUERZO</text>
+    <text x="1196" y="554" text-anchor="end" fill="#92400E" font-size="12.5" font-weight="600">Ciclo horario que devuelve mejoras probadas a Decisión</text>
+
+    <!-- Clockwise Return Connector (E4 -> Decision) -->
+    <path d="M 227 582 V 502 Q 227 492 237 492 H 557 Q 567 492 567 482 V 454" fill="none" stroke="#D97706" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M 559 462 L 567 451 L 575 462" fill="none" stroke="#D97706" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="276" y="478" width="266" height="28" rx="14" fill="#D97706"/>
+    <text x="409" y="497" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="700">↑ Actualizar Pesos y Fijar Mejores Rutas</text>
+
+    <!-- Clockwise Drop Connector (04 -> E1) -->
+    <line x1="1231" y1="450" x2="1231" y2="576" stroke="#D97706" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M 1223 568 L 1231 579 L 1239 568" fill="none" stroke="#D97706" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="1114" y="478" width="234" height="28" rx="14" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.3"/>
+    <text x="1231" y="497" text-anchor="middle" fill="#B45309" font-size="11.5" font-weight="700">El Feedback Real Dispara Revisión ↓</text>
+
+    
+    <rect x="80" y="582" width="294" height="174" rx="16" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.6"/>
+    <rect x="96" y="598" width="32" height="24" rx="7" fill="#D97706"/>
+    <text x="112" y="615" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="800">E4</text>
+    <text x="136" y="616" fill="#0F1E36" font-size="14.5" font-weight="800">Fijar / Retirar</text>
+    <rect x="96" y="632" width="104" height="24" rx="12" fill="#FEF3C7"/>
+    <text x="148" y="648" text-anchor="middle" fill="#B45309" font-size="12" font-weight="700">Selección</text>
+    <circle cx="100" cy="680" r="3.2" fill="#D97706"/>
+             <text x="111" y="685" fill="#334155" font-size="12">Mejora real → consolidar cambio</text>
+    <circle cx="100" cy="708" r="3.2" fill="#D97706"/>
+             <text x="111" y="713" fill="#334155" font-size="12">Bajo umbral → reducir peso</text>
+    <circle cx="100" cy="736" r="3.2" fill="#D97706"/>
+             <text x="111" y="741" fill="#334155" font-size="12">Retroalimentar cerebro y rutas</text>
+    <line x1="404" y1="670" x2="381" y2="670" stroke="#D97706" stroke-width="2.4" stroke-linecap="round"/>
+             <path d="M388 663 L380 670 L388 677" fill="none" stroke="#D97706" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="410" y="582" width="294" height="174" rx="16" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.6"/>
+    <rect x="426" y="598" width="32" height="24" rx="7" fill="#D97706"/>
+    <text x="442" y="615" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="800">E3</text>
+    <text x="466" y="616" fill="#0F1E36" font-size="14.5" font-weight="800">Test A/B Automático</text>
+    <rect x="426" y="632" width="104" height="24" rx="12" fill="#FEF3C7"/>
+    <text x="478" y="648" text-anchor="middle" fill="#B45309" font-size="12" font-weight="700">Canario ABT</text>
+    <circle cx="430" cy="680" r="3.2" fill="#D97706"/>
+             <text x="441" y="685" fill="#334155" font-size="12">Mejor nota → lanzar ABT real</text>
+    <circle cx="430" cy="708" r="3.2" fill="#D97706"/>
+             <text x="441" y="713" fill="#334155" font-size="12">Contrastar feedback de usuarios</text>
+    <circle cx="430" cy="736" r="3.2" fill="#D97706"/>
+             <text x="441" y="741" fill="#334155" font-size="12">Evitar sobreajuste teórico</text>
+    <line x1="734" y1="670" x2="711" y2="670" stroke="#D97706" stroke-width="2.4" stroke-linecap="round"/>
+             <path d="M718 663 L710 670 L718 677" fill="none" stroke="#D97706" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="740" y="582" width="294" height="174" rx="16" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.6"/>
+    <rect x="756" y="598" width="32" height="24" rx="7" fill="#D97706"/>
+    <text x="772" y="615" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="800">E2</text>
+    <text x="796" y="616" fill="#0F1E36" font-size="14.5" font-weight="800">Reajuste y Sandbox</text>
+    <rect x="756" y="632" width="104" height="24" rx="12" fill="#FEF3C7"/>
+    <text x="808" y="648" text-anchor="middle" fill="#B45309" font-size="12" font-weight="700">Parcheo</text>
+    <circle cx="760" cy="680" r="3.2" fill="#D97706"/>
+             <text x="771" y="685" fill="#334155" font-size="12">Ajustar pesos o ruta alterna</text>
+    <circle cx="760" cy="708" r="3.2" fill="#D97706"/>
+             <text x="771" y="713" fill="#334155" font-size="12">Repetir en sandbox y reevaluar</text>
+    <circle cx="760" cy="736" r="3.2" fill="#D97706"/>
+             <text x="771" y="741" fill="#334155" font-size="12">Si empeora → reversión total</text>
+    <line x1="1064" y1="670" x2="1041" y2="670" stroke="#D97706" stroke-width="2.4" stroke-linecap="round"/>
+             <path d="M1048 663 L1040 670 L1048 677" fill="none" stroke="#D97706" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="1070" y="582" width="294" height="174" rx="16" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.6"/>
+    <rect x="1086" y="598" width="32" height="24" rx="7" fill="#D97706"/>
+    <text x="1102" y="615" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="800">E1</text>
+    <text x="1126" y="616" fill="#0F1E36" font-size="14.5" font-weight="800">Nota y Causa Raíz</text>
+    <rect x="1086" y="632" width="104" height="24" rx="12" fill="#FEF3C7"/>
+    <text x="1138" y="648" text-anchor="middle" fill="#B45309" font-size="12" font-weight="700">Diagnóstico</text>
+    <circle cx="1090" cy="680" r="3.2" fill="#D97706"/>
+             <text x="1101" y="685" fill="#334155" font-size="12">Contrastar entrada vs. salida</text>
+    <circle cx="1090" cy="708" r="3.2" fill="#D97706"/>
+             <text x="1101" y="713" fill="#334155" font-size="12">Revisar cada paso intermedio</text>
+    <circle cx="1090" cy="736" r="3.2" fill="#D97706"/>
+             <text x="1101" y="741" fill="#334155" font-size="12">Ubicar fallo de intención o skill</text>
+    
+
+    <!-- Human-in-the-Loop Gate Bar -->
+    <rect x="80" y="778" width="1280" height="48" rx="14" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>
+    <rect x="96" y="788" width="166" height="28" rx="14" fill="#B45309"/>
+    <text x="179" y="807" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">Human-in-the-Loop</text>
+    <text x="278" y="808" fill="#78350F" font-size="12.5" font-weight="700">Compuerta Humana: Especialistas auditan propuestas de autocorrección en cualquier momento, ajustan pesos, fijan rutas o frenan riesgos</text>
+
+    <!-- Editorial Takeaway Bar -->
+    <rect x="56" y="866" width="1328" height="58" rx="16" fill="#0F1E36"/>
+    <rect x="74" y="882" width="5" height="26" rx="2.5" fill="#38BDF8"/>
+    <text x="96" y="901" fill="#FFFFFF" font-size="16" font-weight="600">Volante central: la IA diagnostica, ensaya y valida A/B sin descanso; los expertos preservan el criterio y la decisión final</text>
+  </g>
+</svg>

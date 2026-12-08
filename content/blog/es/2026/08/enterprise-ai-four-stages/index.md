@@ -353,4 +353,5 @@ Si también te interesan la IA empresarial, los Agents y su aplicación en opera
 
 ## Seguir leyendo
 
-[Guía de ingeniería de prompts](/tutorials/prompt-engineering/)
+- Artículo hermano de arquitectura: [¿Cómo construir la plataforma de Agents de una organización impulsada por IA?](/blog/ai-org-agent-platform/)
+- Fundamentos prácticos: [Guía de ingeniería de prompts](/tutorials/prompt-engineering/)

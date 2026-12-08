@@ -1,0 +1,264 @@
+<svg lang="ja" data-locale="ja" xmlns="http://www.w3.org/2000/svg" width="1440" height="1152" viewBox="0 0 1440 1152">
+  <title>企業向け AI 組織の基盤 Agent プラットフォーム四層アーキテクチャ</title>
+  <defs>
+    <linearGradient id="canvasBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F9FBFF"/>
+      <stop offset="1" stop-color="#EEF4FC"/>
+    </linearGradient>
+    <pattern id="dotMatrix" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.1" fill="#0F1E36" opacity="0.055"/>
+    </pattern>
+  </defs>
+
+  <rect width="1440" height="1152" fill="url(#canvasBg)"/>
+  <rect width="1440" height="1152" fill="url(#dotMatrix)"/>
+
+  <g font-family="Hiragino Sans, Yu Gothic, Noto Sans CJK JP, sans-serif" text-rendering="geometricPrecision">
+    <!-- Editorial Header -->
+    <rect x="56" y="42" width="44" height="5" rx="2.5" fill="#2563EB"/>
+    <rect x="108" y="42" width="16" height="5" rx="2.5" fill="#F97316"/>
+    <text x="1384" y="51" text-anchor="end" fill="#64748B" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="1.8">01 / SYSTEM ARCHITECTURE</text>
+    <text x="56" y="96" fill="#0F1E36" font-size="36" font-weight="800">企業向け AI 組織の基盤 Agent プラットフォーム四層構造</text>
+    <text x="56" y="130" fill="#475569" font-size="17.5">ゲートウェイで安全を守り、アプリ層で協働、実行ハブで判断・進化、基盤サービスで資産を共有</text>
+
+    <!-- Phase 1 / Phase 2 Legend Pills -->
+    <rect x="976" y="102" width="176" height="32" rx="16" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.3"/>
+    <circle cx="998" cy="118" r="5" fill="#2563EB"/>
+    <text x="1012" y="123" fill="#1E3A8A" font-size="13" font-weight="700">第1期必須 (MVP)</text>
+
+    <rect x="1166" y="102" width="218" height="32" rx="16" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.3" stroke-dasharray="4 3"/>
+    <circle cx="1188" cy="118" r="5" fill="#D97706"/>
+    <text x="1202" y="123" fill="#92400E" font-size="13" font-weight="700">第2期進化 (統治・自進化)</text>
+
+    <!-- LAYER 01: GATEWAY -->
+    <rect x="56" y="160" width="1328" height="118" rx="18" fill="#FFF7F2" stroke="#FDBA74" stroke-width="1.6"/>
+    <path d="M57 178 Q57 161 74 161 H176 V277 H74 Q57 277 57 260 Z" fill="#FFEDD5"/>
+    <line x1="176" y1="161" x2="176" y2="277" stroke="#FDBA74" stroke-width="1.2"/>
+    <text x="116" y="196" text-anchor="middle" fill="#C2410C" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1">LAYER 01</text>
+    <text x="116" y="226" text-anchor="middle" fill="#0F1E36" font-size="18" font-weight="800">ゲートウェイ</text>
+    <text x="116" y="250" text-anchor="middle" fill="#7C2D12" font-size="12.5">流量と安全底線</text>
+    <rect x="194" y="176" width="380" height="86" rx="14" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1.4"/>
+    <text x="212" y="200" fill="#9A3412" font-size="15.5" font-weight="800">認証・認可</text>
+    <rect x="210" y="212" width="170" height="34" rx="9" fill="#FFF8F5" stroke="#FDBA74" stroke-width="1.3"/>
+    <text x="295" y="233.5" text-anchor="middle" fill="#7C2D12" font-size="13.5" font-weight="600">本人識別</text>
+    <rect x="388" y="212" width="170" height="34" rx="9" fill="#FFF8F5" stroke="#FDBA74" stroke-width="1.3"/>
+    <text x="473" y="233.5" text-anchor="middle" fill="#7C2D12" font-size="13.5" font-weight="600">権限制御</text>
+    <rect x="590" y="176" width="380" height="86" rx="14" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1.4"/>
+    <text x="608" y="200" fill="#9A3412" font-size="15.5" font-weight="800">トラフィック制御</text>
+    <rect x="606" y="212" width="81" height="34" rx="9" fill="#FFF8F5" stroke="#FDBA74" stroke-width="1.3"/>
+    <text x="646.5" y="233.5" text-anchor="middle" fill="#7C2D12" font-size="13.5" font-weight="600">振り分け</text>
+    <rect x="695" y="212" width="81" height="34" rx="9" fill="#FFF8F5" stroke="#FDBA74" stroke-width="1.3"/>
+    <text x="735.5" y="233.5" text-anchor="middle" fill="#7C2D12" font-size="13.5" font-weight="600">レート制限</text>
+    <rect x="784" y="212" width="81" height="34" rx="9" fill="#FFF8F5" stroke="#FDBA74" stroke-width="1.3"/>
+    <text x="824.5" y="233.5" text-anchor="middle" fill="#7C2D12" font-size="13.5" font-weight="600">リトライ</text>
+    <rect x="873" y="212" width="81" height="34" rx="9" fill="#FFF8F5" stroke="#FDBA74" stroke-width="1.3"/>
+    <text x="913.5" y="233.5" text-anchor="middle" fill="#7C2D12" font-size="13.5" font-weight="600">過負荷遮断</text>
+    <rect x="986" y="176" width="382" height="86" rx="14" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1.4"/>
+    <text x="1004" y="200" fill="#9A3412" font-size="15.5" font-weight="800">入出力安全検査</text>
+    <rect x="1002" y="212" width="171" height="34" rx="9" fill="#FFF8F5" stroke="#FDBA74" stroke-width="1.3"/>
+    <text x="1087.5" y="233.5" text-anchor="middle" fill="#7C2D12" font-size="13.5" font-weight="600">インジェクション遮断</text>
+    <rect x="1181" y="212" width="171" height="34" rx="9" fill="#FFF8F5" stroke="#FDBA74" stroke-width="1.3"/>
+    <text x="1266.5" y="233.5" text-anchor="middle" fill="#7C2D12" font-size="13.5" font-weight="600">二重コンプライアンス審査</text>
+
+    <!-- Connector 1->2 -->
+    <line x1="778" y1="279" x2="778" y2="297" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M772 291 L778 298 L784 291" fill="none" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- LAYER 02: APPLICATION LAYER -->
+    <rect x="56" y="302" width="1328" height="210" rx="18" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.6"/>
+    <path d="M57 320 Q57 303 74 303 H176 V511 H74 Q57 511 57 494 Z" fill="#CCFBF1"/>
+    <line x1="176" y1="303" x2="176" y2="511" stroke="#5EEAD4" stroke-width="1.2"/>
+    <text x="116" y="376" text-anchor="middle" fill="#0F766E" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1">LAYER 02</text>
+    <text x="116" y="406" text-anchor="middle" fill="#0F1E36" font-size="22" font-weight="800">アプリ層</text>
+    <text x="116" y="430" text-anchor="middle" fill="#115E59" font-size="12.5">編排と開発協働</text>
+
+    <rect x="194" y="316" width="380" height="100" rx="14" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.4"/>
+    <text x="212" y="340" fill="#0F766E" font-size="15.5" font-weight="800">セッション管理</text>
+    <rect x="210" y="354" width="82" height="42" rx="9" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.3"/>
+    <text x="251" y="379.5" text-anchor="middle" fill="#0F766E" font-size="13.5" font-weight="600">長期会話</text>
+    <rect x="298" y="354" width="82" height="42" rx="9" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.3"/>
+    <text x="339" y="379.5" text-anchor="middle" fill="#0F766E" font-size="13.5" font-weight="600">一時会話</text>
+    <rect x="386" y="354" width="82" height="42" rx="9" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.3"/>
+    <text x="427" y="379.5" text-anchor="middle" fill="#0F766E" font-size="13.5" font-weight="600">記憶管理</text>
+    <rect x="474" y="354" width="82" height="42" rx="9" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.3"/>
+    <text x="515" y="379.5" text-anchor="middle" fill="#0F766E" font-size="13.5" font-weight="600">設定管理</text>
+
+    <rect x="590" y="316" width="380" height="100" rx="14" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.4"/>
+    <text x="608" y="336" fill="#0F766E" font-size="15.5" font-weight="800">版管理と協働</text>
+    <rect x="606" y="342" width="110" height="28" rx="9" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.3" stroke-dasharray="4 3"/>
+    <text x="645.5" y="360.5" text-anchor="middle" fill="#92400E" font-size="12.5" font-weight="600">版管理</text><rect x="683" y="347" width="28" height="18" rx="9" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+         <text x="697" y="359.8" text-anchor="middle" fill="#B45309" font-size="10.5" font-weight="700">2期</text>
+    <rect x="724" y="342" width="110" height="28" rx="9" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.3" stroke-dasharray="4 3"/>
+    <text x="763.5" y="360.5" text-anchor="middle" fill="#92400E" font-size="12.5" font-weight="600">共同編集</text><rect x="801" y="347" width="28" height="18" rx="9" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+         <text x="815" y="359.8" text-anchor="middle" fill="#B45309" font-size="10.5" font-weight="700">2期</text>
+    <rect x="842" y="342" width="110" height="28" rx="9" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.3"/>
+    <text x="897" y="360.5" text-anchor="middle" fill="#0F766E" font-size="12.5" font-weight="600">設定管理</text>
+    <rect x="606" y="378" width="346" height="28" rx="9" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.3" stroke-dasharray="4 3"/>
+    <text x="763.5" y="396.5" text-anchor="middle" fill="#92400E" font-size="12.5" font-weight="600">アプリ単位 A/B テスト（ABT カナリア比較）</text><rect x="919" y="383" width="28" height="18" rx="9" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+         <text x="933" y="395.8" text-anchor="middle" fill="#B45309" font-size="10.5" font-weight="700">2期</text>
+
+    <rect x="986" y="316" width="382" height="100" rx="14" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.4"/>
+    <text x="1004" y="340" fill="#0F766E" font-size="15.5" font-weight="800">バッチ試験・評価</text>
+    <rect x="1002" y="354" width="110" height="42" rx="9" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.3"/>
+    <text x="1057" y="379.5" text-anchor="middle" fill="#0F766E" font-size="13" font-weight="600">単発試験</text>
+    <rect x="1120" y="354" width="110" height="42" rx="9" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.3"/>
+    <text x="1175" y="379.5" text-anchor="middle" fill="#0F766E" font-size="13" font-weight="600">バッチ試験</text>
+    <rect x="1238" y="354" width="110" height="42" rx="9" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.3" stroke-dasharray="4 3"/>
+    <text x="1277.5" y="379.5" text-anchor="middle" fill="#92400E" font-size="13" font-weight="600">動的採点</text><rect x="1315" y="359" width="28" height="32" rx="16" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+         <text x="1329" y="378.8" text-anchor="middle" fill="#B45309" font-size="10.5" font-weight="700">2期</text>
+
+    <rect x="194" y="426" width="1174" height="72" rx="14" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.4"/>
+    <text x="214" y="468" fill="#0F766E" font-size="16" font-weight="800">プロンプト</text>
+    
+    <text x="312" y="447" fill="#64748B" font-size="12" font-weight="600">作成支援</text>
+    <rect x="312" y="456" width="152" height="30" rx="9" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.3"/>
+    <text x="388" y="475.5" text-anchor="middle" fill="#0F766E" font-size="13" font-weight="600">テンプレート</text>
+    <rect x="474" y="456" width="152" height="30" rx="9" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.3"/>
+    <text x="550" y="475.5" text-anchor="middle" fill="#0F766E" font-size="13" font-weight="600">AI 補助作成</text>
+    <line x1="644" y1="436" x2="644" y2="488" stroke="#E2E8F0" stroke-width="1.2"/>
+    <text x="662" y="447" fill="#64748B" font-size="12" font-weight="600">比較最適化</text>
+    <rect x="662" y="456" width="152" height="30" rx="9" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.3"/>
+    <text x="738" y="475.5" text-anchor="middle" fill="#0F766E" font-size="13" font-weight="600">プロンプト ABT</text>
+    <rect x="824" y="456" width="152" height="30" rx="9" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.3"/>
+    <text x="900" y="475.5" text-anchor="middle" fill="#0F766E" font-size="13" font-weight="600">バッチ比較</text>
+    <line x1="994" y1="436" x2="994" y2="488" stroke="#E2E8F0" stroke-width="1.2"/>
+    <text x="1012" y="447" fill="#64748B" font-size="12" font-weight="600">動的変数</text>
+    <rect x="1012" y="456" width="152" height="30" rx="9" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.3"/>
+    <text x="1088" y="475.5" text-anchor="middle" fill="#0F766E" font-size="13" font-weight="600">システム変数</text>
+    <rect x="1174" y="456" width="152" height="30" rx="9" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.3"/>
+    <text x="1250" y="475.5" text-anchor="middle" fill="#0F766E" font-size="13" font-weight="600">独自変数</text>
+
+    <!-- Connector 2->3 -->
+    <line x1="778" y1="513" x2="778" y2="531" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M772 525 L778 532 L784 525" fill="none" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- LAYER 03: EXECUTION HUB -->
+    <rect x="56" y="536" width="1328" height="278" rx="18" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.8"/>
+    <path d="M57 554 Q57 537 74 537 H176 V813 H74 Q57 813 57 796 Z" fill="#DBEAFE"/>
+    <line x1="176" y1="537" x2="176" y2="813" stroke="#60A5FA" stroke-width="1.2"/>
+    <text x="116" y="644" text-anchor="middle" fill="#1D4ED8" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1">LAYER 03</text>
+    <text x="116" y="674" text-anchor="middle" fill="#0F1E36" font-size="22" font-weight="800">実行ハブ</text>
+    <text x="116" y="698" text-anchor="middle" fill="#1E40AF" font-size="12.5">人間型中核エンジン</text>
+    <rect x="194" y="550" width="374" height="150" rx="14" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.6"/>
+    <text x="212" y="576" fill="#1D4ED8" font-size="15" font-weight="800">知覚 · マルチモーダル入力</text>
+    <rect x="210" y="592" width="79.5" height="36" rx="9" fill="#F8FBFF" stroke="#BFDBFE" stroke-width="1.3"/>
+    <text x="249.75" y="614.5" text-anchor="middle" fill="#1E3A8A" font-size="13.5" font-weight="600">文章</text>
+    <rect x="297.5" y="592" width="79.5" height="36" rx="9" fill="#F8FBFF" stroke="#BFDBFE" stroke-width="1.3"/>
+    <text x="337.25" y="614.5" text-anchor="middle" fill="#1E3A8A" font-size="13.5" font-weight="600">画像</text>
+    <rect x="385" y="592" width="79.5" height="36" rx="9" fill="#F8FBFF" stroke="#BFDBFE" stroke-width="1.3"/>
+    <text x="424.75" y="614.5" text-anchor="middle" fill="#1E3A8A" font-size="13.5" font-weight="600">音声</text>
+    <rect x="472.5" y="592" width="79.5" height="36" rx="9" fill="#F8FBFF" stroke="#BFDBFE" stroke-width="1.3"/>
+    <text x="512.25" y="614.5" text-anchor="middle" fill="#1E3A8A" font-size="13.5" font-weight="600">動画</text>
+    <rect x="210" y="644" width="342" height="40" rx="10" fill="#1D4ED8"/>
+    <text x="381" y="669" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">マルチモーダル統合と文脈正規化</text>
+    <line x1="571" y1="628" x2="587" y2="628" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/>
+             <path d="M581 622 L588 628 L581 634" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="590" y="550" width="374" height="150" rx="14" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.6"/>
+    <text x="608" y="576" fill="#1D4ED8" font-size="15" font-weight="800">意思決定 · 意図とスキル選定</text>
+    <rect x="606" y="592" width="167" height="36" rx="9" fill="#F8FBFF" stroke="#BFDBFE" stroke-width="1.3"/>
+    <text x="689.5" y="614.5" text-anchor="middle" fill="#1E3A8A" font-size="13.5" font-weight="600">MCP 分析 / 選択器</text>
+    <rect x="781" y="592" width="167" height="36" rx="9" fill="#F8FBFF" stroke="#BFDBFE" stroke-width="1.3"/>
+    <text x="864.5" y="614.5" text-anchor="middle" fill="#1E3A8A" font-size="13.5" font-weight="600">スキル表 + 動的权重</text>
+    <rect x="606" y="644" width="342" height="40" rx="10" fill="#1D4ED8"/>
+    <text x="777" y="669" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">実行計画と動的ワークフロー生成</text>
+    <line x1="967" y1="628" x2="983" y2="628" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/>
+             <path d="M977 622 L984 628 L977 634" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="986" y="550" width="374" height="150" rx="14" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.6"/>
+    <text x="1004" y="576" fill="#1D4ED8" font-size="15" font-weight="800">実行 · ワークフローエンジン</text>
+    <rect x="1002" y="592" width="79.5" height="36" rx="9" fill="#F8FBFF" stroke="#BFDBFE" stroke-width="1.3"/>
+    <text x="1041.75" y="614.5" text-anchor="middle" fill="#1E3A8A" font-size="13.5" font-weight="600">制御</text>
+    <rect x="1089.5" y="592" width="79.5" height="36" rx="9" fill="#F8FBFF" stroke="#BFDBFE" stroke-width="1.3"/>
+    <text x="1129.25" y="614.5" text-anchor="middle" fill="#1E3A8A" font-size="13.5" font-weight="600">追跡</text>
+    <rect x="1177" y="592" width="79.5" height="36" rx="9" fill="#F8FBFF" stroke="#BFDBFE" stroke-width="1.3"/>
+    <text x="1216.75" y="614.5" text-anchor="middle" fill="#1E3A8A" font-size="13.5" font-weight="600">検査</text>
+    <rect x="1264.5" y="592" width="79.5" height="36" rx="9" fill="#F8FBFF" stroke="#BFDBFE" stroke-width="1.3"/>
+    <text x="1304.25" y="614.5" text-anchor="middle" fill="#1E3A8A" font-size="13.5" font-weight="600">キャッシュ</text>
+    <rect x="1002" y="644" width="342" height="40" rx="10" fill="#1D4ED8"/>
+    <text x="1173" y="669" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">堅牢な実行と構造化出力</text>
+    
+    <rect x="194" y="716" width="576" height="84" rx="14" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="212" y="741" fill="#B45309" font-size="15" font-weight="800">自己修正エンジン</text>
+    <rect x="716" y="724" width="38" height="22" rx="11" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+    <text x="735" y="739" text-anchor="middle" fill="#B45309" font-size="11" font-weight="700">2期</text>
+    <rect x="210" y="754" width="130" height="32" rx="9" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.3"/>
+    <text x="275" y="774.5" text-anchor="middle" fill="#92400E" font-size="13" font-weight="600">履歴要約</text>
+    <rect x="348" y="754" width="130" height="32" rx="9" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.3"/>
+    <text x="413" y="774.5" text-anchor="middle" fill="#92400E" font-size="13" font-weight="600">原因分析</text>
+    <rect x="486" y="754" width="130" height="32" rx="9" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.3"/>
+    <text x="551" y="774.5" text-anchor="middle" fill="#92400E" font-size="13" font-weight="600">方針修正</text>
+    <rect x="624" y="754" width="130" height="32" rx="9" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.3"/>
+    <text x="689" y="774.5" text-anchor="middle" fill="#92400E" font-size="13" font-weight="600">ABT 検証</text>
+    <rect x="788" y="716" width="576" height="84" rx="14" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="806" y="741" fill="#B45309" font-size="15" font-weight="800">フィードバック強化（人手介入対応）</text>
+    <rect x="1310" y="724" width="38" height="22" rx="11" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+    <text x="1329" y="739" text-anchor="middle" fill="#B45309" font-size="11" font-weight="700">2期</text>
+    <rect x="804" y="754" width="130" height="32" rx="9" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.3"/>
+    <text x="869" y="774.5" text-anchor="middle" fill="#92400E" font-size="13" font-weight="600">実評価</text>
+    <rect x="942" y="754" width="130" height="32" rx="9" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.3"/>
+    <text x="1007" y="774.5" text-anchor="middle" fill="#92400E" font-size="13" font-weight="600">人手補正</text>
+    <rect x="1080" y="754" width="130" height="32" rx="9" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.3"/>
+    <text x="1145" y="774.5" text-anchor="middle" fill="#92400E" font-size="13" font-weight="600">重み更新</text>
+    <rect x="1218" y="754" width="130" height="32" rx="9" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.3"/>
+    <text x="1283" y="774.5" text-anchor="middle" fill="#92400E" font-size="13" font-weight="600">経路変更</text>
+
+    <!-- Connector 3->4 -->
+    <line x1="778" y1="815" x2="778" y2="831" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M772 825 L778 832 L784 825" fill="none" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- LAYER 04: FOUNDATION SERVICES -->
+    <rect x="56" y="834" width="1328" height="214" rx="18" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+    <path d="M57 852 Q57 835 74 835 H176 V1047 H74 Q57 1047 57 1030 Z" fill="#E2E8F0"/>
+    <line x1="176" y1="835" x2="176" y2="1047" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="116" y="912" text-anchor="middle" fill="#475569" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1">LAYER 04</text>
+    <text x="116" y="942" text-anchor="middle" fill="#0F1E36" font-size="18.5" font-weight="800">基盤サービス</text>
+    <text x="116" y="966" text-anchor="middle" fill="#475569" font-size="12.5">共有資産と土台</text>
+    <rect x="194" y="846" width="222" height="38" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+    <text x="305" y="869.5" text-anchor="middle" fill="#1E293B" font-size="14" font-weight="600">統一 SDK</text>
+    <rect x="432" y="846" width="222" height="38" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+    <text x="543" y="869.5" text-anchor="middle" fill="#1E293B" font-size="14" font-weight="600">頻度制御</text>
+    <rect x="670" y="846" width="222" height="38" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+    <text x="781" y="869.5" text-anchor="middle" fill="#1E293B" font-size="14" font-weight="600">全量ログ</text>
+    <rect x="908" y="846" width="222" height="38" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+    <text x="1019" y="869.5" text-anchor="middle" fill="#1E293B" font-size="14" font-weight="600">障害対策</text>
+    <rect x="1146" y="846" width="222" height="38" rx="9" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.3" stroke-dasharray="4 3"/>
+    <text x="1241.5" y="869.5" text-anchor="middle" fill="#92400E" font-size="14" font-weight="600">コスト管理</text><rect x="1335" y="851" width="28" height="28" rx="14" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+         <text x="1349" y="868.8" text-anchor="middle" fill="#B45309" font-size="10.5" font-weight="700">2期</text>
+    <rect x="194" y="896" width="380" height="84" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+    <text x="212" y="922" fill="#0F1E36" font-size="15.5" font-weight="800">モデル庫</text>
+    <text x="212" y="947" fill="#475569" font-size="13.5">統一接続 · モデル管理 · 版管理</text>
+    <text x="212" y="968" fill="#64748B" font-size="13.5">引数制限 · クォータ制御</text>
+    <rect x="590" y="896" width="380" height="84" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+    <text x="608" y="922" fill="#0F1E36" font-size="15.5" font-weight="800">ナレッジ庫</text>
+    <text x="608" y="947" fill="#475569" font-size="13.5">分割 · タグ付け · 意味拡張</text>
+    <text x="608" y="968" fill="#64748B" font-size="13.5">ベクトル化 · 検索統合</text>
+    <rect x="986" y="896" width="380" height="84" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+    <text x="1004" y="922" fill="#0F1E36" font-size="15.5" font-weight="800">プラグイン庫（原子スキル）</text>
+    <text x="1004" y="947" fill="#475569" font-size="13.5">コード実行 · 解析 · 音声画像</text>
+    <text x="1004" y="968" fill="#64748B" font-size="13.5">API 連携 · 無限拡張</text>
+
+    <rect x="194" y="990" width="568" height="44" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+    <text x="212" y="1017" fill="#0F1E36" font-size="14.5" font-weight="800">永続化</text>
+    <rect x="304" y="997" width="140" height="30" rx="9" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+    <text x="374" y="1016.5" text-anchor="middle" fill="#334155" font-size="13" font-weight="600">RDB</text>
+    <rect x="454" y="997" width="140" height="30" rx="9" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+    <text x="524" y="1016.5" text-anchor="middle" fill="#334155" font-size="13" font-weight="600">ベクトル DB</text>
+    <rect x="604" y="997" width="140" height="30" rx="9" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+    <text x="674" y="1016.5" text-anchor="middle" fill="#334155" font-size="13" font-weight="600">オブジェクト保存</text>
+
+    <rect x="778" y="990" width="590" height="44" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+    <text x="796" y="1017" fill="#0F1E36" font-size="14.5" font-weight="800">安全防御</text>
+    <rect x="896" y="997" width="108" height="30" rx="9" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+    <text x="950" y="1016.5" text-anchor="middle" fill="#334155" font-size="13" font-weight="600">権限管理</text>
+    <rect x="1012" y="997" width="108" height="30" rx="9" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+    <text x="1066" y="1016.5" text-anchor="middle" fill="#334155" font-size="13" font-weight="600">全経路追跡</text>
+    <rect x="1128" y="997" width="108" height="30" rx="9" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+    <text x="1182" y="1016.5" text-anchor="middle" fill="#334155" font-size="13" font-weight="600">検査器</text>
+    <rect x="1244" y="997" width="108" height="30" rx="9" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+    <text x="1298" y="1016.5" text-anchor="middle" fill="#334155" font-size="13" font-weight="600">遮断器</text>
+
+    <!-- Editorial Takeaway Bar -->
+    <rect x="56" y="1068" width="1328" height="58" rx="16" fill="#0F1E36"/>
+    <rect x="74" y="1084" width="5" height="26" rx="2.5" fill="#F97316"/>
+    <text x="96" y="1103" fill="#FFFFFF" font-size="17.5" font-weight="600">層分離＋段階導入：第1期は安全ゲートウェイ＋実行ハブ＋共有資産で実務突破、第2期に協働統治と自己進化を拡張</text>
+  </g>
+</svg>
