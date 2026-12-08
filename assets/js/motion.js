@@ -1659,7 +1659,7 @@
      11. LayQ HoloFoilCard 3D Refraction + 3 Google-Style Playable Toys + Avatar Egg
      ======================================================================== */
   document.querySelectorAll("[data-holo-card]").forEach((card) => {
-    const MAX_TILT = 7.5;
+    const MAX_TILT = 3.75;
     let holoRaf = 0;
     let lastEv = null;
 
@@ -1707,9 +1707,9 @@
       }, 420);
     }
 
-    // Helper: spawn colorful geometric micro-sparks / confetti
+    // Helper: spawn colorful geometric micro-sparks / confetti (out-of-flow, zero card resize)
     const SPARK_COLORS = ["#38bdf8", "#2563eb", "#2dd4bf", "#f59e0b", "#f97316", "#10b981"];
-    const burstSparks = (originEl, count = 8, radius = 34) => {
+    const burstSparks = (originEl, count = 12, radius = 44) => {
       if (prefersReducedMotion() || !originEl) return;
       const oRect = originEl.getBoundingClientRect();
       const cRect = card.getBoundingClientRect();

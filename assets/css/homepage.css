@@ -407,7 +407,7 @@ html.js-motion-ready .hero-char-group {
 }
 
 /* Keep Card Content Crisp Strictly Above Background Optical Layers */
-.hero-ledger.holo-card > :where(:not(.holo-layers):not(.holo-stamp)) {
+.hero-ledger.holo-card > :where(:not(.holo-layers):not(.holo-stamp):not(.toy-spark-particle)) {
   position: relative;
   z-index: 2;
 }
@@ -718,11 +718,14 @@ html.js-motion-ready .hero-char-group {
   transform: translateY(0) scale(1);
 }
 
-/* Micro Spark & Confetti Burst Particles */
+/* Micro Spark & Confetti Burst Particles (strictly out-of-flow, zero layout shift) */
+.hero-ledger.holo-card > .toy-spark-particle,
 .toy-spark-particle {
   position: absolute;
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  margin-top: -3.5px;
   border-radius: 2px;
   pointer-events: none;
   z-index: 25;
