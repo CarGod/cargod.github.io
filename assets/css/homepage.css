@@ -489,8 +489,9 @@ html.js-motion-ready .hero-char-group {
 .essay-feature-card {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 16px;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
   background: var(--bg-surface);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
@@ -507,15 +508,14 @@ html.js-motion-ready .hero-char-group {
 }
 
 .essay-feature-card:hover .card-cover-frame > img {
-  transform: scale(1.024);
+  transform: scale(1.018);
 }
 
 .essay-feature-body {
   display: flex;
   flex-direction: column;
   flex: 1;
-  padding: 2px 6px 6px;
-  transform: translateZ(10px);
+  padding: 20px 24px 24px;
 }
 
 .card-meta-row {
@@ -650,6 +650,8 @@ html.js-motion-ready .hero-char-group {
 }
 
 .work-bento-card {
+  overflow: hidden;
+  padding: 0;
   background: var(--bg-surface);
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
@@ -667,10 +669,15 @@ html.js-motion-ready .hero-char-group {
 
 .work-bento-featured {
   display: grid;
-  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
-  gap: 28px;
-  padding: 24px;
-  align-items: center;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 0;
+  padding: 0;
+  align-items: stretch;
+}
+
+.work-bento-featured .work-bento-body {
+  padding: 32px;
+  justify-content: center;
 }
 
 .work-bento-pair {
@@ -680,96 +687,94 @@ html.js-motion-ready .hero-char-group {
 }
 
 .work-bento-half {
-  padding: 20px;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 0;
 }
 
-/* Ambient Backlight Glow Stage Frames */
+.work-bento-half .work-bento-body {
+  padding: 22px 24px 24px;
+}
+
+/* Full-Bleed Seamless Showcase Stage (Zero Inner Box / Zero Double Frame) */
 .work-bento-stage {
   position: relative;
   isolation: isolate;
   display: block;
   width: 100%;
-  border-radius: var(--radius-inner);
+  margin: 0;
+  border: 0;
+  border-radius: 0;
   overflow: hidden;
   background: #071024;
-  box-shadow: 0 14px 34px -10px rgba(0, 0, 0, 0.65);
-  transform: translateZ(18px);
-  transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.36s ease;
-}
-
-.work-bento-card:hover .work-bento-stage {
-  box-shadow: 0 22px 48px -12px rgba(0, 0, 0, 0.78), 0 0 32px -8px rgba(56, 189, 248, 0.32);
+  box-shadow: none;
+  transition: background-color 0.3s ease;
 }
 
 .work-bento-stage::before {
   content: "";
   position: absolute;
   inset: -20%;
-  background: radial-gradient(circle at 50% 35%, rgba(56, 189, 248, 0.24), rgba(45, 212, 191, 0.08) 45%, transparent 72%);
-  opacity: 0.72;
+  background: radial-gradient(circle at 50% 35%, rgba(56, 189, 248, 0.22), rgba(45, 212, 191, 0.06) 45%, transparent 72%);
+  opacity: 0.65;
   transition: opacity 0.35s ease, transform 0.45s ease;
   pointer-events: none;
   z-index: 0;
 }
 
 .work-bento-card:hover .work-bento-stage::before {
-  opacity: 1;
-  transform: scale(1.08);
-}
-
-.work-bento-stage::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  box-shadow: inset 0 0 0 1px rgba(125, 211, 252, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  pointer-events: none;
-  z-index: 2;
+  opacity: 0.95;
+  transform: scale(1.06);
 }
 
 .fanfan-bento-stage {
   aspect-ratio: 16 / 10;
-  padding: 12px 12px 0;
-  background:
-    radial-gradient(ellipse 80% 65% at 50% 15%, rgba(56, 189, 248, 0.28), rgba(29, 78, 216, 0.14) 55%, #071022 100%);
+  height: 100%;
+  padding: 0;
+  border-left: 1px solid var(--line-subtle);
+  background: #f4f2ec;
+}
+
+.fanfan-bento-stage::before {
+  display: none;
 }
 
 .fanfan-bento-stage img {
   position: relative;
   z-index: 1;
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: left top;
-  border-radius: 8px 8px 0 0;
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+  object-position: center top;
+  border-radius: 0;
+  box-shadow: none;
   transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .work-bento-card:hover .fanfan-bento-stage img {
-  transform: translateY(-4px) scale(1.02);
+  transform: scale(1.018);
 }
 
 .council-bento-stage {
   aspect-ratio: 16 / 9;
-  padding: 18px 20px;
+  padding: 28px 24px;
   display: flex;
   align-items: center;
   justify-content: center;
+  border-bottom: 1px solid var(--line-subtle);
   background:
-    radial-gradient(ellipse 75% 65% at 30% 25%, rgba(45, 212, 191, 0.20), transparent 65%),
-    radial-gradient(ellipse 65% 55% at 78% 75%, rgba(249, 115, 22, 0.14), transparent 65%),
-    linear-gradient(180deg, #09142b 0%, #060d1e 100%);
+    radial-gradient(ellipse 75% 65% at 30% 25%, rgba(45, 212, 191, 0.16), transparent 65%),
+    radial-gradient(ellipse 65% 55% at 78% 75%, rgba(249, 115, 22, 0.11), transparent 65%),
+    linear-gradient(180deg, rgba(13, 25, 52, 0.92) 0%, rgba(10, 18, 37, 0.72) 100%);
 }
 
 :root[data-theme="light"] .council-bento-stage {
   background:
-    radial-gradient(ellipse 75% 65% at 30% 25%, rgba(56, 189, 248, 0.16), transparent 65%),
-    radial-gradient(ellipse 65% 55% at 78% 75%, rgba(249, 115, 22, 0.10), transparent 65%),
-    linear-gradient(180deg, #f5f4ef 0%, #ebe8df 100%);
+    radial-gradient(ellipse 75% 65% at 30% 25%, rgba(56, 189, 248, 0.12), transparent 65%),
+    radial-gradient(ellipse 65% 55% at 78% 75%, rgba(249, 115, 22, 0.08), transparent 65%),
+    linear-gradient(180deg, #f3f5f8 0%, #f7f6f2 100%);
 }
 
 .council-home-portraits {
@@ -778,22 +783,26 @@ html.js-motion-ready .hero-char-group {
   width: 100%;
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 8px 10px;
+  gap: 12px 12px;
   align-items: center;
 }
 
 .council-home-portraits img {
   width: 100%;
-  max-width: 54px;
+  max-width: 58px;
   margin-inline: auto;
   height: auto;
   object-fit: contain;
   border-radius: 50%;
   transform: translate3d(0, var(--wave-y, 0px), 0) scale(var(--wave-scale, 1));
-  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.34));
   transition:
     transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
     filter 0.28s ease;
+}
+
+:root[data-theme="light"] .council-home-portraits img {
+  filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.14));
 }
 
 @keyframes advisorWaveFloat {
@@ -812,27 +821,28 @@ html.js-motion-ready .hero-char-group {
 
 .video-bento-stage {
   aspect-ratio: 16 / 9;
-  padding: 18px 24px 0;
+  padding: 20px 24px 0;
   display: flex;
   align-items: flex-start;
   justify-content: center;
+  border-bottom: 1px solid var(--line-subtle);
   background:
-    radial-gradient(ellipse 75% 65% at 50% 20%, rgba(56, 189, 248, 0.26), transparent 68%),
+    radial-gradient(ellipse 75% 65% at 50% 20%, rgba(56, 189, 248, 0.24), transparent 68%),
     linear-gradient(180deg, #0b1830 0%, #13294e 100%);
 }
 
 .video-bento-stage img {
   position: relative;
   z-index: 1;
-  width: min(74%, 300px);
+  width: min(72%, 310px);
   height: auto;
   border-radius: 8px 8px 0 0;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.52);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
   transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .work-bento-card:hover .video-bento-stage img {
-  transform: translateY(-5px) scale(1.028);
+  transform: translateY(-4px) scale(1.018);
 }
 
 .work-bento-body {
@@ -840,7 +850,6 @@ html.js-motion-ready .hero-char-group {
   flex-direction: column;
   flex: 1;
   min-width: 0;
-  transform: translateZ(10px);
 }
 
 .work-bento-head {
@@ -1184,6 +1193,17 @@ html.js-motion-ready .hero-char-group {
     grid-template-columns: 1fr;
   }
 
+  .work-bento-featured .fanfan-bento-stage {
+    order: -1;
+    height: auto;
+    border-left: 0;
+    border-bottom: 1px solid var(--line-subtle);
+  }
+
+  .work-bento-featured .work-bento-body {
+    padding: 22px 24px 24px;
+  }
+
   .more-essays-strip {
     grid-template-columns: 1fr;
   }
@@ -1207,13 +1227,18 @@ html.js-motion-ready .hero-char-group {
     padding: 18px;
   }
 
-  .work-bento-featured,
-  .work-bento-half {
-    padding: 16px;
+  .work-bento-featured .work-bento-body,
+  .work-bento-half .work-bento-body,
+  .essay-feature-body {
+    padding: 18px 20px 20px;
   }
 
   .council-bento-stage {
-    padding: 12px;
+    padding: 18px 16px;
+  }
+
+  .council-home-portraits {
+    gap: 8px 8px;
   }
 
   .home-tutorial-volume {

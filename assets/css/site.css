@@ -917,7 +917,7 @@ a.inline-icon-link:hover .ui-icon {
 .spotlight-card::before {
   content: "";
   position: absolute;
-  inset: -1px;
+  inset: 0;
   border-radius: inherit;
   padding: 1.5px;
   background: radial-gradient(
@@ -933,7 +933,7 @@ a.inline-icon-link:hover .ui-icon {
   opacity: var(--spot-opacity, 0);
   transition: opacity 0.28s ease;
   pointer-events: none;
-  z-index: 3;
+  z-index: 4;
 }
 
 .spotlight-card::after {
@@ -1028,17 +1028,19 @@ html.js-motion-ready [data-reveal].is-revealed {
   box-shadow: 0 0 18px -6px rgba(56, 189, 248, 0.4);
 }
 
-/* Shared Cover Anti-Bleed Frame (1410:600 exact native ratio, zero cropping, Holographic Fusion) */
+/* Shared Full-Bleed Cover Stage (1410:600 exact native ratio, zero cropping, zero inner box) */
 .card-cover-frame {
   position: relative;
   display: block;
   width: 100%;
   aspect-ratio: 1410 / 600;
-  border-radius: var(--radius-inner);
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line-subtle);
   overflow: hidden;
-  background: #081226;
-  box-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.65);
-  transform: translateZ(14px);
+  background: #0a1529;
+  box-shadow: none;
 }
 
 .card-cover-frame > img {
@@ -1047,15 +1049,6 @@ html.js-motion-ready [data-reveal].is-revealed {
   height: 100%;
   object-fit: contain;
   transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1), filter 0.35s ease;
-}
-
-.card-cover-frame::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  box-shadow: inset 0 0 0 1px rgba(125, 211, 252, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  pointer-events: none;
 }
 
 /* About & Editorial Principles */

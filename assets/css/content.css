@@ -182,7 +182,9 @@
 }
 
 .content-card.has-cover {
-  padding: 16px;
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
 }
 
 .content-card:hover,
@@ -193,15 +195,27 @@
 }
 
 .content-card:hover .card-cover-frame > img {
-  transform: scale(1.022);
+  transform: scale(1.018);
 }
 
 .content-card-featured {
   display: grid;
   grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.84fr);
-  gap: 28px;
-  padding: 20px;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  align-items: stretch;
+}
+
+.content-card-featured .card-cover-frame {
+  height: 100%;
+  aspect-ratio: 1410 / 600;
+  border-bottom: 0;
+  border-right: 1px solid var(--line-subtle);
+  background: #0a1529;
+  display: flex;
   align-items: center;
+  justify-content: center;
 }
 
 .content-card-body {
@@ -210,7 +224,15 @@
   flex: 1;
   min-width: 0;
   padding: 2px 4px 4px;
-  transform: translateZ(10px);
+}
+
+.content-card.has-cover .content-card-body {
+  padding: 20px 24px 24px;
+}
+
+.content-card-featured .content-card-body {
+  padding: 28px 32px;
+  justify-content: center;
 }
 
 .card-meta-row {
@@ -1126,19 +1148,24 @@
 }
 
 .companion-dossier-card.has-companion-cover {
-  grid-template-columns: 230px minmax(0, 1fr);
-  padding: 18px 22px 18px 18px;
+  grid-template-columns: 248px minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  align-items: stretch;
 }
 
 .companion-cover-preview {
   position: relative;
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
   aspect-ratio: 1410 / 600;
-  border-radius: 10px;
+  border-radius: 0;
+  border-right: 1px solid var(--line-subtle);
   overflow: hidden;
-  background: #071124;
-  box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.72), inset 0 0 0 1px rgba(125, 211, 252, 0.22);
-  transform: translateZ(16px);
+  background: #0a1529;
+  box-shadow: none;
 }
 
 .companion-cover-preview img {
@@ -1149,14 +1176,18 @@
 }
 
 .companion-dossier-card:hover .companion-cover-preview img {
-  transform: scale(1.035);
+  transform: scale(1.018);
 }
 
 .companion-dossier-copy {
   display: grid;
   gap: 7px;
   min-width: 0;
-  transform: translateZ(10px);
+  align-content: center;
+}
+
+.companion-dossier-card.has-companion-cover .companion-dossier-copy {
+  padding: 20px 24px;
 }
 
 .companion-dossier-card:hover {
@@ -1693,6 +1724,16 @@
     grid-template-columns: 1fr;
   }
 
+  .content-card-featured .card-cover-frame {
+    height: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--line-subtle);
+  }
+
+  .content-card-featured .content-card-body {
+    padding: 20px 24px 24px;
+  }
+
   .tutorial-series-intro {
     position: static;
   }
@@ -1757,9 +1798,24 @@
     border-radius: 12px;
   }
 
+  .content-card.has-cover .content-card-body,
+  .content-card-featured .content-card-body {
+    padding: 18px 20px 20px;
+  }
+
   .companion-dossier-card.has-companion-cover {
     grid-template-columns: 1fr;
-    padding: 16px;
+    padding: 0;
+  }
+
+  .companion-dossier-card.has-companion-cover .companion-cover-preview {
+    height: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--line-subtle);
+  }
+
+  .companion-dossier-card.has-companion-cover .companion-dossier-copy {
+    padding: 18px 20px 20px;
   }
 
   .series-pagination {
