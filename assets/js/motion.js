@@ -1548,6 +1548,16 @@
 
   document.querySelectorAll("[data-share-copy]").forEach((btn) => bindShareCopy(btn, () => btn.dataset.shareUrl));
 
+  document.querySelectorAll("[data-copy-email]").forEach((btn) => {
+    const status = btn.parentElement.querySelector(".email-copy-status");
+    let timer = 0;
+    bindShareCopy(btn, () => btn.dataset.copyEmail, () => {
+      status.textContent = btn.dataset.copiedLabel;
+      clearTimeout(timer);
+      timer = window.setTimeout(() => { status.textContent = ""; }, 1800);
+    });
+  });
+
   const wechatTriggers = [...document.querySelectorAll("[data-share-wechat]")];
   const xhsTriggers = [...document.querySelectorAll("[data-share-xhs]")];
   // Fetched up front (same origin) so a dialog opens instantly, even if the network drops later.

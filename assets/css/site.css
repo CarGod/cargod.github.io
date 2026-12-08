@@ -1170,6 +1170,17 @@ html.js-motion-ready [data-reveal].is-revealed {
   gap: 28px;
 }
 
+.contact-sub {
+  margin: 10px 0 0;
+  color: var(--ink-secondary);
+  font-size: 14.5px;
+  text-wrap: pretty;
+}
+
+:lang(ko) .contact-sub {
+  word-break: keep-all;
+}
+
 .contact-row {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1225,6 +1236,10 @@ html.js-motion-ready [data-reveal].is-revealed {
 .footer-links a:hover,
 .footer a:hover {
   color: var(--accent-cobalt);
+}
+
+.footer-email {
+  overflow-wrap: anywhere;
 }
 
 /* ==========================================================================

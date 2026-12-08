@@ -115,7 +115,9 @@ const EDITORIAL_COPY = {
     founderRole: "独立产品构建者 · AI 与 Agent 架构",
     footerBio: "记录独立产品、企业级 Agent 平台架构与可落地的 AI 工作流。",
     sitemap: "Sitemap", pageOf: "第 {current} / {total} 页", prevPage: "上一页", nextPage: "下一页",
-    followX: "在 X 关注 Luffy Liu", sendEmail: "发送邮件给 Luffy Liu"
+    followX: "在 X 关注 Luffy Liu", sendEmail: "发送邮件给 Luffy Liu",
+    inquiryLabel: "合作与咨询", copyEmail: "复制邮箱地址", emailCopied: "已复制",
+    footerInquiry: "合作咨询", contactLead: "AI 组织转型、Agent 架构咨询或产品合作，欢迎直接来信。", contactEmailLabel: "合作咨询 · Email"
   },
   "zh-TW": {
     readingTime: "約 {min} 分鐘閱讀", readEssay: "閱讀全文", leadBadge: "最新深度長文",
@@ -125,7 +127,9 @@ const EDITORIAL_COPY = {
     founderRole: "獨立產品構建者 · AI 與 Agent 架構",
     footerBio: "記錄獨立產品、企業級 Agent 平台架構與可落地的 AI 工作流程。",
     sitemap: "Sitemap", pageOf: "第 {current} / {total} 頁", prevPage: "上一頁", nextPage: "下一頁",
-    followX: "在 X 追蹤 Luffy Liu", sendEmail: "寄送郵件給 Luffy Liu"
+    followX: "在 X 追蹤 Luffy Liu", sendEmail: "寄送郵件給 Luffy Liu",
+    inquiryLabel: "合作與諮詢", copyEmail: "複製電子郵件地址", emailCopied: "已複製",
+    footerInquiry: "合作諮詢", contactLead: "AI 組織轉型、Agent 架構諮詢或產品合作，歡迎直接來信。", contactEmailLabel: "合作諮詢 · Email"
   },
   en: {
     readingTime: "{min} min read", readEssay: "Read essay", leadBadge: "Featured Essay",
@@ -135,7 +139,9 @@ const EDITORIAL_COPY = {
     founderRole: "Independent Product Builder · AI & Agent Architecture",
     footerBio: "Long-form notes on independent products, enterprise agent architecture, and practical AI workflows.",
     sitemap: "Sitemap", pageOf: "Page {current} of {total}", prevPage: "Previous", nextPage: "Next",
-    followX: "Follow Luffy Liu on X", sendEmail: "Email Luffy Liu"
+    followX: "Follow Luffy Liu on X", sendEmail: "Email Luffy Liu",
+    inquiryLabel: "Collaborations & Inquiries", copyEmail: "Copy email address", emailCopied: "Copied",
+    footerInquiry: "Inquiries", contactLead: "For AI-native organization design, Agent architecture consulting, or product collaborations—feel free to reach out directly.", contactEmailLabel: "Collaborations · Email"
   },
   ja: {
     readingTime: "約 {min} 分で読了", readEssay: "記事を読む", leadBadge: "最新特集論考",
@@ -145,7 +151,9 @@ const EDITORIAL_COPY = {
     founderRole: "インディープロダクトビルダー · AI / Agent 設計",
     footerBio: "独立プロダクト、企業向け Agent 基盤、実践的な AI ワークフローの記録。",
     sitemap: "Sitemap", pageOf: "{current} / {total} ページ", prevPage: "前へ", nextPage: "次へ",
-    followX: "X で Luffy Liu をフォロー", sendEmail: "Luffy Liu にメールを送る"
+    followX: "X で Luffy Liu をフォロー", sendEmail: "Luffy Liu にメールを送る",
+    inquiryLabel: "お仕事・ご相談", copyEmail: "メールアドレスをコピー", emailCopied: "コピーしました",
+    footerInquiry: "ご相談", contactLead: "AI組織変革、Agentアーキテクチャ設計のご相談やプロダクト連携など、お気軽にご連絡ください。", contactEmailLabel: "お仕事・ご相談 · Email"
   },
   ko: {
     readingTime: "약 {min}분 분량", readEssay: "글 읽기", leadBadge: "최신 심층 아티클",
@@ -155,7 +163,9 @@ const EDITORIAL_COPY = {
     founderRole: "독립 제품 빌더 · AI & Agent 아키텍처",
     footerBio: "독립 제품, 엔터프라이즈 Agent 플랫폼 아키텍처, 실용적인 AI 워크플로를 기록합니다.",
     sitemap: "Sitemap", pageOf: "{current} / {total} 페이지", prevPage: "이전", nextPage: "다음",
-    followX: "X에서 Luffy Liu 팔로우", sendEmail: "Luffy Liu에게 이메일 보내기"
+    followX: "X에서 Luffy Liu 팔로우", sendEmail: "Luffy Liu에게 이메일 보내기",
+    inquiryLabel: "협업 및 문의", copyEmail: "이메일 주소 복사", emailCopied: "복사됨",
+    footerInquiry: "협업 문의", contactLead: "AI 조직 전환, Agent 아키텍처 자문 또는 제품 협업 문의는 언제든 편하게 메일 주세요.", contactEmailLabel: "협업 및 문의 · Email"
   },
   es: {
     readingTime: "{min} min de lectura", readEssay: "Leer ensayo", leadBadge: "Ensayo destacado",
@@ -165,7 +175,9 @@ const EDITORIAL_COPY = {
     founderRole: "Creador independiente de productos · Arquitectura de IA y agentes",
     footerBio: "Ensayos sobre productos independientes, plataformas de agentes empresariales y flujos de trabajo con IA.",
     sitemap: "Sitemap", pageOf: "Página {current} de {total}", prevPage: "Anterior", nextPage: "Siguiente",
-    followX: "Seguir a Luffy Liu en X", sendEmail: "Enviar correo a Luffy Liu"
+    followX: "Seguir a Luffy Liu en X", sendEmail: "Enviar correo a Luffy Liu",
+    inquiryLabel: "Colaboraciones y consultas", copyEmail: "Copiar dirección de correo", emailCopied: "Copiado",
+    footerInquiry: "Consultas", contactLead: "Para transformación hacia organizaciones IA, consultoría de arquitectura Agent o colaboraciones de producto, escríbeme directamente.", contactEmailLabel: "Colaboraciones · Email"
   }
 };
 function estimateReadingMinutes(markdown = "") {
@@ -417,6 +429,18 @@ function siteHeader(locale, active = "", alternates = {}) {
   </header>${mobileContentNav(locale, active)}`;
 }
 
+const CONTACT_EMAIL = "luffyliux@gmail.com";
+
+// Third column of the author card on original articles.
+function authorInquiry(locale) {
+  const ed = EDITORIAL_COPY[locale];
+  const icon = (name, body) => `<svg class="${name}" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${body}</svg>`;
+  const envelope = icon("author-inquiry-mail", '<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4.5 7 7.5 5.5L19.5 7"/>');
+  const copy = icon("share-icon-link", '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>');
+  const check = icon("share-icon-check", '<path d="M20 6 9 17l-5-5"/>');
+  return `<div class="author-inquiry"><a class="author-inquiry-link" href="mailto:${CONTACT_EMAIL}">${envelope}<span><small>${escapeHtml(ed.inquiryLabel)}</small><span class="author-inquiry-address">${CONTACT_EMAIL}</span></span></a><button type="button" class="email-copy" data-copy-email="${CONTACT_EMAIL}" data-copied="false" data-copied-label="${escapeHtml(ed.emailCopied)}" aria-label="${escapeHtml(ed.copyEmail)}" title="${escapeHtml(ed.copyEmail)}"><span class="share-swap">${copy}${check}</span></button><span class="email-copy-status" role="status"></span></div>`;
+}
+
 function siteFooter(locale) {
   const text = LOCALES[locale];
   const ed = EDITORIAL_COPY[locale];
@@ -433,6 +457,7 @@ function siteFooter(locale) {
       <a href="${feedPath(locale)}">RSS</a>
       <a href="/sitemap.xml">${escapeHtml(ed.sitemap)}</a>
       <a href="https://github.com/CarGod" target="_blank" rel="noreferrer">GitHub</a>
+      <a class="footer-email" href="mailto:${CONTACT_EMAIL}">${escapeHtml(ed.footerInquiry)} · ${CONTACT_EMAIL}</a>
     </nav>
   </footer>`;
 }
@@ -678,7 +703,7 @@ function renderArticle(post, siblingPosts = []) {
   const sourceLabels = { "zh-CN": "原作者 · 原文", "zh-TW": "原作者 · 原文", en: "Original author · Original article", ja: "原著者 · 原文", ko: "원저자 · 원문", es: "Autor original · Artículo original" };
   const authorCard = originalAuthor
     ? `<div class="author-card" data-pagefind-ignore><div style="grid-column: 1 / -1"><strong>${originalAuthor.url ? `<a href="${escapeHtml(originalAuthor.url)}">${escapeHtml(authorName)}</a>` : escapeHtml(authorName)}</strong><p><a class="inline-icon-link" href="${escapeHtml(post.source_url)}"><span>${sourceLabels[post.locale]}</span>${iconArrowUpRight()}</a></p></div></div>`
-    : `<div class="author-card" data-pagefind-ignore><img src="/assets/luffy-avatar.png" width="52" height="52" alt="Luffy Liu"><div><strong>Luffy Liu</strong><p>${escapeHtml(EDITORIAL_COPY[post.locale].founderRole)}</p></div></div>`;
+    : `<div class="author-card" data-pagefind-ignore><img src="/assets/luffy-avatar.png" width="52" height="52" alt="Luffy Liu"><div><strong>Luffy Liu</strong><p>${escapeHtml(EDITORIAL_COPY[post.locale].founderRole)}</p></div>${authorInquiry(post.locale)}</div>`;
   const tags = post.tags.map((tag) => post.section === "blog" ? `<a href="${localePath(post.locale, `/blog/tags/${tag.id}/`)}" data-pagefind-filter="tag:${tag.id}" data-pagefind-meta="tag">${escapeHtml(tag.label)}</a>` : `<span data-pagefind-filter="tag:${tag.id}" data-pagefind-meta="tag">${escapeHtml(tag.label)}</span>`).join(" · ");
   const toc = headings.map((heading) => `<a href="#${escapeHtml(heading.id)}">${escapeHtml(heading.title)}</a>`).join("\n");
   const mobileToc = headings.length
@@ -953,11 +978,12 @@ function entryHome(locale, content, alternates, localizedPosts = [], localizedTu
       <div class="contact-copy">
         <p class="section-kicker">${escapeHtml(content.contact.eyebrow)}</p>
         <h2>${escapeHtml(content.contact.headline)}</h2>
+        <p class="contact-sub">${escapeHtml(ed.contactLead)}</p>
       </div>
       <div class="contact-row">
         <a class="contact-link" href="mailto:luffyliux@gmail.com" aria-label="${escapeHtml(ed.sendEmail)}">
           ${mailSvg}
-          <span><small>Email</small>luffyliux@gmail.com</span>
+          <span><small>${escapeHtml(ed.contactEmailLabel)}</small>luffyliux@gmail.com</span>
           ${iconArrowUpRight("ui-icon contact-arrow")}
         </a>
         <a class="contact-link" href="https://x.com/luffyliux" target="_blank" rel="noreferrer" aria-label="${escapeHtml(ed.followX)}">
