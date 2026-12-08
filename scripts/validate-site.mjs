@@ -159,6 +159,9 @@ for (const route of ["/", "/zh-tw/", "/en/", "/ja/", "/ko/", "/es/"]) {
   for (const destination of [`${prefix}/tutorials/`, `${prefix}/blog/`, `${prefix}/blog/search/`]) {
     if (!new RegExp(`<a[^>]+href=["']${destination.replaceAll("/", "\\/")}["']`, "i").test(mobileNav)) errors.push(`${route}: mobile content navigation is missing ${destination}`);
   }
+  if (/A public Vibe Coding experiment|experiment-strip|hero-million|1,000,000|累计收益|Total revenue/i.test(page.html)) {
+    errors.push(`${route}: retired 1M revenue experiment block must not appear on homepage`);
+  }
 }
 
 for (const prefix of ["", "/zh-tw", "/en", "/ja", "/ko", "/es"]) {
