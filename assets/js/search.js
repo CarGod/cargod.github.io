@@ -108,7 +108,21 @@ if (form && input && type && tag && year && sort && submit && status && results 
     const action = document.createElement("a");
     action.className = "search-result-action";
     action.href = item.url;
-    action.textContent = `${config.read} →`;
+    const actionText = document.createElement("span");
+    actionText.textContent = config.read;
+    const actionIcon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    actionIcon.setAttribute("class", "ui-icon");
+    actionIcon.setAttribute("viewBox", "0 0 16 16");
+    actionIcon.setAttribute("width", "14");
+    actionIcon.setAttribute("height", "14");
+    actionIcon.setAttribute("fill", "none");
+    actionIcon.setAttribute("stroke", "currentColor");
+    actionIcon.setAttribute("stroke-width", "1.5");
+    actionIcon.setAttribute("stroke-linecap", "round");
+    actionIcon.setAttribute("stroke-linejoin", "round");
+    actionIcon.setAttribute("aria-hidden", "true");
+    actionIcon.innerHTML = '<path d="M3.25 8h9.5"/><path d="m8.75 4 4 4-4 4"/>';
+    action.append(actionText, actionIcon);
 
     article.append(meta, heading, excerpt, action);
     return article;

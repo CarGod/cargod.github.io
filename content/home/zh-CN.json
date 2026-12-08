@@ -1,0 +1,94 @@
+{
+  "locale": "zh-CN",
+  "seo": {
+    "title": "Luffy Liu — 独立产品构建者",
+    "description": "Luffy Liu 的个人主页：记录独立产品、开发者工具、Agent、Vibe Coding 与实用 AI 工作流。"
+  },
+  "navigation": {
+    "work": "作品",
+    "tutorials": "教程",
+    "blog": "博客",
+    "about": "关于",
+    "github": "GitHub",
+    "language": "语言"
+  },
+  "hero": {
+    "eyebrow": "AI 时代 · 给未知留一个位置",
+    "quote": "若不期待意外，就无法发现它。",
+    "quoteAuthor": "赫拉克利特",
+    "lede": "新的工具总会把原来的答案打乱。保持好奇，也保持动手；做出来的东西，会告诉我们下一步往哪里走。",
+    "primaryCta": "现在在做什么",
+    "secondaryCta": "文章分享"
+  },
+  "recent": {
+    "eyebrow": "Recently exploring",
+    "title": "最近在折腾什么",
+    "items": [
+      {
+        "title": "Agent",
+        "description": "当工具开始协作，人的判断放在哪里"
+      },
+      {
+        "title": "Vibe Coding",
+        "description": "当实现变快，什么仍值得慢下来"
+      },
+      {
+        "title": "AI 工作流",
+        "description": "当流程被重写，哪些习惯应该留下"
+      }
+    ],
+    "openSourceLink": "开源足迹 · GitHub Mars 2020 Contributor"
+  },
+  "content": {
+    "eyebrow": "写作 · 深度文章与实践笔记",
+    "title": "让一次项目里的思考，成为可复用的方法。",
+    "tutorialLabel": "系列教程",
+    "tutorialTitle": "提示工程指南",
+    "tutorialDescription": "从目标、上下文、限制条件与结果验证出发，建立一套真正可落地的 AI 工作方法。",
+    "blogLabel": "博客 · 企业 AI",
+    "blogTitle": "如何构建AI型组织？",
+    "blogDescription": "拆解企业迈向 AI 型组织的四个能力阶段——Chatbot、AI + Tools、Copilot 与 Agent。",
+    "tutorialsCta": "浏览全部教程",
+    "blogCta": "阅读全部文章"
+  },
+  "work": {
+    "eyebrow": "Selected work · 代表作品",
+    "title": "把想法做成作品，也把思考变成工具。",
+    "productName": "翻翻词卡",
+    "productType": "Chrome 扩展",
+    "summary": "收藏过的词会重新出现在真实阅读现场；新词可获得 AI 语境解释，长文章支持整页翻译，YouTube 里也有双语字幕。",
+    "features": [
+      "收藏词高亮",
+      "语境解释",
+      "整页翻译",
+      "双语字幕",
+      "间隔复习"
+    ],
+    "dataNote": "学习数据默认留在浏览器，可选同步到你自己的 GitHub 私有仓库。",
+    "primaryCta": "了解产品",
+    "storeCta": "Chrome 商店",
+    "sourceCta": "查看源码"
+  },
+  "about": {
+    "label": "About",
+    "headline": "我们更应该关注的，不是 AI 能做多少，而是它最后改变了什么。",
+    "items": [
+      {
+        "title": "开源与工程",
+        "description": "公开贡献留下可核验的足迹，也给产品判断打下底子。"
+      },
+      {
+        "title": "Agent 与 Vibe Coding",
+        "description": "让想法更快成为可使用、可被质疑的东西。"
+      },
+      {
+        "title": "AI 工作流",
+        "description": "把重复动作重新编排，让工具真正进入日常。"
+      }
+    ]
+  },
+  "contact": {
+    "eyebrow": "Have a real problem worth solving?",
+    "headline": "有问题，就来具体聊聊。"
+  }
+}

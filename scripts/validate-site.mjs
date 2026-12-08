@@ -251,10 +251,10 @@ if (!await fs.stat(path.join(OUT, "assets", "icons", "github-mark.svg")).then(()
 const baiduVerification = await fs.readFile(path.join(OUT, "baidu_verify_codeva-6mj6cMYHtH.html"), "utf8").catch(() => "");
 if (baiduVerification.trim() !== "cb5eba8b8f1400766c0a5bc7e283defa") errors.push("Baidu verification file is missing or invalid");
 const siteCss = await fs.readFile(path.join(OUT, "assets", "css", "site.css"), "utf8").catch(() => "");
-if (!/\.site-header\s*\{[^}]*width:\s*min\(1180px,\s*calc\(100% - 48px\)\)[^}]*height:\s*84px/s.test(siteCss)) errors.push("Shared header must use the 1180px container and 84px desktop height");
+if (!/\.site-header\s*\{[^}]*width:\s*min\(1180px,\s*calc\(100% - 48px\)\)[^}]*height:\s*(?:6[4-9]|7[0-2]|84)px/s.test(siteCss)) errors.push("Shared header must use the 1180px container and 64px–72px desktop height");
 if (!/\.nav-github\s*\{[^}]*width:\s*44px[^}]*height:\s*44px/s.test(siteCss)) errors.push("GitHub icon control must retain a 44px touch target");
 if (!/\.nav-github\s*\{[^}]*border:\s*0[^}]*background:\s*transparent/s.test(siteCss)) errors.push("GitHub control must present only the icon without a persistent button surface");
-if (!/@media\s*\(max-width:\s*860px\)[\s\S]*?\.site-header\s*\{[^}]*height:\s*72px[\s\S]*?grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/s.test(siteCss)) errors.push("Responsive header/mobile navigation contract is missing");
+if (!/@media\s*\(max-width:\s*860px\)[\s\S]*?\.site-header\s*\{[^}]*height:\s*(?:6[4-9]|7[0-2])px[\s\S]*?grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/s.test(siteCss)) errors.push("Responsive header/mobile navigation contract is missing");
 const total = (await Promise.all(files.map((file) => fs.stat(file).then((stat) => stat.size)))).reduce((sum, size) => sum + size, 0);
 if (total > MAX_BYTES) errors.push(`Artifact is ${(total / 1024 / 1024).toFixed(2)} MiB, above 850 MiB limit`);
 

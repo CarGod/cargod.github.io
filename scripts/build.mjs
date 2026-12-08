@@ -10,6 +10,7 @@ import { councilMethods, renderMethodCard } from "./lib/council-cards.mjs";
 import { renderCouncil, councilHomeCard } from "./lib/council.mjs";
 import { createMarkdownRenderer } from "./lib/markdown.mjs";
 import { renderLlms } from "./lib/llms.mjs";
+import { iconArrowRight, iconArrowLeft, iconArrowUpRight, iconSearch, iconRss } from "./lib/icons.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.resolve(process.env.OUT_DIR || path.join(ROOT, "_site"));
@@ -93,6 +94,81 @@ const TUTORIAL_COPY = {
   ko: { guide: "프롬프트 엔지니어링 가이드", series: "튜토리얼 시리즈", chapters: "총 {count}장 · 순서대로 학습", directory: "시리즈 목차", previous: "이전 장", next: "다음 장", all: "모든 튜토리얼", start: "소개부터 시작", standalone: "다른 튜토리얼", toc: "글 목차", skip: "본문으로 이동" },
   es: { guide: "Guía de ingeniería de prompts", series: "Serie de tutoriales", chapters: "{count} capítulos · Aprende en orden", directory: "Índice de la serie", previous: "Capítulo anterior", next: "Capítulo siguiente", all: "Todos los tutoriales", start: "Empezar por la introducción", standalone: "Otros tutoriales", toc: "En esta página", skip: "Ir al contenido" }
 };
+const EDITORIAL_COPY = {
+  "zh-CN": {
+    readingTime: "约 {min} 分钟阅读", readEssay: "阅读全文", leadBadge: "最新深度长文",
+    sisterKicker: "AI 型组织架构 · 双姊妹篇", sisterPart1: "上篇 · 组织四阶框架", sisterPart2: "下篇 · 底层 Agent 平台",
+    companionLabel: "专题姊妹篇", prevEssay: "上一篇", nextEssay: "下一篇", allEssays: "浏览全部文章",
+    moreEssays: "更多文章与译注", tutorialsEyebrow: "实战教程 · 结构化课程",
+    founderRole: "独立产品构建者 · AI 与 Agent 架构",
+    footerBio: "记录独立产品、企业级 Agent 平台架构与可落地的 AI 工作流。",
+    sitemap: "Sitemap", pageOf: "第 {current} / {total} 页", prevPage: "上一页", nextPage: "下一页",
+    followX: "在 X 关注 Luffy Liu", sendEmail: "发送邮件给 Luffy Liu"
+  },
+  "zh-TW": {
+    readingTime: "約 {min} 分鐘閱讀", readEssay: "閱讀全文", leadBadge: "最新深度長文",
+    sisterKicker: "AI 型組織架構 · 雙姊妹篇", sisterPart1: "上篇 · 組織四階框架", sisterPart2: "下篇 · 底層 Agent 平台",
+    companionLabel: "專題姊妹篇", prevEssay: "上一篇", nextEssay: "下一篇", allEssays: "瀏覽全部網誌",
+    moreEssays: "更多文章與譯註", tutorialsEyebrow: "實戰教學 · 結構化課程",
+    founderRole: "獨立產品構建者 · AI 與 Agent 架構",
+    footerBio: "記錄獨立產品、企業級 Agent 平台架構與可落地的 AI 工作流程。",
+    sitemap: "Sitemap", pageOf: "第 {current} / {total} 頁", prevPage: "上一頁", nextPage: "下一頁",
+    followX: "在 X 追蹤 Luffy Liu", sendEmail: "寄送郵件給 Luffy Liu"
+  },
+  en: {
+    readingTime: "{min} min read", readEssay: "Read essay", leadBadge: "Featured Essay",
+    sisterKicker: "AI-Native Organization · Two-Part Series", sisterPart1: "Part I · Organizational Framework", sisterPart2: "Part II · Agent Platform Architecture",
+    companionLabel: "Companion Essay", prevEssay: "Previous essay", nextEssay: "Next essay", allEssays: "Browse all essays",
+    moreEssays: "More essays & notes", tutorialsEyebrow: "Tutorials · Structured Curriculum",
+    founderRole: "Independent Product Builder · AI & Agent Architecture",
+    footerBio: "Long-form notes on independent products, enterprise agent architecture, and practical AI workflows.",
+    sitemap: "Sitemap", pageOf: "Page {current} of {total}", prevPage: "Previous", nextPage: "Next",
+    followX: "Follow Luffy Liu on X", sendEmail: "Email Luffy Liu"
+  },
+  ja: {
+    readingTime: "約 {min} 分で読了", readEssay: "記事を読む", leadBadge: "最新特集論考",
+    sisterKicker: "AI型組織アーキテクチャ · 二部作", sisterPart1: "前編 · 組織進化フレームワーク", sisterPart2: "後編 · 基盤 Agent プラットフォーム",
+    companionLabel: "シリーズ関連論考", prevEssay: "前の記事", nextEssay: "次の記事", allEssays: "すべての記事を見る",
+    moreEssays: "その他の論考・翻訳", tutorialsEyebrow: "チュートリアル · 体系的ガイド",
+    founderRole: "インディープロダクトビルダー · AI / Agent 設計",
+    footerBio: "独立プロダクト、企業向け Agent 基盤、実践的な AI ワークフローの記録。",
+    sitemap: "Sitemap", pageOf: "{current} / {total} ページ", prevPage: "前へ", nextPage: "次へ",
+    followX: "X で Luffy Liu をフォロー", sendEmail: "Luffy Liu にメールを送る"
+  },
+  ko: {
+    readingTime: "약 {min}분 분량", readEssay: "글 읽기", leadBadge: "최신 심층 아티클",
+    sisterKicker: "AI형 조직 아키텍처 · 2부작 시리즈", sisterPart1: "1부 · 조직 역량 프레임워크", sisterPart2: "2부 · 기반 Agent 플랫폼",
+    companionLabel: "연작 자매편", prevEssay: "이전 글", nextEssay: "다음 글", allEssays: "모든 글 보기",
+    moreEssays: "더 많은 글과 번역", tutorialsEyebrow: "튜토리얼 · 체계적 커리큘럼",
+    founderRole: "독립 제품 빌더 · AI & Agent 아키텍처",
+    footerBio: "독립 제품, 엔터프라이즈 Agent 플랫폼 아키텍처, 실용적인 AI 워크플로를 기록합니다.",
+    sitemap: "Sitemap", pageOf: "{current} / {total} 페이지", prevPage: "이전", nextPage: "다음",
+    followX: "X에서 Luffy Liu 팔로우", sendEmail: "Luffy Liu에게 이메일 보내기"
+  },
+  es: {
+    readingTime: "{min} min de lectura", readEssay: "Leer ensayo", leadBadge: "Ensayo destacado",
+    sisterKicker: "Organización impulsada por IA · Serie en dos partes", sisterPart1: "Parte I · Marco organizativo", sisterPart2: "Parte II · Plataforma base de agentes",
+    companionLabel: "Ensayo complementario", prevEssay: "Ensayo anterior", nextEssay: "Siguiente ensayo", allEssays: "Ver todos los ensayos",
+    moreEssays: "Más ensayos y notas", tutorialsEyebrow: "Tutoriales · Guía estructurada",
+    founderRole: "Creador independiente de productos · Arquitectura de IA y agentes",
+    footerBio: "Ensayos sobre productos independientes, plataformas de agentes empresariales y flujos de trabajo con IA.",
+    sitemap: "Sitemap", pageOf: "Página {current} de {total}", prevPage: "Anterior", nextPage: "Siguiente",
+    followX: "Seguir a Luffy Liu en X", sendEmail: "Enviar correo a Luffy Liu"
+  }
+};
+function estimateReadingMinutes(markdown = "") {
+  const plain = String(markdown)
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/!\[[^\]]*\]\([^)]+\)/g, " ")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/[#>*_`~|-]/g, " ");
+  const cjk = (plain.match(/[\u3400-\u9fff\u3040-\u30ff\uac00-\ud7af]/g) || []).length;
+  const words = (plain.replace(/[\u3400-\u9fff\u3040-\u30ff\uac00-\ud7af]/g, " ").match(/[A-Za-z0-9]+/g) || []).length;
+  return Math.max(2, Math.round(cjk / 420 + words / 220));
+}
+function formatReadingTime(locale, minutes) {
+  return EDITORIAL_COPY[locale].readingTime.replace("{min}", String(minutes));
+}
 const PERSON_LD = {"@type": "Person", "@id": "https://luffyliu.com/#person", "name": "Luffy Liu", "url": "https://luffyliu.com/", "image": "https://luffyliu.com/assets/luffy-avatar.png", "jobTitle": "Independent Product Builder", "knowsAbout": ["AI Agents", "Prompt Engineering", "Vibe Coding", "AI workflows", "Enterprise AI", "Model Context Protocol (MCP)", "Chrome extension development", "Product decision-making"], "sameAs": ["https://github.com/CarGod", "https://x.com/luffyliux"], "owns": [{"@id": "https://luffyliu.com/fanfan-cards/#app"}, {"@id": "https://luffyliu.com/product-advisory-council/#skill"}, {"@id": "https://luffyliu.com/luffy-video-download-helper/#app"}], "subjectOf": [{"@type": "SoftwareSourceCode", "name": "FanFan Cards", "codeRepository": "https://github.com/CarGod/fanfan-cards"}, {"@type": "SoftwareSourceCode", "name": "Product Advisory Council", "codeRepository": "https://github.com/CarGod/product-advisory-council"}, {"@type": "SoftwareSourceCode", "name": "Luffy Video Download Helper", "codeRepository": "https://github.com/CarGod/luffy-video-download-helper"}, {"@type": "SoftwareApplication", "name": "FanFan Cards (Chrome Web Store)", "url": "https://chromewebstore.google.com/detail/ejhmidlnfffkpolnaiflfaojgfbngjba"}]};
 const STATIC_ENTRIES = [
   "404.html", "CNAME", "apple-touch-icon.png", "assets", "categories", "en",
@@ -157,7 +233,7 @@ async function findMarkdown(directory) {
 
 async function loadHomeContent() {
   const homes = new Map();
-  for (const locale of Object.keys(LOCALES).filter((item) => item !== "zh-CN")) {
+  for (const locale of Object.keys(LOCALES)) {
     const source = path.join(HOME_CONTENT, `${locale}.json`);
     const content = JSON.parse(await fs.readFile(source, "utf8"));
     for (const field of ["seo", "navigation", "hero", "recent", "content", "work", "about", "contact"]) {
@@ -230,6 +306,7 @@ async function loadCollection(section, directory) {
     const mediaKey = contentKey.slice(contentKey.indexOf(".") + 1);
     const mediaBase = localMedia ? `/assets/${section}/${mediaKey}` : sharedMedia ? `/assets/${section}/${configuredMediaBase.slice(7)}` : configuredMediaBase.replace(/\/$/, "");
 
+    const cleanBody = parsed.content.trim().replace(/^# .+\n+/, "");
     articles.push({
       ...parsed.data,
       section,
@@ -240,7 +317,8 @@ async function loadCollection(section, directory) {
       updated,
       tags,
       draft: Boolean(parsed.data.draft),
-      body: parsed.content.trim().replace(/^# .+\n+/, ""),
+      body: cleanBody,
+      readingMinutes: estimateReadingMinutes(cleanBody),
       sourcePath,
       sourceDir,
       routePath,
@@ -314,13 +392,28 @@ function siteHeader(locale, active = "", alternates = {}) {
 
 function siteFooter(locale) {
   const text = LOCALES[locale];
-  return `<footer class="footer content-shell" data-pagefind-ignore><span>© 2026 Luffy Liu</span><span><a href="${localePath(locale, "/blog/")}">${text.blog}</a> · <a href="${localePath(locale, "/blog/search/")}">${text.search}</a> · <a href="${localePath(locale, "/tutorials/")}">${text.tutorials}</a> · <a href="${feedPath(locale)}">RSS</a></span></footer>`;
+  const ed = EDITORIAL_COPY[locale];
+  return `<footer class="footer shell" data-pagefind-ignore>
+    <div class="footer-brand">
+      <strong class="footer-name">© 2026 Luffy Liu</strong>
+      <p class="footer-bio">${escapeHtml(ed.footerBio)}</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="${localePath(locale, "/")}">${text.home}</a>
+      <a href="${localePath(locale, "/blog/")}">${text.blog}</a>
+      <a href="${localePath(locale, "/tutorials/")}">${text.tutorials}</a>
+      <a href="${localePath(locale, "/blog/search/")}">${text.search}</a>
+      <a href="${feedPath(locale)}">RSS</a>
+      <a href="/sitemap.xml">${escapeHtml(ed.sitemap)}</a>
+      <a href="https://github.com/CarGod" target="_blank" rel="noreferrer">GitHub</a>
+    </nav>
+  </footer>`;
 }
 
 function baseHead({ title, description, canonical, locale = "zh-CN", alternates = {}, robots = "index, follow, max-image-preview:large", image = `${SITE_URL}/assets/og.png`, type = "website", author = "Luffy Liu", extra = "" }) {
   return `<meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f7f9">
+  <meta name="theme-color" content="#faf9f6">
   <meta name="robots" content="${robots}">
   <meta name="author" content="${escapeHtml(author)}">
   <meta name="description" content="${escapeHtml(description)}">
@@ -342,26 +435,43 @@ function baseHead({ title, description, canonical, locale = "zh-CN", alternates 
   <meta name="twitter:description" content="${escapeHtml(description)}">
   <meta name="twitter:image" content="${image}">
   ${extra}
-  <link rel="stylesheet" href="/assets/css/site.css?v=20260831-3">
-  <link rel="stylesheet" href="/assets/css/content.css?v=20260831-2">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261208-1">
+  <link rel="stylesheet" href="/assets/css/content.css?v=20261208-1">
   <title>${escapeHtml(title)}</title>`;
 }
 
 function pagination(base, current, total, locale) {
   if (total <= 1) return "";
+  const ed = EDITORIAL_COPY[locale];
   const links = [];
-  if (current > 1) links.push(`<a rel="prev" href="${pageUrl(base, current - 1)}">← Prev</a>`);
-  links.push(`<span>第 ${current} / ${total} 页</span>`);
-  if (current < total) links.push(`<a rel="next" href="${pageUrl(base, current + 1)}">Next →</a>`);
-  return `<nav class="pagination" aria-label="分页">${links.join("")}</nav>`;
+  if (current > 1) links.push(`<a class="inline-icon-link" rel="prev" href="${pageUrl(base, current - 1)}">${iconArrowLeft()}<span>${escapeHtml(ed.prevPage)}</span></a>`);
+  links.push(`<span class="tnum">${escapeHtml(ed.pageOf.replace("{current}", String(current)).replace("{total}", String(total)))}</span>`);
+  if (current < total) links.push(`<a class="inline-icon-link" rel="next" href="${pageUrl(base, current + 1)}"><span>${escapeHtml(ed.nextPage)}</span>${iconArrowRight()}</a>`);
+  return `<nav class="pagination" aria-label="Pagination">${links.join("")}</nav>`;
 }
 
-function postCard(post) {
-  return `<article class="content-card">
-    <p class="card-label"><time datetime="${post.published}">${post.published.replaceAll("-", " · ")}</time> · ${escapeHtml(post.tags[0].label)}</p>
-    <h2><a href="${post.url}">${escapeHtml(post.title)}</a></h2>
-    <p>${escapeHtml(post.description)}</p>
-    <a class="card-link" href="${post.url}">阅读全文 <span>↗</span></a>
+function postCard(post, { featured = false } = {}) {
+  const ed = EDITORIAL_COPY[post.locale];
+  const readTime = formatReadingTime(post.locale, post.readingMinutes || 5);
+  const badge = featured ? `<span class="card-badge">${escapeHtml(ed.leadBadge)}</span>` : "";
+  const cover = post.coverUrl
+    ? `<a class="card-cover-frame" href="${post.url}" tabindex="-1" aria-hidden="true"><img src="${post.coverUrl}" alt="" loading="${featured ? "eager" : "lazy"}"></a>`
+    : "";
+  return `<article class="content-card${featured ? " content-card-featured" : ""}${post.coverUrl ? " has-cover" : ""}">
+    ${cover}
+    <div class="content-card-body">
+      <div class="card-meta-row">
+        ${badge}
+        <time class="tnum" datetime="${post.published}">${post.published}</time>
+        <span class="meta-sep" aria-hidden="true">·</span>
+        <span>${escapeHtml(post.tags[0].label)}</span>
+        <span class="meta-sep" aria-hidden="true">·</span>
+        <span class="tnum">${escapeHtml(readTime)}</span>
+      </div>
+      <h2><a href="${post.url}">${escapeHtml(post.title)}</a></h2>
+      <p class="card-summary" title="${escapeHtml(post.description)}">${escapeHtml(post.description)}</p>
+      <a class="card-link inline-icon-link" href="${post.url}"><span>${escapeHtml(ed.readEssay)}</span>${iconArrowRight()}</a>
+    </div>
   </article>`;
 }
 
@@ -381,17 +491,25 @@ function collectionJsonLd({ canonical, name, posts, locale }) {
 }
 
 function listPage({ title, heading, lede, canonical, posts, base, current, total, locale, alternates, eyebrow = "Blog · Notes from practice", section = "blog", robots }) {
-  const pageTitle = current === 1 ? title : `${title} · 第 ${current} 页`;
+  const pageTitle = current === 1 ? title : `${title} · ${current}`;
+  const showFeaturedLead = section === "blog" && current === 1 && posts.length > 1 && Boolean(posts[0]?.coverUrl);
+  const leadHtml = showFeaturedLead ? `<div class="listing-lead">${postCard(posts[0], { featured: true })}</div>` : "";
+  const restPosts = showFeaturedLead ? posts.slice(1) : posts;
+  const gridHtml = restPosts.length ? `<div class="content-grid">${restPosts.map((item) => postCard(item)).join("\n")}</div>` : "";
+  const isSectionRoot = heading === LOCALES[locale][section];
+  const crumbsHtml = isSectionRoot
+    ? `<a href="${localePath(locale, "/")}">${LOCALES[locale].home}</a><span>/</span><span aria-current="page">${escapeHtml(heading)}</span>`
+    : `<a href="${localePath(locale, "/")}">${LOCALES[locale].home}</a><span>/</span><a href="${localePath(locale, `/${section}/`)}">${LOCALES[locale][section]}</a><span>/</span><span aria-current="page">${escapeHtml(heading)}</span>`;
   return `<!doctype html>
 <html lang="${LOCALES[locale].html}"><head>
   ${baseHead({ title: pageTitle, description: lede, canonical, locale, alternates, ...(robots ? { robots } : {}) })}
   ${collectionJsonLd({ canonical, name: pageTitle, posts, locale })}
 </head><body>
-  <a class="skip-link" href="#main">跳到正文</a>
+  <a class="skip-link" href="#main">${escapeHtml(TUTORIAL_COPY[locale].skip)}</a>
   ${siteHeader(locale, section, alternates)}
   <main id="main">
-    <header class="content-header content-shell"><nav class="crumbs" aria-label="Breadcrumb"><a href="${localePath(locale, "/")}">${LOCALES[locale].home}</a><span>/</span><a href="${localePath(locale, `/${section}/`)}">${LOCALES[locale][section]}</a><span>/</span><span aria-current="page">${escapeHtml(heading)}</span></nav><p class="eyebrow">${escapeHtml(eyebrow)}</p><h1>${escapeHtml(heading)}</h1><p class="content-lede">${escapeHtml(lede)}</p><div class="content-actions"><a class="button button-primary" href="${localePath(locale, "/blog/search/")}">${LOCALES[locale].search}</a><a class="button button-quiet" href="${feedPath(locale)}">RSS</a></div></header>
-    <section class="listing content-shell" aria-label="Posts"><div class="content-grid">${posts.map(postCard).join("\n")}</div>${pagination(base, current, total, locale)}</section>
+    <header class="content-header content-shell"><nav class="crumbs" aria-label="Breadcrumb">${crumbsHtml}</nav><p class="eyebrow">${escapeHtml(eyebrow)}</p><h1>${escapeHtml(heading)}</h1><p class="content-lede">${escapeHtml(lede)}</p><div class="content-actions"><a class="button button-quiet inline-icon-link" href="${localePath(locale, "/blog/search/")}">${iconSearch()}<span>${LOCALES[locale].search}</span></a><a class="button button-quiet inline-icon-link" href="${feedPath(locale)}">${iconRss()}<span>RSS</span></a></div></header>
+    <section class="listing content-shell" aria-label="Posts">${leadHtml}${gridHtml}${pagination(base, current, total, locale)}</section>
   </main>
   ${siteFooter(locale)}
 </body></html>\n`;
@@ -414,8 +532,8 @@ function tutorialSeriesBlock(group, locale) {
   const copy = TUTORIAL_COPY[locale];
   const title = group.key === "prompt-engineering" ? copy.guide : group.lead.title;
   return `<article class="tutorial-series" data-series="${escapeHtml(group.key)}">
-    <header><p class="card-label">${escapeHtml(copy.series)}</p><h2><a href="${group.lead.url}">${escapeHtml(title)}</a></h2><p>${escapeHtml(group.lead.description)}</p><a class="card-link" href="${group.lead.url}">${escapeHtml(copy.start)} <span>↗</span></a></header>
-    <div><p class="series-count">${escapeHtml(copy.chapters.replace("{count}", String(group.articles.length)))}</p><ol class="chapter-list">${group.articles.map((tutorial) => `<li><a href="${tutorial.url}"><span class="chapter-title">${escapeHtml(tutorial.title)}</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>`).join("")}</ol></div>
+    <header class="tutorial-series-intro"><p class="card-label">${escapeHtml(copy.series)}</p><h2><a href="${group.lead.url}">${escapeHtml(title)}</a></h2><p>${escapeHtml(group.lead.description)}</p><a class="button button-primary inline-icon-link tutorial-start-btn" href="${group.lead.url}"><span>${escapeHtml(copy.start)}</span>${iconArrowRight()}</a></header>
+    <div class="tutorial-series-chapters"><p class="series-count tnum">${escapeHtml(copy.chapters.replace("{count}", String(group.articles.length)))}</p><ol class="chapter-list">${group.articles.map((tutorial) => `<li><a href="${tutorial.url}"><span class="chapter-title">${escapeHtml(tutorial.title)}</span><span class="chapter-time tnum">${escapeHtml(formatReadingTime(locale, tutorial.readingMinutes || 4))}</span><span class="chapter-arrow" aria-hidden="true">${iconArrowRight()}</span></a></li>`).join("")}</ol></div>
   </article>`;
 }
 
@@ -444,11 +562,55 @@ function seriesNavigation(post) {
   const copy = TUTORIAL_COPY[post.locale];
   const seriesTitle = post.series === "prompt-engineering" ? copy.guide : post.seriesLead.title;
   const sidebar = `<nav class="series-toc" aria-label="${escapeHtml(copy.directory)}" data-pagefind-ignore><strong>${escapeHtml(seriesTitle)}</strong><ol>${post.seriesArticles.map((tutorial) => `<li${tutorial === post ? ' aria-current="page"' : ""}><a href="${tutorial.url}">${escapeHtml(tutorial.title)}</a></li>`).join("")}</ol></nav>`;
-  const footer = `<nav class="series-pagination" aria-label="${escapeHtml(copy.directory)}" data-pagefind-ignore>${post.previousArticle ? `<a rel="prev" href="${post.previousArticle.url}"><span>${escapeHtml(copy.previous)}</span><strong>← ${escapeHtml(post.previousArticle.title)}</strong></a>` : `<a href="${localePath(post.locale, "/tutorials/")}"><span>${escapeHtml(copy.all)}</span><strong>← ${escapeHtml(LOCALES[post.locale].tutorials)}</strong></a>`}${post.nextArticle ? `<a rel="next" href="${post.nextArticle.url}"><span>${escapeHtml(copy.next)}</span><strong>${escapeHtml(post.nextArticle.title)} →</strong></a>` : `<a href="${post.seriesLead.url}"><span>${escapeHtml(copy.directory)}</span><strong>${escapeHtml(seriesTitle)} →</strong></a>`}</nav>`;
+  const footer = `<nav class="series-pagination" aria-label="${escapeHtml(copy.directory)}" data-pagefind-ignore>${post.previousArticle ? `<a rel="prev" href="${post.previousArticle.url}"><span class="dossier-kicker">${iconArrowLeft()}<span>${escapeHtml(copy.previous)}</span></span><strong>${escapeHtml(post.previousArticle.title)}</strong></a>` : `<a href="${localePath(post.locale, "/tutorials/")}"><span class="dossier-kicker">${iconArrowLeft()}<span>${escapeHtml(copy.all)}</span></span><strong>${escapeHtml(LOCALES[post.locale].tutorials)}</strong></a>`}${post.nextArticle ? `<a rel="next" href="${post.nextArticle.url}"><span class="dossier-kicker"><span>${escapeHtml(copy.next)}</span>${iconArrowRight()}</span><strong>${escapeHtml(post.nextArticle.title)}</strong></a>` : `<a href="${post.seriesLead.url}"><span class="dossier-kicker"><span>${escapeHtml(copy.directory)}</span>${iconArrowRight()}</span><strong>${escapeHtml(seriesTitle)}</strong></a>`}</nav>`;
   return { sidebar, footer, seriesTitle };
 }
 
-function renderArticle(post) {
+function blogPostNavigation(post, siblingPosts = []) {
+  if (post.section !== "blog" || siblingPosts.length < 2) return "";
+  const ed = EDITORIAL_COPY[post.locale];
+  const sisterSlug = post.slug === "ai-org-agent-platform"
+    ? "enterprise-ai-four-stages"
+    : post.slug === "enterprise-ai-four-stages"
+      ? "ai-org-agent-platform"
+      : null;
+  const companion = sisterSlug ? siblingPosts.find((item) => item.slug === sisterSlug) : null;
+  const idx = siblingPosts.indexOf(post);
+  const newer = idx > 0 ? siblingPosts[idx - 1] : null;
+  const older = idx >= 0 && idx < siblingPosts.length - 1 ? siblingPosts[idx + 1] : null;
+
+  const companionHtml = companion
+    ? `<a class="companion-dossier-card" href="${companion.url}">
+        <span class="companion-dossier-eyebrow">${escapeHtml(ed.companionLabel)} · ${escapeHtml(ed.sisterKicker)}</span>
+        <strong class="companion-dossier-title">${escapeHtml(companion.title)}</strong>
+        <span class="companion-dossier-desc">${escapeHtml(companion.description)}</span>
+        <span class="companion-dossier-cta inline-icon-link"><span>${escapeHtml(ed.readEssay)}</span>${iconArrowRight()}</span>
+      </a>`
+    : "";
+
+  const adjacentLinks = [];
+  if (newer && newer !== companion) {
+    adjacentLinks.push(`<a rel="prev" href="${newer.url}"><span class="dossier-kicker">${iconArrowLeft()}<span>${escapeHtml(ed.nextEssay)}</span></span><strong>${escapeHtml(newer.title)}</strong></a>`);
+  }
+  if (older && older !== companion) {
+    adjacentLinks.push(`<a rel="next" href="${older.url}"><span class="dossier-kicker"><span>${escapeHtml(ed.prevEssay)}</span>${iconArrowRight()}</span><strong>${escapeHtml(older.title)}</strong></a>`);
+  }
+  const adjacentHtml = adjacentLinks.length ? `<div class="series-pagination">${adjacentLinks.join("")}</div>` : "";
+  if (!companionHtml && !adjacentHtml) return "";
+  return `<div class="post-dossier-wrap" data-pagefind-ignore>${companionHtml}${adjacentHtml}</div>`;
+}
+
+function enhanceProseHtml(rawHtml) {
+  return rawHtml
+    .replace(/<p><img src="([^"]+)" alt="([^"]*)"(?:\s+title="([^"]*)")?><\/p>/g, (_, src, alt, title) => {
+      const caption = title || alt;
+      const titleAttr = title ? ` title="${title}"` : "";
+      return `<figure class="prose-figure"><div class="prose-figure-frame"><img src="${src}" alt="${alt}"${titleAttr} loading="lazy"></div>${caption ? `<figcaption data-pagefind-ignore>${caption}</figcaption>` : ""}</figure>`;
+    })
+    .replace(/<table>[\s\S]*?<\/table>/g, (table) => `<div class="prose-table-wrap">${table}</div>`);
+}
+
+function renderArticle(post, siblingPosts = []) {
   const headingIds = new Map();
   const slugger = (title) => {
     const base = slugify(title) || fallbackSlug(title, "section");
@@ -470,19 +632,24 @@ function renderArticle(post) {
     }
   }
   headingIds.clear();
-  const body = md.render(markdown);
+  const body = enhanceProseHtml(md.render(markdown));
   const coverAbsolute = post.coverUrl ? (post.coverUrl.startsWith("http") ? post.coverUrl : `${SITE_URL}${post.coverUrl}`) : null;
   const originalAuthor = post.original_author;
   const authorName = originalAuthor?.name || "Luffy Liu";
   const authorLd = originalAuthor ? { "@type": "Person", name: authorName, ...(originalAuthor.url ? { url: originalAuthor.url } : {}) } : { "@id": `${SITE_URL}/#person` };
   const sourceLabels = { "zh-CN": "原作者 · 原文", "zh-TW": "原作者 · 原文", en: "Original author · Original article", ja: "原著者 · 原文", ko: "원저자 · 원문", es: "Autor original · Artículo original" };
   const authorCard = originalAuthor
-    ? `<div class="author-card" data-pagefind-ignore><div style="grid-column: 1 / -1"><strong>${originalAuthor.url ? `<a href="${escapeHtml(originalAuthor.url)}">${escapeHtml(authorName)}</a>` : escapeHtml(authorName)}</strong><p><a href="${escapeHtml(post.source_url)}">${sourceLabels[post.locale]}</a></p></div></div>`
-    : `<div class="author-card" data-pagefind-ignore><img src="/assets/luffy-avatar.png" width="58" height="58" alt="Luffy Liu"><div><strong>Luffy Liu</strong><p>Independent product builder · AI, agents and real workflows.</p></div></div>`;
+    ? `<div class="author-card" data-pagefind-ignore><div style="grid-column: 1 / -1"><strong>${originalAuthor.url ? `<a href="${escapeHtml(originalAuthor.url)}">${escapeHtml(authorName)}</a>` : escapeHtml(authorName)}</strong><p><a class="inline-icon-link" href="${escapeHtml(post.source_url)}"><span>${sourceLabels[post.locale]}</span>${iconArrowUpRight()}</a></p></div></div>`
+    : `<div class="author-card" data-pagefind-ignore><img src="/assets/luffy-avatar.png" width="52" height="52" alt="Luffy Liu"><div><strong>Luffy Liu</strong><p>${escapeHtml(EDITORIAL_COPY[post.locale].founderRole)}</p></div></div>`;
   const tags = post.tags.map((tag) => post.section === "blog" ? `<a href="${localePath(post.locale, `/blog/tags/${tag.id}/`)}" data-pagefind-filter="tag:${tag.id}" data-pagefind-meta="tag">${escapeHtml(tag.label)}</a>` : `<span data-pagefind-filter="tag:${tag.id}" data-pagefind-meta="tag">${escapeHtml(tag.label)}</span>`).join(" · ");
   const toc = headings.map((heading) => `<a href="#${escapeHtml(heading.id)}">${escapeHtml(heading.title)}</a>`).join("\n");
+  const mobileToc = headings.length
+    ? `<details class="mobile-toc-drawer" data-pagefind-ignore><summary><span>${escapeHtml(TUTORIAL_COPY[post.locale].toc)}</span></summary><nav aria-label="${escapeHtml(TUTORIAL_COPY[post.locale].toc)}">${toc}</nav></details>`
+    : "";
   const alternates = Object.fromEntries([...post.translations].map(([locale, translation]) => [locale, translation.absoluteUrl]));
   const seriesNav = seriesNavigation(post);
+  const blogDossier = blogPostNavigation(post, siblingPosts);
+  const readTime = formatReadingTime(post.locale, post.readingMinutes || 5);
   const breadcrumbItems = [
     { "@type": "ListItem", position: 1, name: LOCALES[post.locale].home, item: localeUrl(post.locale, "/") },
     { "@type": "ListItem", position: 2, name: LOCALES[post.locale][post.section], item: localeUrl(post.locale, `/${post.section}/`) }
@@ -509,20 +676,26 @@ function renderArticle(post) {
   <a class="skip-link" href="#main">${escapeHtml(TUTORIAL_COPY[post.locale].skip)}</a>
   ${siteHeader(post.locale, post.section, alternates)}
   <main id="main">
-    <header class="content-header content-shell">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="${localePath(post.locale, "/")}">${LOCALES[post.locale].home}</a><span>/</span><a href="${localePath(post.locale, `/${post.section}/`)}">${LOCALES[post.locale][post.section]}</a>${post.seriesLead && post !== post.seriesLead ? `<span>/</span><a href="${post.seriesLead.url}">${escapeHtml(seriesNav.seriesTitle)}</a>` : ""}<span>/</span><span aria-current="page">${escapeHtml(post.title)}</span></nav>
-      <p class="eyebrow">${escapeHtml(post.tags.map((tag) => tag.label).join(" · "))}</p>
-      <h1 data-pagefind-meta="title">${escapeHtml(post.title)}</h1>
-      <p class="content-lede" data-pagefind-meta="description">${escapeHtml(post.description)}</p>
-      <div class="content-meta"><span>${escapeHtml(authorName)}</span><time datetime="${post.published}" data-pagefind-meta="date" data-pagefind-sort="date">${post.published}</time>${post.section === "blog" ? `<a href="${localePath(post.locale, `/blog/archive/${post.year}/`)}" data-pagefind-filter="year:${post.year}">${post.year}</a>` : `<span data-pagefind-filter="year:${post.year}">${post.year}</span>`}<span>${tags}</span>${post.series ? `<span data-pagefind-filter="series:${escapeHtml(post.series)}" data-pagefind-meta="series">${escapeHtml(seriesNav.seriesTitle)}</span>` : ""}</div>
+    <header class="content-header article-masthead content-shell">
+      <div class="masthead-copy">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="${localePath(post.locale, "/")}">${LOCALES[post.locale].home}</a><span>/</span><a href="${localePath(post.locale, `/${post.section}/`)}">${LOCALES[post.locale][post.section]}</a>${post.seriesLead && post !== post.seriesLead ? `<span>/</span><a href="${post.seriesLead.url}">${escapeHtml(seriesNav.seriesTitle)}</a>` : ""}<span>/</span><span aria-current="page">${escapeHtml(post.title)}</span></nav>
+        <p class="eyebrow">${escapeHtml(post.series ? seriesNav.seriesTitle : `${LOCALES[post.locale][post.section]} · ${post.tags[0].label}`)}</p>
+        <h1 data-pagefind-meta="title">${escapeHtml(post.title)}</h1>
+        <p class="content-lede" data-pagefind-meta="description">${escapeHtml(post.description)}</p>
+        <div class="content-meta"><span>${escapeHtml(authorName)}</span><time class="tnum" datetime="${post.published}" data-pagefind-meta="date" data-pagefind-sort="date">${post.published}</time><span class="tnum">${escapeHtml(readTime)}</span>${post.section === "blog" ? `<a class="meta-year-filter" href="${localePath(post.locale, `/blog/archive/${post.year}/`)}" data-pagefind-filter="year:${post.year}">${post.year}</a>` : `<span class="meta-year-filter" data-pagefind-filter="year:${post.year}">${post.year}</span>`}<span>${tags}</span>${post.series ? `<span class="meta-year-filter" data-pagefind-filter="series:${escapeHtml(post.series)}" data-pagefind-meta="series">${escapeHtml(seriesNav.seriesTitle)}</span>` : ""}</div>
+      </div>
       ${post.coverUrl ? `<figure class="article-cover"><img src="${post.coverUrl}" alt="${escapeHtml(post.cover_alt || post.title)}" fetchpriority="high"></figure>` : ""}
     </header>
-    <div class="content-layout content-shell">
-      <aside class="content-sidebar" data-pagefind-ignore>${seriesNav.sidebar}${toc ? `<nav class="content-toc" aria-label="${escapeHtml(TUTORIAL_COPY[post.locale].toc)}"><strong>${escapeHtml(TUTORIAL_COPY[post.locale].toc)}</strong>${toc}</nav>` : ""}</aside>
-      <article class="prose" data-pagefind-body data-pagefind-filter="section:${post.section}">${body}${seriesNav.footer}${authorCard}</article>
+    <div class="content-layout content-shell${!toc && !seriesNav.sidebar ? " content-layout-single" : ""}">
+      <div class="content-main">
+        ${mobileToc}
+        <article class="prose" data-pagefind-body data-pagefind-filter="section:${post.section}">${body}${seriesNav.footer}${blogDossier}${authorCard}</article>
+      </div>
+      ${toc || seriesNav.sidebar ? `<aside class="content-sidebar" data-pagefind-ignore>${seriesNav.sidebar}${toc ? `<nav class="content-toc" aria-label="${escapeHtml(TUTORIAL_COPY[post.locale].toc)}"><strong>${escapeHtml(TUTORIAL_COPY[post.locale].toc)}</strong>${toc}</nav>` : ""}</aside>` : ""}
     </div>
   </main>
   ${siteFooter(post.locale)}
+  ${toc ? '<script type="module" src="/assets/js/toc.js"></script>' : ""}
 </body></html>\n`;
 }
 
@@ -550,34 +723,206 @@ function searchPage(locale, tags, years, alternates, fallbackTags, fallbackYears
 </body></html>\n`;
 }
 
-function entryHome(locale, content, alternates) {
+function entryHome(locale, content, alternates, localizedPosts = [], localizedTutorials = []) {
   const text = LOCALES[locale];
+  const ed = EDITORIAL_COPY[locale];
+  const tcopy = TUTORIAL_COPY[locale];
   const canonical = localeUrl(locale, "/");
   const localizedPrefix = LOCALES[locale].prefix;
   const productPath = ["zh-CN", "zh-TW"].includes(locale) ? "/fanfan-cards/" : "/en/fanfan-cards/";
-  const homeLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      { "@type": "WebPage", "@id": `${canonical}#webpage`, url: canonical, name: content.seo.title, description: content.seo.description, inLanguage: text.html, isPartOf: { "@id": `${SITE_URL}/#website` }, about: { "@id": `${SITE_URL}/#person` } },
-      PERSON_LD
-    ]
-  };
+  const homeGraph = [
+    ...(locale === "zh-CN" ? [{ "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: `${SITE_URL}/`, name: "Luffy Liu", inLanguage: Object.values(LOCALES).map((item) => item.html) }] : []),
+    { "@type": "WebPage", "@id": `${canonical}#webpage`, url: canonical, name: content.seo.title, description: content.seo.description, inLanguage: text.html, isPartOf: { "@id": `${SITE_URL}/#website` }, about: { "@id": `${SITE_URL}/#person` } },
+    PERSON_LD
+  ];
+  const homeLd = { "@context": "https://schema.org", "@graph": homeGraph };
   const homeHeader = siteHeader(locale, "home", alternates);
+
+  const part2 = localizedPosts.find((p) => p.slug === "ai-org-agent-platform");
+  const part1 = localizedPosts.find((p) => p.slug === "enterprise-ai-four-stages");
+  const featuredEssays = part2 && part1 ? [part2, part1] : localizedPosts.slice(0, 2);
+  const moreEssays = localizedPosts.filter((p) => !featuredEssays.includes(p)).slice(0, 3);
+
+  const featuredEssaysHtml = featuredEssays.map((post) => {
+    const sisterLabel = post.slug === "ai-org-agent-platform"
+      ? ed.sisterPart2
+      : post.slug === "enterprise-ai-four-stages"
+        ? ed.sisterPart1
+        : post.tags[0]?.label || text.blog;
+    const readTime = formatReadingTime(locale, post.readingMinutes || 8);
+    return `<article class="essay-feature-card">
+      ${post.coverUrl ? `<a class="card-cover-frame" href="${post.url}" tabindex="-1" aria-hidden="true"><img src="${post.coverUrl}" alt="" loading="lazy"></a>` : ""}
+      <div class="essay-feature-body">
+        <div class="card-meta-row">
+          <span class="card-badge">${escapeHtml(sisterLabel)}</span>
+          <time class="tnum" datetime="${post.published}">${post.published}</time>
+          <span class="meta-sep" aria-hidden="true">·</span>
+          <span class="tnum">${escapeHtml(readTime)}</span>
+        </div>
+        <h3><a href="${post.url}">${escapeHtml(post.title)}</a></h3>
+        <p class="card-summary" title="${escapeHtml(post.description)}">${escapeHtml(post.description)}</p>
+        <a class="card-link inline-icon-link" href="${post.url}"><span>${escapeHtml(ed.readEssay)}</span>${iconArrowRight()}</a>
+      </div>
+    </article>`;
+  }).join("");
+
+  const moreEssaysHtml = moreEssays.length
+    ? `<div class="more-essays-strip" aria-label="${escapeHtml(ed.moreEssays)}">
+        ${moreEssays.map((post) => `<a class="more-essay-item" href="${post.url}">
+          <div class="more-essay-meta"><time class="tnum" datetime="${post.published}">${post.published}</time><span class="meta-sep" aria-hidden="true">·</span><span class="tnum">${escapeHtml(formatReadingTime(locale, post.readingMinutes || 6))}</span></div>
+          <strong>${escapeHtml(post.title)}</strong>
+          <span class="more-essay-cta inline-icon-link"><span>${escapeHtml(ed.readEssay)}</span>${iconArrowRight()}</span>
+        </a>`).join("")}
+      </div>`
+    : "";
+
+  const promptChapters = localizedTutorials
+    .filter((t) => t.series === "prompt-engineering")
+    .sort((a, b) => Number(a.order || 99) - Number(b.order || 99) || a.slug.localeCompare(b.slug));
+  const tutorialLeadUrl = promptChapters[0]?.url || `${localizedPrefix}/tutorials/prompt-engineering/`;
+  const tutorialsIndexHtml = promptChapters.length
+    ? `<ol class="home-chapter-grid">${promptChapters.map((chapter, idx) => `<li><a href="${chapter.url}"><span class="home-chapter-num tnum">${String(idx + 1).padStart(2, "0")}</span><span class="home-chapter-title">${escapeHtml(chapter.title)}</span>${iconArrowRight("ui-icon home-chapter-icon")}</a></li>`).join("")}</ol>`
+    : "";
+
+  const mailSvg = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4.5 7 7.5 5.5L19.5 7"/></svg>`;
+
   return `<!doctype html>
 <html lang="${text.html}"><head>
   ${baseHead({ title: content.seo.title, description: content.seo.description, canonical, locale, alternates })}
-  <link rel="stylesheet" href="/assets/css/homepage.css?v=20260827-1">
-  <link rel="stylesheet" href="/assets/css/video.css">
+  <link rel="stylesheet" href="/assets/css/homepage.css?v=20261208-1">
   <script type="application/ld+json">${json(homeLd)}</script>
 </head><body>
-  <a class="skip-link" href="#main">Skip</a>${homeHeader}
+  <a class="skip-link" href="#main">${escapeHtml(tcopy.skip)}</a>${homeHeader}
   <main id="main">
-    <div id="top" class="hero-shell"><section class="home-hero shell"><div class="home-hero-copy"><p class="eyebrow"><span class="status-dot"></span>${escapeHtml(content.hero.eyebrow)}</p><h1>${escapeHtml(content.hero.quote)}</h1><p class="quote-author">${escapeHtml(content.hero.quoteAuthor)}</p><p class="home-hero-lede">${escapeHtml(content.hero.lede)}</p><div class="hero-actions"><a class="button button-primary" href="#work">${escapeHtml(content.hero.primaryCta)}</a><a class="button button-quiet" href="${localizedPrefix}/blog/">${escapeHtml(content.hero.secondaryCta)}</a></div></div><div class="home-hero-visual"><img src="/assets/luffy-avatar.png" width="420" height="420" alt="Luffy Liu"></div></section></div>
-    <section class="section shell" id="recent"><p class="section-kicker">${escapeHtml(content.recent.eyebrow)}</p><h2>${escapeHtml(content.recent.title)}</h2><div class="content-grid">${content.recent.items.map((item) => `<article class="content-card"><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.description)}</p></article>`).join("")}</div><p class="listing-intro"><a href="https://github.com/microsoft/vscode/issues/93058" target="_blank" rel="noreferrer">${escapeHtml(content.recent.openSourceLink)} ↗</a></p></section>
-    <section class="section shell" id="content"><p class="section-kicker">${escapeHtml(content.content.eyebrow)}</p><h2>${escapeHtml(content.content.title)}</h2><div class="content-grid"><article class="content-card"><p class="card-label">${escapeHtml(content.content.tutorialLabel)}</p><h3><a href="${localizedPrefix}/tutorials/prompt-engineering/">${escapeHtml(content.content.tutorialTitle)}</a></h3><p>${escapeHtml(content.content.tutorialDescription)}</p><a class="card-link" href="${localizedPrefix}/tutorials/">${escapeHtml(content.content.tutorialsCta)} ↗</a></article><article class="content-card"><p class="card-label">${escapeHtml(content.content.blogLabel)}</p><h3><a href="${localizedPrefix}/blog/enterprise-ai-four-stages/">${escapeHtml(content.content.blogTitle)}</a></h3><p>${escapeHtml(content.content.blogDescription)}</p><a class="card-link" href="${localizedPrefix}/blog/">${escapeHtml(content.content.blogCta)} ↗</a></article></div></section>
-    <section class="section shell selected-work" id="work"><div class="work-heading"><p class="section-kicker">${escapeHtml(content.work.eyebrow)}</p><h2>${escapeHtml(content.work.title)}</h2></div><article class="product-card"><div class="product-copy"><p class="product-kicker">${escapeHtml(content.work.productType)}</p><h3>${escapeHtml(content.work.productName)}</h3><p>${escapeHtml(content.work.summary)}</p><div class="product-tags">${content.work.features.map((feature) => `<span>${escapeHtml(feature)}</span>`).join("")}</div><p class="product-note">${escapeHtml(content.work.dataNote)}</p><div class="product-actions"><a class="button button-primary" href="${productPath}">${escapeHtml(content.work.primaryCta)}</a><a class="button button-quiet" href="https://chromewebstore.google.com/detail/ejhmidlnfffkpolnaiflfaojgfbngjba" target="_blank" rel="noreferrer">${escapeHtml(content.work.storeCta)} ↗</a><a class="button button-quiet" href="https://github.com/CarGod/fanfan-cards" target="_blank" rel="noreferrer">${escapeHtml(content.work.sourceCta)} ↗</a></div></div><div class="product-visual"><img src="/assets/fanfan/contextual-reading-v1.4.png" alt="${escapeHtml(content.work.productName)}" loading="lazy"></div></article>${councilHomeCard(locale)}${videoHomeCard(locale)}</section>
-    <section class="section shell about" id="about"><div class="about-index">/ ${escapeHtml(content.about.label).toUpperCase()}</div><div class="about-copy"><h2>${escapeHtml(content.about.headline)}</h2><div class="practice-lines">${content.about.items.map((item, index) => `<div><span>${String(index + 1).padStart(2, "0")}</span><strong>${escapeHtml(item.title)}</strong><p>${escapeHtml(item.description)}</p></div>`).join("")}</div></div></section>
-    <section class="contact shell" id="contact"><p class="section-kicker">${escapeHtml(content.contact.eyebrow)}</p><h2>${escapeHtml(content.contact.headline)}</h2><div class="contact-row"><a class="contact-link" href="mailto:luffyliux@gmail.com"><span><small>Email</small>luffyliux@gmail.com</span><b>↗</b></a><a class="contact-link" href="https://x.com/luffyliux" target="_blank" rel="noreferrer"><span><small>X</small>@luffyliux</span><b>↗</b></a><a class="contact-link" href="https://github.com/CarGod" target="_blank" rel="noreferrer"><span><small>GitHub</small>CarGod</span><b>↗</b></a></div></section>
+    <div id="top" class="hero-shell">
+      <section class="home-hero shell" aria-labelledby="home-title">
+        <div class="home-hero-copy">
+          <p class="eyebrow"><span class="status-dot"></span><span>${escapeHtml(content.hero.eyebrow)}</span></p>
+          <h1 id="home-title">${escapeHtml(content.hero.quote)}</h1>
+          <p class="quote-author">— ${escapeHtml(content.hero.quoteAuthor)}</p>
+          <p class="home-hero-lede">${escapeHtml(content.hero.lede)}</p>
+          <div class="hero-actions">
+            <a class="button button-primary inline-icon-link" href="${localizedPrefix}/blog/"><span>${escapeHtml(content.hero.secondaryCta)}</span>${iconArrowRight()}</a>
+            <a class="button button-quiet inline-icon-link" href="#work"><span>${escapeHtml(content.hero.primaryCta)}</span>${iconArrowRight()}</a>
+          </div>
+        </div>
+        <aside class="hero-ledger" aria-label="${escapeHtml(content.recent.title)}">
+          <div class="ledger-author">
+            <img class="ledger-avatar" src="/assets/luffy-avatar.png" width="44" height="44" alt="Luffy Liu">
+            <div>
+              <strong>Luffy Liu</strong>
+              <span>${escapeHtml(ed.founderRole)}</span>
+            </div>
+          </div>
+          <div class="ledger-head">
+            <span class="section-kicker">${escapeHtml(content.recent.eyebrow)}</span>
+            <h2>${escapeHtml(content.recent.title)}</h2>
+          </div>
+          <ol class="ledger-list">
+            ${content.recent.items.map((item, idx) => `<li><span class="ledger-idx tnum">${String(idx + 1).padStart(2, "0")}</span><div><strong>${escapeHtml(item.title)}</strong><p>${escapeHtml(item.description)}</p></div></li>`).join("")}
+          </ol>
+          <a class="ledger-colophon inline-icon-link" href="https://github.com/CarGod?achievement=mars-2020-contributor&amp;tab=achievements" target="_blank" rel="noreferrer"><span>${escapeHtml(content.recent.openSourceLink)}</span>${iconArrowUpRight()}</a>
+        </aside>
+      </section>
+    </div>
+
+    <section class="section shell home-essays" id="essays">
+      <div class="section-split-head">
+        <div>
+          <p class="section-kicker">${escapeHtml(ed.sisterKicker)}</p>
+          <h2>${escapeHtml(content.content.title)}</h2>
+        </div>
+        <a class="section-head-link inline-icon-link" href="${localizedPrefix}/blog/"><span>${escapeHtml(ed.allEssays)}</span>${iconArrowRight()}</a>
+      </div>
+      ${featuredEssaysHtml ? `<div class="featured-essays-grid">${featuredEssaysHtml}</div>` : ""}
+      ${moreEssaysHtml}
+    </section>
+
+    <section class="section shell selected-work" id="work">
+      <div class="section-split-head">
+        <div>
+          <p class="section-kicker">${escapeHtml(content.work.eyebrow)}</p>
+          <h2>${escapeHtml(content.work.title)}</h2>
+        </div>
+      </div>
+      <div class="work-bento-grid">
+        <article class="work-bento-card work-bento-featured">
+          <div class="work-bento-body">
+            <div class="work-bento-head">
+              <img class="work-bento-icon" src="/assets/fanfan/icon-128.png" width="48" height="48" alt="${escapeHtml(content.work.productName)}">
+              <div class="work-bento-title-wrap">
+                <span class="work-bento-type"><span class="tnum">01</span> · ${escapeHtml(content.work.productType)}</span>
+                <h3><a href="${productPath}">${escapeHtml(content.work.productName)}</a></h3>
+              </div>
+            </div>
+            <p class="work-bento-summary work-bento-summary-featured" title="${escapeHtml(content.work.summary)}">${escapeHtml(content.work.summary)}</p>
+            <div class="work-meta">${content.work.features.map((feature) => `<span>${escapeHtml(feature)}</span>`).join("")}</div>
+            <p class="work-data-note">${escapeHtml(content.work.dataNote)}</p>
+            <div class="work-bento-links">
+              <a class="work-link-primary" href="${productPath}"><span>${escapeHtml(content.work.primaryCta)}</span>${iconArrowRight()}</a>
+              <a class="work-link-secondary" href="https://chromewebstore.google.com/detail/ejhmidlnfffkpolnaiflfaojgfbngjba" target="_blank" rel="noreferrer"><span>${escapeHtml(content.work.storeCta)}</span>${iconArrowUpRight()}</a>
+              <a class="work-link-secondary" href="https://github.com/CarGod/fanfan-cards" target="_blank" rel="noreferrer"><span>${escapeHtml(content.work.sourceCta)}</span>${iconArrowUpRight()}</a>
+            </div>
+          </div>
+          <a class="work-bento-stage fanfan-bento-stage" href="${productPath}" aria-label="${escapeHtml(content.work.primaryCta)}">
+            <img src="/assets/fanfan/fanfan-mode.png" width="1280" height="800" loading="lazy" alt="${escapeHtml(content.work.productName)}">
+          </a>
+        </article>
+        <div class="work-bento-pair">
+          ${councilHomeCard(locale)}
+          ${videoHomeCard(locale)}
+        </div>
+      </div>
+    </section>
+
+    <section class="section shell home-tutorials" id="tutorials">
+      <div class="home-tutorial-volume">
+        <div class="home-tutorial-intro">
+          <p class="section-kicker">${escapeHtml(ed.tutorialsEyebrow)}</p>
+          <h2><a href="${tutorialLeadUrl}">${escapeHtml(content.content.tutorialTitle)}</a></h2>
+          <p>${escapeHtml(content.content.tutorialDescription)}</p>
+          <div class="home-tutorial-actions">
+            <a class="work-link-primary" href="${tutorialLeadUrl}"><span>${escapeHtml(tcopy.start)}</span>${iconArrowRight()}</a>
+            <a class="work-link-secondary" href="${localizedPrefix}/tutorials/"><span>${escapeHtml(content.content.tutorialsCta)}</span>${iconArrowRight()}</a>
+          </div>
+        </div>
+        <div class="home-tutorial-chapters">
+          ${tutorialsIndexHtml}
+        </div>
+      </div>
+    </section>
+
+    <section class="section shell about" id="about">
+      <div class="about-index">/ ${escapeHtml(content.about.label).toUpperCase()}</div>
+      <div class="about-copy">
+        <h2>${escapeHtml(content.about.headline)}</h2>
+        <div class="practice-lines">${content.about.items.map((item, index) => `<div><span class="tnum">${String(index + 1).padStart(2, "0")}</span><strong>${escapeHtml(item.title)}</strong><p>${escapeHtml(item.description)}</p></div>`).join("")}</div>
+      </div>
+    </section>
+
+    <section class="contact shell" id="contact">
+      <div class="contact-copy">
+        <p class="section-kicker">${escapeHtml(content.contact.eyebrow)}</p>
+        <h2>${escapeHtml(content.contact.headline)}</h2>
+      </div>
+      <div class="contact-row">
+        <a class="contact-link" href="mailto:luffyliux@gmail.com" aria-label="${escapeHtml(ed.sendEmail)}">
+          ${mailSvg}
+          <span><small>Email</small>luffyliux@gmail.com</span>
+          ${iconArrowUpRight("ui-icon contact-arrow")}
+        </a>
+        <a class="contact-link" href="https://x.com/luffyliux" target="_blank" rel="noreferrer" aria-label="${escapeHtml(ed.followX)}">
+          <img class="brand-icon" src="/assets/icons/x-mark.svg" width="18" height="18" alt="">
+          <span><small>X</small>@luffyliux</span>
+          ${iconArrowUpRight("ui-icon contact-arrow")}
+        </a>
+        <a class="contact-link" href="https://github.com/CarGod" target="_blank" rel="noreferrer" aria-label="${escapeHtml(GITHUB_LABELS[locale])}">
+          <img class="brand-icon" src="/assets/icons/github-mark.svg" width="18" height="18" alt="">
+          <span><small>GitHub</small>CarGod</span>
+          ${iconArrowUpRight("ui-icon contact-arrow")}
+        </a>
+      </div>
+    </section>
   </main>${siteFooter(locale)}
 </body></html>\n`;
 }
@@ -726,16 +1071,24 @@ async function build() {
   }
 
   const localeCodes = Object.keys(LOCALES);
-  const homeAlternates = Object.fromEntries(localeCodes.map((locale) => [locale, localeUrl(locale, "/")]));
-  const tutorialAlternates = Object.fromEntries(localeCodes.map((locale) => [locale, localeUrl(locale, "/tutorials/")]));
-  for (const locale of localeCodes.filter((item) => item !== "zh-CN")) {
-    const url = localePath(locale, "/");
-    await write(path.join(url.slice(1), "index.html"), entryHome(locale, homes.get(locale), homeAlternates));
-    generatedPages.push({ url, lastmod: "2026-08-30", locale, section: "home" });
-  }
-  for (const article of articles) await write(path.join(article.url.slice(1), "index.html"), renderArticle(article));
-
+  const byLocale = new Map(localeCodes.map((locale) => [locale, posts.filter((post) => post.locale === locale)]));
   const tutorialsByLocale = new Map(localeCodes.map((locale) => [locale, tutorials.filter((article) => article.locale === locale)]));
+  const homeAlternates = Object.fromEntries(localeCodes.map((locale) => [locale, localeUrl(locale, "/")]));
+  const syncRootStatic = process.env.SKIP_STATIC !== "1" && OUT === path.join(ROOT, "_site");
+  for (const locale of localeCodes) {
+    const url = localePath(locale, "/");
+    const homeHtml = entryHome(locale, homes.get(locale), homeAlternates, byLocale.get(locale) || [], tutorialsByLocale.get(locale) || []);
+    const outRel = url === "/" ? "index.html" : path.join(url.slice(1), "index.html");
+    await write(outRel, homeHtml);
+    if (syncRootStatic && (locale === "zh-CN" || locale === "en")) {
+      await fs.writeFile(path.join(ROOT, outRel), homeHtml);
+    }
+    generatedPages.push({ url, lastmod: byLocale.get(locale)?.[0]?.updated || "2026-08-30", locale, section: "home" });
+  }
+  for (const article of articles) {
+    await write(path.join(article.url.slice(1), "index.html"), renderArticle(article, byLocale.get(article.locale) || []));
+  }
+
   const tutorialPageSets = new Map([...tutorialsByLocale].map(([locale, localized]) => [locale, chunks(tutorialGroups(localized), PAGE_SIZE)]));
   for (const locale of localeCodes) {
     const pages = tutorialPageSets.get(locale);
@@ -749,7 +1102,6 @@ async function build() {
     }
   }
 
-  const byLocale = new Map(localeCodes.map((locale) => [locale, posts.filter((post) => post.locale === locale)]));
   const mainPageSets = new Map([...byLocale].map(([locale, localized]) => [locale, chunks(localized, PAGE_SIZE)]));
   for (const locale of localeCodes) {
     const pages = mainPageSets.get(locale);

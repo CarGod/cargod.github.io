@@ -1,4 +1,5 @@
 import { faqPageLd, ldScript } from './product-faq.mjs';
+import { iconArrowRight, iconArrowLeft, iconArrowUpRight, iconArrowDown } from './icons.mjs';
 export const videoVersion='0.4.4';
 export const videoRepo='https://github.com/CarGod/luffy-video-download-helper';
 export const videoDownload=`${videoRepo}/releases/download/v${videoVersion}/Luffy-Video-Download-Helper-${videoVersion}.zip`;
@@ -14,7 +15,27 @@ const home={
 };
 export function videoHomeCard(locale='zh-CN'){
  const [name,description,cta,source]=home[locale];const url=videoPath(['zh-CN','zh-TW'].includes(locale)?'zh-CN':'en');
- return `<article class="work-row video-home"><div class="work-row-number" aria-hidden="true">03</div><div class="work-row-copy"><div class="product-lockup"><img src="/assets/video/icon.png" width="58" height="58" alt=""><div><h3>${name}</h3><p>Chrome / Edge · MCP</p></div></div><p>${description}</p><div class="work-meta"><span>MP4 / HLS</span><span>YouTube / X</span><span>MCP</span></div><div class="project-links"><a href="${url}">${cta} ↗</a><a href="${videoRepo}" target="_blank" rel="noreferrer">${source} ↗</a></div></div><a class="work-row-visual" href="${url}" aria-label="${cta}"><img src="/assets/video/videos.png" width="440" height="634" loading="lazy" alt="${name}"><span class="work-product-caption"><strong>${name}</strong><small>DISCOVER · DOWNLOAD · MCP</small></span></a></article>`;
+ const escAttr = (s) => String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+ return `<article class="work-bento-card work-bento-half video-home">
+  <a class="work-bento-stage video-bento-stage" href="${url}" aria-label="${escAttr(cta)}">
+    <img src="/assets/video/videos.png" width="440" height="634" loading="lazy" alt="${escAttr(name)}">
+  </a>
+  <div class="work-bento-body">
+    <div class="work-bento-head">
+      <img class="work-bento-icon" src="/assets/video/icon.png" width="44" height="44" alt="">
+      <div class="work-bento-title-wrap">
+        <span class="work-bento-type"><span class="tnum">03</span> · Chrome / Edge · MCP</span>
+        <h3><a href="${url}">${escAttr(name)}</a></h3>
+      </div>
+    </div>
+    <p class="work-bento-summary" title="${escAttr(description)}">${escAttr(description)}</p>
+    <div class="work-meta"><span>MP4 / HLS</span><span>YouTube / X</span><span>Local MCP</span></div>
+    <div class="work-bento-links">
+      <a class="work-link-primary" href="${url}"><span>${escAttr(cta)}</span>${iconArrowRight()}</a>
+      <a class="work-link-secondary" href="${videoRepo}" target="_blank" rel="noreferrer"><span>${escAttr(source)}</span>${iconArrowUpRight()}</a>
+    </div>
+  </div>
+ </article>`;
 }
 export const videoCopy={
  'zh-CN':{
@@ -43,16 +64,16 @@ export function videoLd(locale){
 }
 export function renderVideo({locale,head,header,footer}){
  const t=videoCopy[locale];
- return `<!doctype html><html lang="${locale}"><head>${head}${ldScript(videoLd(locale))}<meta name="theme-color" content="#f7f5ef"><link rel="stylesheet" href="/assets/css/video.css"></head><body>${header}<main id="main" class="video-shell" data-pagefind-body><nav class="video-crumb"><a href="${locale==='en'?'/en/':'/'}#work">${t.all} ↗</a><span>/ ${t.name}</span></nav>
-<section class="video-hero"><div><p class="video-kicker"><img src="/assets/video/icon.png" width="28" height="28" alt=""> LUFFY / VIDEO <span>v${videoVersion}</span></p><h1>${t.hero}</h1><p class="video-lede">${t.lede}</p><div class="video-actions"><a class="video-primary" href="${videoDownload}">${t.download} ↓</a><a href="#install">${t.guide} ↘</a></div><p class="video-distribution">${t.distribution}</p><p class="video-platform">${t.platform}</p><a class="video-source" href="${videoRepo}" target="_blank" rel="noreferrer">${t.source} ↗</a></div><figure class="video-shot"><img src="/assets/video/videos.png" width="440" height="634" alt="${t.shot}"><figcaption>${t.shot}</figcaption></figure></section>
+ return `<!doctype html><html lang="${locale}"><head>${head}${ldScript(videoLd(locale))}<meta name="theme-color" content="#faf9f6"><link rel="stylesheet" href="/assets/css/video.css"></head><body>${header}<main id="main" class="video-shell" data-pagefind-body><nav class="video-crumb"><a class="inline-icon-link" href="${locale==='en'?'/en/':'/'}#work">${iconArrowLeft()}<span>${t.all}</span></a><span>/ ${t.name}</span></nav>
+<section class="video-hero"><div><p class="video-kicker"><img src="/assets/video/icon.png" width="28" height="28" alt=""> LUFFY / VIDEO <span>v${videoVersion}</span></p><h1>${t.hero}</h1><p class="video-lede">${t.lede}</p><div class="video-actions"><a class="video-primary inline-icon-link" href="${videoDownload}"><span>${t.download}</span>${iconArrowDown()}</a><a class="inline-icon-link" href="#install"><span>${t.guide}</span>${iconArrowDown()}</a></div><p class="video-distribution">${t.distribution}</p><p class="video-platform">${t.platform}</p><a class="video-source inline-icon-link" href="${videoRepo}" target="_blank" rel="noreferrer"><span>${t.source}</span>${iconArrowUpRight()}</a></div><figure class="video-shot"><img src="/assets/video/videos.png" width="440" height="634" alt="${t.shot}"><figcaption>${t.shot}</figcaption></figure></section>
 <section class="video-features">${t.features.map(([h,p],i)=>`<div><span>0${i+1}</span><h2>${h}</h2><p>${p}</p></div>`).join('')}</section>
 <section id="install" class="video-install"><div class="video-section-title"><p class="video-kicker">01 / INSTALL</p><h2>${t.install}</h2><p>${t.installIntro}</p></div><div class="video-steps">${t.steps.map(([h,p],i)=>`<article><span class="video-step-number">0${i+1}</span><div><h3>${h}</h3><p>${p}</p></div></article>`).join('')}</div><div class="video-tree"><p>${t.tree}</p><pre>Luffy-Video-Download-Helper-${videoVersion}/
-├── <strong>extension/ ← ${locale==='en'?'Load unpacked':'加载已解压的扩展程序'}</strong>
+├── <strong>extension/ — ${locale==='en'?'Load unpacked':'加载已解压的扩展程序'}</strong>
 ├── native/
 ├── Install-Luffy-Helper.command
 └── README.md</pre></div></section>
 <section id="helper" class="video-helper"><p class="video-kicker">02 / LOCAL HELPER</p><h2>${t.helper}</h2><p>${t.helperIntro}</p><p>${t.helperSteps}</p><pre><code>brew install python node ffmpeg</code></pre><p>${t.helperAfter}</p></section>
 <section id="mcp" class="video-mcp"><div><p class="video-kicker">03 / AGENT ACCESS</p><h2>${t.mcp}</h2><ol>${t.mcpSteps.map(x=>`<li>${x}</li>`).join('')}</ol><p class="video-platform">${t.mcpStatus}</p><blockquote>${t.mcpSample}</blockquote></div><figure class="video-shot"><img src="/assets/video/mcp.png" width="440" height="762" loading="lazy" alt="MCP · JSON"><figcaption>${locale==='en'?'Illustrative status and example path; Chinese UI.':'状态和路径为演示配置；当前插件界面为中文。'}</figcaption></figure></section>
 <section class="video-faq"><p class="video-kicker">04 / FAQ</p><h2>${t.faq}</h2>${t.faqs.map(([h,p])=>`<details><summary>${h}</summary><p>${p}</p></details>`).join('')}</section>
-<div class="video-bottom"><a class="video-primary" href="${videoDownload}">${t.download} ↓</a><a href="${videoRepo}/releases/tag/v${videoVersion}" target="_blank" rel="noreferrer">v${videoVersion} · GitHub Release ↗</a></div></main>${footer}</body></html>`;
+<div class="video-bottom"><a class="video-primary inline-icon-link" href="${videoDownload}"><span>${t.download}</span>${iconArrowDown()}</a><a class="inline-icon-link" href="${videoRepo}/releases/tag/v${videoVersion}" target="_blank" rel="noreferrer"><span>v${videoVersion} · GitHub Release</span>${iconArrowUpRight()}</a></div></main>${footer}</body></html>`;
 }
