@@ -10,16 +10,37 @@ if (tocNav) {
     .filter(Boolean);
 
   if (entries.length) {
+    const laser = document.createElement("span");
+    laser.className = "toc-laser-beam";
+    laser.setAttribute("aria-hidden", "true");
+    tocNav.prepend(laser);
+    tocNav.classList.add("has-laser");
+
     let activeLink = null;
+    let ticking = false;
+
+    const syncLaser = (link) => {
+      if (!link) return;
+      const top = link.offsetTop;
+      const height = Math.max(20, link.offsetHeight);
+      tocNav.style.setProperty("--toc-y", `${top}px`);
+      tocNav.style.setProperty("--toc-h", `${height}px`);
+      tocNav.style.setProperty("--toc-laser-opacity", "1");
+    };
+
     const setActive = (next) => {
-      if (!next || next === activeLink) return;
-      if (activeLink) activeLink.removeAttribute("data-active");
-      next.setAttribute("data-active", "true");
-      activeLink = next;
+      if (!next) return;
+      if (next !== activeLink) {
+        if (activeLink) activeLink.removeAttribute("data-active");
+        next.setAttribute("data-active", "true");
+        activeLink = next;
+      }
+      syncLaser(next);
     };
 
     const update = () => {
-      const threshold = 132;
+      ticking = false;
+      const threshold = 148;
       let current = entries[0].link;
       for (const { link, heading } of entries) {
         if (heading.getBoundingClientRect().top <= threshold) current = link;
@@ -28,7 +49,15 @@ if (tocNav) {
       setActive(current);
     };
 
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+
     update();
-    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", () => syncLaser(activeLink), { passive: true });
   }
 }

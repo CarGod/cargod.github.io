@@ -1,8 +1,9 @@
 <!doctype html>
-<html lang="zh-CN"><head>
+<html lang="zh-CN" data-theme="dark"><head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf9f6">
+  <meta name="theme-color" content="#040711">
+  <script>(()=>{try{const s=localStorage.getItem("luffy-theme");document.documentElement.dataset.theme=s==="light"?"light":"dark";}catch(_){document.documentElement.dataset.theme="dark";}})();</script>
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="author" content="Luffy Liu">
   <meta name="description" content="Luffy Liu 的个人主页：记录独立产品、开发者工具、Agent、Vibe Coding 与实用 AI 工作流。">
@@ -35,22 +36,24 @@
   <meta name="twitter:description" content="Luffy Liu 的个人主页：记录独立产品、开发者工具、Agent、Vibe Coding 与实用 AI 工作流。">
   <meta name="twitter:image" content="https://luffyliu.com/assets/og.png">
   
-  <link rel="stylesheet" href="/assets/css/site.css?v=20261208-1">
-  <link rel="stylesheet" href="/assets/css/content.css?v=20261208-1">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261208-2">
+  <link rel="stylesheet" href="/assets/css/content.css?v=20261208-2">
+  <script type="module" src="/assets/js/motion.js"></script>
   <title>Luffy Liu — 独立产品构建者</title>
-  <link rel="stylesheet" href="/assets/css/homepage.css?v=20261208-1">
+  <link rel="stylesheet" href="/assets/css/homepage.css?v=20261208-2">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://luffyliu.com/#website","url":"https://luffyliu.com/","name":"Luffy Liu","inLanguage":["zh-CN","zh-TW","en","ja","ko","es"]},{"@type":"WebPage","@id":"https://luffyliu.com/#webpage","url":"https://luffyliu.com/","name":"Luffy Liu — 独立产品构建者","description":"Luffy Liu 的个人主页：记录独立产品、开发者工具、Agent、Vibe Coding 与实用 AI 工作流。","inLanguage":"zh-CN","isPartOf":{"@id":"https://luffyliu.com/#website"},"about":{"@id":"https://luffyliu.com/#person"}},{"@type":"Person","@id":"https://luffyliu.com/#person","name":"Luffy Liu","url":"https://luffyliu.com/","image":"https://luffyliu.com/assets/luffy-avatar.png","jobTitle":"Independent Product Builder","knowsAbout":["AI Agents","Prompt Engineering","Vibe Coding","AI workflows","Enterprise AI","Model Context Protocol (MCP)","Chrome extension development","Product decision-making"],"sameAs":["https://github.com/CarGod","https://x.com/luffyliux"],"owns":[{"@id":"https://luffyliu.com/fanfan-cards/#app"},{"@id":"https://luffyliu.com/product-advisory-council/#skill"},{"@id":"https://luffyliu.com/luffy-video-download-helper/#app"}],"subjectOf":[{"@type":"SoftwareSourceCode","name":"FanFan Cards","codeRepository":"https://github.com/CarGod/fanfan-cards"},{"@type":"SoftwareSourceCode","name":"Product Advisory Council","codeRepository":"https://github.com/CarGod/product-advisory-council"},{"@type":"SoftwareSourceCode","name":"Luffy Video Download Helper","codeRepository":"https://github.com/CarGod/luffy-video-download-helper"},{"@type":"SoftwareApplication","name":"FanFan Cards (Chrome Web Store)","url":"https://chromewebstore.google.com/detail/ejhmidlnfffkpolnaiflfaojgfbngjba"}]}]}</script>
 </head><body>
-  <a class="skip-link" href="#main">跳到正文</a><header class="site-header" data-pagefind-ignore>
+  <a class="skip-link" href="#main">跳到正文</a><div class="scroll-progress-track" aria-hidden="true" data-pagefind-ignore><div class="scroll-progress-beam"></div></div><header class="site-header" data-pagefind-ignore>
     <a class="wordmark" href="/" aria-label="Luffy Liu 首页"><img class="wordmark-avatar" src="/assets/luffy-avatar.png" width="38" height="38" alt="Luffy Liu"><span>Luffy Liu</span></a>
-    <nav class="nav content-nav" aria-label="主要内容"><a href="/" aria-current="page">首页</a><a href="/tutorials/">教程</a><a href="/blog/">博客</a><a href="/blog/search/">搜索</a><a class="nav-github" href="https://github.com/CarGod" target="_blank" rel="noreferrer" aria-label="在 GitHub 查看 Luffy Liu" title="在 GitHub 查看 Luffy Liu"><img src="/assets/icons/github-mark.svg" width="20" height="20" alt=""></a><div class="language-switch language-switch-six" role="group" aria-label="Language"><a href="https://luffyliu.com/" data-language="zh-CN" lang="zh-CN" hreflang="zh-CN" aria-current="page" title="简体中文">中</a><span aria-hidden="true">/</span><a href="https://luffyliu.com/zh-tw/" data-language="zh-TW" lang="zh-TW" hreflang="zh-TW" title="繁體中文">繁</a><span aria-hidden="true">/</span><a href="https://luffyliu.com/en/" data-language="en" lang="en" hreflang="en" title="English">EN</a><span aria-hidden="true">/</span><a href="https://luffyliu.com/ja/" data-language="ja" lang="ja" hreflang="ja" title="日本語">日</a><span aria-hidden="true">/</span><a href="https://luffyliu.com/ko/" data-language="ko" lang="ko" hreflang="ko" title="한국어">한</a><span aria-hidden="true">/</span><a href="https://luffyliu.com/es/" data-language="es" lang="es" hreflang="es" title="Español">ES</a></div></nav>
+    <nav class="nav content-nav" aria-label="主要内容"><a href="/" aria-current="page">首页</a><a href="/tutorials/">教程</a><a href="/blog/">博客</a><a class="nav-cmdk-trigger" href="/blog/search/"><svg class="ui-icon cmdk-trigger-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="7.25" cy="7.25" r="4.5"/><path d="m10.5 10.5 2.75 2.75"/></svg><span>搜索</span><kbd class="cmdk-keycap" aria-hidden="true">⌘K</kbd></a><a class="nav-github" href="https://github.com/CarGod" target="_blank" rel="noreferrer" aria-label="在 GitHub 查看 Luffy Liu" title="在 GitHub 查看 Luffy Liu"><img src="/assets/icons/github-mark.svg" width="20" height="20" alt=""></a><div class="language-switch language-switch-six" role="group" aria-label="Language"><a href="https://luffyliu.com/" data-language="zh-CN" lang="zh-CN" hreflang="zh-CN" aria-current="page" title="简体中文">中</a><span aria-hidden="true">/</span><a href="https://luffyliu.com/zh-tw/" data-language="zh-TW" lang="zh-TW" hreflang="zh-TW" title="繁體中文">繁</a><span aria-hidden="true">/</span><a href="https://luffyliu.com/en/" data-language="en" lang="en" hreflang="en" title="English">EN</a><span aria-hidden="true">/</span><a href="https://luffyliu.com/ja/" data-language="ja" lang="ja" hreflang="ja" title="日本語">日</a><span aria-hidden="true">/</span><a href="https://luffyliu.com/ko/" data-language="ko" lang="ko" hreflang="ko" title="한국어">한</a><span aria-hidden="true">/</span><a href="https://luffyliu.com/es/" data-language="es" lang="es" hreflang="es" title="Español">ES</a></div><button class="theme-toggle" type="button" data-theme-toggle aria-label="切换暗黑 / 浅色主题" title="切换暗黑 / 浅色主题"><svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/><path d="M18 4v3M16.5 5.5h3"/></svg><svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button></nav>
   </header><nav class="mobile-content-nav" aria-label="主要内容" data-pagefind-ignore><a href="/tutorials/">教程</a><a href="/blog/">博客</a><a href="/blog/search/">搜索</a></nav>
   <main id="main">
     <div id="top" class="hero-shell">
+      <div class="hero-stage-bg" aria-hidden="true"><div class="hero-aurora"></div><canvas class="hero-constellation"></canvas></div>
       <section class="home-hero shell" aria-labelledby="home-title">
         <div class="home-hero-copy">
           <p class="eyebrow"><span class="status-dot"></span><span>AI 时代 · 给未知留一个位置</span></p>
-          <h1 id="home-title">若不期待意外，就无法发现它。</h1>
+          <h1 id="home-title"><span class="hero-shimmer-text">若不期待意外，就无法发现它。</span></h1>
           <p class="quote-author">— 赫拉克利特</p>
           <p class="home-hero-lede">新的工具总会把原来的答案打乱。保持好奇，也保持动手；做出来的东西，会告诉我们下一步往哪里走。</p>
           <div class="hero-actions">
@@ -59,6 +62,11 @@
           </div>
         </div>
         <aside class="hero-ledger" aria-label="最近在折腾什么">
+          <div class="hud-scanline" aria-hidden="true"></div>
+          <div class="hud-topbar">
+            <span class="hud-status"><span class="hud-led" aria-hidden="true"></span><span>ONLINE · BUILDER TELEMETRY</span></span>
+            <span class="hud-clock tnum" data-hud-clock>UTC+8 · LIVE</span>
+          </div>
           <div class="ledger-author">
             <img class="ledger-avatar" src="/assets/luffy-avatar.png" width="44" height="44" alt="Luffy Liu">
             <div>
@@ -71,7 +79,7 @@
             <h2>最近在折腾什么</h2>
           </div>
           <ol class="ledger-list">
-            <li><span class="ledger-idx tnum">01</span><div><strong>Agent</strong><p>当工具开始协作，人的判断放在哪里</p></div></li><li><span class="ledger-idx tnum">02</span><div><strong>Vibe Coding</strong><p>当实现变快，什么仍值得慢下来</p></div></li><li><span class="ledger-idx tnum">03</span><div><strong>AI 工作流</strong><p>当流程被重写，哪些习惯应该留下</p></div></li>
+            <li><span class="ledger-idx tnum">01</span><div><strong>Agent</strong><p>当工具开始协作，人的判断放在哪里</p></div><span class="hud-glyph" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6.5" stroke-dasharray="2.5 2.5"/><circle cx="10" cy="10" r="2.2"/><path d="M10 3.5v2M16.5 10h-2M4.8 14.2l1.6-1.2"/></svg></span></li><li><span class="ledger-idx tnum">02</span><div><strong>Vibe Coding</strong><p>当实现变快，什么仍值得慢下来</p></div><span class="hud-glyph" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 10h2.5l2-4.5 3 9 2.5-6.5 1.8 2h3.2"/></svg></span></li><li><span class="ledger-idx tnum">03</span><div><strong>AI 工作流</strong><p>当流程被重写，哪些习惯应该留下</p></div><span class="hud-glyph" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="4" width="5" height="5" rx="1.2"/><rect x="12.2" y="11" width="5" height="5" rx="1.2"/><path d="M7.8 6.5h3.2a1.5 1.5 0 0 1 1.5 1.5v3"/><path d="m10.5 9.5 2 2 2-2"/></svg></span></li>
           </ol>
           <a class="ledger-colophon inline-icon-link" href="https://github.com/CarGod?achievement=mars-2020-contributor&amp;tab=achievements" target="_blank" rel="noreferrer"><span>开源足迹 · GitHub Mars 2020 Contributor</span><svg class="ui-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 11.5 11.5 4.5"/><path d="M5.75 4.5h5.75v5.75"/></svg></a>
         </aside>

@@ -1,0 +1,1476 @@
+(() => {
+  const docEl = document.documentElement;
+  const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const prefersReducedMotion = () => reducedMotionQuery.matches;
+
+  const rawLang = (docEl.getAttribute("lang") || "zh-CN").trim();
+  const detectLocale = () => {
+    const lower = rawLang.toLowerCase();
+    if (lower.startsWith("zh-tw") || lower.startsWith("zh-hant")) return "zh-TW";
+    if (lower.startsWith("zh")) return "zh-CN";
+    if (lower.startsWith("ja")) return "ja";
+    if (lower.startsWith("ko")) return "ko";
+    if (lower.startsWith("es")) return "es";
+    return "en";
+  };
+  const locale = detectLocale();
+  const LOCALE_PREFIX = {
+    "zh-CN": "",
+    "zh-TW": "/zh-tw",
+    en: "/en",
+    ja: "/ja",
+    ko: "/ko",
+    es: "/es"
+  }[locale] || "";
+
+  const UI_STRINGS = {
+    "zh-CN": {
+      cmdkPlaceholder: "输入关键词实时检索全站文章，或选择快捷指令…",
+      groupQuick: "快捷指令 · Quick Actions",
+      groupEssays: "深度专题 · AI 型组织双姊妹篇",
+      groupWork: "代表作品 · Selected Work",
+      groupResults: "实时检索结果 · Pagefind",
+      toggleTheme: "切换曜石暗黑 / 温润纸白主题",
+      toggleThemeSub: "触发圆形水波纹 View Transition 全屏光学换肤",
+      badgeAction: "THEME",
+      badgeEssay: "ESSAY",
+      badgeWork: "WORK",
+      badgeTutorial: "GUIDE",
+      badgeBlog: "BLOG",
+      part2Title: "当企业迈向 AI 型组织，Agent 平台该怎么建？",
+      part2Sub: "AI 型组织双姊妹篇（下）· 四层平台架构与治理边界",
+      part1Title: "如何构建 AI 型组织？从 Chatbot 到 Agent 的四个阶段",
+      part1Sub: "AI 型组织双姊妹篇（上）· 组织演进路线图",
+      work1Title: "01 · 翻翻词卡 (FanFan Cards)",
+      work1Sub: "Chrome 英语阅读扩展 · 收藏词高亮、语境解释与双语字幕",
+      work2Title: "02 · 产品顾问团 (Product Advisory Council)",
+      work2Sub: "18 位产品与 AI 顾问视角 · 72 张可翻转思维方法卡",
+      work3Title: "03 · Luffy 视频下载 (Video Downloader)",
+      work3Sub: "Chrome / Edge 视频嗅探下载与本地 Agent MCP 调用",
+      guideTitle: "提示工程系统指南 (Prompt Engineering)",
+      guideSub: "9 章实战方法论 · 从第一轮对话到复杂任务拆解",
+      fullSearchTitle: "打开完整高级搜索与标签筛选页",
+      fullSearchSub: "按类型、标签、年份与排序方式精细检索",
+      searching: "正在检索光学索引…",
+      noResults: "未找到匹配内容，试试 Agent、Copilot、Prompt 或治理。",
+      hintMove: "移动",
+      hintOpen: "执行",
+      hintClose: "关闭",
+      copied: "✓ 已复制",
+      copy: "Copy",
+      zoomHint: "滚轮或点击切换放大 · ESC 关闭",
+      zoomIn: "放大 1.8×",
+      zoomReset: "适应屏幕",
+      close: "关闭"
+    },
+    "zh-TW": {
+      cmdkPlaceholder: "輸入關鍵字即時檢索全站文章，或選擇快捷指令…",
+      groupQuick: "快捷指令 · Quick Actions",
+      groupEssays: "深度專題 · AI 型組織雙姊妹篇",
+      groupWork: "代表作品 · Selected Work",
+      groupResults: "即時檢索結果 · Pagefind",
+      toggleTheme: "切換曜石暗黑 / 溫潤紙白主題",
+      toggleThemeSub: "觸發圓形水波紋 View Transition 全螢幕換膚",
+      badgeAction: "THEME",
+      badgeEssay: "ESSAY",
+      badgeWork: "WORK",
+      badgeTutorial: "GUIDE",
+      badgeBlog: "BLOG",
+      part2Title: "當企業邁向 AI 型組織，Agent 平台該怎麼建？",
+      part2Sub: "AI 型組織雙姊妹篇（下）· 四層平台架構與治理邊界",
+      part1Title: "如何構建 AI 型組織？從 Chatbot 到 Agent 的四個階段",
+      part1Sub: "AI 型組織雙姊妹篇（上）· 組織演進路線圖",
+      work1Title: "01 · 翻翻詞卡 (FanFan Cards)",
+      work1Sub: "Chrome 英語閱讀擴充功能 · 收藏詞高亮與雙語字幕",
+      work2Title: "02 · 產品顧問團 (Product Advisory Council)",
+      work2Sub: "18 位產品與 AI 顧問視角 · 72 張方法卡",
+      work3Title: "03 · Luffy 影片下載 (Video Downloader)",
+      work3Sub: "Chrome / Edge 影片探索下載與本機 MCP 呼叫",
+      guideTitle: "提示工程系統指南 (Prompt Engineering)",
+      guideSub: "9 章實戰方法論 · 建立可落地的 AI 工作流",
+      fullSearchTitle: "開啟完整進階搜尋與標籤篩選頁",
+      fullSearchSub: "依類型、標籤、年份與排序方式檢索",
+      searching: "正在檢索索引…",
+      noResults: "找不到相符內容，試試 Agent、Copilot 或 Prompt。",
+      hintMove: "移動",
+      hintOpen: "執行",
+      hintClose: "關閉",
+      copied: "✓ 已複製",
+      copy: "Copy",
+      zoomHint: "滾輪或點擊切換放大 · ESC 關閉",
+      zoomIn: "放大 1.8×",
+      zoomReset: "適應畫面",
+      close: "關閉"
+    },
+    en: {
+      cmdkPlaceholder: "Search essays & tutorials in real time, or run a command…",
+      groupQuick: "Quick Commands",
+      groupEssays: "Featured Diptych · AI-Native Organization",
+      groupWork: "Selected Work",
+      groupResults: "Live Search Results · Pagefind",
+      toggleTheme: "Toggle Obsidian Dark / Archival Light Theme",
+      toggleThemeSub: "Circular water-ripple View Transition across viewport",
+      badgeAction: "THEME",
+      badgeEssay: "ESSAY",
+      badgeWork: "WORK",
+      badgeTutorial: "GUIDE",
+      badgeBlog: "BLOG",
+      part2Title: "Building an Enterprise Agent Platform for AI-Native Orgs",
+      part2Sub: "Part II · Four-layer Agent architecture & governance boundaries",
+      part1Title: "How to Build an AI-Native Organization: Four Stages",
+      part1Sub: "Part I · From Chatbot and Copilot to autonomous Agents",
+      work1Title: "01 · FanFan Cards",
+      work1Sub: "Local-first Chrome English reading companion & bilingual captions",
+      work2Title: "02 · Product Advisory Council",
+      work2Sub: "18 product & AI perspectives with 72 mental-model cards",
+      work3Title: "03 · Luffy Video Downloader",
+      work3Sub: "Browser video discovery, HLS merge & local Agent MCP bridge",
+      guideTitle: "Prompt Engineering Practical Guide",
+      guideSub: "9-chapter curriculum for reliable AI workflows",
+      fullSearchTitle: "Open Full Search & Tag Filter Console",
+      fullSearchSub: "Filter by content type, tag, year, and sort order",
+      searching: "Querying optical index…",
+      noResults: "No matching documents. Try Agent, Copilot, governance, or prompt.",
+      hintMove: "Navigate",
+      hintOpen: "Select",
+      hintClose: "Close",
+      copied: "✓ Copied",
+      copy: "Copy",
+      zoomHint: "Click or scroll to zoom · ESC to close",
+      zoomIn: "Zoom 1.8×",
+      zoomReset: "Fit view",
+      close: "Close"
+    },
+    ja: {
+      cmdkPlaceholder: "記事・チュートリアルをリアルタイム検索、またはコマンドを選択…",
+      groupQuick: "クイックコマンド",
+      groupEssays: "特集・AI型組織二部作",
+      groupWork: "代表プロダクト · Selected Work",
+      groupResults: "リアルタイム検索結果 · Pagefind",
+      toggleTheme: "ダーク（黒曜石）/ ライト（和紙）テーマ切替",
+      toggleThemeSub: "クリック位置から広がる円形リップル View Transition",
+      badgeAction: "THEME",
+      badgeEssay: "ESSAY",
+      badgeWork: "WORK",
+      badgeTutorial: "GUIDE",
+      badgeBlog: "BLOG",
+      part2Title: "AI型組織へ向かう企業のエージェント基盤設計",
+      part2Sub: "第2部 · 4層アーキテクチャとガバナンス境界",
+      part1Title: "AI型組織のつくり方：ChatbotからAgentまでの4段階",
+      part1Sub: "第1部 · 企業AI導入の進化ロードマップ",
+      work1Title: "01 · FanFan Cards（翻翻詞卡）",
+      work1Sub: "Chrome 英語リーディング拡張・AI文脈解説と二言語字幕",
+      work2Title: "02 · プロダクト顧問団 (Product Advisory Council)",
+      work2Sub: "18の視点と72の思考メソッドカード",
+      work3Title: "03 · Luffy 動画ダウンローダー",
+      work3Sub: "MP4 / HLS 保存とローカル Agent MCP 連携",
+      guideTitle: "プロンプトエンジニアリング実践ガイド",
+      guideSub: "全9章の体系的チュートリアル",
+      fullSearchTitle: "詳細検索・タグ絞り込みページを開く",
+      fullSearchSub: "種別・タグ・年・並び順で検索",
+      searching: "インデックスを検索中…",
+      noResults: "一致する記事が見つかりません。Agent や Prompt をお試しください。",
+      hintMove: "移動",
+      hintOpen: "決定",
+      hintClose: "閉じる",
+      copied: "✓ コピー済",
+      copy: "Copy",
+      zoomHint: "クリックで拡大切替 · ESC で閉じる",
+      zoomIn: "1.8× 拡大",
+      zoomReset: "全体表示",
+      close: "閉じる"
+    },
+    ko: {
+      cmdkPlaceholder: "블로그 및 튜토리얼 실시간 검색 또는 빠른 명령 실행…",
+      groupQuick: "빠른 명령 · Quick Actions",
+      groupEssays: "특집 · AI 조직 2부작",
+      groupWork: "대표 작업물 · Selected Work",
+      groupResults: "실시간 검색 결과 · Pagefind",
+      toggleTheme: "옵시디언 다크 / 아카이브 라이트 테마 전환",
+      toggleThemeSub: "원형 물결 View Transition 테마 애니메이션",
+      badgeAction: "THEME",
+      badgeEssay: "ESSAY",
+      badgeWork: "WORK",
+      badgeTutorial: "GUIDE",
+      badgeBlog: "BLOG",
+      part2Title: "기업이 AI 조직으로 나아갈 때, 에이전트 플랫폼 구축법",
+      part2Sub: "2부 · 4계층 플랫폼 아키텍처와 거버넌스",
+      part1Title: "AI 조직을 구축하는 법: 챗봇에서 에이전트까지 4단계",
+      part1Sub: "1부 · 기업 AI 역량 진화 로드맵",
+      work1Title: "01 · FanFan Cards",
+      work1Sub: "Chrome 영어 읽기 확장 · 문맥 해설 및 이중 자막",
+      work2Title: "02 · 제품 자문단 (Product Advisory Council)",
+      work2Sub: "18가지 제품·AI 관점과 72장의 방법론 카드",
+      work3Title: "03 · Luffy 동영상 다운로더",
+      work3Sub: "브라우저 비디오 저장 및 로컬 Agent MCP 연동",
+      guideTitle: "프롬프트 엔지니어링 실전 가이드",
+      guideSub: "9장 구성의 실무 AI 워크플로 커리큘럼",
+      fullSearchTitle: "전체 검색 및 태그 필터 페이지 열기",
+      fullSearchSub: "유형, 태그, 연도별 상세 검색",
+      searching: "인덱스 검색 중…",
+      noResults: "일치하는 결과가 없습니다. Agent 또는 Prompt로 검색해 보세요.",
+      hintMove: "이동",
+      hintOpen: "선택",
+      hintClose: "닫기",
+      copied: "✓ 복사됨",
+      copy: "Copy",
+      zoomHint: "클릭하여 확대/축소 · ESC 닫기",
+      zoomIn: "1.8× 확대",
+      zoomReset: "화면 맞춤",
+      close: "닫기"
+    },
+    es: {
+      cmdkPlaceholder: "Busca artículos y tutoriales en tiempo real o ejecuta un comando…",
+      groupQuick: "Comandos rápidos",
+      groupEssays: "Díptico destacado · Organización IA",
+      groupWork: "Proyectos seleccionados",
+      groupResults: "Resultados en vivo · Pagefind",
+      toggleTheme: "Cambiar tema Oscuro Obsidiana / Claro Papel",
+      toggleThemeSub: "Transición circular View Transition en pantalla completa",
+      badgeAction: "THEME",
+      badgeEssay: "ESSAY",
+      badgeWork: "WORK",
+      badgeTutorial: "GUIDE",
+      badgeBlog: "BLOG",
+      part2Title: "Cómo construir una plataforma de agentes para organizaciones IA",
+      part2Sub: "Parte II · Arquitectura de cuatro capas y gobernanza",
+      part1Title: "¿Cómo construir una organización nativa de IA? Cuatro etapas",
+      part1Sub: "Parte I · Del Chatbot y Copilot a los Agentes",
+      work1Title: "01 · FanFan Cards",
+      work1Sub: "Extensión Chrome de lectura en inglés y subtítulos bilingües",
+      work2Title: "02 · Consejo de Producto (Product Advisory Council)",
+      work2Sub: "18 perspectivas de producto e IA con 72 tarjetas",
+      work3Title: "03 · Luffy Video Downloader",
+      work3Sub: "Descarga MP4 / HLS y puente local MCP para Agentes",
+      guideTitle: "Guía práctica de ingeniería de prompts",
+      guideSub: "Curso de 9 capítulos para flujos reales con IA",
+      fullSearchTitle: "Abrir página completa de búsqueda y filtros",
+      fullSearchSub: "Filtrar por tipo, etiqueta, año y orden",
+      searching: "Buscando en el índice…",
+      noResults: "Sin resultados. Prueba con Agent, Copilot o Prompt.",
+      hintMove: "Mover",
+      hintOpen: "Abrir",
+      hintClose: "Cerrar",
+      copied: "✓ Copiado",
+      copy: "Copy",
+      zoomHint: "Clic para ampliar · ESC para cerrar",
+      zoomIn: "Zoom 1.8×",
+      zoomReset: "Ajustar",
+      close: "Cerrar"
+    }
+  };
+  const t = UI_STRINGS[locale] || UI_STRINGS.en;
+
+  /* ========================================================================
+     1. Top 2px Laser Reading & Scroll Progress Beam
+     ======================================================================== */
+  let progressTrack = document.querySelector(".scroll-progress-track");
+  if (!progressTrack) {
+    progressTrack = document.createElement("div");
+    progressTrack.className = "scroll-progress-track";
+    progressTrack.setAttribute("aria-hidden", "true");
+    progressTrack.innerHTML = '<div class="scroll-progress-beam"></div>';
+    document.body.prepend(progressTrack);
+  }
+  const progressBeam = progressTrack.querySelector(".scroll-progress-beam");
+  let scrollTicking = false;
+  const updateScrollProgress = () => {
+    scrollTicking = false;
+    if (!progressBeam) return;
+    const max = Math.max(1, docEl.scrollHeight - window.innerHeight);
+    const ratio = Math.min(1, Math.max(0.035, window.scrollY / max));
+    progressBeam.style.setProperty("--scroll-progress", ratio.toFixed(4));
+  };
+  updateScrollProgress();
+  window.addEventListener("scroll", () => {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      requestAnimationFrame(updateScrollProgress);
+    }
+  }, { passive: true });
+  window.addEventListener("resize", updateScrollProgress, { passive: true });
+
+  /* ========================================================================
+     2. Circular Water-Ripple View Transition Theme Toggle
+     ======================================================================== */
+  const syncThemeMeta = (theme) => {
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", theme === "light" ? "#faf9f6" : "#040711");
+  };
+
+  const setThemeImmediate = (next) => {
+    docEl.dataset.theme = next;
+    syncThemeMeta(next);
+    try {
+      localStorage.setItem("luffy-theme", next);
+    } catch (_) {}
+  };
+
+  syncThemeMeta(docEl.dataset.theme || "dark");
+
+  const toggleThemeWithRipple = (originEvent) => {
+    const current = docEl.dataset.theme === "light" ? "light" : "dark";
+    const next = current === "dark" ? "light" : "dark";
+
+    const btn = document.querySelector("[data-theme-toggle]");
+    let x = window.innerWidth - 64;
+    let y = 44;
+    if (originEvent && typeof originEvent.clientX === "number" && (originEvent.clientX || originEvent.clientY)) {
+      x = originEvent.clientX;
+      y = originEvent.clientY;
+    } else if (btn) {
+      const rect = btn.getBoundingClientRect();
+      if (rect.width > 0) {
+        x = rect.left + rect.width / 2;
+        y = rect.top + rect.height / 2;
+      }
+    }
+
+    if (!document.startViewTransition || prefersReducedMotion()) {
+      setThemeImmediate(next);
+      return;
+    }
+
+    const endRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    ) * 1.05;
+
+    const spawnRippleRing = () => {
+      const ring = document.createElement("div");
+      ring.className = "theme-ripple-ring";
+      ring.setAttribute("aria-hidden", "true");
+      ring.style.setProperty("--rx-pos", `${x.toFixed(1)}px`);
+      ring.style.setProperty("--ry-pos", `${y.toFixed(1)}px`);
+      ring.style.setProperty("--r-diam", `${(endRadius * 2).toFixed(1)}px`);
+      document.body.append(ring);
+      ring.addEventListener("animationend", () => ring.remove(), { once: true });
+      window.setTimeout(() => ring.remove(), 900);
+    };
+
+    spawnRippleRing();
+
+    const transition = document.startViewTransition(() => {
+      setThemeImmediate(next);
+    });
+
+    transition.ready.then(() => {
+      docEl.animate(
+        {
+          clipPath: [
+            `circle(0px at ${x.toFixed(1)}px ${y.toFixed(1)}px)`,
+            `circle(${endRadius.toFixed(1)}px at ${x.toFixed(1)}px ${y.toFixed(1)}px)`
+          ]
+        },
+        {
+          duration: 740,
+          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+          pseudoElement: "::view-transition-new(root)"
+        }
+      );
+    }).catch(() => {});
+  };
+
+  window.__luffyToggleTheme = toggleThemeWithRipple;
+
+  document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
+    btn.addEventListener("click", (event) => {
+      toggleThemeWithRipple(event);
+    });
+  });
+
+  /* ========================================================================
+     3. Floating Optical Glass Dock — Sliding Magnetic Indicator Pill
+     ======================================================================== */
+  const contentNav = document.querySelector(".site-header .content-nav");
+  if (contentNav) {
+    const navLinks = [...contentNav.querySelectorAll(':scope > a:not(.nav-github):not(.nav-cmdk-trigger)')];
+    if (navLinks.length) {
+      const pill = document.createElement("span");
+      pill.className = "nav-magnetic-pill";
+      pill.setAttribute("aria-hidden", "true");
+      contentNav.prepend(pill);
+
+      const activeLink = navLinks.find((a) => a.getAttribute("aria-current") === "page") || null;
+
+      const movePillTo = (target) => {
+        if (!target || window.innerWidth <= 860) {
+          pill.style.setProperty("--pill-opacity", "0");
+          return;
+        }
+        const x = target.offsetLeft;
+        const w = target.offsetWidth;
+        pill.style.setProperty("--pill-x", `${x}px`);
+        pill.style.setProperty("--pill-w", `${w}px`);
+        pill.style.setProperty("--pill-opacity", "1");
+      };
+
+      navLinks.forEach((link) => {
+        link.addEventListener("pointerenter", () => movePillTo(link));
+        link.addEventListener("focus", () => movePillTo(link));
+      });
+
+      contentNav.addEventListener("pointerleave", () => {
+        if (activeLink) movePillTo(activeLink);
+        else pill.style.setProperty("--pill-opacity", "0");
+      });
+
+      requestAnimationFrame(() => {
+        if (activeLink) movePillTo(activeLink);
+      });
+      window.addEventListener("resize", () => {
+        if (activeLink) movePillTo(activeLink);
+      }, { passive: true });
+    }
+  }
+
+  /* ========================================================================
+     4. Hero 60fps Interactive Constellation, Perspective Grid & Aurora Stage
+     ======================================================================== */
+  const heroShell = document.querySelector(".hero-shell");
+  if (heroShell) {
+    let stageBg = heroShell.querySelector(".hero-stage-bg");
+    if (!stageBg) {
+      stageBg = document.createElement("div");
+      stageBg.className = "hero-stage-bg";
+      stageBg.setAttribute("aria-hidden", "true");
+      stageBg.innerHTML = '<div class="hero-aurora"></div><canvas class="hero-constellation"></canvas>';
+      heroShell.prepend(stageBg);
+    }
+    const canvas = stageBg.querySelector(".hero-constellation");
+    const ctx = canvas?.getContext("2d");
+
+    if (canvas && ctx && !prefersReducedMotion()) {
+      let width = 0;
+      let height = 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let heroVisible = true;
+      let rafId = 0;
+
+      const pointer = {
+        x: -999,
+        y: -999,
+        tx: -999,
+        ty: -999,
+        active: false,
+        vx: 0,
+        vy: 0
+      };
+
+      const PALETTE_DARK = [
+        [56, 189, 248],  // Ice Cyan #38BDF8
+        [59, 130, 246],  // Electric Blue #3B82F6
+        [45, 212, 191],  // Emerald Teal #2DD4BF
+        [249, 115, 22]   // Solar Amber #F97316 (pinpoint)
+      ];
+      const PALETTE_LIGHT = [
+        [29, 78, 216],
+        [14, 165, 233],
+        [13, 148, 136],
+        [234, 88, 12]
+      ];
+
+      let nodes = [];
+      const createNodes = () => {
+        const count = width < 640 ? 32 : 58;
+        nodes = Array.from({ length: count }, (_, idx) => {
+          const z = 0.35 + Math.random() * 0.65;
+          const colorIdx = idx % 11 === 0 ? 3 : idx % 3;
+          return {
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.36 * z,
+            vy: (Math.random() - 0.5) * 0.32 * z,
+            r: (1.1 + Math.random() * 1.65) * z,
+            z,
+            phase: Math.random() * Math.PI * 2,
+            colorIdx
+          };
+        });
+      };
+
+      const resizeCanvas = () => {
+        const rect = stageBg.getBoundingClientRect();
+        width = Math.max(320, Math.round(rect.width));
+        height = Math.max(360, Math.round(rect.height));
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (!nodes.length) createNodes();
+      };
+
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas, { passive: true });
+
+      window.addEventListener("pointermove", (event) => {
+        const rect = stageBg.getBoundingClientRect();
+        const localX = event.clientX - rect.left;
+        const localY = event.clientY - rect.top;
+        if (localX >= -80 && localX <= width + 80 && localY >= -80 && localY <= height + 120) {
+          if (!pointer.active) {
+            pointer.x = localX;
+            pointer.y = localY;
+          }
+          pointer.tx = localX;
+          pointer.ty = localY;
+          pointer.active = true;
+        } else {
+          pointer.active = false;
+        }
+      }, { passive: true });
+
+      let t0 = performance.now();
+      const renderFrame = (now) => {
+        if (!heroVisible) {
+          rafId = 0;
+          return;
+        }
+        const elapsed = (now - t0) * 0.001;
+        const isLight = docEl.dataset.theme === "light";
+        const palette = isLight ? PALETTE_LIGHT : PALETTE_DARK;
+
+        // Autonomous focal drift when cursor is idle, seamlessly blending into live cursor
+        const autoX = width * (0.36 + 0.24 * Math.cos(elapsed * 0.42));
+        const autoY = height * (0.44 + 0.18 * Math.sin(elapsed * 0.55));
+        const targetX = pointer.active ? pointer.tx : autoX;
+        const targetY = pointer.active ? pointer.ty : autoY;
+
+        if (pointer.x < -500) {
+          pointer.x = targetX;
+          pointer.y = targetY;
+        }
+        const prevX = pointer.x;
+        const prevY = pointer.y;
+        pointer.x += (targetX - pointer.x) * (pointer.active ? 0.16 : 0.05);
+        pointer.y += (targetY - pointer.y) * (pointer.active ? 0.16 : 0.05);
+        pointer.vx = pointer.x - prevX;
+        pointer.vy = pointer.y - prevY;
+
+        ctx.clearRect(0, 0, width, height);
+
+        // 1) Volumetric Cursor Light Halo
+        const haloRadius = pointer.active ? 290 : 240;
+        const haloGrad = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, haloRadius);
+        if (isLight) {
+          haloGrad.addColorStop(0, "rgba(37, 99, 235, 0.11)");
+          haloGrad.addColorStop(0.5, "rgba(14, 165, 233, 0.05)");
+          haloGrad.addColorStop(1, "rgba(14, 165, 233, 0)");
+        } else {
+          haloGrad.addColorStop(0, pointer.active ? "rgba(56, 189, 248, 0.20)" : "rgba(56, 189, 248, 0.12)");
+          haloGrad.addColorStop(0.48, "rgba(59, 130, 246, 0.08)");
+          haloGrad.addColorStop(1, "rgba(4, 7, 17, 0)");
+        }
+        ctx.fillStyle = haloGrad;
+        ctx.fillRect(0, 0, width, height);
+
+        // 2) Architectural Coordinate Grid + Proximity-Illuminated Crosshairs (+)
+        const gridStep = width < 640 ? 56 : 64;
+        const influenceR = 260;
+        ctx.lineWidth = 1;
+        const baseGridAlpha = isLight ? 0.045 : 0.042;
+        ctx.strokeStyle = isLight ? `rgba(15, 23, 42, ${baseGridAlpha})` : `rgba(148, 179, 230, ${baseGridAlpha})`;
+        ctx.beginPath();
+        for (let gx = (width % gridStep) * 0.5; gx < width; gx += gridStep) {
+          ctx.moveTo(gx, 0);
+          ctx.lineTo(gx, height);
+        }
+        for (let gy = 24; gy < height; gy += gridStep) {
+          ctx.moveTo(0, gy);
+          ctx.lineTo(width, gy);
+        }
+        ctx.stroke();
+
+        // Highlight coordinate crosshairs near focal / cursor radius
+        for (let gx = (width % gridStep) * 0.5; gx < width; gx += gridStep) {
+          const dx = gx - pointer.x;
+          if (Math.abs(dx) > influenceR) continue;
+          for (let gy = 24; gy < height; gy += gridStep) {
+            const dy = gy - pointer.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < influenceR) {
+              const intensity = Math.pow(1 - dist / influenceR, 1.75);
+              const arm = 3.5 + intensity * 3;
+              ctx.strokeStyle = isLight
+                ? `rgba(29, 78, 216, ${(intensity * 0.52).toFixed(3)})`
+                : `rgba(56, 189, 248, ${(intensity * 0.72).toFixed(3)})`;
+              ctx.beginPath();
+              ctx.moveTo(gx - arm, gy);
+              ctx.lineTo(gx + arm, gy);
+              ctx.moveTo(gx, gy - arm);
+              ctx.lineTo(gx, gy + arm);
+              ctx.stroke();
+            }
+          }
+        }
+
+        // 3) Update & Render Photon Stardust + Constellation Filaments
+        const linkDist = width < 640 ? 105 : 138;
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          n.x += n.vx + Math.cos(elapsed * 0.7 + n.phase) * 0.08 * n.z;
+          n.y += n.vy + Math.sin(elapsed * 0.6 + n.phase) * 0.08 * n.z;
+
+          const dx = n.x - pointer.x;
+          const dy = n.y - pointer.y;
+          const dist = Math.hypot(dx, dy);
+          let cursorBoost = 0;
+
+          if (dist < influenceR && dist > 1) {
+            cursorBoost = 1 - dist / influenceR;
+            if (pointer.active) {
+              // Gentle tangential swirl + soft ripple repulsion near cursor core
+              const force = cursorBoost * 0.48 * n.z;
+              const nx = dx / dist;
+              const ny = dy / dist;
+              const push = dist < 95 ? 1 : -0.35;
+              n.x += (nx * push - ny * 0.55) * force + pointer.vx * 0.025 * cursorBoost;
+              n.y += (ny * push + nx * 0.55) * force + pointer.vy * 0.025 * cursorBoost;
+            }
+          }
+
+          if (n.x < -20) n.x = width + 20;
+          else if (n.x > width + 20) n.x = -20;
+          if (n.y < -20) n.y = height + 20;
+          else if (n.y > height + 20) n.y = -20;
+
+          // Connect constellation filaments to subsequent nearby nodes
+          for (let j = i + 1; j < nodes.length; j++) {
+            const m = nodes[j];
+            const ldx = n.x - m.x;
+            const ldy = n.y - m.y;
+            const ldist = Math.hypot(ldx, ldy);
+            if (ldist < linkDist) {
+              const proximity = 1 - ldist / linkDist;
+              const midDist = Math.hypot((n.x + m.x) * 0.5 - pointer.x, (n.y + m.y) * 0.5 - pointer.y);
+              const midBoost = midDist < influenceR ? (1 - midDist / influenceR) * 0.36 : 0;
+              const alpha = Math.min(0.55, proximity * (isLight ? 0.14 : 0.18) + midBoost * proximity);
+              const [r, g, b] = palette[n.colorIdx === 3 ? 0 : n.colorIdx];
+              ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(m.x, m.y);
+              ctx.stroke();
+            }
+          }
+
+          // Draw glowing photon star
+          const [cr, cg, cb] = palette[n.colorIdx];
+          const twinkle = 0.68 + 0.32 * Math.sin(elapsed * 2.1 + n.phase);
+          const starAlpha = Math.min(1, (isLight ? 0.45 : 0.65) * twinkle + cursorBoost * 0.45);
+          const radius = n.r * (1 + cursorBoost * 0.55);
+
+          if (cursorBoost > 0.2 || n.colorIdx === 3) {
+            ctx.fillStyle = `rgba(${cr}, ${cg}, ${cb}, ${(starAlpha * 0.24).toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, radius * 3.1, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          ctx.fillStyle = `rgba(${cr}, ${cg}, ${cb}, ${starAlpha.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        rafId = requestAnimationFrame(renderFrame);
+      };
+
+      const heroObserver = new IntersectionObserver((entries) => {
+        heroVisible = entries[0]?.isIntersecting ?? true;
+        if (heroVisible && !rafId) {
+          rafId = requestAnimationFrame(renderFrame);
+        }
+      }, { threshold: 0.01 });
+      heroObserver.observe(heroShell);
+      rafId = requestAnimationFrame(renderFrame);
+    }
+  }
+
+  /* ========================================================================
+     5. Cinematic Hero Title Clause Stagger, Live Telemetry Clock & Magnetic CTA
+     ======================================================================== */
+  const heroTitle = document.querySelector(".home-hero h1");
+  if (heroTitle && !prefersReducedMotion()) {
+    const rawText = heroTitle.textContent || "";
+    if (rawText.trim()) {
+      heroTitle.setAttribute("aria-label", rawText.trim());
+      // Split cleanly by CJK punctuation or word pairs so every segment preserves metallic shimmer
+      const hasSpaces = /\s/.test(rawText.trim());
+      let segments = [];
+      if (hasSpaces) {
+        const words = rawText.trim().split(/\s+/);
+        for (let i = 0; i < words.length; i += 2) {
+          segments.push(words.slice(i, i + 2).join(" "));
+        }
+      } else {
+        segments = rawText.trim().match(/[^，。；、！？]+[，。；、！？]?/g) || [rawText.trim()];
+      }
+      const frag = document.createDocumentFragment();
+      segments.forEach((seg, idx) => {
+        const span = document.createElement("span");
+        span.className = "hero-char-group hero-shimmer-text";
+        span.style.setProperty("--word-delay", `${idx * 95}ms`);
+        span.setAttribute("aria-hidden", "true");
+        span.textContent = hasSpaces && idx < segments.length - 1 ? `${seg}\u00A0` : seg;
+        frag.append(span);
+      });
+      heroTitle.replaceChildren(frag);
+    }
+  }
+
+  // Live UTC+8 Engineering Telemetry Clock
+  const clockNode = document.querySelector("[data-hud-clock]");
+  if (clockNode) {
+    const updateClock = () => {
+      const now = new Date();
+      const utc8 = new Date(now.getTime() + 8 * 3600 * 1000);
+      const hh = String(utc8.getUTCHours()).padStart(2, "0");
+      const mm = String(utc8.getUTCMinutes()).padStart(2, "0");
+      const ss = String(utc8.getUTCSeconds()).padStart(2, "0");
+      const ds = Math.floor(utc8.getUTCMilliseconds() / 100);
+      clockNode.textContent = `UTC+8 ${hh}:${mm}:${ss}.${ds}`;
+    };
+    updateClock();
+    setInterval(updateClock, 150);
+  }
+
+  // Magnetic Pull on Primary & Hero CTA Buttons
+  if (!prefersReducedMotion()) {
+    document.querySelectorAll(".hero-actions .button, .button-primary").forEach((btn) => {
+      btn.addEventListener("pointermove", (event) => {
+        const rect = btn.getBoundingClientRect();
+        const relX = event.clientX - (rect.left + rect.width / 2);
+        const relY = event.clientY - (rect.top + rect.height / 2);
+        btn.style.setProperty("--mag-x", `${(relX * 0.22).toFixed(2)}px`);
+        btn.style.setProperty("--mag-y", `${(relY * 0.28).toFixed(2)}px`);
+      });
+      btn.addEventListener("pointerleave", () => {
+        btn.style.setProperty("--mag-x", "0px");
+        btn.style.setProperty("--mag-y", "0px");
+      });
+    });
+  }
+
+  /* ========================================================================
+     6. Global Multi-Card Proximity Spotlight + 3D Spring Tilt + 18-Advisor Wave
+     ======================================================================== */
+  const CARD_SELECTOR = [
+    ".essay-feature-card",
+    ".more-essay-item",
+    ".work-bento-card",
+    ".home-tutorial-volume",
+    ".contact-link",
+    ".content-card",
+    ".tutorial-series",
+    ".companion-dossier-card",
+    ".series-pagination a",
+    ".search-result"
+  ].join(", ");
+
+  const TILT_SELECTOR = ".essay-feature-card, .more-essay-item, .work-bento-card, .content-card, .companion-dossier-card";
+
+  let trackedCards = [];
+  const registerSpotlightCards = () => {
+    trackedCards = [...document.querySelectorAll(CARD_SELECTOR)];
+    trackedCards.forEach((card) => card.classList.add("spotlight-card"));
+  };
+  registerSpotlightCards();
+
+  // Observe dynamic search results so newly rendered Pagefind cards also get spotlight!
+  const searchResultsEl = document.querySelector("#blog-search-results");
+  if (searchResultsEl) {
+    new MutationObserver(registerSpotlightCards).observe(searchResultsEl, { childList: true });
+  }
+
+  // 18-Advisor Wave Indexing & Sympathetic Pointer Wave
+  const portraitsContainer = document.querySelector(".council-home-portraits");
+  const advisorImgs = portraitsContainer ? [...portraitsContainer.querySelectorAll("img")] : [];
+  advisorImgs.forEach((img, idx) => img.style.setProperty("--adv-i", String(idx)));
+
+  if (portraitsContainer && advisorImgs.length && !prefersReducedMotion()) {
+    portraitsContainer.addEventListener("pointermove", (event) => {
+      advisorImgs.forEach((img) => {
+        const r = img.getBoundingClientRect();
+        const cx = r.left + r.width / 2;
+        const cy = r.top + r.height / 2;
+        const d = Math.hypot(event.clientX - cx, event.clientY - cy);
+        if (d < 115) {
+          const w = Math.pow(1 - d / 115, 1.5);
+          img.style.setProperty("--wave-y", `${(-8 * w).toFixed(2)}px`);
+          img.style.setProperty("--wave-scale", (1 + 0.16 * w).toFixed(3));
+        } else {
+          img.style.setProperty("--wave-y", "0px");
+          img.style.setProperty("--wave-scale", "1");
+        }
+      });
+    });
+    portraitsContainer.addEventListener("pointerleave", () => {
+      advisorImgs.forEach((img) => {
+        img.style.setProperty("--wave-y", "0px");
+        img.style.setProperty("--wave-scale", "1");
+      });
+    });
+  }
+
+  let pointerRaf = 0;
+  let lastPointerX = -9999;
+  let lastPointerY = -9999;
+
+  const updateCardSpotlights = () => {
+    pointerRaf = 0;
+    const px = lastPointerX;
+    const py = lastPointerY;
+    const allowTilt = !prefersReducedMotion() && window.innerWidth > 768;
+    const PROXIMITY = 340;
+
+    for (const card of trackedCards) {
+      const rect = card.getBoundingClientRect();
+      // Skip off-screen cards quickly
+      if (rect.bottom < -PROXIMITY || rect.top > window.innerHeight + PROXIMITY) continue;
+
+      const localX = px - rect.left;
+      const localY = py - rect.top;
+
+      // Nearest distance from pointer to card rectangle
+      const clampedX = Math.max(rect.left, Math.min(px, rect.right));
+      const clampedY = Math.max(rect.top, Math.min(py, rect.bottom));
+      const edgeDist = Math.hypot(px - clampedX, py - clampedY);
+
+      if (edgeDist <= PROXIMITY) {
+        card.style.setProperty("--mx", `${localX.toFixed(1)}px`);
+        card.style.setProperty("--my", `${localY.toFixed(1)}px`);
+        const edgeOpacity = edgeDist === 0 ? 1 : Math.pow(1 - edgeDist / PROXIMITY, 1.35);
+        card.style.setProperty("--spot-opacity", edgeOpacity.toFixed(3));
+      } else {
+        card.style.setProperty("--spot-opacity", "0");
+      }
+
+      const isInside =
+        px >= rect.left &&
+        px <= rect.right &&
+        py >= rect.top &&
+        py <= rect.bottom;
+
+      if (isInside) {
+        card.style.setProperty("--inner-spot-opacity", "1");
+        const nx = (localX / Math.max(1, rect.width)) * 2 - 1;  // -1 .. 1
+        const ny = (localY / Math.max(1, rect.height)) * 2 - 1; // -1 .. 1
+        card.style.setProperty("--sheen-pos", `${(50 + nx * 42).toFixed(1)}% ${(50 + ny * 42).toFixed(1)}%`);
+
+        if (allowTilt && card.matches(TILT_SELECTOR)) {
+          const maxTilt = card.classList.contains("work-bento-featured") ? 3.0 : 4.6;
+          const rx = (-ny * maxTilt).toFixed(2);
+          const ry = (nx * (maxTilt * 1.12)).toFixed(2);
+          card.style.setProperty("--rx", `${rx}deg`);
+          card.style.setProperty("--ry", `${ry}deg`);
+          card.style.setProperty("--lift-y", "-3px");
+        }
+      } else {
+        card.style.setProperty("--inner-spot-opacity", "0");
+        card.style.setProperty("--rx", "0deg");
+        card.style.setProperty("--ry", "0deg");
+        card.style.setProperty("--lift-y", "0px");
+      }
+    }
+  };
+
+  window.addEventListener("pointermove", (event) => {
+    lastPointerX = event.clientX;
+    lastPointerY = event.clientY;
+    if (!pointerRaf) {
+      pointerRaf = requestAnimationFrame(updateCardSpotlights);
+    }
+  }, { passive: true });
+
+  document.addEventListener("pointerleave", () => {
+    for (const card of trackedCards) {
+      card.style.setProperty("--spot-opacity", "0");
+      card.style.setProperty("--inner-spot-opacity", "0");
+      card.style.setProperty("--rx", "0deg");
+      card.style.setProperty("--ry", "0deg");
+      card.style.setProperty("--lift-y", "0px");
+    }
+  });
+
+  /* ========================================================================
+     7. Scroll-Driven Spring Choreography (Zero Blank Dead-Zones)
+     ======================================================================== */
+  if (!prefersReducedMotion()) {
+    const revealGroups = [
+      document.querySelectorAll(".hero-ledger"),
+      document.querySelectorAll(".section-split-head, .content-header"),
+      document.querySelectorAll(".featured-essays-grid > *"),
+      document.querySelectorAll(".more-essays-strip > *"),
+      document.querySelectorAll(".work-bento-featured, .work-bento-pair > *"),
+      document.querySelectorAll(".home-tutorial-volume, .tutorial-series"),
+      document.querySelectorAll(".listing-lead > *, .content-grid > *"),
+      document.querySelectorAll(".practice-lines > *, .contact")
+    ];
+
+    const allRevealTargets = [];
+    for (const group of revealGroups) {
+      [...group].forEach((el, idx) => {
+        el.setAttribute("data-reveal", "");
+        el.style.setProperty("--reveal-delay", `${Math.min(idx * 60, 240)}ms`);
+        allRevealTargets.push(el);
+      });
+    }
+
+    if (allRevealTargets.length) {
+      docEl.classList.add("js-motion-ready");
+
+      const revealObserver = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-revealed");
+            revealObserver.unobserve(entry.target);
+          }
+        }
+      }, { rootMargin: "0px 0px -36px 0px", threshold: 0.04 });
+
+      for (const el of allRevealTargets) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.96) {
+          requestAnimationFrame(() => el.classList.add("is-revealed"));
+        } else {
+          revealObserver.observe(el);
+        }
+      }
+    }
+  }
+
+  /* ========================================================================
+     8. Article Interactive Tooling: Terminal Code Copy + Spring HD Lightbox
+     ======================================================================== */
+  // Upgrade any unwrapped .prose pre into .code-terminal if not wrapped at build time
+  document.querySelectorAll(".prose pre").forEach((pre) => {
+    if (pre.closest(".code-terminal")) return;
+    const code = pre.querySelector("code");
+    const langMatch = code?.className.match(/language-([a-z0-9_-]+)/i);
+    const lang = langMatch ? langMatch[1].toUpperCase() : "CODE";
+    const wrapper = document.createElement("div");
+    wrapper.className = "code-terminal";
+    const bar = document.createElement("div");
+    bar.className = "code-terminal-bar";
+    bar.setAttribute("data-pagefind-ignore", "");
+    bar.innerHTML = `<span class="code-terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-terminal-lang">${lang}</span><button class="code-copy-btn" type="button">${t.copy}</button>`;
+    pre.replaceWith(wrapper);
+    wrapper.append(bar, pre);
+  });
+
+  document.querySelectorAll(".code-copy-btn").forEach((btn) => {
+    if (!btn.dataset.labelReady) {
+      btn.textContent = t.copy;
+      btn.dataset.labelReady = "1";
+    }
+    btn.addEventListener("click", async () => {
+      const terminal = btn.closest(".code-terminal");
+      const codeEl = terminal?.querySelector("pre code, pre");
+      if (!codeEl) return;
+      try {
+        await navigator.clipboard.writeText(codeEl.textContent || "");
+      } catch (_) {
+        const area = document.createElement("textarea");
+        area.value = codeEl.textContent || "";
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.append(area);
+        area.select();
+        document.execCommand("copy");
+        area.remove();
+      }
+      btn.dataset.copied = "true";
+      btn.textContent = t.copied;
+      clearTimeout(Number(btn.dataset.timer || 0));
+      const timer = window.setTimeout(() => {
+        btn.dataset.copied = "false";
+        btn.textContent = t.copy;
+      }, 1800);
+      btn.dataset.timer = String(timer);
+    });
+  });
+
+  // Spring HD Lightbox Zoom for Prose Architecture Diagrams & Article Covers
+  const zoomables = [...document.querySelectorAll(".prose-figure, .article-cover")];
+  let lightboxEl = null;
+  let lightboxOpen = false;
+
+  const ensureLightbox = () => {
+    if (lightboxEl) return lightboxEl;
+    lightboxEl = document.createElement("div");
+    lightboxEl.className = "lightbox-backdrop";
+    lightboxEl.setAttribute("role", "dialog");
+    lightboxEl.setAttribute("aria-modal", "true");
+    lightboxEl.setAttribute("aria-label", "Image preview");
+    lightboxEl.innerHTML = `
+      <div class="lightbox-topbar">
+        <span class="lightbox-hint">${t.zoomHint}</span>
+        <div class="lightbox-controls">
+          <button type="button" class="lightbox-btn" data-lb-zoom>${t.zoomIn}</button>
+          <button type="button" class="lightbox-btn" data-lb-close>${t.close} · ESC</button>
+        </div>
+      </div>
+      <div class="lightbox-stage" data-lb-stage>
+        <img class="lightbox-img" src="" alt="">
+      </div>
+      <div class="lightbox-caption"></div>
+    `;
+    document.body.append(lightboxEl);
+
+    const stage = lightboxEl.querySelector("[data-lb-stage]");
+    const img = lightboxEl.querySelector(".lightbox-img");
+    const zoomBtn = lightboxEl.querySelector("[data-lb-zoom]");
+    let zoomed = false;
+
+    const setZoom = (nextZoom) => {
+      zoomed = nextZoom;
+      stage.dataset.zoomed = String(zoomed);
+      img.style.setProperty("--lb-scale", zoomed ? "1.75" : "1");
+      zoomBtn.textContent = zoomed ? t.zoomReset : t.zoomIn;
+    };
+
+    zoomBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setZoom(!zoomed);
+    });
+
+    stage.addEventListener("click", (e) => {
+      if (e.target === img) {
+        setZoom(!zoomed);
+      } else {
+        closeLightbox();
+      }
+    });
+
+    stage.addEventListener("wheel", (e) => {
+      if (Math.abs(e.deltaY) > 8) {
+        e.preventDefault();
+        setZoom(e.deltaY < 0);
+      }
+    }, { passive: false });
+
+    lightboxEl.querySelector("[data-lb-close]").addEventListener("click", () => closeLightbox());
+    lightboxEl._resetZoom = () => setZoom(false);
+    return lightboxEl;
+  };
+
+  const openLightbox = (src, alt, caption) => {
+    const lb = ensureLightbox();
+    const img = lb.querySelector(".lightbox-img");
+    const cap = lb.querySelector(".lightbox-caption");
+    lb._resetZoom();
+    img.src = src;
+    img.alt = alt || "";
+    cap.textContent = caption || alt || "";
+    lb.dataset.open = "true";
+    lightboxOpen = true;
+    document.body.style.overflow = "hidden";
+  };
+
+  const closeLightbox = () => {
+    if (!lightboxEl || !lightboxOpen) return;
+    lightboxEl.dataset.open = "false";
+    lightboxOpen = false;
+    document.body.style.overflow = "";
+  };
+
+  zoomables.forEach((figure) => {
+    const img = figure.querySelector("img");
+    if (!img) return;
+    const caption = figure.querySelector("figcaption")?.textContent || img.getAttribute("alt") || "";
+    const trigger = () => openLightbox(img.currentSrc || img.src, img.alt, caption);
+    const frame = figure.querySelector(".prose-figure-frame") || figure;
+    frame.addEventListener("click", trigger);
+    const pill = figure.querySelector(".figure-zoom-pill");
+    if (pill) {
+      pill.addEventListener("click", (e) => {
+        e.stopPropagation();
+        trigger();
+      });
+    }
+  });
+
+  window.__luffyOpenLightbox = openLightbox;
+  window.__luffyCloseLightbox = closeLightbox;
+
+  /* ========================================================================
+     9. Raycast-Grade ⌘K / Ctrl+K Global Command Palette + Live Pagefind
+     ======================================================================== */
+  let cmdkBackdrop = null;
+  let cmdkInput = null;
+  let cmdkBody = null;
+  let cmdkOpen = false;
+  let cmdkItems = [];
+  let cmdkActiveIndex = 0;
+  let pagefindModulePromise = null;
+  let searchSeq = 0;
+
+  const loadPagefindOnce = () => {
+    pagefindModulePromise ||= import("/pagefind/pagefind.js").then(async (pf) => {
+      await pf.options({ excerptLength: 24 });
+      return pf;
+    });
+    return pagefindModulePromise;
+  };
+
+  const belongsToCurrentLocale = (rawUrl) => {
+    const pathname = new URL(rawUrl, location.origin).pathname;
+    if (LOCALE_PREFIX) return pathname.startsWith(`${LOCALE_PREFIX}/`);
+    return !/^\/(?:zh-tw|en|ja|ko|es)\//.test(pathname);
+  };
+
+  const fanfanUrl = ["zh-CN", "zh-TW"].includes(locale) ? "/fanfan-cards/" : "/en/fanfan-cards/";
+  const councilUrl = `${LOCALE_PREFIX}/product-advisory-council/`;
+  const videoUrl = ["zh-CN", "zh-TW"].includes(locale)
+    ? "/luffy-video-download-helper/"
+    : "/en/luffy-video-download-helper/";
+
+  const buildDefaultGroups = () => [
+    {
+      title: t.groupQuick,
+      items: [
+        {
+          icon: "◐",
+          title: t.toggleTheme,
+          sub: t.toggleThemeSub,
+          badge: t.badgeAction,
+          action: () => {
+            closeCmdk();
+            requestAnimationFrame(() => toggleThemeWithRipple());
+          }
+        },
+        {
+          icon: "⌕",
+          title: t.fullSearchTitle,
+          sub: t.fullSearchSub,
+          badge: "⌘F",
+          url: `${LOCALE_PREFIX}/blog/search/`
+        }
+      ]
+    },
+    {
+      title: t.groupEssays,
+      items: [
+        {
+          icon: "02",
+          title: t.part2Title,
+          sub: t.part2Sub,
+          badge: t.badgeEssay,
+          url: `${LOCALE_PREFIX}/blog/ai-org-agent-platform/`
+        },
+        {
+          icon: "01",
+          title: t.part1Title,
+          sub: t.part1Sub,
+          badge: t.badgeEssay,
+          url: `${LOCALE_PREFIX}/blog/enterprise-ai-four-stages/`
+        },
+        {
+          icon: "✦",
+          title: t.guideTitle,
+          sub: t.guideSub,
+          badge: t.badgeTutorial,
+          url: `${LOCALE_PREFIX}/tutorials/prompt-engineering/`
+        }
+      ]
+    },
+    {
+      title: t.groupWork,
+      items: [
+        {
+          icon: "01",
+          title: t.work1Title,
+          sub: t.work1Sub,
+          badge: t.badgeWork,
+          url: fanfanUrl
+        },
+        {
+          icon: "02",
+          title: t.work2Title,
+          sub: t.work2Sub,
+          badge: t.badgeWork,
+          url: councilUrl
+        },
+        {
+          icon: "03",
+          title: t.work3Title,
+          sub: t.work3Sub,
+          badge: t.badgeWork,
+          url: videoUrl
+        }
+      ]
+    }
+  ];
+
+  const sanitizeExcerptFragment = (html) => {
+    const tpl = document.createElement("template");
+    tpl.innerHTML = html;
+    for (const el of [...tpl.content.querySelectorAll("*")]) {
+      if (el.tagName !== "MARK") el.replaceWith(...el.childNodes);
+    }
+    return tpl.content;
+  };
+
+  const syncCmdkSelection = () => {
+    cmdkItems.forEach((entry, idx) => {
+      const selected = idx === cmdkActiveIndex;
+      entry.node.setAttribute("aria-selected", String(selected));
+      if (selected) {
+        entry.node.scrollIntoView({ block: "nearest" });
+      }
+    });
+  };
+
+  const executeCmdkItem = (index) => {
+    const item = cmdkItems[index];
+    if (!item) return;
+    if (typeof item.action === "function") {
+      item.action();
+    } else if (item.url) {
+      closeCmdk();
+      window.location.href = item.url;
+    }
+  };
+
+  const renderCmdkGroups = (groups) => {
+    if (!cmdkBody) return;
+    cmdkItems = [];
+    cmdkActiveIndex = 0;
+    const frag = document.createDocumentFragment();
+
+    for (const group of groups) {
+      if (!group.items.length) continue;
+      const heading = document.createElement("p");
+      heading.className = "cmdk-group-title";
+      heading.textContent = group.title;
+      frag.append(heading);
+
+      const list = document.createElement("div");
+      list.className = "cmdk-list";
+      list.setAttribute("role", "listbox");
+
+      for (const item of group.items) {
+        const idx = cmdkItems.length;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cmdk-item";
+        btn.setAttribute("role", "option");
+        btn.setAttribute("aria-selected", idx === 0 ? "true" : "false");
+
+        const icon = document.createElement("span");
+        icon.className = "cmdk-item-icon tnum";
+        icon.textContent = item.icon || "→";
+
+        const main = document.createElement("span");
+        main.className = "cmdk-item-main";
+
+        const titleEl = document.createElement("span");
+        titleEl.className = "cmdk-item-title";
+        titleEl.textContent = item.title;
+
+        const subEl = document.createElement("span");
+        subEl.className = "cmdk-item-sub";
+        if (item.excerptHtml) {
+          subEl.append(sanitizeExcerptFragment(item.excerptHtml));
+        } else {
+          subEl.textContent = item.sub || "";
+        }
+
+        main.append(titleEl, subEl);
+
+        const badge = document.createElement("span");
+        badge.className = "cmdk-item-badge";
+        badge.textContent = item.badge || "OPEN";
+
+        btn.append(icon, main, badge);
+        btn.addEventListener("pointerenter", () => {
+          cmdkActiveIndex = idx;
+          syncCmdkSelection();
+        });
+        btn.addEventListener("click", () => executeCmdkItem(idx));
+
+        list.append(btn);
+        cmdkItems.push({ ...item, node: btn });
+      }
+      frag.append(list);
+    }
+
+    if (!cmdkItems.length) {
+      const empty = document.createElement("div");
+      empty.className = "cmdk-empty";
+      empty.textContent = t.noResults;
+      frag.append(empty);
+    }
+
+    cmdkBody.replaceChildren(frag);
+  };
+
+  const runCmdkQuery = async (rawQuery) => {
+    const query = rawQuery.trim();
+    const seq = ++searchSeq;
+    if (!query) {
+      renderCmdkGroups(buildDefaultGroups());
+      return;
+    }
+
+    if (cmdkBody && !cmdkItems.length) {
+      cmdkBody.innerHTML = `<div class="cmdk-empty">${t.searching}</div>`;
+    }
+
+    try {
+      const pf = await loadPagefindOnce();
+      const res = await pf.search(query);
+      if (seq !== searchSeq) return;
+
+      const stubs = res?.results || [];
+      const loaded = await Promise.all(stubs.slice(0, 18).map((s) => s.data()));
+      if (seq !== searchSeq) return;
+
+      const localized = loaded.filter((item) => belongsToCurrentLocale(item.url));
+      const chosen = (localized.length ? localized : loaded).slice(0, 8);
+
+      const mapped = chosen.map((item) => {
+        const pathname = new URL(item.url, location.origin).pathname;
+        const isTutorial = pathname.includes("/tutorials/");
+        return {
+          icon: isTutorial ? "⌘" : "✦",
+          title: item.meta?.title || pathname,
+          excerptHtml: item.excerpt || "",
+          sub: item.meta?.description || "",
+          badge: isTutorial ? t.badgeTutorial : t.badgeBlog,
+          url: item.url
+        };
+      });
+
+      renderCmdkGroups([
+        {
+          title: `${t.groupResults} (${mapped.length})`,
+          items: mapped
+        }
+      ]);
+    } catch (_) {
+      if (seq !== searchSeq) return;
+      // Graceful local filter fallback across default commands if Pagefind unavailable
+      const qLower = query.toLowerCase();
+      const filtered = buildDefaultGroups()
+        .map((g) => ({
+          title: g.title,
+          items: g.items.filter(
+            (i) => i.title.toLowerCase().includes(qLower) || (i.sub || "").toLowerCase().includes(qLower)
+          )
+        }))
+        .filter((g) => g.items.length);
+      renderCmdkGroups(filtered);
+    }
+  };
+
+  const ensureCmdk = () => {
+    if (cmdkBackdrop) return;
+    cmdkBackdrop = document.createElement("div");
+    cmdkBackdrop.className = "cmdk-backdrop";
+    cmdkBackdrop.setAttribute("role", "dialog");
+    cmdkBackdrop.setAttribute("aria-modal", "true");
+    cmdkBackdrop.setAttribute("aria-label", "Command Palette");
+    cmdkBackdrop.innerHTML = `
+      <div class="cmdk-dialog">
+        <div class="cmdk-header">
+          <svg class="cmdk-search-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="m10.5 10.5 3.25 3.25"/></svg>
+          <input class="cmdk-input" type="search" autocomplete="off" spellcheck="false" placeholder="${t.cmdkPlaceholder}" aria-label="${t.cmdkPlaceholder}">
+          <button class="cmdk-esc-btn" type="button" data-cmdk-close>ESC</button>
+        </div>
+        <div class="cmdk-body"></div>
+        <div class="cmdk-footer">
+          <div class="cmdk-hints">
+            <span><kbd>↑</kbd><kbd>↓</kbd> ${t.hintMove}</span>
+            <span><kbd>↵</kbd> ${t.hintOpen}</span>
+            <span><kbd>ESC</kbd> ${t.hintClose}</span>
+          </div>
+          <span class="cmdk-brand-tag">LUFFY · COMMAND</span>
+        </div>
+      </div>
+    `;
+    document.body.append(cmdkBackdrop);
+
+    cmdkInput = cmdkBackdrop.querySelector(".cmdk-input");
+    cmdkBody = cmdkBackdrop.querySelector(".cmdk-body");
+
+    cmdkBackdrop.addEventListener("click", (event) => {
+      if (event.target === cmdkBackdrop) closeCmdk();
+    });
+
+    cmdkBackdrop.querySelector("[data-cmdk-close]").addEventListener("click", () => closeCmdk());
+
+    cmdkInput.addEventListener("input", () => {
+      runCmdkQuery(cmdkInput.value);
+    });
+
+    cmdkInput.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowDown") {
+        event.preventDefault();
+        if (cmdkItems.length) {
+          cmdkActiveIndex = (cmdkActiveIndex + 1) % cmdkItems.length;
+          syncCmdkSelection();
+        }
+      } else if (event.key === "ArrowUp") {
+        event.preventDefault();
+        if (cmdkItems.length) {
+          cmdkActiveIndex = (cmdkActiveIndex - 1 + cmdkItems.length) % cmdkItems.length;
+          syncCmdkSelection();
+        }
+      } else if (event.key === "Enter") {
+        event.preventDefault();
+        executeCmdkItem(cmdkActiveIndex);
+      }
+    });
+  };
+
+  const openCmdk = (initialQuery = "") => {
+    ensureCmdk();
+    cmdkOpen = true;
+    cmdkBackdrop.dataset.open = "true";
+    document.body.style.overflow = "hidden";
+    cmdkInput.value = initialQuery;
+    runCmdkQuery(initialQuery);
+    requestAnimationFrame(() => cmdkInput.focus());
+  };
+
+  const closeCmdk = () => {
+    if (!cmdkBackdrop || !cmdkOpen) return;
+    cmdkOpen = false;
+    cmdkBackdrop.dataset.open = "false";
+    document.body.style.overflow = "";
+  };
+
+  window.__luffyOpenCmdk = openCmdk;
+  window.__luffyCloseCmdk = closeCmdk;
+
+  // Intercept header ⌘K search trigger clicks (preserving modifier-clicks & /blog/search/ href!)
+  document.querySelectorAll(".nav-cmdk-trigger").forEach((trigger) => {
+    trigger.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      // If user is already on /blog/search/, focus input or open cmdk smoothly
+      event.preventDefault();
+      openCmdk();
+    });
+  });
+
+  // Global keyboard shortcut: ⌘K / Ctrl+K & ESC
+  window.addEventListener("keydown", (event) => {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+      event.preventDefault();
+      if (cmdkOpen) closeCmdk();
+      else openCmdk();
+      return;
+    }
+    if (event.key === "Escape") {
+      if (lightboxOpen) {
+        event.preventDefault();
+        closeLightbox();
+      } else if (cmdkOpen) {
+        event.preventDefault();
+        closeCmdk();
+      }
+    }
+  });
+})();

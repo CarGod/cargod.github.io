@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf9f6">
+  <meta name="theme-color" content="#040711">
+  <script>(()=>{try{const s=localStorage.getItem("luffy-theme");document.documentElement.dataset.theme=s==="light"?"light":"dark";}catch(_){document.documentElement.dataset.theme="dark";}})();</script>
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="author" content="Luffy Liu">
   <meta name="description" content="FanFan Cards is a local-first Chrome reading companion with saved-word highlights, contextual AI explanations, page translation, bilingual YouTube subtitles, and spaced review.">
@@ -127,20 +128,23 @@
     ]
   }
   </script>
+  <script type="module" src="/assets/js/motion.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress-track" aria-hidden="true" data-pagefind-ignore><div class="scroll-progress-beam"></div></div>
   <header class="site-header" data-pagefind-ignore>
     <a class="wordmark" href="/en/"><img class="wordmark-avatar" src="/assets/luffy-avatar.png" width="38" height="38" alt="Portrait of Luffy Liu"><span>Luffy Liu</span></a>
     <nav class="nav content-nav" aria-label="Primary content">
       <a href="/en/">Home</a>
       <a href="/en/tutorials/">Tutorials</a>
       <a href="/en/blog/">Blog</a>
-      <a href="/en/blog/search/">Search</a>
+      <a class="nav-cmdk-trigger" href="/en/blog/search/"><svg class="ui-icon cmdk-trigger-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span>Search</span><kbd class="cmdk-keycap" aria-hidden="true">⌘K</kbd></a>
       <a class="nav-github" href="https://github.com/CarGod" target="_blank" rel="noreferrer" aria-label="View Luffy Liu on GitHub" title="View Luffy Liu on GitHub"><img src="/assets/icons/github-mark.svg" width="20" height="20" alt=""></a>
       <div class="language-switch language-switch-six" role="group" aria-label="Language selection">
         <a href="/fanfan-cards/" data-language="zh-CN" lang="zh-CN" hreflang="zh-CN">中</a><span aria-hidden="true">/</span><a href="/zh-tw/" data-language="zh-TW" lang="zh-TW" hreflang="zh-TW">繁</a><span aria-hidden="true">/</span><a href="/en/fanfan-cards/" data-language="en" aria-current="page" lang="en" hreflang="en">EN</a><span aria-hidden="true">/</span><a href="/ja/" data-language="ja" lang="ja" hreflang="ja">日</a><span aria-hidden="true">/</span><a href="/ko/" data-language="ko" lang="ko" hreflang="ko">한</a><span aria-hidden="true">/</span><a href="/es/" data-language="es" lang="es" hreflang="es">ES</a>
       </div>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark / light theme" title="Toggle dark / light theme"><svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/><path d="M18 4v3M16.5 5.5h3"/></svg><svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button>
     </nav>
   </header>
   <nav class="mobile-content-nav" aria-label="Primary content" data-pagefind-ignore><a href="/en/tutorials/">Tutorials</a><a href="/en/blog/">Blog</a><a href="/en/blog/search/">Search</a></nav>
