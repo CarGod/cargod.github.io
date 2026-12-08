@@ -1131,6 +1131,7 @@
   border-top: 1px solid var(--line-default);
   display: grid;
   gap: 16px;
+  container-type: inline-size;
 }
 
 .companion-dossier-card {
@@ -1151,7 +1152,7 @@
 }
 
 .companion-dossier-card.has-companion-cover {
-  grid-template-columns: minmax(300px, 45%) minmax(0, 1fr);
+  grid-template-columns: minmax(340px, 50%) minmax(0, 1fr);
   gap: 0;
   padding: 0;
   align-items: stretch;
@@ -1176,7 +1177,9 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  /* Cover titles start 6% in from the left: crop and hover-zoom only ever eat the right edge */
+  object-position: left center;
+  transform-origin: left center;
   transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -1233,6 +1236,50 @@
   color: var(--accent-cobalt);
   font-size: 13px;
   font-weight: 650;
+}
+
+/* Side by side, the copy must stay near the cover's own height (1410:600) or the art gets cropped */
+@container (min-width: 780px) {
+  .companion-dossier-card.has-companion-cover .companion-dossier-copy {
+    gap: 3px;
+    padding: 12px 20px;
+  }
+
+  .has-companion-cover .companion-dossier-eyebrow {
+    line-height: 1.45;
+    text-wrap: balance;
+  }
+
+  .has-companion-cover .companion-dossier-title {
+    font-size: 17px;
+  }
+
+  .has-companion-cover .companion-dossier-desc {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .has-companion-cover .companion-dossier-cta {
+    margin-top: 2px;
+  }
+}
+
+/* Too narrow for two columns without cropping: the whole cover sits on top */
+@container (max-width: 779.98px) {
+  .companion-dossier-card.has-companion-cover {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .companion-dossier-card.has-companion-cover .companion-cover-preview {
+    height: auto;
+    aspect-ratio: 1410 / 600;
+    border-right: 0;
+    border-bottom: 1px solid var(--line-subtle);
+  }
+
+  .companion-dossier-card.has-companion-cover .companion-dossier-copy {
+    padding: 18px 20px 20px;
+  }
 }
 
 .series-pagination {
@@ -1823,22 +1870,6 @@
     padding: 18px 20px 20px;
   }
 
-  .companion-dossier-card.has-companion-cover {
-    grid-template-columns: 1fr;
-    padding: 0;
-  }
-
-  .companion-dossier-card.has-companion-cover .companion-cover-preview {
-    height: auto;
-    aspect-ratio: 1410 / 600;
-    border-right: 0;
-    border-bottom: 1px solid var(--line-subtle);
-  }
-
-  .companion-dossier-card.has-companion-cover .companion-dossier-copy {
-    padding: 18px 20px 20px;
-  }
-
   .series-pagination {
     grid-template-columns: 1fr;
   }
@@ -1950,6 +1981,8 @@
 .share-btn[data-share="hatena"] { --brand-ink: #00a4de; }
 .share-btn[data-share="naver"] { --brand-ink: #03c75a; }
 .share-btn[data-share="whatsapp"] { --brand-ink: #25d366; }
+/* Bright greens are ~2:1 as text on the light canvas; the label uses a deeper green (>= 4.5:1) */
+:root[data-theme="light"] .share-btn:is([data-share="wechat"], [data-share="line"], [data-share="whatsapp"], [data-share="naver"]) { --brand-text: #057a44; }
 .article-share-bar .share-btn[data-share="x"],
 .article-share-bar .share-btn[data-share="threads"] { --brand-ink: #f8fafc; }
 :root[data-theme="light"] .article-share-bar .share-btn[data-share="x"],
@@ -1958,10 +1991,14 @@
 @media (hover: hover) {
   :root .article-share-bar .share-btn:hover,
   :root .share-dialog .share-btn:hover {
-    color: var(--brand-ink);
+    color: var(--brand-text, var(--brand-ink));
     background: var(--brand-tint, color-mix(in srgb, var(--brand-ink) 9%, transparent));
     border-color: var(--brand-border, color-mix(in srgb, var(--brand-ink) 32%, transparent));
     transform: translateY(-1.5px);
+  }
+
+  .share-btn:is([data-share="wechat"], [data-share="line"], [data-share="whatsapp"], [data-share="naver"]):hover .share-icon {
+    color: var(--brand-ink);
   }
 }
 
