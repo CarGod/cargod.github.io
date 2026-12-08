@@ -623,10 +623,10 @@ function blogPostNavigation(post, siblingPosts = []) {
 
   const adjacentLinks = [];
   if (newer && newer !== companion) {
-    adjacentLinks.push(`<a rel="prev" href="${newer.url}"><span class="dossier-kicker">${iconArrowLeft()}<span>${escapeHtml(ed.nextEssay)}</span></span><strong>${escapeHtml(newer.title)}</strong></a>`);
+    adjacentLinks.push(`<a rel="prev" href="${newer.url}"><span class="dossier-kicker">${iconArrowLeft()}<span>${escapeHtml(ed.prevEssay)}</span></span><strong>${escapeHtml(newer.title)}</strong></a>`);
   }
   if (older && older !== companion) {
-    adjacentLinks.push(`<a rel="next" href="${older.url}"><span class="dossier-kicker"><span>${escapeHtml(ed.prevEssay)}</span>${iconArrowRight()}</span><strong>${escapeHtml(older.title)}</strong></a>`);
+    adjacentLinks.push(`<a rel="next" href="${older.url}"><span class="dossier-kicker"><span>${escapeHtml(ed.nextEssay)}</span>${iconArrowRight()}</span><strong>${escapeHtml(older.title)}</strong></a>`);
   }
   const adjacentHtml = adjacentLinks.length ? `<div class="series-pagination">${adjacentLinks.join("")}</div>` : "";
   if (!companionHtml && !adjacentHtml) return "";
