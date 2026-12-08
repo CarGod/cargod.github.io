@@ -1751,8 +1751,8 @@
       }
       const dRect = dock.getBoundingClientRect();
       const bRect = btn.getBoundingClientRect();
-      const relX = bRect.left - dRect.left + bRect.width / 2;
-      bubble.style.setProperty("--bubble-x", `${relX.toFixed(1)}px`);
+      const distFromRight = Math.max(14, dRect.right - (bRect.left + bRect.width / 2));
+      bubble.style.setProperty("--bubble-caret-right", `${distFromRight.toFixed(1)}px`);
       bubble.textContent = lines[idx];
       bubble.dataset.open = "true";
       clearTimeout(bubbleHideTimer);

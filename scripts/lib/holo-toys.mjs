@@ -149,50 +149,50 @@ const TOY_COPY = {
 export function renderHeroProfileAuthor(locale = 'zh-CN') {
   const c = TOY_COPY[locale] || TOY_COPY['zh-CN'];
   return `<div class="ledger-author">
-  <button class="ledger-avatar-btn" type="button" data-avatar-egg data-stamp="${esc(c.easterStamp)}" aria-label="Luffy Liu · ${esc(c.avatarTitle)}" title="${esc(c.avatarTitle)}">
-    <img class="ledger-avatar" src="/assets/luffy-avatar.png" width="46" height="46" alt="Luffy Liu">
-  </button>
-  <div class="ledger-author-meta">
+  <div class="ledger-author-id">
+    <button class="ledger-avatar-btn" type="button" data-avatar-egg data-stamp="${esc(c.easterStamp)}" aria-label="Luffy Liu · ${esc(c.avatarTitle)}" title="${esc(c.avatarTitle)}">
+      <img class="ledger-avatar" src="/assets/luffy-avatar.png" width="44" height="44" alt="Luffy Liu">
+    </button>
     <strong>Luffy Liu</strong>
-    <div class="toy-dock" role="group" aria-label="${esc(c.dockLabel)}">
-      <button class="toy-btn toy-btn--book" type="button" data-toy="book" data-lines="${esc(JSON.stringify(c.bookLines))}" aria-label="${esc(c.bookLabel)}">
-        <svg class="toy-svg toy-book-svg" viewBox="0 0 28 28" width="22" height="22" fill="none" aria-hidden="true">
-          <path class="book-spark book-spark-a" d="M14 2.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2Z" fill="#f59e0b"/>
-          <circle class="book-spark book-spark-b" cx="21.5" cy="5.5" r="1.2" fill="#38bdf8"/>
-          <path class="book-page-left" d="M14 11.2C11.5 9.6 8.2 9.4 5 10.4v11.2c3.2-1 6.5-.8 9 .8V11.2Z" fill="#e0f2fe" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round"/>
-          <path class="book-page-right" d="M14 11.2c2.5-1.6 5.8-1.8 9-.8v11.2c-3.2-1-6.5-.8-9 .8V11.2Z" fill="#fef3c7" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round"/>
-          <path class="book-flip-leaf" d="M14 11.2c2.2-1.4 5.1-1.6 7.8-.7v10.6c-2.7-.9-5.6-.7-7.8.7V11.2Z" fill="#ffffff" stroke="#0ea5e9" stroke-width="1.2" stroke-linejoin="round"/>
-          <path d="M7.6 13.8h3.6M7.6 16.6h3.2" stroke="#2563eb" stroke-width="1.15" stroke-linecap="round" opacity="0.65"/>
-          <path d="M16.8 13.8h3.6M16.8 16.6h3.2" stroke="#d97706" stroke-width="1.15" stroke-linecap="round" opacity="0.65"/>
-        </svg>
-      </button>
-      <button class="toy-btn toy-btn--compass" type="button" data-toy="compass" data-lines="${esc(JSON.stringify(c.compassLines))}" aria-label="${esc(c.compassLabel)}">
-        <span class="compass-sonar" aria-hidden="true"></span>
-        <svg class="toy-svg toy-compass-svg" viewBox="0 0 28 28" width="22" height="22" fill="none" aria-hidden="true">
-          <circle cx="14" cy="14" r="10.2" fill="var(--toy-dial-bg)" stroke="var(--toy-dial-ring)" stroke-width="1.5"/>
-          <path d="M14 5.4v1.8M14 20.8v1.8M5.4 14h1.8M20.8 14h1.8" stroke="var(--toy-tick)" stroke-width="1.25" stroke-linecap="round"/>
-          <g class="compass-needle" data-compass-needle>
-            <polygon points="14,6.4 16.3,14 11.7,14" fill="#f97316"/>
-            <polygon points="14,21.6 16.3,14 11.7,14" fill="#2563eb"/>
-            <circle cx="14" cy="14" r="1.7" fill="#ffffff" stroke="#0f172a" stroke-width="0.9"/>
-          </g>
-        </svg>
-      </button>
-      <button class="toy-btn toy-btn--cube" type="button" data-toy="cube" data-lines="${esc(JSON.stringify(c.cubeLines))}" aria-label="${esc(c.cubeLabel)}">
-        <svg class="toy-svg toy-cube-svg" viewBox="0 0 28 28" width="22" height="22" fill="none" aria-hidden="true">
-          <g class="cube-piece cube-piece--top">
-            <polygon points="14,4.8 22,9.2 14,13.6 6,9.2" fill="#f59e0b" stroke="#b45309" stroke-width="1.1" stroke-linejoin="round"/>
-          </g>
-          <g class="cube-piece cube-piece--left">
-            <polygon points="6,10.2 13.5,14.3 13.5,22.8 6,18.7" fill="#2563eb" stroke="#1e40af" stroke-width="1.1" stroke-linejoin="round"/>
-          </g>
-          <g class="cube-piece cube-piece--right">
-            <polygon points="22,10.2 14.5,14.3 14.5,22.8 22,18.7" fill="#14b8a6" stroke="#0f766e" stroke-width="1.1" stroke-linejoin="round"/>
-          </g>
-        </svg>
-      </button>
-      <div class="toy-bubble" data-toy-bubble role="status" aria-live="polite"></div>
-    </div>
+  </div>
+  <div class="toy-dock" role="group" aria-label="${esc(c.dockLabel)}">
+    <button class="toy-btn toy-btn--book" type="button" data-toy="book" data-lines="${esc(JSON.stringify(c.bookLines))}" aria-label="${esc(c.bookLabel)}">
+      <svg class="toy-svg toy-book-svg" viewBox="0 0 28 28" width="22" height="22" fill="none" aria-hidden="true">
+        <path class="book-spark book-spark-a" d="M14 2.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2Z" fill="#f59e0b"/>
+        <circle class="book-spark book-spark-b" cx="21.5" cy="5.5" r="1.2" fill="#38bdf8"/>
+        <path class="book-page-left" d="M14 11.2C11.5 9.6 8.2 9.4 5 10.4v11.2c3.2-1 6.5-.8 9 .8V11.2Z" fill="#e0f2fe" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round"/>
+        <path class="book-page-right" d="M14 11.2c2.5-1.6 5.8-1.8 9-.8v11.2c-3.2-1-6.5-.8-9 .8V11.2Z" fill="#fef3c7" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round"/>
+        <path class="book-flip-leaf" d="M14 11.2c2.2-1.4 5.1-1.6 7.8-.7v10.6c-2.7-.9-5.6-.7-7.8.7V11.2Z" fill="#ffffff" stroke="#0ea5e9" stroke-width="1.2" stroke-linejoin="round"/>
+        <path d="M7.6 13.8h3.6M7.6 16.6h3.2" stroke="#2563eb" stroke-width="1.15" stroke-linecap="round" opacity="0.65"/>
+        <path d="M16.8 13.8h3.6M16.8 16.6h3.2" stroke="#d97706" stroke-width="1.15" stroke-linecap="round" opacity="0.65"/>
+      </svg>
+    </button>
+    <button class="toy-btn toy-btn--compass" type="button" data-toy="compass" data-lines="${esc(JSON.stringify(c.compassLines))}" aria-label="${esc(c.compassLabel)}">
+      <span class="compass-sonar" aria-hidden="true"></span>
+      <svg class="toy-svg toy-compass-svg" viewBox="0 0 28 28" width="22" height="22" fill="none" aria-hidden="true">
+        <circle cx="14" cy="14" r="10.2" fill="var(--toy-dial-bg)" stroke="var(--toy-dial-ring)" stroke-width="1.5"/>
+        <path d="M14 5.4v1.8M14 20.8v1.8M5.4 14h1.8M20.8 14h1.8" stroke="var(--toy-tick)" stroke-width="1.25" stroke-linecap="round"/>
+        <g class="compass-needle" data-compass-needle>
+          <polygon points="14,6.4 16.3,14 11.7,14" fill="#f97316"/>
+          <polygon points="14,21.6 16.3,14 11.7,14" fill="#2563eb"/>
+          <circle cx="14" cy="14" r="1.7" fill="#ffffff" stroke="#0f172a" stroke-width="0.9"/>
+        </g>
+      </svg>
+    </button>
+    <button class="toy-btn toy-btn--cube" type="button" data-toy="cube" data-lines="${esc(JSON.stringify(c.cubeLines))}" aria-label="${esc(c.cubeLabel)}">
+      <svg class="toy-svg toy-cube-svg" viewBox="0 0 28 28" width="22" height="22" fill="none" aria-hidden="true">
+        <g class="cube-piece cube-piece--top">
+          <polygon points="14,4.8 22,9.2 14,13.6 6,9.2" fill="#f59e0b" stroke="#b45309" stroke-width="1.1" stroke-linejoin="round"/>
+        </g>
+        <g class="cube-piece cube-piece--left">
+          <polygon points="6,10.2 13.5,14.3 13.5,22.8 6,18.7" fill="#2563eb" stroke="#1e40af" stroke-width="1.1" stroke-linejoin="round"/>
+        </g>
+        <g class="cube-piece cube-piece--right">
+          <polygon points="22,10.2 14.5,14.3 14.5,22.8 22,18.7" fill="#14b8a6" stroke="#0f766e" stroke-width="1.1" stroke-linejoin="round"/>
+        </g>
+      </svg>
+    </button>
+    <div class="toy-bubble" data-toy-bubble role="status" aria-live="polite"></div>
   </div>
 </div>`;
 }
