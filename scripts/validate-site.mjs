@@ -171,7 +171,7 @@ for (const prefix of ["", "/zh-tw", "/en", "/ja", "/ko", "/es"]) {
   const expectedAction = route;
   if (!new RegExp(`<form[^>]+id=["']blog-search-form["'][^>]+method=["']get["'][^>]+action=["']${expectedAction.replaceAll("/", "\\/")}["']`, "i").test(page.html)) errors.push(`${route}: search form needs a localized GET action`);
   for (const name of ["q", "type", "tag", "year", "sort"]) if (!new RegExp(`<(?:input|select)[^>]+name=["']${name}["']`, "i").test(page.html)) errors.push(`${route}: search form is missing ${name}`);
-  if (!/<script[^>]+type=["']module["'][^>]+src=["']\/assets\/js\/search\.js["'][^>]*><\/script>/i.test(page.html)) errors.push(`${route}: search module is missing`);
+  if (!/<script[^>]+type=["']module["'][^>]+src=["']\/assets\/js\/search\.[a-f0-9]{16}\.js["'][^>]*><\/script>/i.test(page.html)) errors.push(`${route}: search module is missing`);
   if (!/<script[^>]+type=["']application\/json["'][^>]+id=["']blog-search-config["']/i.test(page.html)) errors.push(`${route}: localized search configuration is missing`);
   if (!/<button[^>]+id=["']blog-search-more["'][^>]+hidden/i.test(page.html)) errors.push(`${route}: incremental result control is missing`);
   const noscript = page.html.match(/<noscript>([\s\S]*?)<\/noscript>/i)?.[1] || "";

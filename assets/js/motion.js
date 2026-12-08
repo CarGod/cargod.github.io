@@ -80,6 +80,7 @@
       hintOpen: "执行",
       hintClose: "关闭",
       copied: "✓ 已复制",
+      copyFailed: "没能自动复制，请长按下面的内容手动复制",
       copy: "Copy",
       zoomHint: "滚轮或点击切换放大 · ESC 关闭",
       zoomIn: "放大 1.8×",
@@ -121,6 +122,7 @@
       hintOpen: "執行",
       hintClose: "關閉",
       copied: "✓ 已複製",
+      copyFailed: "無法自動複製，請長按下方內容手動複製",
       copy: "Copy",
       zoomHint: "滾輪或點擊切換放大 · ESC 關閉",
       zoomIn: "放大 1.8×",
@@ -162,6 +164,7 @@
       hintOpen: "Select",
       hintClose: "Close",
       copied: "✓ Copied",
+      copyFailed: "Couldn't copy automatically. Press and hold the text below to copy it.",
       copy: "Copy",
       zoomHint: "Click or scroll to zoom · ESC to close",
       zoomIn: "Zoom 1.8×",
@@ -203,6 +206,7 @@
       hintOpen: "決定",
       hintClose: "閉じる",
       copied: "✓ コピー済",
+      copyFailed: "自動コピーできませんでした。下の文字を長押ししてコピーしてください",
       copy: "Copy",
       zoomHint: "クリックで拡大切替 · ESC で閉じる",
       zoomIn: "1.8× 拡大",
@@ -244,6 +248,7 @@
       hintOpen: "선택",
       hintClose: "닫기",
       copied: "✓ 복사됨",
+      copyFailed: "자동 복사에 실패했습니다. 아래 내용을 길게 눌러 복사하세요",
       copy: "Copy",
       zoomHint: "클릭하여 확대/축소 · ESC 닫기",
       zoomIn: "1.8× 확대",
@@ -285,6 +290,7 @@
       hintOpen: "Abrir",
       hintClose: "Cerrar",
       copied: "✓ Copiado",
+      copyFailed: "No se pudo copiar. Mantén pulsado el texto de abajo para copiarlo.",
       copy: "Copy",
       zoomHint: "Clic para ampliar · ESC para cerrar",
       zoomIn: "Zoom 1.8×",
@@ -1143,6 +1149,9 @@
     pagefindModulePromise ||= import("/pagefind/pagefind.js").then(async (pf) => {
       await pf.options({ excerptLength: 24 });
       return pf;
+    }).catch((err) => {
+      pagefindModulePromise = null;
+      throw err;
     });
     return pagefindModulePromise;
   };
@@ -1516,33 +1525,85 @@
   /* ========================================================================
      9b. Article Share Bar: Copy Link + WeChat / Xiaohongshu Dialogs
      ======================================================================== */
-  const writeClipboard = async (text) => {
+  const inWeChat = /MicroMessenger/i.test(navigator.userAgent);
+  // iPadOS reports a Mac user agent, so touch points identify it.
+  const needsGestureCopy = inWeChat || /iPad|iPhone|iPod/i.test(navigator.userAgent)
+    || (/Macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+
+  // Must run inside the click's own call stack: iOS rejects execCommand("copy") after an await.
+  const execCopyWithTextarea = (text) => {
+    const previous = document.activeElement;
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.readOnly = true; // no soft keyboard
+    ta.setAttribute("readonly", "");
+    // 16px stops iOS zooming the viewport on focus
+    ta.style.cssText = "position:fixed;top:0;left:0;width:2em;height:2em;padding:0;border:0;outline:none;box-shadow:none;background:transparent;opacity:0;font-size:16px;pointer-events:none;z-index:-1";
+    document.body.append(ta);
+    let ok = false;
     try {
-      await navigator.clipboard.writeText(text);
-      return true;
+      ta.focus({ preventScroll: true });
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      ok = document.execCommand("copy");
     } catch (_) {
-      const previous = document.activeElement;
-      const area = document.createElement("textarea");
-      area.value = text;
-      area.style.position = "fixed";
-      area.style.opacity = "0";
-      document.body.append(area);
-      area.select();
-      const ok = document.execCommand("copy");
-      area.remove();
-      previous?.focus?.({ preventScroll: true });
-      return ok;
+      ok = false;
     }
+    ta.remove();
+    previous?.focus?.({ preventScroll: true });
+    return ok;
+  };
+
+  const writeClipboard = async (text) => {
+    if (needsGestureCopy && execCopyWithTextarea(text)) return true;
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (_) {
+      // fall through
+    }
+    return !needsGestureCopy && execCopyWithTextarea(text);
+  };
+
+  // Both clipboard routes blocked: show the text, selected, so it can be copied by hand.
+  const toggleCopyFallback = (btn, text) => {
+    const host = btn.closest(".share-dialog, .article-share-bar, .author-card");
+    if (!host) return;
+    let box = host.querySelector(":scope > .copy-fallback");
+    if (text === null) {
+      box?.remove();
+      return;
+    }
+    if (!box) {
+      box = document.createElement("div");
+      box.className = "copy-fallback";
+      box.setAttribute("data-pagefind-ignore", "");
+      box.innerHTML = '<p role="alert"></p><textarea readonly rows="2"></textarea>';
+      host.append(box);
+    }
+    box.querySelector("p").textContent = t.copyFailed;
+    const area = box.querySelector("textarea");
+    area.value = text;
+    area.focus({ preventScroll: true });
+    area.select();
+    area.setSelectionRange(0, text.length);
   };
 
   const bindShareCopy = (btn, getText, onCopied) => {
     let timer = 0;
     btn.addEventListener("click", async () => {
-      if (!await writeClipboard(getText())) return;
+      const text = getText();
+      if (!await writeClipboard(text)) {
+        toggleCopyFallback(btn, text);
+        return;
+      }
+      toggleCopyFallback(btn, null);
       btn.dataset.copied = "true";
       onCopied?.();
       clearTimeout(timer);
-      timer = window.setTimeout(() => { btn.dataset.copied = "false"; }, 1800);
+      timer = window.setTimeout(() => { btn.dataset.copied = "false"; }, 2200);
     });
   };
 
@@ -1554,15 +1615,61 @@
     bindShareCopy(btn, () => btn.dataset.copyEmail, () => {
       status.textContent = btn.dataset.copiedLabel;
       clearTimeout(timer);
-      timer = window.setTimeout(() => { status.textContent = ""; }, 1800);
+      timer = window.setTimeout(() => { status.textContent = ""; }, 2200);
     });
   });
 
   const wechatTriggers = [...document.querySelectorAll("[data-share-wechat]")];
   const xhsTriggers = [...document.querySelectorAll("[data-share-xhs]")];
-  // Fetched up front (same origin) so a dialog opens instantly, even if the network drops later.
-  const qrModule = wechatTriggers.length || xhsTriggers.length ? import("./qr.js") : null;
-  qrModule?.catch(() => {});
+  // Loaded on first use; a failed load is forgotten so the next attempt can succeed. Some engines also
+  // remember the failure per URL, so a retry asks for a new one.
+  let qrModulePromise = null;
+  let qrFailures = 0;
+  const loadQrModule = () => {
+    qrModulePromise ||= (qrFailures ? import(`./qr.js?retry=${qrFailures}`) : import("./qr.js")).catch((err) => {
+      qrModulePromise = null;
+      qrFailures += 1;
+      throw err;
+    });
+    return qrModulePromise;
+  };
+
+  // The dialog opens at once; the code fills in when the encoder arrives.
+  const renderQr = async (box, url, label) => {
+    if (box.dataset.state === "ready" || box.dataset.state === "loading") return;
+    box.dataset.state = "loading";
+    box.innerHTML = '<span class="share-qr-note">二维码生成中…</span>';
+    try {
+      const encoder = await loadQrModule();
+      if (inWeChat) {
+        // WeChat only offers long-press recognition on bitmap images, not on inline SVG.
+        const { modules } = encoder.createQrMatrix(url);
+        const quiet = 4;
+        const cell = 12;
+        const canvas = document.createElement("canvas");
+        canvas.width = canvas.height = (modules.length + quiet * 2) * cell;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#000000";
+        modules.forEach((row, y) => row.forEach((dark, x) => {
+          if (dark) ctx.fillRect((x + quiet) * cell, (y + quiet) * cell, cell, cell);
+        }));
+        const img = new Image();
+        img.src = canvas.toDataURL("image/png");
+        img.alt = label;
+        box.replaceChildren(img);
+      } else {
+        box.innerHTML = encoder.createQrSvg(url, { label });
+      }
+      box.dataset.state = "ready";
+    } catch (_) {
+      box.dataset.state = "error";
+      box.innerHTML = '<button type="button" class="share-qr-retry">二维码没加载出来<br>点这里重试</button>';
+      box.firstChild.addEventListener("click", () => renderQr(box, url, label));
+    }
+  };
+
   const shareDialogs = new Map();
   let shareDialog = null; // the one currently open
   let shareReturnFocus = null;
@@ -1631,29 +1738,27 @@
     el.querySelector(".share-dialog").focus({ preventScroll: true });
   };
 
-  const openWechat = async (trigger) => {
-    const encoder = await qrModule.catch(() => null);
-    if (!encoder) {
-      // Encoder failed to load: still give the reader the link.
-      document.querySelector("[data-share-copy]")?.click();
-      return;
-    }
+  const openWechat = (trigger) => {
     if (shareDialog) return;
     const { shareUrl, shareTitle } = trigger.dataset;
     let el = shareDialogs.get("wechat-qr");
     if (!el) {
+      const hint = inWeChat
+        ? "当前已在微信内：点右上角「···」可直接转发好友或朋友圈，也可长按二维码或复制下方链接"
+        : "打开微信「扫一扫」，分享至好友或朋友圈";
       el = createShareDialog("wechat-qr", "微信扫码分享", trigger, `
         <div class="share-qr wechat-qr-canvas"></div>
         <p class="share-dialog-title"></p>
-        <p class="share-dialog-hint">打开微信「扫一扫」，分享至好友或朋友圈</p>
+        <p class="share-dialog-hint">${hint}</p>
         <button type="button" class="share-btn wechat-qr-copy" data-share="copy" data-copied="false"></button>`);
       const copyBtn = el.querySelector(".wechat-qr-copy");
       fillCopyButton(copyBtn, "复制文章链接");
       bindShareCopy(copyBtn, () => trigger.dataset.shareUrl);
-      el.querySelector(".share-qr").innerHTML = encoder.createQrSvg(shareUrl, { label: `${shareTitle} 的微信分享二维码` });
       el.querySelector(".share-dialog-title").textContent = shareTitle;
     }
+    renderQr(el.querySelector(".share-qr"), shareUrl, `${shareTitle} 的微信分享二维码`);
     el.querySelector(".wechat-qr-copy").dataset.copied = "false";
+    toggleCopyFallback(el.querySelector(".wechat-qr-copy"), null);
     showShareDialog(el, trigger);
   };
 
@@ -1668,7 +1773,6 @@
     const { shareUrl, shareTitle, shareDesc, shareCover } = trigger.dataset;
     const note = `📌 ${shareTitle}\n\n${shareDesc}\n\n🔗 全文链接：${shareUrl}`;
     const copying = writeClipboard(note); // started first, while the click still grants clipboard access
-    const encoder = await qrModule.catch(() => null);
     const copied = await copying;
     if (shareDialog) return;
     let el = shareDialogs.get("xhs");
@@ -1702,11 +1806,10 @@
       } else {
         el.querySelector(".xhs-preview").textContent = note;
       }
-      const qr = el.querySelector(".share-qr");
-      if (encoder) qr.innerHTML = encoder.createQrSvg(shareUrl, { label: `${shareTitle} 的文章二维码` });
-      else (qr.closest(".xhs-scan") || qr).hidden = true;
     }
+    renderQr(el.querySelector(".share-qr"), shareUrl, `${shareTitle} 的文章二维码`);
     el.querySelector(".xhs-recopy").dataset.copied = "false";
+    toggleCopyFallback(el.querySelector(".xhs-recopy"), null);
     setXhsStatus(el, copied);
     showShareDialog(el, trigger);
   };
