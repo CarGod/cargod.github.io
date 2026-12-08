@@ -497,37 +497,48 @@
 }
 
 /* ==========================================================================
-   Article Detail: Golden-Ratio Layout + Laser-Tracking Glowing Sticky TOC
+   Article Detail: Left Sticky TOC + Right Prose Golden Dual-Column Layout
    ========================================================================== */
 .content-layout {
   display: grid;
-  grid-template-columns: minmax(0, 780px) 248px;
+  grid-template-columns: 244px minmax(0, 824px);
   justify-content: space-between;
-  gap: 52px;
+  gap: 56px;
   align-items: start;
   padding-block: 48px 96px;
 }
 
-.content-layout-single {
-  grid-template-columns: minmax(0, 780px);
-}
-
-.content-main {
-  min-width: 0;
-}
-
-.mobile-toc-drawer {
-  display: none;
-}
-
 .content-sidebar {
+  grid-column: 1;
+  grid-row: 1;
   position: sticky;
   top: 96px;
   max-height: calc(100vh - 120px);
   overflow-y: auto;
+  padding-left: 6px;
+  margin-left: -6px;
   padding-bottom: 24px;
   display: grid;
   gap: 28px;
+  scrollbar-width: thin;
+}
+
+.content-main {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+}
+
+.content-layout-single {
+  grid-template-columns: minmax(0, 824px);
+}
+
+.content-layout-single .content-main {
+  grid-column: 1;
+}
+
+.mobile-toc-drawer {
+  display: none;
 }
 
 .content-toc,
@@ -1684,11 +1695,15 @@
   to { background-position: -220% 0; }
 }
 
-/* Responsive Breakpoints: Collapse Right TOC below 1160px into Clean Mobile Drawer */
+/* Responsive Breakpoints: Collapse Left TOC below 1160px into Clean Mobile Drawer */
 @media (max-width: 1159.98px) {
   .content-layout {
-    grid-template-columns: minmax(0, 780px);
+    grid-template-columns: minmax(0, 1fr);
     gap: 32px;
+  }
+
+  .content-main {
+    grid-column: 1;
   }
 
   .content-sidebar {
