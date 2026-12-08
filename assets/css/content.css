@@ -122,7 +122,7 @@
   white-space: nowrap;
 }
 
-/* Full Uncropped 1410x600 Holographic Article Cover Frame */
+/* Full Uncropped 1410x600 Article Cover */
 .article-cover {
   position: relative;
   margin: 32px 0 0;
@@ -135,6 +135,10 @@
     0 24px 60px -14px rgba(0, 0, 0, 0.82),
     0 0 40px -12px rgba(56, 189, 248, 0.24);
   cursor: zoom-in;
+}
+
+:root[data-theme="light"] .article-cover {
+  box-shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.16);
 }
 
 .article-cover img {
@@ -156,6 +160,10 @@
   border-radius: inherit;
   box-shadow: inset 0 0 0 1px rgba(125, 211, 252, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14);
   pointer-events: none;
+}
+
+:root[data-theme="light"] .article-cover::after {
+  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.07);
 }
 
 /* ==========================================================================
@@ -1013,106 +1021,33 @@
 }
 
 /* ==========================================================================
-   Museum-Grade Obsidian Glass Mat Frame for Warm-Paper Architecture Diagrams
+   Clean Unframed Prose Figures with Hover-Only Zoom Badge
    ========================================================================== */
 .prose figure,
 .prose-figure {
-  margin: 38px 0;
+  margin: 34px 0;
   width: 100%;
-  padding: 12px 14px 14px;
-  border-radius: 16px;
-  background: linear-gradient(180deg, rgba(13, 25, 52, 0.90) 0%, rgba(7, 14, 30, 0.95) 100%);
-  border: 1px solid rgba(56, 189, 248, 0.24);
-  box-shadow:
-    0 24px 54px -14px rgba(0, 0, 0, 0.82),
-    0 0 36px -14px rgba(56, 189, 248, 0.24),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  transition: border-color 0.24s ease, box-shadow 0.26s ease;
-}
-
-:root[data-theme="light"] .prose figure,
-:root[data-theme="light"] .prose-figure {
-  background: linear-gradient(180deg, #f4f2ec 0%, #ece9e0 100%);
-  border-color: rgba(15, 23, 42, 0.12);
-  box-shadow: var(--elev-2);
-}
-
-.prose-figure:hover {
-  border-color: rgba(56, 189, 248, 0.48);
-  box-shadow:
-    0 28px 64px -14px rgba(0, 0, 0, 0.88),
-    0 0 44px -10px rgba(56, 189, 248, 0.34),
-    inset 0 1px 0 rgba(255, 255, 255, 0.18);
-}
-
-.figure-mat-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 0 4px 10px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  color: var(--ink-muted);
-}
-
-.figure-plate-id {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  color: #93c5fd;
-}
-
-:root[data-theme="light"] .figure-plate-id {
-  color: var(--accent-navy);
-}
-
-.figure-plate-id::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--spectrum-cyan);
-  box-shadow: 0 0 8px var(--spectrum-cyan);
-}
-
-.figure-zoom-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  height: 24px;
-  padding: 0 10px;
-  border-radius: 999px;
-  border: 1px solid rgba(56, 189, 248, 0.28);
-  background: rgba(56, 189, 248, 0.10);
-  color: var(--accent-cobalt);
-  font-family: var(--font-sans);
-  font-size: 11.5px;
-  font-weight: 600;
-  cursor: zoom-in;
-  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
-}
-
-:root[data-theme="light"] .figure-zoom-pill {
-  background: #ffffff;
-  border-color: rgba(37, 99, 235, 0.22);
-}
-
-.prose-figure:hover .figure-zoom-pill {
-  background: rgba(56, 189, 248, 0.20);
-  border-color: rgba(56, 189, 248, 0.55);
-  transform: translateY(-0.5px);
+  padding: 0;
+  border-radius: 0;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
 }
 
 .prose-figure-frame {
   position: relative;
-  border-radius: 10px;
+  border-radius: 12px;
   overflow: hidden;
-  background: #faf9f6;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.46);
   cursor: zoom-in;
+  background: transparent;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.55);
+  transition: border-color 0.22s ease, box-shadow 0.24s ease;
+}
+
+:root[data-theme="light"] .prose-figure-frame {
+  border-color: rgba(15, 23, 42, 0.07);
+  box-shadow: 0 6px 20px -10px rgba(15, 23, 42, 0.08);
 }
 
 .prose-figure-frame > img,
@@ -1123,22 +1058,37 @@
   transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.prose-figure:hover .prose-figure-frame > img {
+.prose-figure-frame:hover > img {
   transform: scale(1.008);
 }
 
-.prose-figure-frame::after {
-  content: "";
+.figure-zoom-badge {
   position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.10);
+  top: 10px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: rgba(15, 23, 42, 0.62);
+  color: #ffffff;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transform: scale(0.94);
   pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.prose-figure-frame:hover .figure-zoom-badge {
+  opacity: 0.92;
+  transform: scale(1);
 }
 
 .prose figcaption {
-  margin-top: 11px;
-  color: var(--ink-secondary);
+  margin-top: 10px;
+  color: var(--ink-muted);
   font-size: 12.5px;
   line-height: 1.5;
   text-align: center;
@@ -1846,8 +1796,9 @@
 
   .prose figure,
   .prose-figure {
-    padding: 10px;
-    border-radius: 12px;
+    margin: 26px 0;
+    padding: 0;
+    border-radius: 0;
   }
 
   .content-card.has-cover .content-card-body,

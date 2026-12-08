@@ -52,14 +52,6 @@ const THEME_LABELS = {
   ko: "다크 / 라이트 테마 전환",
   es: "Cambiar tema oscuro / claro"
 };
-const ZOOM_LABELS = {
-  "zh-CN": "点击放大检视",
-  "zh-TW": "點擊放大檢視",
-  en: "Click to inspect",
-  ja: "クリックで拡大",
-  ko: "클릭하여 확대",
-  es: "Clic para ampliar"
-};
 const THEME_BOOT_SCRIPT = `<script>(()=>{try{const s=localStorage.getItem("luffy-theme");document.documentElement.dataset.theme=s==="dark"?"dark":"light";}catch(_){document.documentElement.dataset.theme="light";}})();</script>`;
 const COPY = {
   "zh-CN": { blogTitle: "博客：AI、Agent 与独立产品实践", blogLede: "关于企业 AI、Agent、独立产品与真实工作流的长期记录。", searchTitle: "搜索博客", searchLede: "按关键词、标签和年份搜索文章；索引按需分片加载。", keyword: "关键词", placeholder: "例如：Agent、数据治理、Copilot", submit: "搜索", tag: "标签", year: "年份", all: "全部", prompt: "输入关键词，或选择标签和年份。", none: "没有找到匹配文章。" },
@@ -641,16 +633,12 @@ function blogPostNavigation(post, siblingPosts = []) {
   return `<div class="post-dossier-wrap" data-pagefind-ignore>${companionHtml}${adjacentHtml}</div>`;
 }
 
-function enhanceProseHtml(rawHtml, locale = "zh-CN") {
-  let figCount = 0;
-  const zoomText = ZOOM_LABELS[locale] || ZOOM_LABELS.en;
+function enhanceProseHtml(rawHtml) {
   return rawHtml
     .replace(/<p><img src="([^"]+)" alt="([^"]*)"(?:\s+title="([^"]*)")?><\/p>/g, (_, src, alt, title) => {
-      figCount += 1;
-      const num = String(figCount).padStart(2, "0");
       const caption = title || alt;
       const titleAttr = title ? ` title="${title}"` : "";
-      return `<figure class="prose-figure"><div class="figure-mat-bar" data-pagefind-ignore><span class="figure-plate-id">FIG. ${num} · ARCHITECTURE PLATE</span><button type="button" class="figure-zoom-pill">⤢ ${escapeHtml(zoomText)}</button></div><div class="prose-figure-frame"><img src="${src}" alt="${alt}"${titleAttr} loading="lazy"></div>${caption ? `<figcaption data-pagefind-ignore>${caption}</figcaption>` : ""}</figure>`;
+      return `<figure class="prose-figure"><div class="prose-figure-frame"><img src="${src}" alt="${alt}"${titleAttr} loading="lazy"><span class="figure-zoom-badge" aria-hidden="true" data-pagefind-ignore><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4v4M6 14H2v-4M14 2 9.5 6.5M2 14l4.5-4.5"/></svg></span></div>${caption ? `<figcaption data-pagefind-ignore>${caption}</figcaption>` : ""}</figure>`;
     })
     .replace(/<pre><code(?:\s+class="language-([a-zA-Z0-9_-]+)")?>([\s\S]*?)<\/code><\/pre>/g, (full, lang) => {
       const label = (lang || "code").toUpperCase();
