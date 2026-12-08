@@ -58,7 +58,7 @@ const ZOOM_LABELS = {
   ko: "클릭하여 확대",
   es: "Clic para ampliar"
 };
-const THEME_BOOT_SCRIPT = `<script>(()=>{try{const s=localStorage.getItem("luffy-theme");document.documentElement.dataset.theme=s==="light"?"light":"dark";}catch(_){document.documentElement.dataset.theme="dark";}})();</script>`;
+const THEME_BOOT_SCRIPT = `<script>(()=>{try{const s=localStorage.getItem("luffy-theme");document.documentElement.dataset.theme=s==="dark"?"dark":"light";}catch(_){document.documentElement.dataset.theme="light";}})();</script>`;
 const COPY = {
   "zh-CN": { blogTitle: "博客：AI、Agent 与独立产品实践", blogLede: "关于企业 AI、Agent、独立产品与真实工作流的长期记录。", searchTitle: "搜索博客", searchLede: "按关键词、标签和年份搜索文章；索引按需分片加载。", keyword: "关键词", placeholder: "例如：Agent、数据治理、Copilot", submit: "搜索", tag: "标签", year: "年份", all: "全部", prompt: "输入关键词，或选择标签和年份。", none: "没有找到匹配文章。" },
   "zh-TW": { blogTitle: "網誌：AI、Agent 與獨立產品實踐", blogLede: "關於企業 AI、Agent、獨立產品與真實工作流程的長期記錄。", searchTitle: "搜尋網誌", searchLede: "依關鍵字、標籤與年份搜尋文章；索引會按需分片載入。", keyword: "關鍵字", placeholder: "例如：Agent、資料治理、Copilot", submit: "搜尋", tag: "標籤", year: "年份", all: "全部", prompt: "輸入關鍵字，或選擇標籤與年份。", none: "找不到相符文章。" },
@@ -445,7 +445,7 @@ function siteFooter(locale) {
 function baseHead({ title, description, canonical, locale = "zh-CN", alternates = {}, robots = "index, follow, max-image-preview:large", image = `${SITE_URL}/assets/og.png`, type = "website", author = "Luffy Liu", extra = "" }) {
   return `<meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#040711">
+  <meta name="theme-color" content="#faf9f6">
   ${THEME_BOOT_SCRIPT}
   <meta name="robots" content="${robots}">
   <meta name="author" content="${escapeHtml(author)}">
@@ -535,7 +535,7 @@ function listPage({ title, heading, lede, canonical, posts, base, current, total
     ? `<a href="${localePath(locale, "/")}">${LOCALES[locale].home}</a><span>/</span><span aria-current="page">${escapeHtml(heading)}</span>`
     : `<a href="${localePath(locale, "/")}">${LOCALES[locale].home}</a><span>/</span><a href="${localePath(locale, `/${section}/`)}">${LOCALES[locale][section]}</a><span>/</span><span aria-current="page">${escapeHtml(heading)}</span>`;
   return `<!doctype html>
-<html lang="${LOCALES[locale].html}" data-theme="dark"><head>
+<html lang="${LOCALES[locale].html}" data-theme="light"><head>
   ${baseHead({ title: pageTitle, description: lede, canonical, locale, alternates, ...(robots ? { robots } : {}) })}
   ${collectionJsonLd({ canonical, name: pageTitle, posts, locale })}
 </head><body>
@@ -577,7 +577,7 @@ function tutorialListPage({ title, heading, lede, canonical, groups, base, curre
   const standalone = groups.filter((group) => group.type === "standalone").map((group) => group.lead);
   const listed = groups.flatMap((group) => group.articles);
   return `<!doctype html>
-<html lang="${LOCALES[locale].html}" data-theme="dark"><head>
+<html lang="${LOCALES[locale].html}" data-theme="light"><head>
   ${baseHead({ title: pageTitle, description: lede, canonical, locale, alternates })}
   ${collectionJsonLd({ canonical, name: pageTitle, posts: listed, locale })}
 </head><body>
@@ -714,7 +714,7 @@ function renderArticle(post, siblingPosts = []) {
   ${post.tags.map((tag) => `<meta property="article:tag" content="${escapeHtml(tag.label)}">`).join("\n  ")}`;
 
   return `<!doctype html>
-<html lang="${LOCALES[post.locale].html}" data-theme="dark"><head>
+<html lang="${LOCALES[post.locale].html}" data-theme="light"><head>
   ${baseHead({ title: post.seoTitle || `${post.title} | Luffy Liu`, description: post.description, canonical: post.absoluteUrl, locale: post.locale, alternates, ...(coverAbsolute ? { image: coverAbsolute } : {}), type: "article", author: authorName, extra })}
   <script type="application/ld+json">${json(articleLd)}</script>
 </head><body>
@@ -749,7 +749,7 @@ function searchPage(locale, tags, years, alternates, fallbackTags, fallbackYears
   const canonical = localeUrl(locale, "/blog/search/");
   const searchConfig = { prompt: copy.prompt, loading: copy.loading, loadingMore: copy.loadingMore, none: copy.none, error: copy.error, summary: copy.summary, read: copy.read, blogType: copy.blogType, tutorialType: copy.tutorialType, untitled: copy.untitled, loadMore: copy.loadMore };
   return `<!doctype html>
-<html lang="${LOCALES[locale].html}" data-theme="dark"><head>
+<html lang="${LOCALES[locale].html}" data-theme="light"><head>
   ${baseHead({ title: `${copy.title} | Luffy Liu`, description: copy.lede, canonical, locale, alternates, robots: "noindex, follow" })}
 </head><body>
   <a class="skip-link" href="#blog-search-input">${copy.skip}</a>${siteHeader(locale, "search", alternates)}
@@ -832,7 +832,7 @@ function entryHome(locale, content, alternates, localizedPosts = [], localizedTu
   const mailSvg = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4.5 7 7.5 5.5L19.5 7"/></svg>`;
 
   return `<!doctype html>
-<html lang="${text.html}" data-theme="dark"><head>
+<html lang="${text.html}" data-theme="light"><head>
   ${baseHead({ title: content.seo.title, description: content.seo.description, canonical, locale, alternates })}
   <link rel="stylesheet" href="/assets/css/homepage.css?v=20261208-2">
   <script type="application/ld+json">${json(homeLd)}</script>

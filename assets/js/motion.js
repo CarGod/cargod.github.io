@@ -306,10 +306,10 @@
     } catch (_) {}
   };
 
-  syncThemeMeta(docEl.dataset.theme || "dark");
+  syncThemeMeta(docEl.dataset.theme || "light");
 
   const toggleThemeWithRipple = (originEvent) => {
-    const current = docEl.dataset.theme === "light" ? "light" : "dark";
+    const current = docEl.dataset.theme === "dark" ? "dark" : "light";
     const next = current === "dark" ? "light" : "dark";
 
     const btn = document.querySelector("[data-theme-toggle]");
