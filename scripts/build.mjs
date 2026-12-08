@@ -1,5 +1,6 @@
 import { videoHomeCard, renderVideo, videoPath, videoAlternates, videoCopy } from './lib/video.mjs';
 import { layqHomeCard } from './lib/layq.mjs';
+import { renderHeroProfileAuthor } from './lib/holo-toys.mjs';
 import { fingerprintStylesheets } from './lib/stylesheets.mjs';
 import { councilLocales, localizedCouncil, councilPath, councilAlternates } from './lib/council-i18n.mjs';
 import { createHash } from "node:crypto";
@@ -855,28 +856,31 @@ function entryHome(locale, content, alternates, localizedPosts = [], localizedTu
             <a class="button button-quiet inline-icon-link" href="#work"><span>${escapeHtml(content.hero.primaryCta)}</span>${iconArrowRight()}</a>
           </div>
         </div>
-        <aside class="hero-ledger" aria-label="${escapeHtml(content.recent.title)}">
-          <div class="hud-scanline" aria-hidden="true"></div>
-          <div class="hud-topbar">
-            <span class="hud-status"><span class="hud-led" aria-hidden="true"></span><span>ONLINE · BUILDER TELEMETRY</span></span>
-            <span class="hud-clock tnum" data-hud-clock>UTC+8 · LIVE</span>
-          </div>
-          <div class="ledger-author">
-            <img class="ledger-avatar" src="/assets/luffy-avatar.png" width="44" height="44" alt="Luffy Liu">
-            <div>
-              <strong>Luffy Liu</strong>
-              <span>${escapeHtml(ed.founderRole)}</span>
+        <div class="hero-ledger-stage">
+          <aside class="hero-ledger holo-card" data-holo-card data-stub="bottom" aria-label="${escapeHtml(content.recent.title)}">
+            <div class="holo-layers" aria-hidden="true">
+              <div class="holo-foil"><div class="holo-rainbow"></div></div>
+              <div class="holo-glint"><div class="holo-band"></div></div>
             </div>
-          </div>
-          <div class="ledger-head">
-            <span class="section-kicker">${escapeHtml(content.recent.eyebrow)}</span>
-            <h2>${escapeHtml(content.recent.title)}</h2>
-          </div>
-          <ol class="ledger-list">
-            ${content.recent.items.map((item, idx) => `<li><span class="ledger-idx tnum">${String(idx + 1).padStart(2, "0")}</span><div><strong>${escapeHtml(item.title)}</strong><p>${escapeHtml(item.description)}</p></div><span class="hud-glyph" aria-hidden="true">${hudGlyph(idx)}</span></li>`).join("")}
-          </ol>
-          <a class="ledger-colophon inline-icon-link" href="https://github.com/CarGod?achievement=mars-2020-contributor&amp;tab=achievements" target="_blank" rel="noreferrer"><span>${escapeHtml(content.recent.openSourceLink)}</span>${iconArrowUpRight()}</a>
-        </aside>
+            <div class="holo-stamp" data-holo-stamp aria-hidden="true"></div>
+            <div class="hud-topbar">
+              <span class="hud-status"><span class="hud-led" aria-hidden="true"></span><span>ONLINE · COLLECTIBLE PASS</span></span>
+              <span class="hud-clock tnum" data-hud-clock>UTC+8 · LIVE</span>
+            </div>
+            ${renderHeroProfileAuthor(locale)}
+            <div class="ledger-head">
+              <span class="section-kicker">${escapeHtml(content.recent.eyebrow)}</span>
+              <h2>${escapeHtml(content.recent.title)}</h2>
+            </div>
+            <ol class="ledger-list">
+              ${content.recent.items.map((item, idx) => `<li><span class="ledger-idx tnum">${String(idx + 1).padStart(2, "0")}</span><div><strong>${escapeHtml(item.title)}</strong><p>${escapeHtml(item.description)}</p></div><span class="hud-glyph" aria-hidden="true">${hudGlyph(idx)}</span></li>`).join("")}
+            </ol>
+            <div class="holo-perf" aria-hidden="true"></div>
+            <div class="holo-stub">
+              <a class="ledger-colophon inline-icon-link" href="https://github.com/CarGod?achievement=mars-2020-contributor&amp;tab=achievements" target="_blank" rel="noreferrer"><span>${escapeHtml(content.recent.openSourceLink)}</span>${iconArrowUpRight()}</a>
+            </div>
+          </aside>
+        </div>
       </section>
     </div>
 

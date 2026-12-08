@@ -898,7 +898,7 @@
      ======================================================================== */
   if (!prefersReducedMotion()) {
     const revealGroups = [
-      document.querySelectorAll(".hero-ledger"),
+      document.querySelectorAll(".hero-ledger-stage"),
       document.querySelectorAll(".section-split-head, .content-header"),
       document.querySelectorAll(".featured-essays-grid > *"),
       document.querySelectorAll(".more-essays-strip > *"),
@@ -1595,5 +1595,241 @@
     }
 
     window.addEventListener("pagehide", () => clearInterval(autoTimer), { once: true });
+  });
+
+  /* ========================================================================
+     11. LayQ HoloFoilCard 3D Refraction + 3 Google-Style Playable Toys + Avatar Egg
+     ======================================================================== */
+  document.querySelectorAll("[data-holo-card]").forEach((card) => {
+    const MAX_TILT = 7.5;
+    let holoRaf = 0;
+    let lastEv = null;
+
+    const updateHolo = () => {
+      holoRaf = 0;
+      if (!lastEv) return;
+      const r = card.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      const mx = Math.max(-1, Math.min(1, ((lastEv.clientX - r.left) / r.width) * 2 - 1));
+      const my = Math.max(-1, Math.min(1, ((lastEv.clientY - r.top) / r.height) * 2 - 1));
+      card.style.setProperty("--_mx", mx.toFixed(3));
+      card.style.setProperty("--_my", my.toFixed(3));
+      if (!prefersReducedMotion() && window.innerWidth > 768) {
+        card.style.setProperty("--_rx", `${(-my * MAX_TILT).toFixed(2)}deg`);
+        card.style.setProperty("--_ry", `${(mx * MAX_TILT).toFixed(2)}deg`);
+      }
+    };
+
+    card.addEventListener("pointerenter", (ev) => {
+      card.dataset.holoActive = "true";
+      lastEv = ev;
+      if (!holoRaf) holoRaf = requestAnimationFrame(updateHolo);
+    });
+
+    card.addEventListener("pointermove", (ev) => {
+      card.dataset.holoActive = "true";
+      lastEv = ev;
+      if (!holoRaf) holoRaf = requestAnimationFrame(updateHolo);
+    }, { passive: true });
+
+    card.addEventListener("pointerleave", () => {
+      delete card.dataset.holoActive;
+      lastEv = null;
+      card.style.setProperty("--_rx", "0deg");
+      card.style.setProperty("--_ry", "0deg");
+      card.style.setProperty("--_mx", "0");
+      card.style.setProperty("--_my", "0");
+    });
+
+    // One-shot entrance specular shine ("shine=once")
+    if (!prefersReducedMotion()) {
+      setTimeout(() => {
+        card.classList.add("holo-shine-once");
+        setTimeout(() => card.classList.remove("holo-shine-once"), 1400);
+      }, 420);
+    }
+
+    // Helper: spawn colorful geometric micro-sparks / confetti
+    const SPARK_COLORS = ["#38bdf8", "#2563eb", "#2dd4bf", "#f59e0b", "#f97316", "#10b981"];
+    const burstSparks = (originEl, count = 8, radius = 34) => {
+      if (prefersReducedMotion() || !originEl) return;
+      const oRect = originEl.getBoundingClientRect();
+      const cRect = card.getBoundingClientRect();
+      const cx = oRect.left - cRect.left + oRect.width / 2;
+      const cy = oRect.top - cRect.top + oRect.height / 2;
+      for (let i = 0; i < count; i++) {
+        const spark = document.createElement("span");
+        spark.className = "toy-spark-particle";
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+        const dist = radius * (0.65 + Math.random() * 0.65);
+        spark.style.left = `${cx.toFixed(1)}px`;
+        spark.style.top = `${cy.toFixed(1)}px`;
+        spark.style.background = SPARK_COLORS[i % SPARK_COLORS.length];
+        spark.style.borderRadius = i % 2 === 0 ? "50%" : "2px";
+        spark.style.setProperty("--tx", `${(Math.cos(angle) * dist).toFixed(1)}px`);
+        spark.style.setProperty("--ty", `${(Math.sin(angle) * dist - 8).toFixed(1)}px`);
+        spark.style.setProperty("--rot", `${Math.round((Math.random() - 0.5) * 320)}deg`);
+        card.appendChild(spark);
+        setTimeout(() => spark.remove(), 760);
+      }
+    };
+
+    // 3 Playable Micro-Toys (Book / 60fps Magnetic Compass / Snapping Isometric Cube)
+    const dock = card.querySelector(".toy-dock");
+    const bubble = card.querySelector("[data-toy-bubble]");
+    const toyBtns = [...card.querySelectorAll("[data-toy]")];
+    const lineIdxMap = new WeakMap();
+    let bubbleHideTimer = 0;
+
+    const showBubble = (btn, advance = false) => {
+      if (!dock || !bubble || !btn) return;
+      let lines = [];
+      try { lines = JSON.parse(btn.dataset.lines || "[]"); } catch (_) {}
+      if (!lines.length) return;
+      let idx = lineIdxMap.get(btn) || 0;
+      if (advance) {
+        idx = (idx + 1) % lines.length;
+        lineIdxMap.set(btn, idx);
+      }
+      const dRect = dock.getBoundingClientRect();
+      const bRect = btn.getBoundingClientRect();
+      const relX = bRect.left - dRect.left + bRect.width / 2;
+      bubble.style.setProperty("--bubble-x", `${relX.toFixed(1)}px`);
+      bubble.textContent = lines[idx];
+      bubble.dataset.open = "true";
+      clearTimeout(bubbleHideTimer);
+    };
+
+    const scheduleHideBubble = (delay = 180) => {
+      clearTimeout(bubbleHideTimer);
+      bubbleHideTimer = window.setTimeout(() => {
+        if (bubble) bubble.dataset.open = "false";
+        toyBtns.forEach((b) => b.classList.remove("is-active"));
+      }, delay);
+    };
+
+    // Toy 2: 60fps Live Cursor-Tracking Magnetic Compass with Spring Angular Inertia
+    const compassBtn = card.querySelector('[data-toy="compass"]');
+    const compassNeedle = card.querySelector("[data-compass-needle]");
+    let compassCurrentDeg = 32;
+    let compassTargetDeg = 32;
+    let compassVel = 0;
+    let compassSpinBonus = 0;
+    let compassRaf = 0;
+
+    const stepCompass = () => {
+      const target = compassTargetDeg + compassSpinBonus;
+      const diff = target - compassCurrentDeg;
+      compassVel = (compassVel + diff * 0.16) * 0.76;
+      compassCurrentDeg += compassVel;
+      if (compassNeedle) {
+        compassNeedle.style.setProperty("--compass-deg", `${compassCurrentDeg.toFixed(2)}deg`);
+      }
+      if (Math.abs(diff) > 0.12 || Math.abs(compassVel) > 0.12) {
+        compassRaf = requestAnimationFrame(stepCompass);
+      } else {
+        compassRaf = 0;
+      }
+    };
+
+    if (compassBtn && compassNeedle && !prefersReducedMotion()) {
+      window.addEventListener("pointermove", (ev) => {
+        const r = compassBtn.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > window.innerHeight + 200) return;
+        const cx = r.left + r.width / 2;
+        const cy = r.top + r.height / 2;
+        const rawDeg = (Math.atan2(ev.clientY - cy, ev.clientX - cx) * 180) / Math.PI + 90;
+        // Shortest angular path relative to current target
+        let delta = ((rawDeg - compassTargetDeg + 540) % 360) - 180;
+        compassTargetDeg += delta;
+        if (!compassRaf) compassRaf = requestAnimationFrame(stepCompass);
+      }, { passive: true });
+    }
+
+    toyBtns.forEach((btn) => {
+      const kind = btn.dataset.toy;
+      btn.addEventListener("pointerenter", () => {
+        toyBtns.forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        showBubble(btn, false);
+      });
+      btn.addEventListener("focus", () => {
+        toyBtns.forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        showBubble(btn, false);
+      });
+      btn.addEventListener("pointerleave", () => scheduleHideBubble(220));
+      btn.addEventListener("blur", () => scheduleHideBubble(150));
+
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toyBtns.forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        showBubble(btn, true);
+        scheduleHideBubble(2400);
+
+        if (kind === "book") {
+          btn.classList.remove("is-flipping");
+          void btn.offsetWidth;
+          btn.classList.add("is-flipping");
+          burstSparks(btn, 7, 32);
+          setTimeout(() => btn.classList.remove("is-flipping"), 1300);
+        } else if (kind === "compass") {
+          compassSpinBonus += 720;
+          if (!compassRaf) compassRaf = requestAnimationFrame(stepCompass);
+          btn.classList.remove("is-pinging");
+          void btn.offsetWidth;
+          btn.classList.add("is-pinging");
+          burstSparks(btn, 6, 30);
+          setTimeout(() => btn.classList.remove("is-pinging"), 760);
+        } else if (kind === "cube") {
+          btn.classList.remove("is-snapped");
+          void btn.offsetWidth;
+          btn.classList.add("is-snapped");
+          burstSparks(btn, 8, 34);
+          setTimeout(() => btn.classList.remove("is-snapped"), 720);
+        }
+      });
+    });
+
+    // Hidden 3-Click Black-Cap Avatar Easter Egg!
+    const avatarBtn = card.querySelector("[data-avatar-egg]");
+    const stamp = card.querySelector("[data-holo-stamp]");
+    let avatarClicks = 0;
+    let avatarClickTimer = 0;
+    let stampTimer = 0;
+
+    if (avatarBtn) {
+      avatarBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        avatarBtn.classList.remove("is-bouncing");
+        void avatarBtn.offsetWidth;
+        avatarBtn.classList.add("is-bouncing");
+        setTimeout(() => avatarBtn.classList.remove("is-bouncing"), 240);
+
+        avatarClicks += 1;
+        clearTimeout(avatarClickTimer);
+        avatarClickTimer = window.setTimeout(() => { avatarClicks = 0; }, 1400);
+
+        if (avatarClicks >= 3) {
+          avatarClicks = 0;
+          burstSparks(avatarBtn, 16, 62);
+          card.dataset.eggBurst = "true";
+          card.classList.remove("holo-shine-once");
+          void card.offsetWidth;
+          card.classList.add("holo-shine-once");
+          if (stamp) {
+            stamp.textContent = avatarBtn.dataset.stamp || "★ EASTER EGG · SHIP IT!";
+            stamp.dataset.visible = "true";
+          }
+          clearTimeout(stampTimer);
+          stampTimer = window.setTimeout(() => {
+            delete card.dataset.eggBurst;
+            card.classList.remove("holo-shine-once");
+            if (stamp) stamp.dataset.visible = "false";
+          }, 3000);
+        }
+      });
+    }
   });
 })();

@@ -63,28 +63,77 @@
             <a class="button button-quiet inline-icon-link" href="#work"><span>现在在做什么</span><svg class="ui-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.25 8h9.5"/><path d="m8.75 4 4 4-4 4"/></svg></a>
           </div>
         </div>
-        <aside class="hero-ledger" aria-label="最近在折腾什么">
-          <div class="hud-scanline" aria-hidden="true"></div>
-          <div class="hud-topbar">
-            <span class="hud-status"><span class="hud-led" aria-hidden="true"></span><span>ONLINE · BUILDER TELEMETRY</span></span>
-            <span class="hud-clock tnum" data-hud-clock>UTC+8 · LIVE</span>
-          </div>
-          <div class="ledger-author">
-            <img class="ledger-avatar" src="/assets/luffy-avatar.png" width="44" height="44" alt="Luffy Liu">
-            <div>
-              <strong>Luffy Liu</strong>
-              <span>独立产品构建者 · AI 与 Agent 架构</span>
+        <div class="hero-ledger-stage">
+          <aside class="hero-ledger holo-card" data-holo-card data-stub="bottom" aria-label="最近在折腾什么">
+            <div class="holo-layers" aria-hidden="true">
+              <div class="holo-foil"><div class="holo-rainbow"></div></div>
+              <div class="holo-glint"><div class="holo-band"></div></div>
             </div>
-          </div>
-          <div class="ledger-head">
-            <span class="section-kicker">Recently exploring</span>
-            <h2>最近在折腾什么</h2>
-          </div>
-          <ol class="ledger-list">
-            <li><span class="ledger-idx tnum">01</span><div><strong>Agent</strong><p>当工具开始协作，人的判断放在哪里</p></div><span class="hud-glyph" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6.5" stroke-dasharray="2.5 2.5"/><circle cx="10" cy="10" r="2.2"/><path d="M10 3.5v2M16.5 10h-2M4.8 14.2l1.6-1.2"/></svg></span></li><li><span class="ledger-idx tnum">02</span><div><strong>Vibe Coding</strong><p>当实现变快，什么仍值得慢下来</p></div><span class="hud-glyph" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 10h2.5l2-4.5 3 9 2.5-6.5 1.8 2h3.2"/></svg></span></li><li><span class="ledger-idx tnum">03</span><div><strong>AI 工作流</strong><p>当流程被重写，哪些习惯应该留下</p></div><span class="hud-glyph" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="4" width="5" height="5" rx="1.2"/><rect x="12.2" y="11" width="5" height="5" rx="1.2"/><path d="M7.8 6.5h3.2a1.5 1.5 0 0 1 1.5 1.5v3"/><path d="m10.5 9.5 2 2 2-2"/></svg></span></li>
-          </ol>
-          <a class="ledger-colophon inline-icon-link" href="https://github.com/CarGod?achievement=mars-2020-contributor&amp;tab=achievements" target="_blank" rel="noreferrer"><span>开源足迹 · GitHub Mars 2020 Contributor</span><svg class="ui-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 11.5 11.5 4.5"/><path d="M5.75 4.5h5.75v5.75"/></svg></a>
-        </aside>
+            <div class="holo-stamp" data-holo-stamp aria-hidden="true"></div>
+            <div class="hud-topbar">
+              <span class="hud-status"><span class="hud-led" aria-hidden="true"></span><span>ONLINE · COLLECTIBLE PASS</span></span>
+              <span class="hud-clock tnum" data-hud-clock>UTC+8 · LIVE</span>
+            </div>
+            <div class="ledger-author">
+  <button class="ledger-avatar-btn" type="button" data-avatar-egg data-stamp="★ EASTER EGG · SHIP IT!" aria-label="Luffy Liu · 点点看？" title="点点看？">
+    <img class="ledger-avatar" src="/assets/luffy-avatar.png" width="46" height="46" alt="Luffy Liu">
+  </button>
+  <div class="ledger-author-meta">
+    <strong>Luffy Liu</strong>
+    <div class="toy-dock" role="group" aria-label="互动徽章：学习者、探索者、构建者">
+      <button class="toy-btn toy-btn--book" type="button" data-toy="book" data-lines="[&quot;学习者 · 永远对新知上头 ✨&quot;,&quot;翻开一页 · 把未知变成手艺 📖&quot;,&quot;好奇心 +1 · 保持空杯心态 💡&quot;]" aria-label="学习者（点击翻页）">
+        <svg class="toy-svg toy-book-svg" viewBox="0 0 28 28" width="22" height="22" fill="none" aria-hidden="true">
+          <path class="book-spark book-spark-a" d="M14 2.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2Z" fill="#f59e0b"/>
+          <circle class="book-spark book-spark-b" cx="21.5" cy="5.5" r="1.2" fill="#38bdf8"/>
+          <path class="book-page-left" d="M14 11.2C11.5 9.6 8.2 9.4 5 10.4v11.2c3.2-1 6.5-.8 9 .8V11.2Z" fill="#e0f2fe" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round"/>
+          <path class="book-page-right" d="M14 11.2c2.5-1.6 5.8-1.8 9-.8v11.2c-3.2-1-6.5-.8-9 .8V11.2Z" fill="#fef3c7" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round"/>
+          <path class="book-flip-leaf" d="M14 11.2c2.2-1.4 5.1-1.6 7.8-.7v10.6c-2.7-.9-5.6-.7-7.8.7V11.2Z" fill="#ffffff" stroke="#0ea5e9" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M7.6 13.8h3.6M7.6 16.6h3.2" stroke="#2563eb" stroke-width="1.15" stroke-linecap="round" opacity="0.65"/>
+          <path d="M16.8 13.8h3.6M16.8 16.6h3.2" stroke="#d97706" stroke-width="1.15" stroke-linecap="round" opacity="0.65"/>
+        </svg>
+      </button>
+      <button class="toy-btn toy-btn--compass" type="button" data-toy="compass" data-lines="[&quot;探索者 · 正在向未知校准航向 🧭&quot;,&quot;罗盘锁定 · 跟着好奇心走 ✦&quot;,&quot;期待下一次意外发现 🌊&quot;]" aria-label="探索者（跟随鼠标的磁力罗盘）">
+        <span class="compass-sonar" aria-hidden="true"></span>
+        <svg class="toy-svg toy-compass-svg" viewBox="0 0 28 28" width="22" height="22" fill="none" aria-hidden="true">
+          <circle cx="14" cy="14" r="10.2" fill="var(--toy-dial-bg)" stroke="var(--toy-dial-ring)" stroke-width="1.5"/>
+          <path d="M14 5.4v1.8M14 20.8v1.8M5.4 14h1.8M20.8 14h1.8" stroke="var(--toy-tick)" stroke-width="1.25" stroke-linecap="round"/>
+          <g class="compass-needle" data-compass-needle>
+            <polygon points="14,6.4 16.3,14 11.7,14" fill="#f97316"/>
+            <polygon points="14,21.6 16.3,14 11.7,14" fill="#2563eb"/>
+            <circle cx="14" cy="14" r="1.7" fill="#ffffff" stroke="#0f172a" stroke-width="0.9"/>
+          </g>
+        </svg>
+      </button>
+      <button class="toy-btn toy-btn--cube" type="button" data-toy="cube" data-lines="[&quot;构建者 · 把想法敲成真家伙 🛠️&quot;,&quot;咔哒拼合 · 0→1 交付完成 🧊&quot;,&quot;少空谈 · 先做一个能跑的原型 ⚡&quot;]" aria-label="构建者（点击磁吸拼合积木）">
+        <svg class="toy-svg toy-cube-svg" viewBox="0 0 28 28" width="22" height="22" fill="none" aria-hidden="true">
+          <g class="cube-piece cube-piece--top">
+            <polygon points="14,4.8 22,9.2 14,13.6 6,9.2" fill="#f59e0b" stroke="#b45309" stroke-width="1.1" stroke-linejoin="round"/>
+          </g>
+          <g class="cube-piece cube-piece--left">
+            <polygon points="6,10.2 13.5,14.3 13.5,22.8 6,18.7" fill="#2563eb" stroke="#1e40af" stroke-width="1.1" stroke-linejoin="round"/>
+          </g>
+          <g class="cube-piece cube-piece--right">
+            <polygon points="22,10.2 14.5,14.3 14.5,22.8 22,18.7" fill="#14b8a6" stroke="#0f766e" stroke-width="1.1" stroke-linejoin="round"/>
+          </g>
+        </svg>
+      </button>
+      <div class="toy-bubble" data-toy-bubble role="status" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+            <div class="ledger-head">
+              <span class="section-kicker">Recently exploring</span>
+              <h2>最近在折腾什么</h2>
+            </div>
+            <ol class="ledger-list">
+              <li><span class="ledger-idx tnum">01</span><div><strong>Agent</strong><p>当工具开始协作，人的判断放在哪里</p></div><span class="hud-glyph" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6.5" stroke-dasharray="2.5 2.5"/><circle cx="10" cy="10" r="2.2"/><path d="M10 3.5v2M16.5 10h-2M4.8 14.2l1.6-1.2"/></svg></span></li><li><span class="ledger-idx tnum">02</span><div><strong>Vibe Coding</strong><p>当实现变快，什么仍值得慢下来</p></div><span class="hud-glyph" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 10h2.5l2-4.5 3 9 2.5-6.5 1.8 2h3.2"/></svg></span></li><li><span class="ledger-idx tnum">03</span><div><strong>AI 工作流</strong><p>当流程被重写，哪些习惯应该留下</p></div><span class="hud-glyph" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="4" width="5" height="5" rx="1.2"/><rect x="12.2" y="11" width="5" height="5" rx="1.2"/><path d="M7.8 6.5h3.2a1.5 1.5 0 0 1 1.5 1.5v3"/><path d="m10.5 9.5 2 2 2-2"/></svg></span></li>
+            </ol>
+            <div class="holo-perf" aria-hidden="true"></div>
+            <div class="holo-stub">
+              <a class="ledger-colophon inline-icon-link" href="https://github.com/CarGod?achievement=mars-2020-contributor&amp;tab=achievements" target="_blank" rel="noreferrer"><span>开源足迹 · GitHub Mars 2020 Contributor</span><svg class="ui-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 11.5 11.5 4.5"/><path d="M5.75 4.5h5.75v5.75"/></svg></a>
+            </div>
+          </aside>
+        </div>
       </section>
     </div>
 
