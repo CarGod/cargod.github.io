@@ -2553,3 +2553,641 @@ html[data-scroll-locked="true"] .share-backdrop {
     width: 100%;
   }
 }
+
+/* ==========================================================================
+   Orbital Thruster · Back-to-Top Launchpad (article & tutorial reading pages)
+   Layers: .orbital-launchpad (show/hide) > .orbital-pad (magnet) >
+           .orbital-ship-mag (parallax + tilt) > .orbital-ship (state) > svg (idle tremor)
+   ========================================================================== */
+.orbital-launchpad {
+  --orb-size: 54px;
+  --orb-ship-w: 24px;
+  --orb-ship-h: 30px;
+  --orb-spring: cubic-bezier(0.28, 1.32, 0.36, 1);
+  --orb-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --orb-in: cubic-bezier(0.4, 0, 1, 1);
+  --mag-x: 0px;
+  --mag-y: 0px;
+  --ship-x: 0px;
+  --ship-y: 0px;
+  --ship-tilt: 0deg;
+  --flight-ms: 650ms;
+  --shock-delay: 90ms;
+
+  /* Obsidian deep-sea liquid glass (default dark) */
+  --orb-glass: rgba(8, 15, 32, 0.8);
+  --orb-border: rgba(125, 211, 252, 0.22);
+  --orb-shadow:
+    inset 0 1px 0 rgba(186, 230, 253, 0.2),
+    inset 0 0 14px rgba(56, 189, 248, 0.08),
+    0 14px 32px -10px rgba(0, 0, 0, 0.78),
+    0 0 26px -8px rgba(56, 189, 248, 0.32);
+  --orb-hud-shadow:
+    inset 0 1px 0 rgba(186, 230, 253, 0.16),
+    0 12px 28px -12px rgba(0, 0, 0, 0.8),
+    0 0 20px -10px rgba(56, 189, 248, 0.3);
+  --orb-track: rgba(148, 179, 230, 0.16);
+  --orb-tick: rgba(125, 211, 252, 0.4);
+  --orb-north: #7dd3fc;
+  --orb-g1: #3b82f6;
+  --orb-g2: #38bdf8;
+  --orb-g3: #2dd4bf;
+  --orb-c1: #2dd4bf;
+  --orb-c2: #34d399;
+  --orb-c3: #fbbf24;
+  --orb-f1: #fde047;
+  --orb-f2: #f97316;
+  --orb-f3: #fb923c;
+  --orb-hull: #eaf2ff;
+  --orb-hull-line: rgba(4, 7, 17, 0.6);
+  --orb-w1: #3b82f6;
+  --orb-w2: #38bdf8;
+  --orb-nose: #38bdf8;
+  --orb-nozzle: #7b8ba6;
+  --orb-p1: #f0f9ff;
+  --orb-p2: #0ea5e9;
+  --orb-ink: var(--ink-primary);
+  --orb-accent: #7dd3fc;
+  --orb-done: #5eead4;
+  --orb-flare: #fb923c;
+  --orb-done-glow: rgba(45, 212, 191, 0.6);
+  --orb-flare-glow: rgba(249, 115, 22, 0.62);
+
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  z-index: 90; /* above the header (80), below share dialogs (210), ⌘K (220) and the lightbox (230) */
+  width: var(--orb-size);
+  height: var(--orb-size);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 18px, 0) scale(0.76);
+  transition: opacity 180ms var(--orb-in), transform 200ms var(--orb-in);
+}
+
+:root[data-theme="light"] .orbital-launchpad {
+  /* Warm quartz frosted glass on #faf9f6 paper */
+  --orb-glass: rgba(255, 253, 249, 0.86);
+  --orb-border: rgba(15, 23, 42, 0.12);
+  --orb-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
+    inset 0 -2px 6px rgba(37, 99, 235, 0.06),
+    0 6px 14px -4px rgba(37, 99, 235, 0.18),
+    0 18px 38px -12px rgba(15, 23, 42, 0.24);
+  --orb-hud-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
+    0 4px 12px -4px rgba(37, 99, 235, 0.14),
+    0 14px 30px -14px rgba(15, 23, 42, 0.22);
+  --orb-track: rgba(15, 23, 42, 0.08);
+  --orb-tick: rgba(29, 78, 216, 0.34);
+  --orb-north: #1d4ed8;
+  --orb-g1: #1d4ed8;
+  --orb-g2: #0284c7;
+  --orb-g3: #0d9488;
+  --orb-c1: #0d9488;
+  --orb-c2: #059669;
+  --orb-c3: #d97706;
+  --orb-f1: #f59e0b;
+  --orb-f2: #ea580c;
+  --orb-f3: #f97316;
+  --orb-hull: #ffffff;
+  --orb-hull-line: rgba(15, 23, 42, 0.38);
+  --orb-w1: #1d4ed8;
+  --orb-w2: #0284c7;
+  --orb-nose: #2563eb;
+  --orb-nozzle: #475569;
+  --orb-p1: #e0f2fe;
+  --orb-p2: #0284c7;
+  --orb-accent: #1d4ed8;
+  --orb-done: #0f766e;
+  --orb-flare: #c2410c;
+  --orb-done-glow: rgba(13, 148, 136, 0.42);
+  --orb-flare-glow: rgba(234, 88, 12, 0.45);
+}
+
+.orbital-launchpad[data-visible="true"] {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+  transition: opacity 240ms var(--orb-out), transform 400ms var(--orb-spring);
+}
+
+html[data-scroll-locked="true"] .orbital-launchpad {
+  right: calc(28px + var(--fixed-scrollbar-comp, 0px));
+}
+
+/* ---- Liquid glass base ---- */
+.orbital-pad {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--orb-border);
+  border-radius: 50%;
+  background: var(--orb-glass);
+  -webkit-backdrop-filter: blur(20px) saturate(155%);
+  backdrop-filter: blur(20px) saturate(155%);
+  box-shadow: var(--orb-shadow);
+  color: inherit;
+  cursor: pointer;
+  outline: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  transform: translate3d(var(--mag-x), var(--mag-y), 0);
+  transition: border-color 160ms var(--orb-out), box-shadow 240ms var(--orb-out);
+}
+
+:root .orbital-pad:focus,
+:root .orbital-pad:focus-visible {
+  outline: none;
+}
+
+.orbital-pad:focus-visible,
+.orbital-launchpad[data-armed="true"] .orbital-pad {
+  border-color: var(--accent-border);
+}
+
+.orbital-launchpad[data-state="overcharge"] .orbital-pad {
+  border-color: rgba(249, 115, 22, 0.5);
+  box-shadow: var(--orb-shadow), 0 0 0 3px rgba(249, 115, 22, 0.12), 0 0 28px -4px var(--orb-flare-glow);
+  animation: orbital-flare-pulse 520ms ease-in-out infinite alternate;
+}
+
+.orbital-launchpad[data-complete="true"] .orbital-pad {
+  box-shadow: var(--orb-shadow), 0 0 22px -8px var(--orb-done-glow);
+}
+
+/* ---- Orbital progress ring ---- */
+.orbital-ring {
+  position: absolute;
+  inset: -1px;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.orb-g1 { stop-color: var(--orb-g1); }
+.orb-g2 { stop-color: var(--orb-g2); }
+.orb-g3 { stop-color: var(--orb-g3); }
+.orb-c1 { stop-color: var(--orb-c1); }
+.orb-c2 { stop-color: var(--orb-c2); }
+.orb-c3 { stop-color: var(--orb-c3); }
+.orb-f1 { stop-color: var(--orb-f1); }
+.orb-f2 { stop-color: var(--orb-f2); }
+.orb-f3 { stop-color: var(--orb-f3); }
+.orb-w1 { stop-color: var(--orb-w1); }
+.orb-w2 { stop-color: var(--orb-w2); }
+.orb-p1 { stop-color: var(--orb-p1); }
+.orb-p2 { stop-color: var(--orb-p2); }
+
+.orbital-track {
+  fill: none;
+  stroke: var(--orb-track);
+  stroke-width: 2;
+}
+
+.orbital-ticks {
+  fill: none;
+  stroke: var(--orb-tick);
+  stroke-width: 1.3;
+  stroke-dasharray: 0.28 1.72;
+  opacity: 0.5;
+}
+
+.orbital-compass {
+  fill: var(--orb-tick);
+}
+
+.orbital-compass circle:first-child {
+  fill: var(--orb-north);
+}
+
+.orbital-arc {
+  fill: none;
+  stroke: url(#orbital-arc-flow);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-dasharray: 100 100;
+  stroke-dashoffset: 100;
+}
+
+.orbital-launchpad[data-complete="true"] .orbital-arc {
+  stroke: url(#orbital-arc-done);
+  filter: drop-shadow(0 0 2.5px var(--orb-done-glow));
+}
+
+.orbital-launchpad[data-state="overcharge"] .orbital-arc,
+.orbital-launchpad[data-overcharge="true"][data-state="launch"] .orbital-arc {
+  stroke: url(#orbital-arc-flare);
+  filter: drop-shadow(0 0 3px var(--orb-flare-glow));
+}
+
+.orbital-star {
+  fill: var(--orb-c3);
+  opacity: 0;
+  transform: scale(0);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.orbital-launchpad[data-complete="true"] .orbital-star {
+  opacity: 0.92;
+  transform: scale(0.72);
+  filter: drop-shadow(0 0 2px var(--orb-done-glow));
+  animation: orbital-star-burst 1200ms var(--orb-out) both;
+}
+
+/* ---- Mini Space Hopper ---- */
+.orbital-ship-mag {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--orb-ship-w);
+  height: var(--orb-ship-h);
+  margin: calc(var(--orb-ship-h) * -0.41) 0 0 calc(var(--orb-ship-w) / -2);
+  transform: translate3d(var(--ship-x), var(--ship-y), 0) rotate(var(--ship-tilt));
+  pointer-events: none;
+}
+
+.orbital-ship {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 72%;
+  transition: transform 340ms var(--orb-spring);
+}
+
+.orbital-ship-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.orbital-hull {
+  fill: var(--orb-hull);
+  stroke: var(--orb-hull-line);
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+}
+
+.orbital-nose { fill: var(--orb-nose); }
+.orbital-wing { fill: url(#orbital-wing); }
+.orbital-nozzle { fill: var(--orb-nozzle); }
+.orbital-band { fill: var(--spectrum-amber); }
+
+.orbital-fin {
+  fill: none;
+  stroke: var(--orb-hull-line);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.orbital-window {
+  fill: url(#orbital-window);
+  stroke: var(--orb-hull-line);
+  stroke-width: 0.9;
+}
+
+.orbital-glint { fill: rgba(255, 255, 255, 0.95); }
+
+.orbital-flame {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  transform: scaleY(0);
+  opacity: 0;
+  transition: transform 220ms var(--orb-out), opacity 160ms var(--orb-out);
+}
+
+.orbital-flame-outer { fill: url(#orbital-flame-glow); }
+.orbital-flame-inner { fill: url(#orbital-flame-hot); }
+
+.orbital-flame-outer,
+.orbital-flame-inner {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+}
+
+.orbital-plume {
+  position: absolute;
+  left: 50%;
+  top: 72%;
+  width: 3px;
+  height: 30px;
+  margin-left: -1.5px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(254, 240, 138, 0.95), rgba(249, 115, 22, 0.7) 38%, rgba(56, 189, 248, 0.35) 72%, rgba(56, 189, 248, 0));
+  opacity: 0;
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+}
+
+/* Hover pre-ignition: lift, idle flame, engine tremor */
+.orbital-launchpad[data-armed="true"][data-state="idle"] .orbital-ship {
+  transform: translate3d(0, -2px, 0);
+}
+
+.orbital-launchpad[data-armed="true"] .orbital-flame,
+.orbital-launchpad[data-state="pressed"] .orbital-flame {
+  transform: scaleY(0.78);
+  opacity: 1;
+}
+
+.orbital-launchpad[data-armed="true"] .orbital-flame-outer,
+.orbital-launchpad[data-armed="true"] .orbital-flame-inner,
+.orbital-launchpad[data-state="pressed"] .orbital-flame-outer,
+.orbital-launchpad[data-state="overcharge"] .orbital-flame-outer,
+.orbital-launchpad[data-state="overcharge"] .orbital-flame-inner,
+.orbital-launchpad[data-state="launch"] .orbital-flame-outer,
+.orbital-launchpad[data-state="launch"] .orbital-flame-inner {
+  animation: orbital-flicker 130ms ease-in-out infinite alternate;
+}
+
+.orbital-launchpad[data-armed="true"] .orbital-flame-inner,
+.orbital-launchpad[data-state="overcharge"] .orbital-flame-inner,
+.orbital-launchpad[data-state="launch"] .orbital-flame-inner {
+  animation-duration: 90ms;
+  animation-delay: -40ms;
+}
+
+.orbital-launchpad[data-armed="true"][data-state="idle"] .orbital-ship-svg {
+  animation: orbital-idle-tremor 240ms linear infinite;
+}
+
+/* Press: lock into the launch clamp */
+.orbital-launchpad[data-state="pressed"] .orbital-ship,
+.orbital-launchpad[data-state="overcharge"] .orbital-ship {
+  transform: translate3d(0, 3.5px, 0) scale(0.92, 1.06);
+  transition: transform 90ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Hold > 280ms: amber overdrive */
+.orbital-launchpad[data-state="overcharge"] .orbital-flame {
+  transform: scaleY(1.45);
+  opacity: 1;
+}
+
+.orbital-launchpad[data-state="overcharge"] .orbital-ship-svg {
+  animation: orbital-charge-tremor 110ms linear infinite;
+}
+
+/* Liftoff: squat, then punch up out of the glass base */
+.orbital-launchpad[data-state="launch"] .orbital-ship {
+  transition: none;
+  animation: orbital-liftoff var(--flight-ms) linear forwards;
+}
+
+.orbital-launchpad[data-state="launch"] .orbital-flame {
+  transform: scaleY(1.7);
+  opacity: 1;
+  transition-duration: 90ms;
+}
+
+.orbital-launchpad[data-state="launch"] .orbital-plume {
+  animation: orbital-plume var(--flight-ms) linear forwards;
+}
+
+.orbital-launchpad[data-state="returning"] .orbital-ship {
+  transition: none;
+  animation: orbital-return 460ms var(--orb-spring) both;
+}
+
+/* ---- Mach shockwaves & stardust ---- */
+.orbital-shockwave {
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid var(--orb-g2);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.orbital-shockwave + .orbital-shockwave {
+  border-color: var(--orb-f2);
+}
+
+.orbital-shockwave.is-firing {
+  animation: orbital-shock 620ms var(--orb-out) var(--shock-delay) both;
+}
+
+.orbital-shockwave + .orbital-shockwave.is-firing {
+  animation-delay: calc(var(--shock-delay) + 120ms);
+}
+
+.orbital-sparks {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + var(--orb-size) * 0.17);
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.orbital-spark {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--s, 3px);
+  height: var(--s, 3px);
+  margin: calc(var(--s, 3px) / -2) 0 0 calc(var(--s, 3px) / -2);
+  border-radius: 50%;
+  background: var(--c, #38bdf8);
+  box-shadow: 0 0 6px var(--c, #38bdf8);
+  opacity: 0;
+  animation: orbital-spark var(--life, 700ms) var(--orb-out) var(--d, 0ms) both;
+}
+
+.orbital-spark[data-shape="shard"] {
+  border-radius: 1px;
+  transform: rotate(45deg);
+}
+
+/* ---- Telemetry HUD (slides out to the left only) ---- */
+.orbital-hud {
+  position: absolute;
+  right: calc(100% + 10px);
+  top: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--orb-border);
+  border-radius: 999px;
+  background: var(--orb-glass);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: var(--orb-hud-shadow);
+  color: var(--orb-ink);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(10px, -50%, 0) scale(0.96);
+  transform-origin: 100% 50%;
+  transition: opacity 150ms var(--orb-in), transform 180ms var(--orb-in);
+}
+
+.orbital-launchpad[data-hud="open"] .orbital-hud {
+  opacity: 1;
+  transform: translate3d(0, -50%, 0);
+  transition: opacity 200ms var(--orb-out), transform 380ms var(--orb-spring);
+}
+
+.orbital-hud-head {
+  color: var(--orb-accent);
+  font-weight: 700;
+}
+
+.orbital-hud-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.4;
+}
+
+.orbital-hud[data-split="false"] .orbital-hud-dot,
+.orbital-hud-text:empty {
+  display: none;
+}
+
+.orbital-launchpad[data-state="overcharge"] .orbital-hud-head { color: var(--orb-flare); }
+.orbital-launchpad[data-complete="true"]:not([data-state="overcharge"]) .orbital-hud-head { color: var(--orb-done); }
+
+/* ---- Keyframes ---- */
+@keyframes orbital-flicker {
+  from { transform: scale(1.04, 0.84); opacity: 0.86; }
+  to { transform: scale(0.94, 1.08); opacity: 1; }
+}
+
+@keyframes orbital-idle-tremor {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  25% { transform: translate3d(0.5px, -0.3px, 0); }
+  50% { transform: translate3d(-0.4px, 0.4px, 0); }
+  75% { transform: translate3d(0.3px, 0.5px, 0); }
+}
+
+@keyframes orbital-charge-tremor {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  25% { transform: translate3d(0.8px, -0.4px, 0); }
+  50% { transform: translate3d(-0.7px, 0.5px, 0); }
+  75% { transform: translate3d(0.5px, 0.7px, 0); }
+}
+
+@keyframes orbital-flare-pulse {
+  from { box-shadow: var(--orb-shadow), 0 0 0 3px rgba(249, 115, 22, 0.1), 0 0 20px -6px var(--orb-flare-glow); }
+  to { box-shadow: var(--orb-shadow), 0 0 0 4px rgba(249, 115, 22, 0.18), 0 0 34px -2px var(--orb-flare-glow); }
+}
+
+@keyframes orbital-liftoff {
+  0% { transform: translate3d(0, 3.5px, 0) scale(0.92, 1.06); opacity: 1; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }
+  13% { transform: translate3d(0, 4px, 0) scale(0.9, 1.08); opacity: 1; animation-timing-function: cubic-bezier(0.3, 0, 0.12, 1); }
+  56% { transform: translate3d(0, -64px, 0) scale(1.08); opacity: 1; animation-timing-function: cubic-bezier(0.4, 0, 1, 1); }
+  100% { transform: translate3d(0, -104px, 0) scale(0.86); opacity: 0; }
+}
+
+@keyframes orbital-plume {
+  0%, 13% { opacity: 0; transform: scaleY(0); }
+  30% { opacity: 1; transform: scaleY(1.25); }
+  62% { opacity: 0.85; transform: scaleY(1.6); }
+  100% { opacity: 0; transform: scaleY(0.6); }
+}
+
+@keyframes orbital-return {
+  from { transform: translate3d(0, 16px, 0) scale(0.84); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+@keyframes orbital-shock {
+  0% { opacity: 0.9; transform: scale(0.94); border-width: 2px; }
+  100% { opacity: 0; transform: scale(2.05); border-width: 0.5px; }
+}
+
+@keyframes orbital-spark {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) scale(0.4); }
+  12% { opacity: 1; transform: translate3d(calc(var(--tx) * 0.14), calc(var(--ty) * 0.14), 0) scale(1.15); }
+  100% { opacity: 0; transform: translate3d(var(--tx), var(--ty), 0) scale(0.3); }
+}
+
+@keyframes orbital-star-burst {
+  0% { opacity: 0; transform: scale(0) rotate(-45deg); }
+  38% { opacity: 1; transform: scale(1.45) rotate(0deg); }
+  62% { opacity: 1; transform: scale(0.9) rotate(8deg); }
+  100% { opacity: 0.92; transform: scale(0.72) rotate(0deg); }
+}
+
+/* ---- Phone: compact 46px disc, safe-area aware; the HUD only flashes, never on hover ---- */
+@media (max-width: 767.98px) {
+  .orbital-launchpad {
+    --orb-size: 46px;
+    --orb-ship-w: 20px;
+    --orb-ship-h: 25px;
+    right: 16px;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  }
+
+  html[data-scroll-locked="true"] .orbital-launchpad {
+    right: calc(16px + var(--fixed-scrollbar-comp, 0px));
+  }
+
+  .orbital-hud {
+    right: calc(100% + 8px);
+    height: 28px;
+    padding: 0 11px;
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbital-launchpad,
+  .orbital-launchpad[data-visible="true"] {
+    transform: none;
+    transition: opacity 1ms linear;
+  }
+
+  .orbital-launchpad .orbital-ship,
+  .orbital-launchpad .orbital-ship-svg,
+  .orbital-launchpad .orbital-ship-mag {
+    transform: none !important;
+    animation: none !important;
+  }
+
+  .orbital-launchpad .orbital-flame,
+  .orbital-launchpad .orbital-plume,
+  .orbital-shockwave,
+  .orbital-sparks {
+    display: none;
+  }
+
+  .orbital-launchpad .orbital-pad {
+    transform: none;
+    animation: none !important;
+  }
+
+  .orbital-launchpad[data-complete="true"] .orbital-star {
+    animation: none;
+  }
+
+  .orbital-hud,
+  .orbital-launchpad[data-hud="open"] .orbital-hud {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+@media print {
+  .orbital-launchpad {
+    display: none !important;
+  }
+}

@@ -2197,4 +2197,363 @@
       });
     }
   });
+
+  /* ========================================================================
+     Orbital Thruster · Back-to-Top Launchpad (article & tutorial pages)
+     States: idle | pressed | overcharge | launch | returning. Every visual beat
+     is a CSS animation; JS only flips data attributes, drives the reading ring
+     and the rAF scroll, and resets on animationend (no timers in the flight path).
+     ======================================================================== */
+  (() => {
+    const pad = document.querySelector("[data-orbital-launchpad]");
+    if (!pad) return;
+    const btn = pad.querySelector(".orbital-pad");
+    const ship = pad.querySelector(".orbital-ship");
+    const arc = pad.querySelector(".orbital-arc");
+    const hud = pad.querySelector(".orbital-hud");
+    const hudHead = pad.querySelector(".orbital-hud-head");
+    const hudText = pad.querySelector(".orbital-hud-text");
+    const sparkLayer = pad.querySelector(".orbital-sparks");
+    const shocks = [...pad.querySelectorAll(".orbital-shockwave")];
+    if (!btn || !ship || !arc) return;
+    const article = document.querySelector("article.prose");
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const SHOW_AT = 260;
+    const COMPLETE_AT = 0.985;
+    const HOLD_MS = 280;
+    const SQUAT_MS = 90;
+    const MAG_RADIUS = 92;
+    const labels = { idle: pad.dataset.labelIdle || "{pct}%", charge: pad.dataset.labelCharge || "", done: pad.dataset.labelDone || "100%" };
+    const SPARK_COLORS = ["#38bdf8", "#f97316", "#2dd4bf", "#fde047", "#0ea5e9", "#14b8a6", "#fb923c"];
+
+    let state = "idle";
+    let visible = false;
+    let progress = 0;
+    let complete = false;
+    let completeFlashed = false;
+    let hover = false;
+    let focused = false;
+    let flashTimer = 0;
+    let holdTimer = 0;
+    let suppressClick = false;
+    let ticking = false;
+    let flight = 0;
+    let articleTop = 0;
+    let articleSpan = 1;
+    let lastY = window.scrollY;
+    let scrollingUp = false;
+    const phoneLayout = window.matchMedia("(max-width: 767.98px)");
+
+    const setState = (next) => {
+      state = next;
+      pad.dataset.state = next;
+    };
+
+    const measure = () => {
+      if (!article) return;
+      const rect = article.getBoundingClientRect();
+      articleTop = rect.top + window.scrollY;
+      articleSpan = Math.max(1, rect.height);
+    };
+
+    const renderHud = () => {
+      const template = state === "overcharge" ? labels.charge : complete ? labels.done : labels.idle;
+      const text = template.replace("{pct}", String(Math.round(progress * 100)));
+      const cut = text.indexOf(" · ");
+      const head = cut < 0 ? text : text.slice(0, cut);
+      const tail = cut < 0 ? "" : text.slice(cut + 3);
+      if (hudHead.textContent !== head) hudHead.textContent = head;
+      if (hudText.textContent !== tail) hudText.textContent = tail;
+      hud.dataset.split = String(cut >= 0);
+    };
+
+    const syncHud = () => {
+      const armed = visible && (hover || focused);
+      pad.dataset.armed = String(armed);
+      const open = visible && (armed || state === "overcharge" || flashTimer !== 0);
+      pad.dataset.hud = open ? "open" : "closed";
+      if (open) renderHud();
+    };
+
+    const flashComplete = () => {
+      clearTimeout(flashTimer);
+      flashTimer = window.setTimeout(() => {
+        flashTimer = 0;
+        syncHud();
+      }, 2200);
+      syncHud();
+    };
+
+    /* -- Magnetic parallax: base ±6px, ship ±9px + ±7deg tilt, spring back on exit -- */
+    const mag = { x: 0, y: 0, sx: 0, sy: 0, tilt: 0, tx: 0, ty: 0, tsx: 0, tsy: 0, ttilt: 0 };
+    let magRaf = 0;
+    const writeMagnet = () => {
+      pad.style.setProperty("--mag-x", `${mag.x.toFixed(2)}px`);
+      pad.style.setProperty("--mag-y", `${mag.y.toFixed(2)}px`);
+      pad.style.setProperty("--ship-x", `${mag.sx.toFixed(2)}px`);
+      pad.style.setProperty("--ship-y", `${mag.sy.toFixed(2)}px`);
+      pad.style.setProperty("--ship-tilt", `${mag.tilt.toFixed(2)}deg`);
+    };
+    const stepMagnet = () => {
+      const keys = [["x", "tx", 0.18], ["y", "ty", 0.18], ["sx", "tsx", 0.24], ["sy", "tsy", 0.24], ["tilt", "ttilt", 0.22]];
+      let moving = false;
+      for (const [key, target, k] of keys) {
+        const diff = mag[target] - mag[key];
+        if (Math.abs(diff) > 0.02) {
+          mag[key] += diff * k;
+          moving = true;
+        } else {
+          mag[key] = mag[target];
+        }
+      }
+      writeMagnet();
+      magRaf = moving ? requestAnimationFrame(stepMagnet) : 0;
+    };
+    const aimMagnet = (nx, ny) => {
+      const len = Math.hypot(nx, ny);
+      const scale = len > 1 ? 1 / len : 1;
+      mag.tx = nx * scale * 6;
+      mag.ty = ny * scale * 6;
+      mag.tsx = nx * scale * 9;
+      mag.tsy = ny * scale * 9;
+      mag.ttilt = Math.max(-1, Math.min(1, nx)) * 7;
+      if (!magRaf) magRaf = requestAnimationFrame(stepMagnet);
+    };
+    const releaseMagnet = () => aimMagnet(0, 0);
+
+    window.addEventListener("pointermove", (event) => {
+      if (!visible || event.pointerType !== "mouse" || !finePointer.matches || prefersReducedMotion()) return;
+      if (state === "launch" || state === "returning") return;
+      const rect = pad.getBoundingClientRect();
+      const dx = event.clientX - (rect.left + rect.width / 2);
+      const dy = event.clientY - (rect.top + rect.height / 2);
+      if (Math.hypot(dx, dy) > MAG_RADIUS) {
+        if (mag.tx || mag.ty || mag.ttilt) releaseMagnet();
+        return;
+      }
+      // 1.6x gain so the pull reaches its cap well inside the field.
+      aimMagnet((dx / MAG_RADIUS) * 1.6, (dy / MAG_RADIUS) * 1.6);
+    }, { passive: true });
+    document.documentElement.addEventListener("pointerleave", releaseMagnet);
+
+    /* -- Reading progress, visibility and the 100% resonance -- */
+    const update = () => {
+      ticking = false;
+      const y = window.scrollY;
+      const raw = article
+        ? (y + window.innerHeight - articleTop) / articleSpan
+        : y / Math.max(1, docEl.scrollHeight - window.innerHeight);
+      progress = Math.min(1, Math.max(0, raw));
+      arc.style.strokeDashoffset = (100 - progress * 100).toFixed(2);
+
+      // Phones: the disc sits over full-width text, so it steps aside while reading down
+      // and docks back on any scroll up, at 100% or mid-flight.
+      if (y < lastY - 6) scrollingUp = true;
+      else if (y > lastY + 6) scrollingUp = false;
+      if (Math.abs(y - lastY) > 6) lastY = y;
+      const dodging = phoneLayout.matches && !scrollingUp && progress < COMPLETE_AT && state !== "launch";
+      const nowVisible = y >= SHOW_AT && !dodging;
+      if (nowVisible !== visible) {
+        visible = nowVisible;
+        pad.dataset.visible = String(visible);
+        pad.inert = !visible;
+        if (!visible) {
+          hover = false;
+          clearTimeout(holdTimer);
+          releaseMagnet();
+          if (state === "pressed" || state === "overcharge" || state === "returning") resetIdle();
+        }
+      }
+
+      const nowComplete = progress >= COMPLETE_AT;
+      if (nowComplete !== complete) {
+        complete = nowComplete;
+        pad.dataset.complete = String(complete);
+        if (complete && visible && !completeFlashed && state !== "launch") {
+          completeFlashed = true;
+          flashComplete();
+        }
+      }
+      syncHud();
+    };
+    const requestUpdate = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    };
+
+    /* -- Custom rAF flight: 1 - (1 - t)^3.4, handed back on wheel / touch / keys -- */
+    const cancelFlight = () => {
+      if (!flight) return;
+      cancelAnimationFrame(flight);
+      flight = 0;
+    };
+    const startFlight = (duration, delay) => {
+      cancelFlight();
+      const from = window.scrollY;
+      const t0 = performance.now() + delay;
+      const step = (now) => {
+        const t = Math.min(1, Math.max(0, (now - t0) / duration));
+        const eased = 1 - Math.pow(1 - t, 3.4);
+        window.scrollTo({ top: from * (1 - eased), behavior: "instant" });
+        flight = t < 1 ? requestAnimationFrame(step) : 0;
+      };
+      flight = requestAnimationFrame(step);
+    };
+    const NAV_KEYS = new Set(["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "]);
+    window.addEventListener("wheel", cancelFlight, { passive: true });
+    window.addEventListener("touchstart", cancelFlight, { passive: true });
+    window.addEventListener("touchmove", cancelFlight, { passive: true });
+    window.addEventListener("keydown", (event) => {
+      if (flight && NAV_KEYS.has(event.key) && event.target !== btn) cancelFlight();
+    });
+
+    const spawnSparks = (count, overcharged, delay) => {
+      if (!sparkLayer) return;
+      const frag = document.createDocumentFragment();
+      const spread = overcharged ? 1.32 : 1.08;
+      for (let i = 0; i < count; i++) {
+        const spark = document.createElement("span");
+        spark.className = "orbital-spark";
+        if (i % 3 === 2) spark.dataset.shape = "shard";
+        // Fan centred straight down from the nozzle (screen y grows downward).
+        const angle = Math.PI / 2 + ((i / Math.max(1, count - 1)) * 2 - 1) * spread + (Math.random() - 0.5) * 0.28;
+        const dist = (overcharged ? 38 : 30) + Math.random() * (overcharged ? 42 : 30);
+        const size = 2 + Math.random() * (overcharged ? 2.6 : 2);
+        spark.style.setProperty("--tx", `${(Math.cos(angle) * dist).toFixed(1)}px`);
+        spark.style.setProperty("--ty", `${(Math.sin(angle) * dist * 0.78).toFixed(1)}px`);
+        spark.style.setProperty("--s", `${size.toFixed(1)}px`);
+        spark.style.setProperty("--c", SPARK_COLORS[i % SPARK_COLORS.length]);
+        spark.style.setProperty("--d", `${Math.round(delay + Math.random() * 60)}ms`);
+        spark.style.setProperty("--life", `${Math.round(560 + Math.random() * 260)}ms`);
+        spark.addEventListener("animationend", () => spark.remove(), { once: true });
+        frag.appendChild(spark);
+      }
+      sparkLayer.appendChild(frag);
+    };
+
+    const fireShockwaves = (overcharged) => {
+      shocks.forEach((ring, index) => {
+        ring.classList.remove("is-firing");
+        if (index > 0 && !overcharged) return;
+        void ring.offsetWidth;
+        ring.classList.add("is-firing");
+      });
+    };
+    shocks.forEach((ring) => ring.addEventListener("animationend", () => ring.classList.remove("is-firing")));
+
+    const resetIdle = () => {
+      clearTimeout(holdTimer);
+      pad.dataset.overcharge = "false";
+      setState("idle");
+      syncHud();
+    };
+
+    const launch = (overcharged) => {
+      clearTimeout(holdTimer);
+      if (prefersReducedMotion()) {
+        resetIdle();
+        window.scrollTo({ top: 0, behavior: "instant" });
+        return;
+      }
+      if (state === "launch") return;
+      const squat = overcharged ? 0 : SQUAT_MS;
+      const flightMs = overcharged ? 420 : 560;
+      releaseMagnet();
+      pad.dataset.overcharge = String(overcharged);
+      pad.style.setProperty("--flight-ms", `${flightMs + squat}ms`);
+      pad.style.setProperty("--shock-delay", `${squat}ms`);
+      setState("launch");
+      syncHud();
+      fireShockwaves(overcharged);
+      spawnSparks(overcharged ? 18 : 12, overcharged, squat);
+      startFlight(flightMs, squat);
+    };
+
+    ship.addEventListener("animationend", (event) => {
+      if (event.target !== ship) return;
+      if (event.animationName === "orbital-liftoff") {
+        pad.dataset.overcharge = "false";
+        // Arrived (hidden): park silently in the hangar. Interrupted: glide back in.
+        if (visible) setState("returning");
+        else setState("idle");
+        syncHud();
+      } else if (event.animationName === "orbital-return") {
+        setState("idle");
+        syncHud();
+      }
+    });
+
+    /* -- Press, hold-to-overcharge, release -- */
+    btn.addEventListener("pointerdown", (event) => {
+      suppressClick = false;
+      if (event.button !== 0 || prefersReducedMotion()) return;
+      if (state !== "idle" && state !== "returning") return;
+      setState("pressed");
+      syncHud();
+      clearTimeout(holdTimer);
+      holdTimer = window.setTimeout(() => {
+        if (state !== "pressed") return;
+        pad.dataset.overcharge = "true";
+        setState("overcharge");
+        syncHud();
+      }, HOLD_MS);
+    });
+    btn.addEventListener("pointerup", (event) => {
+      if (event.button !== 0 || (state !== "pressed" && state !== "overcharge")) return;
+      suppressClick = true;
+      launch(state === "overcharge");
+    });
+    btn.addEventListener("pointercancel", () => {
+      if (state === "pressed" || state === "overcharge") resetIdle();
+    });
+    btn.addEventListener("click", () => {
+      // Pointer presses already launched on pointerup; this path serves Enter / Space.
+      if (suppressClick) {
+        suppressClick = false;
+        return;
+      }
+      launch(false);
+    });
+    btn.addEventListener("contextmenu", (event) => event.preventDefault());
+
+    btn.addEventListener("pointerenter", (event) => {
+      if (event.pointerType !== "mouse" || !finePointer.matches) return;
+      hover = true;
+      syncHud();
+    });
+    btn.addEventListener("pointerleave", (event) => {
+      if (event.pointerType === "mouse") {
+        hover = false;
+        if ((event.buttons & 1) && (state === "pressed" || state === "overcharge")) resetIdle();
+        syncHud();
+      }
+    });
+    btn.addEventListener("focus", () => {
+      focused = btn.matches(":focus-visible");
+      syncHud();
+    });
+    btn.addEventListener("blur", () => {
+      focused = false;
+      syncHud();
+    });
+
+    measure();
+    update();
+    window.addEventListener("scroll", requestUpdate, { passive: true });
+    window.addEventListener("resize", () => {
+      measure();
+      requestUpdate();
+    }, { passive: true });
+    window.addEventListener("load", () => {
+      measure();
+      requestUpdate();
+    }, { once: true });
+    if (article && "ResizeObserver" in window) {
+      new ResizeObserver(() => {
+        measure();
+        requestUpdate();
+      }).observe(article);
+    }
+  })();
 })();

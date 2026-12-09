@@ -450,6 +450,49 @@ function authorInquiry(locale) {
   return `<div class="author-inquiry"><a class="author-inquiry-link" href="mailto:${CONTACT_EMAIL}">${envelope}<span><small>${escapeHtml(ed.inquiryLabel)}</small><span class="author-inquiry-address">${CONTACT_EMAIL}</span></span></a><button type="button" class="email-copy" data-copy-email="${CONTACT_EMAIL}" data-copied="false" data-copied-label="${escapeHtml(ed.emailCopied)}" aria-label="${escapeHtml(ed.copyEmail)}" title="${escapeHtml(ed.copyEmail)}"><span class="share-swap">${copy}${check}</span></button><span class="email-copy-status" role="status"></span></div>`;
 }
 
+// Orbital Thruster back-to-top launchpad, article and tutorial reading pages only.
+// HUD templates: "{pct}" is the live reading percentage; " · " splits the accent head from the label.
+const ORBITAL_COPY = {
+  "zh-CN": { label: "回到页面顶部", idle: "{pct}% · 发射回顶", charge: "超载蓄力 · 松开升空", done: "100% ✓ · 完读升空" },
+  "zh-TW": { label: "回到頁面頂部", idle: "{pct}% · 發射回頂", charge: "超載蓄力 · 鬆開升空", done: "100% ✓ · 完讀升空" },
+  en: { label: "Back to top", idle: "{pct}% · Lift off", charge: "Overdrive · Release!", done: "100% ✓ · Mission complete" },
+  ja: { label: "ページの先頭へ戻る", idle: "{pct}% · トップへ発射", charge: "フルチャージ · 発射！", done: "100% ✓ · 読了リフトオフ" },
+  ko: { label: "맨 위로 이동", idle: "{pct}% · 맨 위로 발사", charge: "풀차지 · 발사!", done: "100% ✓ · 완독 리프트오프" },
+  es: { label: "Volver arriba", idle: "{pct}% · Despegar arriba", charge: "Sobrecarga · ¡Soltar!", done: "100% ✓ · Lectura completa" }
+};
+
+function orbitalLaunchpad(locale) {
+  const copy = ORBITAL_COPY[locale] || ORBITAL_COPY.en;
+  const [head, tail] = copy.idle.replace("{pct}", "0").split(" · ");
+  const stop = (offset, name) => `<stop offset="${offset}" class="orb-stop orb-${name}"/>`;
+  const ring = `<svg class="orbital-ring" viewBox="0 0 54 54" aria-hidden="true" focusable="false"><defs>`
+    + `<linearGradient id="orbital-arc-flow" gradientUnits="userSpaceOnUse" x1="27" y1="2" x2="27" y2="52">${stop(0, "g1")}${stop(0.5, "g2")}${stop(1, "g3")}</linearGradient>`
+    + `<linearGradient id="orbital-arc-done" gradientUnits="userSpaceOnUse" x1="27" y1="2" x2="27" y2="52">${stop(0, "c1")}${stop(0.55, "c2")}${stop(1, "c3")}</linearGradient>`
+    + `<linearGradient id="orbital-arc-flare" gradientUnits="userSpaceOnUse" x1="27" y1="2" x2="27" y2="52">${stop(0, "f1")}${stop(0.5, "f2")}${stop(1, "f3")}</linearGradient>`
+    + `</defs><circle class="orbital-track" cx="27" cy="27" r="24"/><circle class="orbital-ticks" cx="27" cy="27" r="20.5" pathLength="72"/>`
+    + `<g class="orbital-compass"><circle cx="27" cy="6.5" r="1.15"/><circle cx="47.5" cy="27" r="0.9"/><circle cx="27" cy="47.5" r="0.9"/><circle cx="6.5" cy="27" r="0.9"/></g>`
+    + `<circle class="orbital-arc" cx="27" cy="27" r="24" pathLength="100" transform="rotate(-90 27 27)"/>`
+    + `<path class="orbital-star" d="M27 -1.4C27.4 1.5 28.5 2.6 31.4 3C28.5 3.4 27.4 4.5 27 7.4C26.6 4.5 25.5 3.4 22.6 3C25.5 2.6 26.6 1.5 27 -1.4Z"/></svg>`;
+  const ship = `<svg class="orbital-ship-svg" viewBox="0 0 32 40" aria-hidden="true" focusable="false"><defs>`
+    + `<linearGradient id="orbital-wing" x1="0" y1="0" x2="0" y2="1">${stop(0, "w1")}${stop(1, "w2")}</linearGradient>`
+    + `<radialGradient id="orbital-window" cx="0.38" cy="0.34" r="0.8">${stop(0, "p1")}${stop(1, "p2")}</radialGradient>`
+    + `<linearGradient id="orbital-flame-hot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbeb"/><stop offset="0.38" stop-color="#fde047"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>`
+    + `<linearGradient id="orbital-flame-glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdba74"/><stop offset="0.55" stop-color="#f97316"/><stop offset="1" stop-color="#f97316" stop-opacity="0"/></linearGradient>`
+    + `</defs><g class="orbital-flame"><path class="orbital-flame-outer" d="M12.9 29.2C12.6 32.6 14.4 36.6 16 39.6C17.6 36.6 19.4 32.6 19.1 29.2Z"/><path class="orbital-flame-inner" d="M14.3 29.2C14.2 31.6 15.1 34 16 35.8C16.9 34 17.8 31.6 17.7 29.2Z"/></g>`
+    + `<path class="orbital-wing" d="M10.4 16.4L4.3 25.2C3.8 26 4.3 27 5.3 27H10.4Z"/><path class="orbital-wing" d="M21.6 16.4L27.7 25.2C28.2 26 27.7 27 26.7 27H21.6Z"/>`
+    + `<path class="orbital-nozzle" d="M12.4 26.6H19.6L18.7 29.4H13.3Z"/>`
+    + `<path class="orbital-hull" d="M16 1.6C20.6 5.4 22.2 11.6 22.2 18.6V25C22.2 26.2 21.4 27 20.2 27H11.8C10.6 27 9.8 26.2 9.8 25V18.6C9.8 11.6 11.4 5.4 16 1.6Z"/>`
+    + `<path class="orbital-nose" d="M16 1.6C18.4 3.6 20 6.3 20.9 9.2H11.1C12 6.3 13.6 3.6 16 1.6Z"/>`
+    + `<rect class="orbital-band" x="9.8" y="21.4" width="12.4" height="1.3" rx="0.4"/>`
+    + `<path class="orbital-fin" d="M16 23.6V28.6"/>`
+    + `<circle class="orbital-window" cx="16" cy="14.4" r="3.3"/><ellipse class="orbital-glint" cx="14.9" cy="13.3" rx="1.15" ry="0.8" transform="rotate(-28 14.9 13.3)"/></svg>`;
+  return `<div class="orbital-launchpad" data-orbital-launchpad data-pagefind-ignore data-visible="false" data-state="idle" data-hud="closed" data-armed="false" data-complete="false" data-overcharge="false" data-label-idle="${escapeHtml(copy.idle)}" data-label-charge="${escapeHtml(copy.charge)}" data-label-done="${escapeHtml(copy.done)}" inert>`
+    + `<span class="orbital-hud" aria-hidden="true"><span class="orbital-hud-head">${escapeHtml(head)}</span><i class="orbital-hud-dot"></i><span class="orbital-hud-text">${escapeHtml(tail)}</span></span>`
+    + `<span class="orbital-shockwave" aria-hidden="true"></span><span class="orbital-shockwave" aria-hidden="true"></span>`
+    + `<button type="button" class="orbital-pad" aria-label="${escapeHtml(copy.label)}">${ring}<span class="orbital-ship-mag" aria-hidden="true"><span class="orbital-ship"><span class="orbital-plume"></span>${ship}</span></span></button>`
+    + `<span class="orbital-sparks" aria-hidden="true"></span></div>`;
+}
+
 function siteFooter(locale) {
   const text = LOCALES[locale];
   const ed = EDITORIAL_COPY[locale];
@@ -778,6 +821,7 @@ function renderArticle(post, siblingPosts = []) {
       ${toc || seriesNav.sidebar ? `<aside class="content-sidebar" data-pagefind-ignore>${seriesNav.sidebar}${toc ? `<nav class="content-toc" aria-label="${escapeHtml(TUTORIAL_COPY[post.locale].toc)}"><strong>${escapeHtml(TUTORIAL_COPY[post.locale].toc)}</strong>${toc}</nav>` : ""}</aside>` : ""}
     </div>
   </main>
+  ${orbitalLaunchpad(post.locale)}
   ${siteFooter(post.locale)}
   ${toc ? '<script type="module" src="/assets/js/toc.js"></script>' : ""}
 </body></html>\n`;
