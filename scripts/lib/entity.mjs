@@ -38,6 +38,7 @@ export const PERSON_LD = Object.freeze({
   ],
   subjectOf: [
     { '@type': 'SoftwareSourceCode', name: 'LayQ Skill', codeRepository: layqSkillRepo, author: { '@id': PERSON_ID } },
+    { '@type': 'SoftwareSourceCode', name: 'Promo Style Library', codeRepository: 'https://github.com/CarGod/promo-style-library', url: 'https://luffyliu.com/promo-style-library/', author: { '@id': PERSON_ID } },
     { '@type': 'SoftwareSourceCode', name: 'FanFan Cards', codeRepository: 'https://github.com/CarGod/fanfan-cards', author: { '@id': PERSON_ID } },
     { '@type': 'SoftwareSourceCode', name: 'Product Advisory Council', codeRepository: 'https://github.com/CarGod/product-advisory-council', author: { '@id': PERSON_ID } },
     { '@type': 'SoftwareSourceCode', name: 'Luffy Video Download Helper', codeRepository: 'https://github.com/CarGod/luffy-video-download-helper', author: { '@id': PERSON_ID } }

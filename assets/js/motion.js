@@ -1963,6 +1963,112 @@
   });
 
   /* ========================================================================
+     10b. Promo Style Library Interactive Stage (Brand Recipes + Skill Copy)
+     ======================================================================== */
+  document.querySelectorAll("[data-promo-stage]").forEach((stage) => {
+    const segControl = stage.querySelector(".layq-seg-control");
+    const segThumb = stage.querySelector(".layq-seg-thumb");
+    const tabs = [...stage.querySelectorAll("[data-promo-tab]")];
+    const copyBtn = stage.querySelector("[data-promo-copy]");
+    const copyState = stage.querySelector(".layq-skill-state");
+    const modes = ["tech", "playful", "haute"];
+
+    let currentIdx = 1;
+    let isInteracting = false;
+    let manualReadyTimer = 0;
+    let autoTimer = 0;
+
+    const positionThumb = (btn) => {
+      if (!segControl || !segThumb || !btn) return;
+      const cRect = segControl.getBoundingClientRect();
+      const bRect = btn.getBoundingClientRect();
+      if (!bRect.width) return;
+      segThumb.style.setProperty("--seg-x", `${(bRect.left - cRect.left).toFixed(1)}px`);
+      segThumb.style.setProperty("--seg-w", `${bRect.width.toFixed(1)}px`);
+    };
+
+    const setMode = (mode) => {
+      const idx = Math.max(0, modes.indexOf(mode));
+      currentIdx = idx;
+      stage.dataset.promoMode = modes[idx];
+      tabs.forEach((tab) => {
+        const active = tab.dataset.promoTab === modes[idx];
+        tab.setAttribute("aria-selected", active ? "true" : "false");
+        if (active) positionThumb(tab);
+      });
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setMode(tab.dataset.promoTab);
+      });
+    });
+
+    if (copyBtn && copyState) {
+      copyBtn.addEventListener("click", async (e) => {
+        e.stopPropagation();
+        const cmd = copyBtn.dataset.copyText || "npx skills add CarGod/promo-style-library";
+        try {
+          await navigator.clipboard?.writeText(cmd);
+        } catch (_) {
+          // Ignore clipboard permissions in headless or restricted contexts
+        }
+        copyState.dataset.state = "ready";
+        clearTimeout(manualReadyTimer);
+        manualReadyTimer = window.setTimeout(() => {
+          manualReadyTimer = 0;
+          copyState.dataset.state = "idle";
+        }, 1800);
+      });
+    }
+
+    stage.querySelectorAll("[data-promo-card]").forEach((card) => {
+      card.addEventListener("click", () => {
+        const key = card.dataset.promoCard;
+        if (key === "left") setMode("tech");
+        else if (key === "center") setMode("playful");
+        else if (key === "right") setMode("haute");
+      });
+    });
+
+    stage.addEventListener("pointerenter", () => { isInteracting = true; });
+    stage.addEventListener("pointerleave", () => { isInteracting = false; });
+    stage.addEventListener("focusin", () => { isInteracting = true; });
+    stage.addEventListener("focusout", () => { isInteracting = false; });
+
+    const syncActiveThumb = () => {
+      const active = tabs.find((t) => t.getAttribute("aria-selected") === "true") || tabs[1];
+      positionThumb(active);
+    };
+
+    requestAnimationFrame(() => {
+      setMode("playful");
+      syncActiveThumb();
+    });
+
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(syncActiveThumb);
+    }
+    if ("ResizeObserver" in window && segControl) {
+      new ResizeObserver(syncActiveThumb).observe(segControl);
+    } else {
+      window.addEventListener("resize", syncActiveThumb, { passive: true });
+    }
+
+    if (!prefersReducedMotion()) {
+      autoTimer = window.setInterval(() => {
+        if (isInteracting || document.hidden) return;
+        const rect = stage.getBoundingClientRect();
+        if (rect.bottom < -120 || rect.top > window.innerHeight + 120) return;
+        setMode(modes[(currentIdx + 1) % modes.length]);
+      }, 2400);
+    }
+
+    window.addEventListener("pagehide", () => clearInterval(autoTimer), { once: true });
+  });
+
+  /* ========================================================================
      11. LayQ HoloFoilCard 3D Refraction + 3 Google-Style Playable Toys + Avatar Egg
      ======================================================================== */
   document.querySelectorAll("[data-holo-card]").forEach((card) => {

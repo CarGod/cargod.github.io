@@ -1,5 +1,6 @@
 import { videoHomeCard, renderVideo, videoPath, videoAlternates, videoCopy } from './lib/video.mjs';
 import { layqHomeCard } from './lib/layq.mjs';
+import { promoStyleHomeCard } from './lib/promo-style.mjs';
 import { renderHeroProfileAuthor } from './lib/holo-toys.mjs';
 import { fingerprintStylesheets } from './lib/stylesheets.mjs';
 import { councilLocales, localizedCouncil, councilPath, councilAlternates } from './lib/council-i18n.mjs';
@@ -1007,6 +1008,7 @@ function entryHome(locale, content, alternates, localizedPosts = [], localizedTu
             <img src="/assets/fanfan/fanfan-mode.png" width="1280" height="800" loading="lazy" decoding="async" alt="${escapeHtml(content.work.productName)}">
           </a>
         </article>
+        ${promoStyleHomeCard(locale)}
         <div class="work-bento-pair">
           ${councilHomeCard(locale)}
           ${videoHomeCard(locale)}

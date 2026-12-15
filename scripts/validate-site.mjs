@@ -27,11 +27,13 @@ const routeFor = (file) => {
   if (relative.endsWith("/index.html")) return `/${relative.slice(0, -10)}`;
   return `/${relative}`;
 };
+const EXTERNAL_SITE_PREFIXES = ["/promo-style-library"];
 const fileForUrl = (raw, current = "/") => {
   let url;
   try { url = new URL(raw, `${SITE_URL}${current}`); } catch { return null; }
   if (url.origin !== SITE_URL) return null;
   const pathname = decodeURIComponent(url.pathname);
+  if (EXTERNAL_SITE_PREFIXES.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`))) return null;
   if (pathname.endsWith("/")) return path.join(OUT, pathname.slice(1), "index.html");
   return path.join(OUT, pathname.slice(1));
 };
