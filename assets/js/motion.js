@@ -1963,17 +1963,25 @@
   });
 
   /* ========================================================================
-     10b. Promo Style Library Interactive Stage (Brand Recipes + Skill Copy)
+     10b. Promo Style Library Cinema Monitor + NLE Timeline Stage
      ======================================================================== */
   document.querySelectorAll("[data-promo-stage]").forEach((stage) => {
-    const segControl = stage.querySelector(".layq-seg-control");
-    const segThumb = stage.querySelector(".layq-seg-thumb");
+    const segControl = stage.querySelector(".promo-seg-control");
+    const segThumb = stage.querySelector(".promo-seg-thumb");
     const tabs = [...stage.querySelectorAll("[data-promo-tab]")];
     const copyBtn = stage.querySelector("[data-promo-copy]");
-    const copyState = stage.querySelector(".layq-skill-state");
-    const modes = ["tech", "playful", "haute"];
+    const copyState = stage.querySelector(".promo-skill-state");
+    const hudModeEl = stage.querySelector("[data-promo-hud-mode]");
+    const timecodeEl = stage.querySelector("[data-promo-timecode]");
+    const bpmEl = stage.querySelector("[data-promo-bpm]");
+    const modes = ["apple", "duolingo", "ghibli"];
+    const modeMeta = {
+      apple: { label: "APPLE KEYNOTE", tc: "00:08:14:24", bpm: "116 BPM · BEAT-LOCK" },
+      duolingo: { label: "DUOLINGO LAUNCH", tc: "00:12:06:18", bpm: "124 BPM · BEAT-LOCK" },
+      ghibli: { label: "GHIBLI HYBRID · v1.5.0", tc: "00:16:22:09", bpm: "84 BPM · HYBRID" }
+    };
 
-    let currentIdx = 1;
+    let currentIdx = 0;
     let isInteracting = false;
     let manualReadyTimer = 0;
     let autoTimer = 0;
@@ -1989,10 +1997,15 @@
 
     const setMode = (mode) => {
       const idx = Math.max(0, modes.indexOf(mode));
+      const activeMode = modes[idx];
       currentIdx = idx;
-      stage.dataset.promoMode = modes[idx];
+      stage.dataset.promoMode = activeMode;
+      const meta = modeMeta[activeMode];
+      if (hudModeEl && meta) hudModeEl.textContent = meta.label;
+      if (timecodeEl && meta) timecodeEl.textContent = meta.tc;
+      if (bpmEl && meta) bpmEl.textContent = meta.bpm;
       tabs.forEach((tab) => {
-        const active = tab.dataset.promoTab === modes[idx];
+        const active = tab.dataset.promoTab === activeMode;
         tab.setAttribute("aria-selected", active ? "true" : "false");
         if (active) positionThumb(tab);
       });
@@ -2023,27 +2036,18 @@
       });
     }
 
-    stage.querySelectorAll("[data-promo-card]").forEach((card) => {
-      card.addEventListener("click", () => {
-        const key = card.dataset.promoCard;
-        if (key === "left") setMode("tech");
-        else if (key === "center") setMode("playful");
-        else if (key === "right") setMode("haute");
-      });
-    });
-
     stage.addEventListener("pointerenter", () => { isInteracting = true; });
     stage.addEventListener("pointerleave", () => { isInteracting = false; });
     stage.addEventListener("focusin", () => { isInteracting = true; });
     stage.addEventListener("focusout", () => { isInteracting = false; });
 
     const syncActiveThumb = () => {
-      const active = tabs.find((t) => t.getAttribute("aria-selected") === "true") || tabs[1];
+      const active = tabs.find((t) => t.getAttribute("aria-selected") === "true") || tabs[0];
       positionThumb(active);
     };
 
     requestAnimationFrame(() => {
-      setMode("playful");
+      setMode("apple");
       syncActiveThumb();
     });
 
@@ -2062,7 +2066,7 @@
         const rect = stage.getBoundingClientRect();
         if (rect.bottom < -120 || rect.top > window.innerHeight + 120) return;
         setMode(modes[(currentIdx + 1) % modes.length]);
-      }, 2400);
+      }, 3000);
     }
 
     window.addEventListener("pagehide", () => clearInterval(autoTimer), { once: true });
