@@ -1200,7 +1200,7 @@ async function build() {
   for (const locale of ['zh-CN','en']) {
     const url=videoPath(locale),t=videoCopy[locale];
     await write(`${url.slice(1)}index.html`,renderVideo({locale,head:baseHead({title:t.title,description:t.description,canonical:`${SITE_URL}${url}`,locale,alternates:videoAlternates}),header:siteHeader(locale,'',videoAlternates),footer:siteFooter(locale)}));
-    generatedPages.push({url,lastmod:'2026-09-22',locale,section:'products'});
+    generatedPages.push({url,lastmod:'2026-12-18',locale,section:'products'});
   }
   for (const locale of Object.keys(councilLocales)) {
     const url = councilPath(locale);

@@ -11,7 +11,7 @@ const COPY = {
       ['FanFan Cards privacy policy', '/en/fanfan-cards/privacy/', 'What data FanFan Cards stores locally and what is sent to your chosen AI provider.'],
       ['Product Advisory Council', '/en/product-advisory-council/', 'Open-source AI Skill with 18 product and AI analysis perspectives and 255 method cards for product decisions. Source: https://github.com/CarGod/product-advisory-council'],
       ['Promo Style Library', 'https://luffyliu.com/promo-style-library/', '26 cross-industry flagship, gaming, haute-luxury, and cinema art promo video style recipes across 8 categories (including v1.5.0 hybrid flow), interactive micro-motion gallery, and 60fps HyperFrames Agent Skill. Source: https://github.com/CarGod/promo-style-library'],
-      ['Luffy Video Downloader', '/en/luffy-video-download-helper/', 'Open-source Chrome / Edge extension to discover, preview and download videos (MP4, HLS), usable by local Agents via MCP; manual ZIP install. Source: https://github.com/CarGod/luffy-video-download-helper']
+      ['Luffy Video Downloader', '/en/luffy-video-download-helper/', 'Open-source Chrome / Edge extension (v0.5.1) to discover, preview and download videos, M4A audio and SRT/VTT subtitles (MP4, HLS, Bilibili DASH, YouTube, X), usable by local Agents via MCP; manual ZIP install. Source: https://github.com/CarGod/luffy-video-download-helper']
     ],
     tutorials: 'Tutorials', blog: 'Blog', optional: 'Optional',
     extra: [['Tutorials index', '/en/tutorials/', 'All tutorials.'], ['Blog index', '/en/blog/', 'All blog posts.'], ['RSS feed', '/en/index.xml', 'Latest English posts.'], ['Sitemap', '/sitemap.xml', 'All pages in every language.']]
@@ -26,7 +26,7 @@ const COPY = {
       ['翻翻词卡隐私政策', '/fanfan-cards/privacy/', '翻翻词卡在本机保存哪些数据，以及哪些内容会发往你选择的模型服务商。'],
       ['产品顾问团（Product Advisory Council）', '/product-advisory-council/', '帮你思考产品决策的开源 AI Skill：18 个产品与 AI 分析视角，完整技能含 255 张方法卡。源码：https://github.com/CarGod/product-advisory-council'],
       ['宣传片风格灵感库（Promo Style Library）', 'https://luffyliu.com/promo-style-library/', '26 套跨行业大品牌、游戏、奢品高定与电影艺术宣传片风格配方（覆盖 8 大类与 v1.5.0 混合流）、可视化微动效画廊与 HyperFrames 60fps Agent Skill。源码：https://github.com/CarGod/promo-style-library'],
-      ['Luffy 视频下载', '/luffy-video-download-helper/', '开源 Chrome / Edge 插件，在网页里发现、预览和下载视频（MP4、HLS），也能让本地 Agent 通过 MCP 调用；下载压缩包后手动安装。源码：https://github.com/CarGod/luffy-video-download-helper']
+      ['Luffy 视频下载', '/luffy-video-download-helper/', '开源 Chrome / Edge 插件（v0.5.1），在网页里发现、预览和下载视频、M4A 音频与 SRT/VTT 字幕（MP4、HLS、B 站 DASH、YouTube、X），也能让本地 Agent 通过 MCP 调用；下载压缩包后手动安装。源码：https://github.com/CarGod/luffy-video-download-helper']
     ],
     tutorials: '教程', blog: '博客', optional: '可选',
     extra: [['全部教程', '/tutorials/', '教程目录。'], ['全部博客', '/blog/', '博客目录。'], ['RSS', '/index.xml', '最新中文文章。'], ['站点地图', '/sitemap.xml', '全部语言的页面。']]
