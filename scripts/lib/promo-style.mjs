@@ -13,97 +13,91 @@ const esc = (s) =>
 
 const promoCopy = {
   'zh-CN': {
-    type: 'Promo Style Library · AI Skill',
+    type: 'Promo Style Library · Agent Skill',
     name: '宣传片风格灵感库',
-    summary:
-      '26 套跨行业大品牌、游戏与电影艺术宣传片风格配方，配备可视化微动效画廊与 HyperFrames 60fps 零卡顿 Agent Skill（含 Apple Keynote / Duolingo / Hermès / 米哈游 / 宫崎骏吉卜力 / v1.5.0 混合流等）。',
-    note: '覆盖科技硬件、SaaS、消费游戏、奢品高定与艺术电影等 8 大类，内置配乐 Prompt、BPM 节拍锁帧、跨风格混合流与 60fps 渲染红线。',
-    tags: ['26 套风格配方', '8 大行业与电影', 'v1.5.0 混合流', 'HyperFrames 60fps'],
+    summary: '先在画廊挑一套宣传片风格，再让 Agent 按导演蓝图为每一幕选择画面、转场和声音。',
+    note: '四层混合流将实拍、AI 透明素材、网页动效和音轨对齐到同一条时间轴。',
+    tags: ['26 套风格配方', '8 大类', 'v2.1.0', 'HyperFrames 60fps'],
     primaryCta: '打开在线画廊',
     secondaryCta: 'GitHub 仓库',
     stageLabel: 'Promo Style Library 电影监视器与时间轴演示舞台',
     tabs: ['Apple Keynote', 'Duolingo', 'Ghibli 混合流'],
-    hudBadge: '26 STYLES · 8 CATS',
+    hudBadge: '16:9 · PREVIEW',
     acts: ['01 开场', '02 铺垫', '03 爆发', '04 实证', '05 收尾'],
     copyLabel: 'Copy',
     readyLabel: 'Ready'
   },
   'zh-TW': {
-    type: 'Promo Style Library · AI Skill',
+    type: 'Promo Style Library · Agent Skill',
     name: '宣傳片風格靈感庫',
-    summary:
-      '26 套跨產業大品牌、遊戲與電影藝術宣傳片風格配方，配備視覺化微動效畫廊與 HyperFrames 60fps 零卡頓 Agent Skill（含 Apple Keynote / Duolingo / Hermès / 米哈遊 / 宮崎駿吉卜力 / v1.5.0 混合流等）。',
-    note: '涵蓋科技硬體、SaaS、消費遊戲、奢品高訂與藝術電影等 8 大類，內建配樂 Prompt、BPM 節拍鎖幀、跨風格混合流與 60fps 渲染紅線。',
-    tags: ['26 套風格配方', '8 大產業與電影', 'v1.5.0 混合流', 'HyperFrames 60fps'],
+    summary: '先在畫廊挑一套宣傳片風格，再讓 Agent 依導演藍圖為每一幕選擇畫面、轉場和聲音。',
+    note: '四層混合流程將實拍、AI 去背素材、網頁動效和音軌對齊到同一條時間軸。',
+    tags: ['26 套風格配方', '8 大類', 'v2.1.0', 'HyperFrames 60fps'],
     primaryCta: '開啟線上畫廊',
     secondaryCta: 'GitHub 儲存庫',
     stageLabel: 'Promo Style Library 電影監視器與時間軸展示舞台',
     tabs: ['Apple Keynote', 'Duolingo', 'Ghibli 混合流'],
-    hudBadge: '26 STYLES · 8 CATS',
+    hudBadge: '16:9 · PREVIEW',
     acts: ['01 開場', '02 鋪墊', '03 爆發', '04 實證', '05 收尾'],
     copyLabel: 'Copy',
     readyLabel: 'Ready'
   },
   en: {
-    type: 'Promo Gallery · AI Skill',
+    type: 'Promo Gallery · Agent Skill',
     name: 'Promo Style Library',
-    summary:
-      '26 cross-industry flagship, gaming, luxury, and cinema art promo video style recipes, paired with a live micro-motion gallery and a 60fps HyperFrames Agent Skill (featuring Apple Keynote, Duolingo, Hermès, HoYoverse, Ghibli, v1.5.0 hybrid flow, and more).',
-    note: 'Spans 8 categories across tech hardware, SaaS, gaming, haute luxury, and cinema storytelling—with music prompts, BPM beat-locking, style-mixing, and 60fps redlines.',
-    tags: ['26 Style Recipes', '8 Categories', 'v1.5.0 Hybrid Flow', 'HyperFrames 60fps'],
+    summary: 'Pick a style in the gallery. The Agent Skill uses a director’s blueprint to plan footage, transitions and sound for each scene.',
+    note: 'A four-layer workflow syncs live footage, AI cutouts, web animation and audio on one timeline.',
+    tags: ['26 style recipes', '8 categories', 'v2.1.0', 'HyperFrames 60fps'],
     primaryCta: 'Open Live Gallery',
     secondaryCta: 'GitHub Repo',
     stageLabel: 'Promo Style Library cinema monitor and timeline stage',
     tabs: ['Apple Keynote', 'Duolingo', 'Ghibli Hybrid'],
-    hudBadge: '26 STYLES · 8 CATS',
+    hudBadge: '16:9 · PREVIEW',
     acts: ['01 HOOK', '02 BUILD', '03 REVEAL', '04 PROOF', '05 CTA'],
     copyLabel: 'Copy',
     readyLabel: 'Ready'
   },
   ja: {
-    type: 'Promo Style Library · AI Skill',
+    type: 'Promo Style Library · Agent Skill',
     name: 'プロモ映像スタイルライブラリ',
-    summary:
-      'Apple Keynote、Duolingo、Hermès、HoYoverse、ジブリ風まで業界横断・ゲーム・ラグジュアリー・映画芸術 26 種のプロモ映像スタイルレシピ、インタラクティブ画廊、60fps HyperFrames Agent Skill（v1.5.0 ハイブリッド流対応）を収録。',
-    note: 'テック、SaaS、ゲーム、ラグジュアリー、映画・アートなど 8 大カテゴリを網羅。音楽プロンプト、BPM ビート同期、スタイル混合、60fps 描画ルールまで一式を構造化。',
-    tags: ['26 スタイルレシピ', '8 カテゴリ', 'v1.5.0 ハイブリッド', 'HyperFrames 60fps'],
+    summary: 'ギャラリーで映像スタイルを選ぶと、Agent が演出設計図に沿って各シーンの映像、場面転換、音を計画します。',
+    note: '実写、AI 生成の切り抜き素材、Web アニメーション、音声の 4 層を同じタイムラインで同期します。',
+    tags: ['26 種のレシピ', '8 カテゴリ', 'v2.1.0', 'HyperFrames 60fps'],
     primaryCta: 'オンライン画廊を開く',
     secondaryCta: 'GitHub リポジトリ',
     stageLabel: 'Promo Style Library シネマモニター＆タイムラインステージ',
     tabs: ['Apple Keynote', 'Duolingo', 'Ghibli ミックス'],
-    hudBadge: '26 STYLES · 8 CATS',
+    hudBadge: '16:9 · PREVIEW',
     acts: ['01 HOOK', '02 BUILD', '03 REVEAL', '04 PROOF', '05 CTA'],
     copyLabel: 'Copy',
     readyLabel: 'Ready'
   },
   ko: {
-    type: 'Promo Style Library · AI Skill',
+    type: 'Promo Style Library · Agent Skill',
     name: '프로모 영상 스타일 라이브러리',
-    summary:
-      'Apple Keynote, Duolingo, Hermès, HoYoverse, 지브리 스타일까지 글로벌 브랜드·게임·럭셔리·영화 예술 26종 프로모 영상 스타일 레시피, 인터랙티브 갤러리 및 60fps HyperFrames Agent Skill(v1.5.0 하이브리드 포함)을 제공합니다.',
-    note: '테크 하드웨어, SaaS, 게임, 하이엔드 럭셔리, 시네마 스토리텔링 등 8대 카테고리 지원. 음악 프롬프트, BPM 비트 동기화, 스타일 믹싱 및 60fps 렌더링 규칙을 내장했습니다.',
-    tags: ['26종 스타일 레시피', '8대 카테고리', 'v1.5.0 하이브리드', 'HyperFrames 60fps'],
+    summary: '갤러리에서 스타일을 고르면 Agent가 연출 설계도에 따라 장면별 영상과 전환 효과, 소리를 계획합니다.',
+    note: '실사 영상, AI로 배경을 제거한 이미지, 웹 애니메이션, 오디오를 하나의 타임라인에서 4개 레이어로 동기화합니다.',
+    tags: ['스타일 레시피 26종', '8개 카테고리', 'v2.1.0', 'HyperFrames 60fps'],
     primaryCta: '온라인 갤러리 열기',
     secondaryCta: 'GitHub 저장소',
     stageLabel: 'Promo Style Library 시네마 모니터 및 타임라인 스테이지',
     tabs: ['Apple Keynote', 'Duolingo', 'Ghibli 믹스'],
-    hudBadge: '26 STYLES · 8 CATS',
+    hudBadge: '16:9 · PREVIEW',
     acts: ['01 HOOK', '02 BUILD', '03 REVEAL', '04 PROOF', '05 CTA'],
     copyLabel: 'Copy',
     readyLabel: 'Ready'
   },
   es: {
-    type: 'Galería Promo · AI Skill',
+    type: 'Galería Promo · Agent Skill',
     name: 'Promo Style Library',
-    summary:
-      '26 recetas de estilo para vídeos promocionales de grandes marcas, videojuegos, alta costura y cine de autor, con galería interactiva, flujo híbrido v1.5.0 y Agent Skill HyperFrames a 60fps (Apple Keynote, Duolingo, Hermès, HoYoverse, Ghibli y más).',
-    note: 'Cubre 8 categorías desde hardware y SaaS hasta videojuegos, lujo y narrativa cinematográfica, con prompts musicales, sincronización BPM y reglas GPU a 60fps.',
-    tags: ['26 Recetas', '8 Categorías', 'Flujo Híbrido v1.5.0', 'HyperFrames 60fps'],
+    summary: 'Elige un estilo en la galería. El agente sigue un plan de dirección para definir imágenes, transiciones y sonido en cada escena.',
+    note: 'El flujo de cuatro capas sincroniza vídeo real, recortes de IA, animación web y audio en una sola línea de tiempo.',
+    tags: ['26 recetas', '8 categorías', 'v2.1.0', 'HyperFrames 60fps'],
     primaryCta: 'Abrir galería',
     secondaryCta: 'Repositorio GitHub',
     stageLabel: 'Monitor de cine y línea de tiempo de Promo Style Library',
     tabs: ['Apple Keynote', 'Duolingo', 'Ghibli Híbrido'],
-    hudBadge: '26 STYLES · 8 CATS',
+    hudBadge: '16:9 · PREVIEW',
     acts: ['01 HOOK', '02 BUILD', '03 REVEAL', '04 PROOF', '05 CTA'],
     copyLabel: 'Copy',
     readyLabel: 'Ready'
@@ -131,6 +125,7 @@ const promoBrandSvg = `<span class="work-bento-icon promo-brand-icon" aria-hidde
 </span>`;
 
 export function promoStyleHomeCard(locale = 'zh-CN') {
+  const gallery = locale === 'en' ? promoStyleUrl + 'en/' : promoStyleUrl;
   const c = promoCopy[locale] || promoCopy['zh-CN'];
   return `<article class="work-bento-card work-bento-featured promo-home">
   <div class="work-bento-body">
@@ -138,14 +133,14 @@ export function promoStyleHomeCard(locale = 'zh-CN') {
       ${promoBrandSvg}
       <div class="work-bento-title-wrap">
         <span class="work-bento-type"><span class="tnum">03</span> · ${esc(c.type)}</span>
-        <h3><a href="${promoStyleUrl}" target="_blank" rel="noreferrer">${esc(c.name)}</a></h3>
+        <h3><a href="${gallery}" target="_blank" rel="noreferrer">${esc(c.name)}</a></h3>
       </div>
     </div>
     <p class="work-bento-summary work-bento-summary-featured" title="${esc(c.summary)}">${esc(c.summary)}</p>
     <div class="work-meta">${c.tags.map((tag) => `<span>${esc(tag)}</span>`).join('')}</div>
     <p class="work-data-note">${esc(c.note)}</p>
     <div class="work-bento-links">
-      <a class="work-link-primary" href="${promoStyleUrl}" target="_blank" rel="noreferrer"><span>${esc(c.primaryCta)}</span>${iconArrowUpRight()}</a>
+      <a class="work-link-primary" href="${gallery}" target="_blank" rel="noreferrer"><span>${esc(c.primaryCta)}</span>${iconArrowUpRight()}</a>
       <a class="work-link-secondary" href="${promoStyleRepo}" target="_blank" rel="noreferrer"><span>${esc(c.secondaryCta)}</span>${iconArrowUpRight()}</a>
     </div>
   </div>
@@ -218,7 +213,7 @@ export function promoStyleHomeCard(locale = 'zh-CN') {
             </svg>
             <div class="promo-scene-caption promo-scene-caption--duo">
               <span class="promo-scene-kicker">CONSUMER · 3D TACTILE</span>
-              <strong class="promo-scene-title">Duo Bounce ×26</strong>
+              <strong class="promo-scene-title">Duo Bounce</strong>
             </div>
           </div>
 
@@ -251,7 +246,7 @@ export function promoStyleHomeCard(locale = 'zh-CN') {
               <circle cx="176" cy="136" r="2.5" fill="#ffffff" fill-opacity="0.85"/>
             </svg>
             <div class="promo-scene-caption promo-scene-caption--ghibli">
-              <span class="promo-scene-kicker">CINEMA · v1.5.0 HYBRID FLOW</span>
+              <span class="promo-scene-kicker">CINEMA · FOUR-LAYER MIX</span>
               <strong class="promo-scene-title">Pastoral × Keynote</strong>
             </div>
           </div>

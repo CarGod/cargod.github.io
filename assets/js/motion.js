@@ -63,13 +63,15 @@
       part1Title: "如何构建AI型组织？",
       part1Sub: "AI 型组织上下篇（上）· 组织演进路线图",
       work0Title: "01 · LayQ",
-      work0Sub: "230+ 精选 UI 微交互与动效组件 · 源码一键复制与 AI Agent Skill",
+      work0Sub: "230 个精选 UI 微交互与动效组件 · 源码一键复制与 AI Agent Skill",
       work1Title: "02 · 翻翻词卡 (FanFan Cards)",
       work1Sub: "Chrome 英语阅读扩展 · 收藏词高亮、语境解释与双语字幕",
-      work2Title: "03 · 产品顾问团 (Product Advisory Council)",
-      work2Sub: "18 位产品与 AI 顾问视角 · 255 张可翻转思维方法卡",
-      work3Title: "04 · Luffy 视频下载 (Video Downloader)",
-      work3Sub: "Chrome / Edge 视频嗅探下载与本地 Agent MCP 调用",
+      work2Title: "03 · 宣传片风格灵感库",
+      work2Sub: "8 大类、26 套风格配方与 HyperFrames Agent Skill",
+      work3Title: "04 · 产品顾问团 (Product Advisory Council)",
+      work3Sub: "18 位产品与 AI 顾问视角 · 255 张可翻转思维方法卡",
+      work4Title: "05 · Luffy 视频下载 (Video Downloader)",
+      work4Sub: "Chrome / Edge 视频嗅探下载与本地 Agent MCP 调用",
       guideTitle: "提示工程系统指南 (Prompt Engineering)",
       guideSub: "9 章实战方法论 · 从第一轮对话到复杂任务拆解",
       fullSearchTitle: "打开完整高级搜索与标签筛选页",
@@ -105,13 +107,15 @@
       part1Title: "如何構建AI型組織？",
       part1Sub: "AI 型組織上下篇（上）· 組織演進路線圖",
       work0Title: "01 · LayQ",
-      work0Sub: "230+ 精選 UI 微互動與動效元件 · 原始碼一鍵複製與 AI Agent Skill",
+      work0Sub: "230 個精選 UI 微互動與動效元件 · 原始碼一鍵複製與 AI Agent Skill",
       work1Title: "02 · 翻翻詞卡 (FanFan Cards)",
       work1Sub: "Chrome 英語閱讀擴充功能 · 收藏詞高亮與雙語字幕",
-      work2Title: "03 · 產品顧問團 (Product Advisory Council)",
-      work2Sub: "18 位產品與 AI 顧問視角 · 255 張方法卡",
-      work3Title: "04 · Luffy 影片下載 (Video Downloader)",
-      work3Sub: "Chrome / Edge 影片探索下載與本機 MCP 呼叫",
+      work2Title: "03 · 宣傳片風格靈感庫",
+      work2Sub: "8 大類、26 套風格配方與 HyperFrames Agent Skill",
+      work3Title: "04 · 產品顧問團 (Product Advisory Council)",
+      work3Sub: "18 位產品與 AI 顧問視角 · 255 張方法卡",
+      work4Title: "05 · Luffy 影片下載 (Video Downloader)",
+      work4Sub: "Chrome / Edge 影片探索下載與本機 MCP 呼叫",
       guideTitle: "提示工程系統指南 (Prompt Engineering)",
       guideSub: "9 章實戰方法論 · 建立可落地的 AI 工作流",
       fullSearchTitle: "開啟完整進階搜尋與標籤篩選頁",
@@ -147,13 +151,15 @@
       part1Title: "How to Build an AI-Native Organization?",
       part1Sub: "Part I · From Chatbot and Copilot to autonomous Agents",
       work0Title: "01 · LayQ",
-      work0Sub: "230+ curated UI micro-interactions & motion components · One-click copy & AI Skill",
+      work0Sub: "230 curated UI micro-interactions & motion components · One-click copy & AI Skill",
       work1Title: "02 · FanFan Cards",
       work1Sub: "Local-first Chrome English reading companion & bilingual captions",
-      work2Title: "03 · Product Advisory Council",
-      work2Sub: "18 product & AI perspectives with 255 mental-model cards",
-      work3Title: "04 · Luffy Video Downloader",
-      work3Sub: "Browser video discovery, HLS merge & local Agent MCP bridge",
+      work2Title: "03 · Promo Style Library",
+      work2Sub: "26 recipes in 8 categories and a HyperFrames Agent Skill",
+      work3Title: "04 · Product Advisory Council",
+      work3Sub: "18 product & AI perspectives with 255 mental-model cards",
+      work4Title: "05 · Luffy Video Downloader",
+      work4Sub: "Browser video discovery, HLS merge & local Agent MCP bridge",
       guideTitle: "Prompt Engineering Practical Guide",
       guideSub: "9-chapter curriculum for reliable AI workflows",
       fullSearchTitle: "Open Full Search & Tag Filter Console",
@@ -189,13 +195,15 @@
       part1Title: "AI型組織をどう構築するか？",
       part1Sub: "前編 · 企業AI導入の進化ロードマップ",
       work0Title: "01 · LayQ",
-      work0Sub: "230+ 厳選UIマイクロインタラクション＆モーション集 · AI Agent Skill 連携",
+      work0Sub: "230 厳選UIマイクロインタラクション＆モーション集 · AI Agent Skill 連携",
       work1Title: "02 · FanFan Cards（翻翻詞卡）",
       work1Sub: "Chrome 英語リーディング拡張・AI文脈解説と二言語字幕",
-      work2Title: "03 · プロダクト顧問団 (Product Advisory Council)",
-      work2Sub: "18の視点と255の思考メソッドカード",
-      work3Title: "04 · Luffy 動画ダウンローダー",
-      work3Sub: "MP4 / HLS 保存とローカル Agent MCP 連携",
+      work2Title: "03 · Promo Style Library",
+      work2Sub: "8 カテゴリ・26 種のスタイルと HyperFrames Agent Skill",
+      work3Title: "04 · プロダクト顧問団 (Product Advisory Council)",
+      work3Sub: "18の視点と255の思考メソッドカード",
+      work4Title: "05 · Luffy 動画ダウンローダー",
+      work4Sub: "MP4 / HLS 保存とローカル Agent MCP 連携",
       guideTitle: "プロンプトエンジニアリング実践ガイド",
       guideSub: "全9章の体系的チュートリアル",
       fullSearchTitle: "詳細検索・タグ絞り込みページを開く",
@@ -231,13 +239,15 @@
       part1Title: "AI형 조직은 어떻게 구축할까?",
       part1Sub: "1부 · 기업 AI 역량 진화 로드맵",
       work0Title: "01 · LayQ",
-      work0Sub: "230+ 엄선된 UI 마이크로 인터랙션·모션 컴포넌트 · 원클릭 복사 및 AI Skill",
+      work0Sub: "230 엄선된 UI 마이크로 인터랙션·모션 컴포넌트 · 원클릭 복사 및 AI Skill",
       work1Title: "02 · FanFan Cards",
       work1Sub: "Chrome 영어 읽기 확장 · 문맥 해설 및 이중 자막",
-      work2Title: "03 · 제품 자문단 (Product Advisory Council)",
-      work2Sub: "18가지 제품·AI 관점과 255장의 방법론 카드",
-      work3Title: "04 · Luffy 동영상 다운로더",
-      work3Sub: "브라우저 비디오 저장 및 로컬 Agent MCP 연동",
+      work2Title: "03 · Promo Style Library",
+      work2Sub: "8개 카테고리의 스타일 레시피 26개와 HyperFrames Agent Skill",
+      work3Title: "04 · 제품 자문단 (Product Advisory Council)",
+      work3Sub: "18가지 제품·AI 관점과 255장의 방법론 카드",
+      work4Title: "05 · Luffy 동영상 다운로더",
+      work4Sub: "브라우저 비디오 저장 및 로컬 Agent MCP 연동",
       guideTitle: "프롬프트 엔지니어링 실전 가이드",
       guideSub: "9장 구성의 실무 AI 워크플로 커리큘럼",
       fullSearchTitle: "전체 검색 및 태그 필터 페이지 열기",
@@ -273,13 +283,15 @@
       part1Title: "¿Cómo construir una organización impulsada por IA?",
       part1Sub: "Parte I · Del Chatbot y Copilot a los Agentes",
       work0Title: "01 · LayQ",
-      work0Sub: "230+ componentes UI animados · Copia en un clic e integración AI Skill",
+      work0Sub: "230 componentes UI animados · Copia en un clic e integración AI Skill",
       work1Title: "02 · FanFan Cards",
       work1Sub: "Extensión Chrome de lectura en inglés y subtítulos bilingües",
-      work2Title: "03 · Consejo de Producto (Product Advisory Council)",
-      work2Sub: "18 perspectivas de producto e IA con 255 tarjetas",
-      work3Title: "04 · Luffy Video Downloader",
-      work3Sub: "Descarga MP4 / HLS y puente local MCP para Agentes",
+      work2Title: "03 · Promo Style Library",
+      work2Sub: "26 recetas en 8 categorías y una Skill para HyperFrames",
+      work3Title: "04 · Consejo de Producto (Product Advisory Council)",
+      work3Sub: "18 perspectivas de producto e IA con 255 tarjetas",
+      work4Title: "05 · Luffy Video Downloader",
+      work4Sub: "Descarga MP4 / HLS y puente local MCP para Agentes",
       guideTitle: "Guía práctica de ingeniería de prompts",
       guideSub: "Curso de 9 capítulos para flujos reales con IA",
       fullSearchTitle: "Abrir página completa de búsqueda y filtros",
@@ -334,7 +346,9 @@
      ======================================================================== */
   const syncThemeMeta = (theme) => {
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", theme === "light" ? "#faf9f6" : "#040711");
+    if (!meta) return;
+    const canvas = getComputedStyle(document.body).getPropertyValue("--theme-canvas").trim();
+    meta.setAttribute("content", canvas || (theme === "light" ? "#faf9f6" : "#040711"));
   };
 
   const setThemeImmediate = (next) => {
@@ -1225,8 +1239,7 @@
           title: t.work0Title,
           sub: t.work0Sub,
           badge: t.badgeWork,
-          url: "https://layq.dev",
-          external: true
+          url: `${LOCALE_PREFIX}/layq/`
         },
         {
           icon: "02",
@@ -1240,12 +1253,19 @@
           title: t.work2Title,
           sub: t.work2Sub,
           badge: t.badgeWork,
-          url: councilUrl
+          url: ["zh-CN", "zh-TW"].includes(locale) ? "/promo-style-library/" : "/promo-style-library/en/"
         },
         {
           icon: "04",
           title: t.work3Title,
           sub: t.work3Sub,
+          badge: t.badgeWork,
+          url: councilUrl
+        },
+        {
+          icon: "05",
+          title: t.work4Title,
+          sub: t.work4Sub,
           badge: t.badgeWork,
           url: videoUrl
         }
@@ -1900,7 +1920,7 @@
     if (copyBtn && copyState) {
       copyBtn.addEventListener("click", async (e) => {
         e.stopPropagation();
-        const cmd = copyBtn.dataset.copyText || "claude skill add layq";
+        const cmd = copyBtn.dataset.copyText || "npx skills add CarGod/layq-skill";
         try {
           await navigator.clipboard?.writeText(cmd);
         } catch (_) {
@@ -1978,7 +1998,7 @@
     const modeMeta = {
       apple: { label: "APPLE KEYNOTE", tc: "00:08:14:24", bpm: "116 BPM · BEAT-LOCK" },
       duolingo: { label: "DUOLINGO LAUNCH", tc: "00:12:06:18", bpm: "124 BPM · BEAT-LOCK" },
-      ghibli: { label: "GHIBLI HYBRID · v1.5.0", tc: "00:16:22:09", bpm: "84 BPM · HYBRID" }
+      ghibli: { label: "GHIBLI HYBRID", tc: "00:16:22:09", bpm: "84 BPM · HYBRID" }
     };
 
     let currentIdx = 0;

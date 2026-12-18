@@ -5,9 +5,9 @@ slug: "ai-org-agent-platform"
 contentKey: "blog.ai-org-agent-platform"
 translation_of: "/blog/ai-org-agent-platform/"
 locale: "es"
-description: "De un flujo de soporte a la reutilización en toda la empresa: arquitectura práctica en cuatro capas para plataformas de Agents, pasarela de seguridad, bucles de evolución y habilidades atómicas."
+description: "Cómo pasar de un asistente de soporte a una plataforma de agentes en cuatro capas con permisos, habilidades reutilizables y pruebas A/B para reembolsos."
 published: "2026-12-08"
-updated: "2026-12-08"
+updated: "2026-12-18"
 tags:
   - id: "ai"
     label: "IA"
@@ -60,6 +60,14 @@ La forma final de esta base cabe en una frase:
 > **El modelo actúa como «cerebro», las capacidades encapsuladas como «habilidades (manos y pies)» y el flujo de trabajo como «ruta de ejecución».**
 >
 > Cuando la base logra esa abstracción, resolver un problema nuevo ya no significa levantar otro sistema desde cero, sino añadir unas pocas habilidades atómicas y conectarlas en un flujo. **Que la IA haga el trabajo repetitivo y las personas el trabajo creativo.**
+
+| La misma solicitud de reembolso | Complemento de IA aislado | Plataforma empresarial de agentes |
+| --- | --- | --- |
+| Función | Responde a «¿Me pueden devolver el dinero?» | Tramita el reembolso según las normas y los permisos |
+| Sistemas | El personal cambia de sistema para consultar el pedido y verificar la identidad | Un flujo conecta la consulta, la verificación y el reembolso |
+| Seguridad y permisos | Cada aplicación comprueba el acceso por su cuenta | Una pasarela común verifica los permisos. Si el reembolso falla, interviene el personal |
+| Reutilización | Cada equipo suele tener que volver a conectar las mismas API | Los equipos reutilizan habilidades atómicas de consulta y reembolso según sus permisos |
+| Mejora continua | Alguien ajusta el prompt tras una respuesta errónea | Se localiza el fallo y se valida el cambio con comentarios de usuarios y pruebas A/B |
 
 ## 2. Plano completo: arquitectura desacoplada en cuatro capas
 
@@ -124,7 +132,7 @@ Si la pasarela decide si la plataforma es *segura y estable*, el **Núcleo de Ej
 
 En lugar de importar abstracciones académicas opacas, partimos de una pregunta sencilla: **¿cómo aborda mentalmente una tarea compleja un buen profesional?**
 
-Se resume en cuatro pasos: **percibir primero** (entender texto, capturas y audios) → **decidir** (identificar la intención real, elegir herramientas y trazar un plan) → **ejecutar** (avanzar paso a paso comprobando cada resultado) → **revisar después** (extraer lecciones para hacerlo mejor la próxima vez).
+Se resume en cuatro pasos: **percibir primero** (entender texto, capturas y audios), **decidir** (identificar la intención real, elegir herramientas y trazar un plan), **ejecutar** (avanzar paso a paso comprobando cada resultado) y **revisar después** (extraer lecciones para hacerlo mejor la próxima vez).
 
 El núcleo de ejecución traslada ese mismo ciclo a software:
 

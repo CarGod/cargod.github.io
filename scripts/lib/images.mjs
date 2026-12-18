@@ -30,9 +30,6 @@ async function encodeCached(input, format) {
   return buffer;
 }
 const SITE_CSS = /<link[^>]+href=["']\/assets\/css\/site(?:\.[a-f0-9]{16})?\.css(?:\?[^"']*)?["']/i;
-// Intrinsic size is added only where CSS sizes the image by width with auto height.
-const SIZED_CONTEXT = /<(?:figure class="article-cover"|div class="prose-figure-frame")>$/;
-
 async function htmlFiles(dir) {
   const files = [];
   for (const entry of await fs.readdir(dir, { withFileTypes: true })) {
@@ -57,6 +54,14 @@ export async function ensurePersonGraph(out) {
     const html = await fs.readFile(file, 'utf8');
     const blocks = ldBlocks(html);
     if (!blocks.length || !blocks.some((block) => block.includes(PERSON_ID)) || hasFullPerson(html)) continue;
+    const existing = blocks.find(block => Array.isArray(JSON.parse(block)["@graph"]));
+    if (existing) {
+      const graph = JSON.parse(existing);
+      graph["@graph"].push(PERSON_LD);
+      await fs.writeFile(file, html.replace(existing, () => JSON.stringify(graph).replaceAll("<", "\\u003c")));
+      patched++;
+      continue;
+    }
     const script = `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': [PERSON_LD] }).replaceAll('<', '\\u003c')}</script>`;
     if (!html.includes('</head>')) throw new Error(`${path.relative(out, file)}: cannot inject Person node without </head>`);
     await fs.writeFile(file, html.replace('</head>', `${script}\n</head>`));
@@ -111,12 +116,12 @@ export async function optimizeImages(out, { log = console.log } = {}) {
 
   let wrapped = 0;
   for (const page of pages) {
-    const html = page.html.replace(/(<picture>(?:<source\b[^>]*>)*)?<img\b[^>]*>/gi, (tag, pictureOpen, offset, whole) => {
+    const html = page.html.replace(/(<picture>(?:<source\b[^>]*>)*)?<img\b[^>]*>/gi, (tag, pictureOpen) => {
       if (pictureOpen) return tag;
       const entry = sources.get(attr(tag, 'src'));
       if (!entry) return tag;
       let img = tag;
-      if (!attr(img, 'width') && !attr(img, 'height') && SIZED_CONTEXT.test(whole.slice(Math.max(0, offset - 40), offset))) {
+      if (!attr(img, 'width') && !attr(img, 'height')) {
         img = img.replace(/^<img\b/i, `<img width="${entry.width}" height="${entry.height}"`);
       }
       const sourcesHtml = ['avif', 'webp']

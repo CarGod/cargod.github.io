@@ -1,5 +1,5 @@
 import { faqPageLd, ldScript } from './product-faq.mjs';
-import { PERSON_LD } from './entity.mjs';
+import { PERSON_LD, VIDEO_ID, SITE_URL, personRef } from './entity.mjs';
 import { iconArrowRight, iconArrowLeft, iconArrowUpRight, iconArrowDown } from './icons.mjs';
 export const videoVersion='0.5.1';
 export const videoZipSize='10.3 MiB';
@@ -43,7 +43,15 @@ export function videoHomeCard(locale='zh-CN'){
 }
 export const videoCopy={
  'zh-CN':{
- title:'Luffy 视频下载插件：下载与手动安装教程',description:'Luffy 开源视频下载插件 v0.5.1，支持 Chrome / Edge、B 站 DASH、YouTube、X、音频/字幕多模式下载与本地 MCP。',all:'全部项目',name:'Luffy 视频下载',hero:'看到的视频，<br>留在自己手里。',lede:'发现、预览、下载视频、音频与字幕。打开网页就能用，也可以交给本地 Agent。无需账号，默认不读 Cookie。',download:`下载插件 ZIP（v${videoVersion}）`,guide:'查看安装教程',source:'GitHub 源码',distribution:`手动安装 · 当前未在扩展商店上架 · ${videoZipSize}`,platform:'Chrome / Edge；B 站 DASH、YouTube、X、音频/字幕模式与 MCP 的本机助手目前仅支持 macOS。',shot:'实际插件界面 · 合成视频演示',features:[['网页视频与 B 站 DASH','直链、HLS 分段视频，以及 B 站（BV/av 含分 P）、YouTube、X 详情页，在列表里预览并选择下载。'],['四种输出模式','浏览器内无上限合并 HLS；B 站、YouTube 与 X 支持视频、独立 M4A 音频、SRT/VTT 字幕及音频+字幕四种模式。'],['Agent 也能用','通过 MCP 查看页面视频，传入 <code>download_video(mode)</code> 与保存目录，并在 <code>get_jobs.paths</code> 获取全部文件路径。']],install:'从压缩包安装',installIntro:'不需要自己编译，零新增扩展权限。按下面四步，将插件加载到浏览器。首次安装约需几分钟。',steps:[
+ title:'Luffy 视频下载插件：下载与手动安装教程',description:'Luffy 开源视频下载插件 v0.5.1，支持 Chrome / Edge、B 站 DASH、YouTube、X、音频/字幕多模式下载与本地 MCP。',all:'全部项目',name:'Luffy 视频下载',hero:'网页视频，<br>下载到本机。',lede:'在浏览器里预览视频，单独保存音频和字幕，或交给本地 Agent 处理。无需注册，默认不读取 Cookie。',download:`下载插件 ZIP`,guide:'查看安装教程',source:'GitHub 源码',distribution:`手动安装 · 暂未上架扩展商店 · ${videoZipSize}`,platform:'B 站 DASH、YouTube、X、音频/字幕模式与 MCP 的本机助手目前仅支持 macOS。',shot:'合成视频演示 · 截图为早期版本',
+ matrixTitle:'支持哪些内容和下载模式？',columns:['来源或任务','处理方式','保存结果与限制'],rows:[
+  ['MP4 / WebM 直链','浏览器下载管理器','按原格式保存文件。'],
+  ['HLS 点播','浏览器或本机助手','浏览器逐个任务合并分片，保存为 MP4。没有预设体积上限，实际大小受可用内存限制。'],
+  ['B 站 BV/av（含分 P）、YouTube、X','macOS 本机助手调用 yt-dlp 与 FFmpeg','可选视频 <code>video</code>、M4A 音频 <code>audio</code>、SRT 或 VTT 字幕 <code>subtitles</code>、音频加字幕 <code>audio_subtitles</code>。组合模式缺字幕时仍保留音频。'],
+  ['本地 Agent','在插件里开启 MCP','列出候选视频，指定下载模式，通过 <code>get_jobs.paths</code> 查看所有已保存文件的路径。'],
+  ['隐私','本机处理','在线解析站会收到你提交的链接。Luffy 直接访问媒体来源，默认不读取浏览器 Cookie，只有明确选择登录来源后才读取。']
+ ],limits:'不支持 DRM、SAMPLE-AES 和直播。登录状态和地区限制可能影响下载。',
+ install:'从压缩包安装',installIntro:'不需要自己编译，零新增扩展权限。按下面四步，将插件加载到浏览器。首次安装约需几分钟。',steps:[
  ['下载并解压',`点击上方「下载插件 ZIP」，核对并解压 <code>Luffy-Video-Download-Helper-${videoVersion}.zip</code>（${videoZipSize}，SHA-256 见 Release 内 <code>SHA256SUMS.txt</code>）。里面有 <code>extension/</code>、<code>native/</code> 和安装说明。不要选择 GitHub 自动生成的 Source code 压缩包，它需要自行构建。`],
  ['打开扩展管理页','在 Chrome 地址栏粘贴 <code>chrome://extensions</code>；Edge 使用 <code>edge://extensions</code>。打开页面上的「开发者模式」。'],
  ['加载 extension 文件夹','点击「加载已解压的扩展程序」，选择解压目录里的 <strong>extension</strong> 文件夹，不是 ZIP，也不是最外层文件夹。把这个目录保留在固定位置，浏览器之后仍会读取它。'],
@@ -51,7 +59,15 @@ export const videoCopy={
  ],tree:'解压后选择这一层',helper:'B 站 / YouTube / X / 音频字幕 / MCP：安装本机助手',helperIntro:'只下载普通直链或浏览器内 HLS 视频时，可跳过这一步。B 站（BV/av 含分 P）DASH 音视频合并、YouTube、X、独立音频/字幕模式与 MCP 需要本机助手；安装器目前支持 macOS，需要 Python 3.10+、Node.js、FFmpeg（含 ffprobe）。',helperSteps:'如果尚未安装依赖，可先用 Homebrew 运行下面的命令。然后在解压后的目录双击 <code>Install-Luffy-Helper.command</code>，等待「安装完成」。也可在终端进入该目录运行 <code>python3 native/install.py</code>。首次安装需要联网。',helperAfter:`安装后刷新扩展；更新至 v${videoVersion} 后如仍提示「未知操作」或版本过旧，请重启浏览器。v${videoVersion} 零新增扩展权限，默认匿名不读浏览器 Cookie。普通浏览器下载遵循浏览器保存设置；本机下载默认保存在 <code>~/Downloads/Luffy/</code>。`,mcp:'让本地 Agent 来下载',mcpSteps:['打开「MCP 服务」Tab，点击「开启服务」。','点击「复制安装说明，发给 Agent」，把完整说明粘贴给你的本地 Agent。','手动配置时，直接查看下方 JSON 框并点击「复制 JSON」。按客户端提示重新连接。','让 Agent 调用 <code>list_videos</code> 查看当前页面候选，通过 <code>download_video</code> 选择 <code>mode</code>（<code>video</code> / <code>audio</code> / <code>subtitles</code> / <code>audio_subtitles</code>）与可选 <code>output_directory</code>，再从 <code>get_jobs.paths</code> 获取全部保存文件路径。'],mcpStatus:'绿色：正常运行 · 灰色：未开启 · 红色：异常。服务默认关闭，开关会记住选择；组合模式若无可用字幕会保留音频并说明原因。',mcpSample:'“用 Luffy 查看当前页面的视频，按音频+字幕模式下载我选中的那个，完成后告诉我全部保存路径。”',faq:'v0.5.1 更新与常见问题',faqs:[['v0.5.1 更新了什么？','新增 B 站（bilibili）BV/av 详情页（含分 P）发现与 DASH 音视频合并下载；UI 与 MCP <code>download_video(mode)</code> 统一支持 <code>video</code>、<code>audio</code>（M4A）、<code>subtitles</code>（SRT/VTT）与 <code>audio_subtitles</code> 四种模式，覆盖 B 站、YouTube 与 X（含 X 的 HLS 与 MP4 卡片）。YouTube 仅请求一条原语言人工/自动字幕并排除 <code>live_chat</code> 与机翻；X 支持 HLS/外挂字幕及推文/原帖同素材 ID 匹配；无字幕友好提示且组合模式保留音频。<code>get_jobs.paths</code> 返回全部输出路径；浏览器 HLS 取消体积上限并优化内存与队列恢复；默认不读 Cookie 且零新增扩展权限。'],['更新时怎么做？','等待正在进行的下载结束，下载新版 ZIP 并解压到原固定目录，重新运行 <code>Install-Luffy-Helper.command</code>，在扩展管理页刷新插件并刷新视频页，再重连 MCP 客户端。如仍提示助手过旧，请重启浏览器。更换路径后需移除旧扩展再加载新目录（设置可能重置）。'],['为什么不能直接从商店安装？','当前采用 GitHub 压缩包分发，尚未提供商店安装入口。这里提供的是手动安装方式，不代表已经收到商店拒绝。'],['所有视频和字幕都能下载吗？','不支持 DRM、SAMPLE-AES 和直播。浏览器 HLS 已取消体积上限（受本机可用内存限制）。B 站、YouTube、X 的音频/字幕模式均依赖本机助手；无可用字幕时会给出原因说明，不自动进行语音转写。源站登录、地区、签名与限流仍可能影响下载。'],['会读取浏览器登录状态吗？','默认不读取 Cookie，v0.5.1 零新增扩展权限。仅在下载设置或本机助手里明确选择 Chrome、Edge 或 Firefox 登录来源（或 MCP 获明确授权传入 <code>cookies</code>）后，yt-dlp 才在本机读取相应浏览器 Cookie。'],['关闭弹窗或 MCP，下载会停止吗？','关闭弹窗不影响下载。关闭 MCP 会停止新的 Agent 调用，已开始的任务继续运行；任务记录保留至浏览器会话结束。']]
  },
  en:{
- title:'Luffy Video Downloader — ZIP & Installation Guide',description:'Open-source Chrome & Edge extension v0.5.1 with Bilibili DASH, YouTube, X, video/audio/subtitle modes and local MCP. Manual ZIP install.',all:'All projects',name:'Luffy Video Downloader',hero:'Keep the video.<br>Keep control.',lede:'Discover, preview and download video, audio and subtitles. Use it from your browser or a local Agent. No account, no default cookie access.',download:`Download ZIP (v${videoVersion})`,guide:'Installation guide',source:'Source on GitHub',distribution:`Manual installation · Not currently listed in an extension store · ${videoZipSize}`,platform:'Chrome / Edge. The native helper for Bilibili DASH, YouTube, X, audio/subtitle modes and MCP currently supports macOS only.',shot:'Actual extension UI · Synthetic demonstration video',features:[['Web video & Bilibili DASH','Preview direct files, HLS streams, and Bilibili (BV/av, multi-part), YouTube or X pages, then choose a download.'],['Four download modes','Merge HLS in the browser with no size cap; Bilibili, YouTube and X support video, M4A audio, SRT/VTT subtitles, and audio + subtitles.'],['Ready for Agents','List page media over MCP, pass <code>download_video(mode)</code> and an optional folder, and read every saved file from <code>get_jobs.paths</code>.']],install:'Install from a ZIP',installIntro:'No build tools needed and zero new extension permissions. Follow these four steps to load it into your browser.',steps:[
+ title:'Luffy Video Downloader — ZIP & Installation Guide',description:'Open-source Chrome & Edge extension v0.5.1 with Bilibili DASH, YouTube, X, video/audio/subtitle modes and local MCP. Manual ZIP install.',all:'All projects',name:'Luffy Video Downloader',hero:'Keep the video.<br>Keep control.',lede:'Discover, preview and download video, audio and subtitles. Use it from your browser or a local Agent. No account, no default cookie access.',download:`Download ZIP`,guide:'Installation guide',source:'Source on GitHub',distribution:`Manual installation · Not currently listed in an extension store · ${videoZipSize}`,platform:'The native helper for Bilibili DASH, YouTube, X, audio/subtitle modes and MCP currently supports macOS only.',shot:'Synthetic video in an earlier build of the extension',
+ matrixTitle:'What can I download?',columns:['Source or task','How it works','What you get'],rows:[
+  ['MP4 / WebM links','Browser download manager','Keep the original file format.'],
+  ['On-demand HLS','Browser or native helper','Merge segments into MP4 in the browser, one job at a time. No fixed size cap. Available memory limits file size.'],
+  ['Bilibili BV/av (including multi-part), YouTube and X','macOS helper with yt-dlp and FFmpeg','Choose <code>video</code>, <code>audio</code> (M4A), <code>subtitles</code> (SRT or VTT) or <code>audio_subtitles</code>. If captions are missing, the combined mode still saves the audio.'],
+  ['Local Agent','Enable MCP in the extension','List videos, choose a mode and check <code>get_jobs.paths</code> for all saved files.'],
+  ['Privacy','Local processing','An online parser receives the URL you submit. Luffy contacts the media source directly and reads no browser cookies unless you explicitly choose a login source.']
+ ],limits:'DRM, SAMPLE-AES and live streams are unsupported. Login and regional restrictions may limit access.',
+ install:'Install from a ZIP',installIntro:'No build tools needed and zero new extension permissions. Follow these four steps to load it into your browser.',steps:[
  ['Download and extract',`Use the ZIP button above and extract <code>Luffy-Video-Download-Helper-${videoVersion}.zip</code> (${videoZipSize}; SHA-256 checksums are in <code>SHA256SUMS.txt</code> on the release). It contains <code>extension/</code>, <code>native/</code> and instructions. GitHub’s automatic Source code archives require a separate build.`],
  ['Open extension settings','Paste <code>chrome://extensions</code> into Chrome’s address bar, or <code>edge://extensions</code> in Edge. Enable <strong>Developer mode</strong>.'],
  ['Load the extension folder','Click <strong>Load unpacked</strong> and select the <strong>extension</strong> folder inside the extracted directory, not the ZIP or its outer folder. Keep it in a permanent location: the browser continues to read it.'],
@@ -62,16 +78,33 @@ export const videoCopy={
 export function videoLd(locale){
  const t=videoCopy[locale];const url=videoAlternates[locale];const lang=locale==='en'?'en':'zh-CN';
  return {'@context':'https://schema.org','@graph':[
-  {'@type':'SoftwareApplication','@id':'https://luffyliu.com/luffy-video-download-helper/#app',name:t.name,alternateName:locale==='en'?'Luffy 视频下载':'Luffy Video Downloader',url,description:t.description,inLanguage:lang,image:'https://luffyliu.com/assets/video/videos.png',applicationCategory:'MultimediaApplication',applicationSubCategory:'Browser extension',operatingSystem:'Chrome, Edge; native helper: macOS',browserRequirements:'Requires Google Chrome or Microsoft Edge',softwareVersion:videoVersion,downloadUrl:videoDownload,installUrl:url,isAccessibleForFree:true,license:videoRepo,offers:{'@type':'Offer',price:'0',priceCurrency:'USD'},author:{'@id':'https://luffyliu.com/#person'},sameAs:[videoRepo]},
+  {
+   '@type':'WebPage', '@id':url+'#webpage', url, name:t.title, description:t.description, inLanguage:lang,
+   mainEntity:{'@id':VIDEO_ID}, author:personRef, breadcrumb:{'@id':url+'#breadcrumb'}
+  },
+  {
+   '@type':'BreadcrumbList', '@id':url+'#breadcrumb', itemListElement:[
+    {'@type':'ListItem',position:1,name:t.all,item:SITE_URL+(locale==='en'?'/en/':'/')+'#work'},
+    {'@type':'ListItem',position:2,name:t.name,item:url}
+   ]
+  },
+  {'@type':'SoftwareApplication','@id':VIDEO_ID,name:t.name,alternateName:locale==='en'?'Luffy 视频下载':'Luffy Video Downloader',url,description:t.description,inLanguage:lang,image:'https://luffyliu.com/assets/video/videos.png',applicationCategory:'MultimediaApplication',applicationSubCategory:'Browser extension',operatingSystem:'Chrome, Edge; native helper: macOS',browserRequirements:'Requires Google Chrome or Microsoft Edge',softwareVersion:videoVersion,downloadUrl:videoDownload,installUrl:url,isAccessibleForFree:true,license:videoRepo,offers:{'@type':'Offer',price:'0',priceCurrency:'USD'},author:personRef,sameAs:[videoRepo]},
   faqPageLd(t.faqs,url,lang),
   PERSON_LD
  ]};
 }
 export function renderVideo({locale,head,header,footer}){
  const t=videoCopy[locale];
- return `<!doctype html><html lang="${locale}" data-theme="light"><head>${head}${ldScript(videoLd(locale))}<link rel="stylesheet" href="/assets/css/video.css"></head><body>${header}<main id="main" class="video-shell" data-pagefind-body><nav class="video-crumb"><a class="inline-icon-link" href="${locale==='en'?'/en/':'/'}#work">${iconArrowLeft()}<span>${t.all}</span></a><span>/ ${t.name}</span></nav>
-<section class="video-hero"><div><p class="video-kicker"><img src="/assets/video/icon.png" width="28" height="28" alt=""> LUFFY / VIDEO <span>v${videoVersion}</span></p><h1>${t.hero}</h1><p class="video-lede">${t.lede}</p><div class="video-actions"><a class="video-primary inline-icon-link" href="${videoDownload}"><span>${t.download}</span>${iconArrowDown()}</a><a class="inline-icon-link" href="#install"><span>${t.guide}</span>${iconArrowDown()}</a></div><p class="video-distribution">${t.distribution}</p><p class="video-platform">${t.platform}</p><a class="video-source inline-icon-link" href="${videoRepo}" target="_blank" rel="noreferrer"><span>${t.source}</span>${iconArrowUpRight()}</a></div><figure class="video-shot"><img src="/assets/video/videos.png" width="440" height="634" alt="${t.shot}" fetchpriority="high"><figcaption>${t.shot}</figcaption></figure></section>
-<section class="video-features">${t.features.map(([h,p],i)=>`<div><span>0${i+1}</span><h2>${h}</h2><p>${p}</p></div>`).join('')}</section>
+ return `<!doctype html><html lang="${locale}" data-theme="dark"><head>${head}${ldScript(videoLd(locale))}<link rel="stylesheet" href="/assets/css/video.css"></head><body class="video-page">${header}<main id="main" class="video-shell" data-pagefind-body><nav class="video-crumb"><a class="inline-icon-link" href="${locale==='en'?'/en/':'/'}#work">${iconArrowLeft()}<span>${t.all}</span></a><span>/ ${t.name}</span></nav>
+<section class="video-hero"><div><p class="video-kicker"><img src="/assets/video/icon.png" width="28" height="28" alt=""> Chrome / Edge <span>v${videoVersion}</span></p><h1>${t.hero}</h1><p class="video-lede">${t.lede}</p><div class="video-actions"><a class="video-primary inline-icon-link" href="${videoDownload}"><span>${t.download}</span>${iconArrowDown()}</a><a class="inline-icon-link" href="#install"><span>${t.guide}</span>${iconArrowDown()}</a></div><p class="video-distribution">${t.distribution}</p><p class="video-platform">${t.platform}</p><a class="video-source inline-icon-link" href="${videoRepo}" target="_blank" rel="noreferrer"><span>${t.source}</span>${iconArrowUpRight()}</a></div><figure class="video-shot"><img src="/assets/video/videos.png" width="440" height="634" alt="${t.shot}" fetchpriority="high"><figcaption>${t.shot}</figcaption></figure></section>
+<section id="compare" class="video-compare" aria-labelledby="video-compare-title">
+  <h2 id="video-compare-title">${t.matrixTitle}</h2>
+  <table aria-labelledby="video-compare-title">
+    <thead><tr>${t.columns.map(label=>`<th scope="col">${label}</th>`).join('')}</tr></thead>
+    <tbody>${t.rows.map(([source,method,result])=>`<tr><th scope="row">${source}</th><td>${method}</td><td>${result}</td></tr>`).join('')}</tbody>
+  </table>
+  <p class="video-platform">${t.limits}</p>
+</section>
 <section id="install" class="video-install"><div class="video-section-title"><p class="video-kicker">01 / INSTALL</p><h2>${t.install}</h2><p>${t.installIntro}</p></div><div class="video-steps">${t.steps.map(([h,p],i)=>`<article><span class="video-step-number">0${i+1}</span><div><h3>${h}</h3><p>${p}</p></div></article>`).join('')}</div><div class="video-tree"><p>${t.tree}</p><pre>Luffy-Video-Download-Helper-${videoVersion}/
 ├── <strong>extension/ — ${locale==='en'?'Load unpacked':'加载已解压的扩展程序'}</strong>
 ├── native/

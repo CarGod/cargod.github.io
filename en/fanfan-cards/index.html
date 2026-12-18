@@ -7,7 +7,7 @@
   <script>(()=>{try{const s=localStorage.getItem("luffy-theme");document.documentElement.dataset.theme=s==="dark"?"dark":"light";}catch(_){document.documentElement.dataset.theme="light";}})();</script>
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="author" content="Luffy Liu">
-  <meta name="description" content="FanFan Cards is a local-first Chrome reading companion with saved-word highlights, contextual AI explanations, page translation, bilingual YouTube subtitles, and spaced review.">
+  <meta name="description" content="Read English in Chrome with FanFan Cards. Save words in context, revisit them on other pages, and watch YouTube and Bilibili with bilingual subtitles.">
   <link rel="canonical" href="https://luffyliu.com/en/fanfan-cards/">
   <link rel="alternate" hreflang="zh-CN" href="https://luffyliu.com/fanfan-cards/">
   <link rel="alternate" hreflang="en" href="https://luffyliu.com/en/fanfan-cards/">
@@ -18,11 +18,12 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/en/site.webmanifest">
   <link rel="alternate" type="application/rss+xml" title="Luffy Liu Blog RSS" href="https://luffyliu.com/en/index.xml">
-  <link rel="stylesheet" href="/assets/css/site.css?v=20260831-3">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/fanfan.css">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Luffy Liu">
   <meta property="og:title" content="FanFan Cards — AI Reading Companion for English Learners">
-  <meta property="og:description" content="Notice words you have saved on any page, revisit them with one click, and understand new words with contextual AI.">
+  <meta property="og:description" content="Read English in Chrome with FanFan Cards. Save words in context, revisit them on other pages, and watch YouTube and Bilibili with bilingual subtitles.">
   <meta property="og:url" content="https://luffyliu.com/en/fanfan-cards/">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
@@ -34,103 +35,123 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:creator" content="@luffyliux">
   <meta name="twitter:title" content="FanFan Cards — AI Reading Companion for English Learners">
-  <meta name="twitter:description" content="Saved-word highlights, contextual AI explanations, page translation, bilingual YouTube subtitles, and spaced review.">
+  <meta name="twitter:description" content="Read English in Chrome with FanFan Cards. Save words in context, revisit them on other pages, and watch YouTube and Bilibili with bilingual subtitles.">
   <meta name="twitter:image" content="https://luffyliu.com/assets/fanfan/fanfan-mode.png">
   <meta name="twitter:image:alt" content="FanFan mode highlighting saved words in an English article">
   <title>FanFan Cards — AI Reading Companion for English Learners</title>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "@id": "https://luffyliu.com/en/fanfan-cards/#app",
-    "name": "FanFan Cards",
-    "alternateName": "翻翻词卡",
-    "url": "https://luffyliu.com/en/fanfan-cards/",
-    "description": "A local-first Chrome extension with saved-word highlights, contextual AI explanations, page translation, bilingual YouTube subtitles, and spaced review.",
-    "inLanguage": "en",
-    "image": "https://luffyliu.com/assets/fanfan/fanfan-mode.png",
-    "installUrl": "https://chromewebstore.google.com/detail/%E7%BF%BB%E7%BF%BB%E8%AF%8D%E5%8D%A1-%E2%80%94-ai-%E8%8B%B1%E8%AF%AD%E9%98%85%E8%AF%BB%E5%8A%A9%E6%89%8B/ejhmidlnfffkpolnaiflfaojgfbngjba",
-    "applicationCategory": "EducationalApplication",
-    "applicationSubCategory": "Language Learning",
-    "operatingSystem": "Chrome",
-    "browserRequirements": "Requires Google Chrome",
-    "isAccessibleForFree": true,
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "author": {
-      "@type": "Person",
-      "@id": "https://luffyliu.com/#person",
-      "name": "Luffy Liu",
-      "url": "https://luffyliu.com/"
-    },
-    "sameAs": [
-      "https://chromewebstore.google.com/detail/%E7%BF%BB%E7%BF%BB%E8%AF%8D%E5%8D%A1-%E2%80%94-ai-%E8%8B%B1%E8%AF%AD%E9%98%85%E8%AF%BB%E5%8A%A9%E6%89%8B/ejhmidlnfffkpolnaiflfaojgfbngjba",
-      "https://github.com/CarGod/fanfan-cards"
-    ]
-  }
-  </script>
-  <script>
-    (() => {
-      const storageKey = 'luffy-home-language';
-      let preferred;
-      try { preferred = localStorage.getItem(storageKey); } catch (_) {}
-      if (!['zh-CN', 'en'].includes(preferred)) {
-        const browserLanguage = (navigator.languages?.[0] || navigator.language || '').toLowerCase();
-        preferred = browserLanguage.startsWith('zh') ? 'zh-CN' : 'en';
-      }
-      if (preferred === 'zh-CN') location.replace(`/fanfan-cards/${location.search}${location.hash}`);
-    })();
-  </script>
-  <style>.product-hero{padding-block:44px 30px}.product-hero .tagline{margin-top:18px}.motion-showcase{margin-top:28px}.motion-heading{margin-bottom:0}.motion-heading h2{font-size:22px;letter-spacing:-.02em}.product-faq{margin-block:44px 32px;padding:0;border:0;border-radius:0}.product-faq h2{margin:8px 0 18px}.product-faq details{border-top:1px solid var(--line-default,rgba(0,0,0,.12));padding:16px 0}.product-faq summary{cursor:pointer;font-weight:700}.product-faq details p{margin:10px 0 0;line-height:1.75;color:var(--ink-secondary)}</style>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "@id": "https://luffyliu.com/en/fanfan-cards/#faq",
-    "url": "https://luffyliu.com/en/fanfan-cards/",
-    "inLanguage": "en",
-    "mainEntity": [
+    "@graph": [
       {
-        "@type": "Question",
-        "name": "What is FanFan Cards?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "FanFan Cards is an open-source, local-first Chrome extension for reading English, available on the Chrome Web Store. It highlights saved words, explains words in context with AI, translates selections or whole pages, adds bilingual YouTube subtitles, and schedules spaced review."
+        "@type": "WebPage",
+        "@id": "https://luffyliu.com/en/fanfan-cards/#webpage",
+        "url": "https://luffyliu.com/en/fanfan-cards/",
+        "name": "FanFan Cards — AI Reading Companion for English Learners",
+        "description": "Read English in Chrome with FanFan Cards. Save words in context, revisit them on other pages, and watch YouTube and Bilibili with bilingual subtitles.",
+        "inLanguage": "en",
+        "author": {
+          "@id": "https://luffyliu.com/#person"
+        },
+        "mainEntity": {
+          "@id": "https://luffyliu.com/fanfan-cards/#app"
+        },
+        "breadcrumb": {
+          "@id": "https://luffyliu.com/en/fanfan-cards/#breadcrumb"
         }
       },
       {
-        "@type": "Question",
-        "name": "How is it different from a regular translation extension?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "FanFan helps when you get stuck—and when a word returns. In FanFan mode, saved words are marked on any page, coloured by how well you know them. Clicking one shows the stored meaning, examples, and synonyms with no network request and no additional model cost. Translations are appended without rewriting the page."
-        }
+        "@type": "BreadcrumbList",
+        "@id": "https://luffyliu.com/en/fanfan-cards/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "All projects",
+            "item": "https://luffyliu.com/en/#work"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "FanFan Cards",
+            "item": "https://luffyliu.com/en/fanfan-cards/"
+          }
+        ]
       },
       {
-        "@type": "Question",
-        "name": "How do I install and use it?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Install it from the Chrome Web Store. Select a word, phrase, or sentence for an in-context explanation; translate the hovered paragraph or the whole page with a shortcut; turn on bilingual subtitles in the YouTube player. Translation is free; contextual explanations use your own AI key."
-        }
+        "@type": "SoftwareApplication",
+        "@id": "https://luffyliu.com/en/fanfan-cards/#app",
+        "name": "FanFan Cards",
+        "alternateName": "翻翻词卡",
+        "url": "https://luffyliu.com/en/fanfan-cards/",
+        "description": "Read English in Chrome with FanFan Cards. Save words in context, revisit them on other pages, and watch YouTube and Bilibili with bilingual subtitles.",
+        "inLanguage": "en",
+        "image": "https://luffyliu.com/assets/fanfan/fanfan-mode.png",
+        "installUrl": "https://chromewebstore.google.com/detail/%E7%BF%BB%E7%BF%BB%E8%AF%8D%E5%8D%A1-%E2%80%94-ai-%E8%8B%B1%E8%AF%AD%E9%98%85%E8%AF%BB%E5%8A%A9%E6%89%8B/ejhmidlnfffkpolnaiflfaojgfbngjba",
+        "applicationCategory": "EducationalApplication",
+        "applicationSubCategory": "Language Learning",
+        "operatingSystem": "Chrome",
+        "browserRequirements": "Requires Google Chrome",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@id": "https://luffyliu.com/#person"
+        },
+        "sameAs": [
+          "https://chromewebstore.google.com/detail/%E7%BF%BB%E7%BF%BB%E8%AF%8D%E5%8D%A1-%E2%80%94-ai-%E8%8B%B1%E8%AF%AD%E9%98%85%E8%AF%BB%E5%8A%A9%E6%89%8B/ejhmidlnfffkpolnaiflfaojgfbngjba",
+          "https://github.com/CarGod/fanfan-cards"
+        ]
       },
       {
-        "@type": "Question",
-        "name": "Where is my data stored? Is anything uploaded?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Cards stay in your browser and can be exported as JSON or CSV, or synced to a private repository in your own GitHub account. Settings and keys are saved to a configuration folder you choose, or can use browser account sync or stay on this device only. FanFan mode matches pages on-device and sends nothing to a model. Only when you ask for an explanation, translation, or subtitle translation does the required content go directly to your chosen provider. There is no developer-operated relay server and no advertising, analytics, or tracking service."
-        }
+        "@type": "FAQPage",
+        "@id": "https://luffyliu.com/en/fanfan-cards/#faq",
+        "url": "https://luffyliu.com/en/fanfan-cards/",
+        "inLanguage": "en",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is FanFan Cards?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "FanFan Cards is a local-first, open-source Chrome extension for reading English. It highlights saved words, explains them in context, and schedules flashcard reviews."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is it different from a regular translation extension?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Save a word with its original sentence and source. Enable FanFan mode to highlight it on other pages. Click the highlight to reopen your card without a network request or a new model charge."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I install and use it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Install FanFan Cards from the Chrome Web Store. Select a word for a definition or translate a paragraph, a page, or subtitles. Basic translation uses Google Translate by default. Add your own AI key for explanations in context."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where is my data stored? Is anything uploaded?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cards stay in your browser unless you export them or sync them to your private GitHub repository. Highlighting runs locally. Text for translation goes directly to Google Translate or your chosen AI provider. AI listening keeps audio in memory and sends the transcript, recent context and page title to your AI provider."
+            }
+          }
+        ]
       }
     ]
   }
   </script>
   <script type="module" src="/assets/js/motion.js"></script>
 </head>
-<body>
+<body class="fanfan-page">
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="scroll-progress-track" aria-hidden="true" data-pagefind-ignore><div class="scroll-progress-beam"></div></div>
   <header class="site-header" data-pagefind-ignore>
@@ -142,7 +163,7 @@
       <a class="nav-cmdk-trigger" href="/en/blog/search/"><svg class="ui-icon cmdk-trigger-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span>Search</span><kbd class="cmdk-keycap" aria-hidden="true">⌘K</kbd></a>
       <a class="nav-github" href="https://github.com/CarGod" target="_blank" rel="noreferrer" aria-label="View Luffy Liu on GitHub" title="View Luffy Liu on GitHub"><img src="/assets/icons/github-mark.svg" width="20" height="20" alt=""></a>
       <div class="language-switch language-switch-six" role="group" aria-label="Language selection">
-        <a href="/fanfan-cards/" data-language="zh-CN" lang="zh-CN" hreflang="zh-CN">中</a><span aria-hidden="true">/</span><a href="/zh-tw/" data-language="zh-TW" lang="zh-TW" hreflang="zh-TW">繁</a><span aria-hidden="true">/</span><a href="/en/fanfan-cards/" data-language="en" aria-current="page" lang="en" hreflang="en">EN</a><span aria-hidden="true">/</span><a href="/ja/" data-language="ja" lang="ja" hreflang="ja">日</a><span aria-hidden="true">/</span><a href="/ko/" data-language="ko" lang="ko" hreflang="ko">한</a><span aria-hidden="true">/</span><a href="/es/" data-language="es" lang="es" hreflang="es">ES</a>
+        <a href="/fanfan-cards/" data-language="zh-CN" lang="zh-CN" hreflang="zh-CN">中</a><span aria-hidden="true">/</span><a href="/zh-tw/#work" data-language="zh-TW" lang="zh-TW" hreflang="zh-TW">繁</a><span aria-hidden="true">/</span><a href="/en/fanfan-cards/" data-language="en" aria-current="page" lang="en" hreflang="en">EN</a><span aria-hidden="true">/</span><a href="/ja/#work" data-language="ja" lang="ja" hreflang="ja">日</a><span aria-hidden="true">/</span><a href="/ko/#work" data-language="ko" lang="ko" hreflang="ko">한</a><span aria-hidden="true">/</span><a href="/es/#work" data-language="es" lang="es" hreflang="es">ES</a>
       </div>
       <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark / light theme" title="Toggle dark / light theme"><svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/><path d="M18 4v3M16.5 5.5h3"/></svg><svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button>
     </nav>
@@ -151,17 +172,30 @@
   <main id="main" class="page-shell">
     <section class="product-hero">
       <p class="eyebrow"><span class="status-dot"></span> FanFan Cards · Chrome Extension</p>
-      <h1>Words you looked up light up next time</h1>
-      <p class="tagline">Stuck on a word in English docs? Select it and see what it means in this sentence. Words you looked up light up the next time you meet them, on any page.</p>
+      <h1>Words you save light up as you read</h1>
+      <p class="tagline">Select a word to see what it means in this sentence. Save the explanation, the sentence and its source on one card.</p>
       <div class="hero-actions product-actions">
         <a class="button button-primary inline-icon-link" href="https://chromewebstore.google.com/detail/%E7%BF%BB%E7%BF%BB%E8%AF%8D%E5%8D%A1-%E2%80%94-ai-%E8%8B%B1%E8%AF%AD%E9%98%85%E8%AF%BB%E5%8A%A9%E6%89%8B/ejhmidlnfffkpolnaiflfaojgfbngjba" target="_blank" rel="noreferrer"><span>Add to Chrome</span><svg class="ui-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5"/><path d="M5.75 4.5h5.75v5.75"/></svg></a>
         <a class="button button-quiet inline-icon-link" href="https://github.com/CarGod/fanfan-cards" target="_blank" rel="noreferrer"><span>Source on GitHub</span><svg class="ui-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5"/><path d="M5.75 4.5h5.75v5.75"/></svg></a>
       </div>
-      <p class="release-note">Live on the Chrome Web Store · Open source · Local first · Free translation · Your own AI key for context</p>
+      <p class="release-note">Open source · Free basic translation · Your own AI key for contextual explanations</p>
+    </section>
+
+    <section id="compare" class="fanfan-compare" aria-labelledby="compare-title">
+      <h2 id="compare-title">What happens after a lookup?</h2>
+      <table aria-labelledby="compare-title">
+        <thead><tr><th scope="col">Step</th><th scope="col">Basic selection translator</th><th scope="col">FanFan Cards</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Output</th><td>A dictionary definition</td><td>A definition, examples and synonyms with AI enabled</td></tr>
+          <tr><th scope="row">Context</th><td>Possible meanings of “migration”</td><td>In “database migration”, AI explains how data moves between systems</td></tr>
+          <tr><th scope="row">Saving</th><td>Copy the result into your notes</td><td>Keep the source and sentence on a card for spaced review</td></tr>
+          <tr><th scope="row">Next visit</th><td>Select the word again</td><td>On other pages, click the highlighted word to reopen your card locally with zero API calls</td></tr>
+        </tbody>
+      </table>
     </section>
 
     <section class="motion-showcase" aria-labelledby="motion-title">
-      <div class="motion-heading"><div><p class="section-kicker">Product in motion</p><h2 id="motion-title">Real reading moments, playing on a loop; hover to pause.</h2></div></div>
+      <div class="motion-heading"><h2 id="motion-title">See highlights and subtitles in action</h2></div>
 
       <article class="motion-demo fanfan-demo">
         <header class="motion-demo-head"><span><b>01</b> FanFan mode</span><strong>Your saved words return to the page</strong></header>
@@ -205,41 +239,32 @@
       </article>
     </section>
 
-    <section class="product-principles" aria-label="Product highlights">
-      <div><span>01</span><strong>Highlight saved words</strong><small>One click to revisit, with no new AI call</small></div>
-      <div><span>02</span><strong>Translate selections or pages</strong><small>Append the translation without rewriting the page</small></div>
-      <div><span>03</span><strong>Bilingual YouTube subtitles</strong><small>Original and translation move with the video</small></div>
-      <div><span>04</span><strong>Local first</strong><small>Cards stay in your browser; keys can be kept local-only</small></div>
-    </section>
-
     <section class="manifesto">
-      <div><p class="section-kicker">How it works</p><h2>FanFan helps when you get stuck—and when a word returns.</h2></div>
+      <h2>Beyond single words</h2>
       <div class="manifesto-copy">
-        <article><h3>01 · FanFan mode brings your library back to the page</h3><p>Saved words are marked on any page, coloured by how well you know them. Click one to read the stored meaning, examples, and synonyms—no network request and no additional model cost.</p></article>
-        <article><h3>02 · For a new word, understand this occurrence</h3><p>Select a word, phrase, or sentence. AI first works out what it means in that specific passage, then gives a concise meaning, English definition, examples, and synonyms.</p></article>
-        <article><h3>03 · Read long pages and videos without losing the thread</h3><p>Translate the hovered paragraph or the whole page. On YouTube, turn on bilingual subtitles and adjust the text size, display mode, and backdrop.</p></article>
-        <article><h3>04 · Save the context, then review on schedule</h3><p>Each card keeps its sentence, page, and date. Four confidence levels drive spaced review; the dashboard shows what is due, your streak, and familiarity.</p></article>
-        <article><h3>05 · Keep ownership of your data</h3><p>Cards stay in your browser and can be exported as JSON or CSV, or synced to a private repository in your own GitHub account. Settings and keys are saved to a configuration folder you choose, or can use browser account sync or stay on this device only.</p></article>
+        <article><h3>Read side by side</h3><p>Hover over one paragraph or use a shortcut for the whole page. Translations appear alongside the original text.</p></article>
+        <article><h3>Write in another language</h3><p>Press Space three times in a text field to replace your draft with a translation. If you keep typing, the arriving translation won’t overwrite your edits.</p></article>
+        <article><h3>Watch with bilingual subtitles</h3><p>Show the original captions and translation together on YouTube or Bilibili. On Bilibili, sign in and choose a video with captions.</p></article>
+        <article><h3>Listen when captions are missing</h3><p>Enable AI listening in settings, then start it in the player. Speech recognition runs in your browser. Audio stays in memory and never leaves the device. Your AI provider receives the transcript, recent context and page title for correction and translation.</p></article>
+        <article><h3>Review with the original sentence</h3><p>Flip a card with Space and rate your recall from 1 to 4. Check upcoming reviews, your streak and vocabulary progress on the dashboard.</p></article>
       </div>
     </section>
 
     <section class="data-note">
       <div class="data-note-mark" aria-hidden="true">P</div>
       <div>
-        <p class="section-kicker">Privacy by design</p>
-        <h2>Know where your data goes before you install.</h2>
-        <p>FanFan mode matches the current page against your local library on-device and sends nothing to a model. Only when you ask for an explanation, translation, or subtitle translation does the required content go directly to your chosen provider. There is no developer-operated relay server and no advertising, analytics, or tracking service.</p>
+        <h2>Where your cards and settings live</h2>
+        <p>Cards and review history live in your browser. Export your vocabulary as JSON or CSV, or sync it with a private GitHub repository. Settings and keys can stay on this device, sync through your browser account, or go in a folder you choose. If you choose iCloud Drive, Apple syncs the configuration file, including its keys.</p>
         <a class="inline-icon-link" href="/en/fanfan-cards/privacy/"><span>Read the full privacy policy</span><svg class="ui-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.25 8h9.5"/><path d="m8.75 4 4 4-4 4"/></svg></a>
       </div>
     </section>
 
     <section class="product-faq" id="faq" aria-labelledby="faq-heading">
-      <p class="section-kicker">FAQ</p>
       <h2 id="faq-heading">FAQ</h2>
-      <details><summary>What is FanFan Cards?</summary><p>FanFan Cards is an open-source, local-first Chrome extension for reading English, available on the Chrome Web Store. It highlights saved words, explains words in context with AI, translates selections or whole pages, adds bilingual YouTube subtitles, and schedules spaced review.</p></details>
-      <details><summary>How is it different from a regular translation extension?</summary><p>FanFan helps when you get stuck—and when a word returns. In FanFan mode, saved words are marked on any page, coloured by how well you know them. Clicking one shows the stored meaning, examples, and synonyms with no network request and no additional model cost. Translations are appended without rewriting the page.</p></details>
-      <details><summary>How do I install and use it?</summary><p>Install it from the Chrome Web Store. Select a word, phrase, or sentence for an in-context explanation; translate the hovered paragraph or the whole page with a shortcut; turn on bilingual subtitles in the YouTube player. Translation is free; contextual explanations use your own AI key.</p></details>
-      <details><summary>Where is my data stored? Is anything uploaded?</summary><p>Cards stay in your browser and can be exported as JSON or CSV, or synced to a private repository in your own GitHub account. Settings and keys are saved to a configuration folder you choose, or can use browser account sync or stay on this device only. FanFan mode matches pages on-device and sends nothing to a model. Only when you ask for an explanation, translation, or subtitle translation does the required content go directly to your chosen provider. There is no developer-operated relay server and no advertising, analytics, or tracking service.</p></details>
+      <details><summary>What is FanFan Cards?</summary><p>FanFan Cards is a local-first, open-source Chrome extension for reading English. It highlights saved words, explains them in context, and schedules flashcard reviews.</p></details>
+      <details><summary>How is it different from a regular translation extension?</summary><p>Save a word with its original sentence and source. Enable FanFan mode to highlight it on other pages. Click the highlight to reopen your card without a network request or a new model charge.</p></details>
+      <details><summary>How do I install and use it?</summary><p>Install FanFan Cards from the Chrome Web Store. Select a word for a definition or translate a paragraph, a page, or subtitles. Basic translation uses Google Translate by default. Add your own AI key for explanations in context.</p></details>
+      <details><summary>Where is my data stored? Is anything uploaded?</summary><p>Cards stay in your browser unless you export them or sync them to your private GitHub repository. Highlighting runs locally. Text for translation goes directly to Google Translate or your chosen AI provider. AI listening keeps audio in memory and sends the transcript, recent context and page title to your AI provider.</p></details>
     </section>
 
     <section class="product-cta">
@@ -262,8 +287,8 @@
         if (link.dataset.language === 'en') return;
         const target = new URL(link.href);
         target.search = location.search;
-        target.hash = location.hash;
-        location.replace(target.href);
+        if (!target.hash) target.hash = location.hash;
+        location.assign(target.href);
       }));
     })();
   </script>

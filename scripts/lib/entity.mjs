@@ -1,6 +1,7 @@
 // Shared schema.org entities. Every page with JSON-LD carries the full Person node in its own
 // graph, so single-page parsers resolve the author name, profiles and works.
-import { layqUrl, layqSkillRepo } from './layq.mjs';
+export const layqUrl = 'https://layq.dev';
+export const layqSkillRepo = 'https://github.com/CarGod/layq-skill';
 
 export const SITE_URL = 'https://luffyliu.com';
 export const PERSON_ID = `${SITE_URL}/#person`;

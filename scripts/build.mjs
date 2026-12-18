@@ -1,5 +1,5 @@
 import { videoHomeCard, renderVideo, videoPath, videoAlternates, videoCopy } from './lib/video.mjs';
-import { layqHomeCard } from './lib/layq.mjs';
+import { layqHomeCard, layqPath, layqAlternates, layqCopy, renderLayq } from './lib/layq.mjs';
 import { promoStyleHomeCard } from './lib/promo-style.mjs';
 import { renderHeroProfileAuthor } from './lib/holo-toys.mjs';
 import { fingerprintStylesheets } from './lib/stylesheets.mjs';
@@ -56,7 +56,7 @@ const THEME_LABELS = {
   ko: "다크 / 라이트 테마 전환",
   es: "Cambiar tema oscuro / claro"
 };
-const THEME_BOOT_SCRIPT = `<script>(()=>{try{const s=localStorage.getItem("luffy-theme");document.documentElement.dataset.theme=s==="dark"?"dark":"light";}catch(_){document.documentElement.dataset.theme="light";}})();</script>`;
+const THEME_BOOT_SCRIPT = `<script>(()=>{const d=document.documentElement.dataset;d.theme ||= "light";try{const s=localStorage.getItem("luffy-theme");if(s==="dark"||s==="light")d.theme=s;}catch(_){}})();</script>`;
 const COPY = {
   "zh-CN": { blogTitle: "博客：AI、Agent 与独立产品实践", blogLede: "关于企业 AI、Agent、独立产品与真实工作流的长期记录。", searchTitle: "搜索博客", searchLede: "按关键词、标签和年份搜索文章；索引按需分片加载。", keyword: "关键词", placeholder: "例如：Agent、数据治理、Copilot", submit: "搜索", tag: "标签", year: "年份", all: "全部", prompt: "输入关键词，或选择标签和年份。", none: "没有找到匹配文章。" },
   "zh-TW": { blogTitle: "網誌：AI、Agent 與獨立產品實踐", blogLede: "關於企業 AI、Agent、獨立產品與真實工作流程的長期記錄。", searchTitle: "搜尋網誌", searchLede: "依關鍵字、標籤與年份搜尋文章；索引會按需分片載入。", keyword: "關鍵字", placeholder: "例如：Agent、資料治理、Copilot", submit: "搜尋", tag: "標籤", year: "年份", all: "全部", prompt: "輸入關鍵字，或選擇標籤與年份。", none: "找不到相符文章。" },
@@ -200,7 +200,7 @@ const STATIC_ENTRIES = [
   "404.html", "CNAME", "apple-touch-icon.png", "assets", "categories", "en",
   "fanfan-cards", "favicon-16x16.png", "favicon-32x32.png", "favicon-48x48.png",
   "icon-192.png", "icon-512.png", "index.html", "page", "robots.txt", "site.webmanifest",
-  "support", "tags", "f12ccf366cb74427b4136826edc61235.txt",
+  "tags", "f12ccf366cb74427b4136826edc61235.txt",
   "baidu_verify_codeva-6mj6cMYHtH.html"
 ];
 
@@ -546,7 +546,7 @@ function baseHead({ title, description, canonical, locale = "zh-CN", alternates 
   <link rel="stylesheet" href="/assets/css/site.css?v=20261208-2">
   <link rel="stylesheet" href="/assets/css/content.css?v=20261208-2">
   <script type="module" src="/assets/js/motion.js"></script>
-  <title>${escapeHtml(title)}</title>`;
+  <title>${escapeHtml(title)}</title>`.replace(/^ +$/gm, "");
 }
 
 function pagination(base, current, total, locale) {
@@ -881,7 +881,7 @@ function entryHome(locale, content, alternates, localizedPosts = [], localizedTu
         : post.tags[0]?.label || text.blog;
     const readTime = formatReadingTime(locale, post.readingMinutes || 8);
     return `<article class="essay-feature-card">
-      ${post.coverUrl ? `<a class="card-cover-frame" href="${post.url}" tabindex="-1" aria-hidden="true"><img src="${post.coverUrl}" alt="" loading="lazy" decoding="async"></a>` : ""}
+      ${post.coverUrl ? `<a class="card-cover-frame" href="${post.url}" tabindex="-1" aria-hidden="true"><img src="${post.coverUrl}" width="1410" height="600" alt="${escapeHtml(post.cover_alt || post.title)}" loading="lazy" decoding="async"></a>` : ""}
       <div class="essay-feature-body">
         <div class="card-meta-row">
           <span class="card-badge">${escapeHtml(sisterLabel)}</span>
@@ -1089,6 +1089,38 @@ function tutorialEntry(locale, alternates) {
 <html lang="${text.html}"><head>${baseHead({ title: `${text.tutorials} | Luffy Liu`, description, canonical, locale, alternates })}</head><body><a class="skip-link" href="#main">Skip</a>${siteHeader(locale, "tutorials", alternates)}<main id="main"><header class="content-header content-shell"><p class="eyebrow">Tutorials · Learn by making</p><h1>${text.tutorials}</h1><p class="content-lede">${description}</p></header><section class="listing content-shell"><p class="listing-intro">Localized tutorials are published only after their translation has been reviewed. The language switch always remains available.</p></section></main>${siteFooter(locale)}</body></html>\n`;
 }
 
+function renderSupport() {
+  const head = baseHead({
+    title: "应用技术支持 | Luffy Liu",
+    description: "Luffy Liu 独立应用的中英文技术支持、常见问题与联系方式。",
+    canonical: `${SITE_URL}/support/`,
+    robots: "noindex, follow"
+  });
+  return `<!doctype html>
+<html lang="zh-CN" data-theme="light"><head>
+  ${head}
+</head><body id="top">
+  <a class="skip-link" href="#main">跳至正文</a>
+  ${siteHeader("zh-CN", "", { "zh-CN": "/support/" })}
+  <main id="main" class="support-shell">
+    <h1>应用技术支持 <span lang="en">App Support</span></h1>
+    <p>遇到问题或想提建议，欢迎直接给我写信。</p>
+    <p lang="en">Email me for help with an app or to share feedback.</p>
+    <a class="support-email" href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}${iconArrowUpRight()}</a>
+    <section>
+      <h2>常见问题 <span lang="en">FAQ</span></h2>
+      <h3>遇到应用闪退怎么办？</h3>
+      <p>请先更新到最新版本。如果问题仍然存在，请通过邮件发送设备型号、系统版本和问题发生前的操作步骤。</p>
+      <p lang="en">If the app crashes, update it to the latest version. If it still crashes, email me your device model, operating system version, and the steps that led to the crash.</p>
+      <h3>如何申请退款？</h3>
+      <p>iOS 应用退款由 Apple 管理，请在 App Store 购买记录中申请。</p>
+      <p lang="en">Apple manages iOS app refunds. Please request a refund through your App Store purchase history.</p>
+    </section>
+  </main>
+  ${siteFooter("zh-CN")}
+</body></html>\n`;
+}
+
 async function copyStatic() {
   for (const entry of STATIC_ENTRIES) {
     const source = path.join(ROOT, entry);
@@ -1114,16 +1146,7 @@ function sitemapUrl(loc, lastmod, image) {
 }
 
 async function writeSitemaps(articles, generatedPages) {
-  const staticPages = [
-    { url: "/", lastmod: "2026-08-30", locale: "zh-CN", section: "home" },
-    { url: "/en/", lastmod: "2026-08-30", locale: "en", section: "home" },
-    { url: "/fanfan-cards/", lastmod: "2026-08-27", locale: "zh-CN", section: "products" },
-    { url: "/en/fanfan-cards/", lastmod: "2026-08-27", locale: "en", section: "products" },
-    { url: "/fanfan-cards/privacy/", lastmod: "2026-08-27", locale: "zh-CN", section: "products" },
-    { url: "/en/fanfan-cards/privacy/", lastmod: "2026-08-27", locale: "en", section: "products" }
-  ];
   const records = [
-    ...staticPages,
     ...generatedPages,
     ...articles.map((article) => ({
       url: article.url,
@@ -1196,16 +1219,40 @@ async function build() {
   const homes = await loadHomeContent();
   const articles = [...posts, ...tutorials];
   await copyContentAssets(articles);
+  const syncRootStatic = process.env.SKIP_STATIC !== "1" && OUT === path.join(ROOT, "_site");
+  const support = renderSupport();
+  await write("support/index.html", support);
+  if (syncRootStatic) await fs.writeFile(path.join(ROOT, "support/index.html"), support);
+
+  const localeCodes = Object.keys(LOCALES);
   const generatedPages = [];
-  for (const locale of ['zh-CN','en']) {
-    const url=videoPath(locale),t=videoCopy[locale];
-    await write(`${url.slice(1)}index.html`,renderVideo({locale,head:baseHead({title:t.title,description:t.description,canonical:`${SITE_URL}${url}`,locale,alternates:videoAlternates}),header:siteHeader(locale,'',videoAlternates),footer:siteFooter(locale)}));
-    generatedPages.push({url,lastmod:'2026-12-18',locale,section:'products'});
+  const alternates = layqAlternates();
+  for (const locale of localeCodes) {
+    const url = layqPath(locale);
+    const { title, description } = layqCopy[locale];
+    const head = baseHead({ title, description, canonical: alternates[locale], locale, alternates });
+    await write(`${url.slice(1)}index.html`, renderLayq({
+      locale, head, header: siteHeader(locale, "", alternates), footer: siteFooter(locale)
+    }));
+    generatedPages.push({ url, lastmod: "2026-12-18", locale, section: "products" });
+  }
+  const workLinks = Object.fromEntries(localeCodes.map(code => [code, localePath(code, "/#work")]));
+  for (const locale of ["zh-CN", "en"]) {
+    for (const slug of ["/fanfan-cards/", "/fanfan-cards/privacy/"]) {
+      generatedPages.push({ url: localePath(locale, slug), lastmod: "2026-12-18", locale, section: "products" });
+    }
+    const url = videoPath(locale);
+    const { title, description } = videoCopy[locale];
+    const head = baseHead({ title, description, canonical: `${SITE_URL}${url}`, locale, alternates: videoAlternates });
+    await write(`${url.slice(1)}index.html`, renderVideo({
+      locale, head, header: siteHeader(locale, "", { ...workLinks, ...videoAlternates }), footer: siteFooter(locale)
+    }));
+    generatedPages.push({ url, lastmod: "2026-12-18", locale, section: "products" });
   }
   for (const locale of Object.keys(councilLocales)) {
     const url = councilPath(locale);
     await write(`${url.slice(1)}index.html`, renderCouncil({ locale, header: siteHeader(locale, "", councilAlternates()), footer: siteFooter(locale) }));
-    generatedPages.push({ url, lastmod: "2026-09-22", locale, section: "products" });
+    generatedPages.push({ url, lastmod: "2026-12-18", locale, section: "products" });
     for (const method of localizedCouncil(locale).methods) {
       const url = councilPath(locale, method.id);
       await write(`${url.slice(1)}index.html`, renderMethodCard(method, { locale, header: siteHeader(locale, "", councilAlternates(method.id)), footer: siteFooter(locale) }));
@@ -1213,11 +1260,11 @@ async function build() {
     }
   }
 
-  const localeCodes = Object.keys(LOCALES);
   const byLocale = new Map(localeCodes.map((locale) => [locale, posts.filter((post) => post.locale === locale)]));
   const tutorialsByLocale = new Map(localeCodes.map((locale) => [locale, tutorials.filter((article) => article.locale === locale)]));
   const homeAlternates = Object.fromEntries(localeCodes.map((locale) => [locale, localeUrl(locale, "/")]));
-  const syncRootStatic = process.env.SKIP_STATIC !== "1" && OUT === path.join(ROOT, "_site");
+  // Every home showcases all products, including products with only two translations.
+  const productDates = generatedPages.filter(page => page.section === "products").map(page => page.lastmod);
   for (const locale of localeCodes) {
     const url = localePath(locale, "/");
     const homeHtml = entryHome(locale, homes.get(locale), homeAlternates, byLocale.get(locale) || [], tutorialsByLocale.get(locale) || []);
@@ -1226,7 +1273,9 @@ async function build() {
     if (syncRootStatic && (locale === "zh-CN" || locale === "en")) {
       await fs.writeFile(path.join(ROOT, outRel), homeHtml);
     }
-    generatedPages.push({ url, lastmod: byLocale.get(locale)?.[0]?.updated || "2026-08-30", locale, section: "home" });
+    const articleDates = articles.filter(article => article.locale === locale).map(article => article.updated);
+    const lastmod = [...articleDates, ...productDates].sort().at(-1);
+    generatedPages.push({ url, lastmod, locale, section: "home" });
   }
   for (const article of articles) {
     await write(path.join(article.url.slice(1), "index.html"), renderArticle(article, byLocale.get(article.locale) || []));

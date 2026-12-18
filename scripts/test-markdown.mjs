@@ -25,6 +25,10 @@ const literal = "**not emphasis inside code**";
 
 <UnsafeComponent value="must stay escaped" />`;
 
+const sequence = md.render("A → B ← C ↗ D and `A → B`");
+assert.equal((sequence.match(/<svg class="ui-icon"/g) || []).length, 3);
+assert.match(sequence, /<code>A → B<\/code>/);
+
 const fixtureHtml = md.render(fixture);
 assert.match(fixtureHtml, /<p>Paragraph with <strong>strong<\/strong>, <em>emphasis<\/em>, <a href="https:\/\/example\.com">a link<\/a>, and <code>inline code<\/code>\.<\/p>/);
 assert.match(fixtureHtml, /<li><strong>正确性：<\/strong>事实与计算是否正确。/);

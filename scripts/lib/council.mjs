@@ -38,6 +38,25 @@ export function councilHomeCard(locale='zh-CN') {
   </div>
  </article>`;
 }
+function councilComparison(t, views) {
+ const stats = format(t.compareStats, { views, cards: council.methodCount });
+ const rows = ['Scope', 'Options', 'Test'].map(row => `
+    <tr>
+      <th scope="row">${esc(t[`compare${row}Label`])}</th>
+      <td>${esc(t[`compare${row}Prompt`])}</td>
+      <td>${esc(t[`compare${row}Council`])}</td>
+    </tr>`).join('');
+ return `<table id="council-compare">
+  <caption>${esc(t.compareTitle)}</caption>
+  <thead><tr>
+    <th scope="col">${esc(t.compareStage)}</th>
+    <th scope="col">${esc(t.comparePrompt)}</th>
+    <th scope="col">${esc(t.name)}<small>${esc(stats)}</small></th>
+  </tr></thead>
+  <tbody>${rows}</tbody>
+</table>`;
+}
+
 export function renderCouncil({header,footer,locale='zh-CN'}) {
  const {ui:t,advisors}=localizedCouncil(locale);
  const path=councilPath(locale),url=`https://luffyliu.com${path}`;
@@ -55,7 +74,9 @@ export function renderCouncil({header,footer,locale='zh-CN'}) {
 <section id="meet" class="council-meet" aria-labelledby="meet-heading"><div class="council-section-head"><div><span class="council-kicker">01 / MEET YOUR COUNCIL</span><h2 id="meet-heading">${esc(t.meetTitle)}</h2></div><p>${esc(t.meetHint)}</p></div><p class="council-disclosure">${esc(t.disclosure)}</p>
 <div class="council-room"><div class="council-wall" aria-label="${esc(t.selectAdvisor)}">${advisors.map((a,i)=>`<a class="advisor" href="#advisor-${a.id}" data-advisor="${a.id}" aria-controls="advisor-${a.id}"><span class="advisor-portrait">${img(a,88,t)}<span class="advisor-index">${String(i+1).padStart(2,'0')}</span></span><strong>${esc(a.name)}</strong><small>${esc(a.name===a.english?a.focus.split(' · ')[0]:a.english)}</small></a>`).join('')}<button type="button" class="council-empty-seat" id="copy-install" title="${esc(t.sendAgent)}: ${esc(t.agentNames)}" hidden><span aria-hidden="true">⧉</span><span class="install-label"><strong>${esc(t.copyInstall)}</strong><small>${esc(t.sendAgent)}</small><small>${esc(t.agentNames)}</small></span></button><noscript><a class="council-empty-seat" href="${guide}"><span>${esc(t.getTeam)}</span>${iconArrowUpRight()}</a></noscript><div class="install-copy-feedback" hidden><p id="install-copy-status" role="status" aria-live="polite"></p><label for="install-command" hidden>${esc(t.manualCopy)}</label><textarea id="install-command" readonly hidden rows="8">${esc(installPrompt(t))}</textarea></div></div>
 <div class="council-conversations"><p class="sr-only" id="advisor-status" role="status" aria-live="polite"></p><noscript><p>${esc(t.noScript)}</p></noscript>${advisors.map(a=>`<article class="advisor-panel" id="advisor-${a.id}" aria-labelledby="name-${a.id}" tabindex="-1"><header class="advisor-heading">${img(a,62,t)}<div><p>THE ${esc(a.english.toUpperCase())} PERSPECTIVE</p><h3 id="name-${a.id}">${esc(a.name)}<span>${esc(t.perspective)}</span></h3><small>${esc(a.focus)}</small></div></header><div class="advisor-questions">${a.questions.map((q,i)=>`<details name="questions-${a.id}"${i===0?' open':''}><summary><span>${String(i+1).padStart(2,'0')}</span><strong>${esc(q.question)}</strong><b aria-hidden="true">＋</b></summary><div class="advisor-answer"><p>${esc(q.answer)}</p><a class="method-link inline-icon-link" href="${councilPath(locale,q.method)}"><span>${esc(t.methodLink)} · ${esc(q.method)} ${esc(q.methodTitle)}</span>${iconArrowRight()}</a></div></details>`).join('')}</div><p class="advisor-footnote">${esc(t.exampleNote)}</p></article>`).join('')}</div></div></section>
-<section class="council-how" aria-labelledby="how-heading"><div class="council-section-head"><div><span class="council-kicker">02 / FROM PERSPECTIVE TO ACTION</span><h2 id="how-heading">${esc(t.howTitle)}</h2></div><p>${esc(t.howHint)}</p></div><div class="council-steps">${[1,2,3].map(i=>`<article><span>0${i} — ${esc(t[`step${i}Label`])}</span><h3>${esc(t[`step${i}Title`])}</h3><p>${esc(t[`step${i}Body`])}</p></article>`).join('')}</div></section>
+<section class="council-how" aria-labelledby="how-heading"><div class="council-section-head"><div><span class="council-kicker">02 / FROM PERSPECTIVE TO ACTION</span><h2 id="how-heading">${esc(t.howTitle)}</h2></div><p>${esc(t.howHint)}</p></div><div class="council-steps">${[1,2,3].map(i=>`<article><span>0${i} — ${esc(t[`step${i}Label`])}</span><h3>${esc(t[`step${i}Title`])}</h3><p>${esc(t[`step${i}Body`])}</p></article>`).join('')}</div>
+${councilComparison(t, advisors.length)}
+</section>
 <section class="council-install" id="install" aria-labelledby="install-heading"><div><p class="council-kicker">03 / TAKE IT WITH YOU</p><h2 id="install-heading">${esc(t.installHeading1)}<br>${esc(t.installHeading2)}</h2><p>${esc(t.installDescription1)}<br>${esc(t.installDescription2)}</p><div class="council-actions"><a class="council-primary" href="${repo}/releases/latest" target="_blank" rel="noreferrer"><span>${esc(t.download)}</span>${iconArrowUpRight()}</a><a class="inline-icon-link" href="${guide}" target="_blank" rel="noreferrer"><span>${esc(t.instructions)}</span>${iconArrowUpRight()}</a></div><small>${esc(t.packageNote)}</small></div><div class="council-prompt"><div><span>${esc(t.tryAsking)}</span><button id="copy-prompt" type="button" hidden>${esc(t.copyQuestion)}</button></div><p id="example-prompt">${esc(t.examplePrompt)}</p><p class="prompt-tip">${esc(t.promptTip)}</p><span id="copy-status" role="status" aria-live="polite"></span></div></section>
 ${faqSection(faq,{className:'council-faq',kicker:'04 / FAQ'})}
 <p class="council-colophon">${esc(format(t.colophon,{version:council.version}))}<a class="inline-icon-link" href="${repo}/tree/${council.sourceCommit}" target="_blank" rel="noreferrer"><span>${esc(t.contentVersion)}</span>${iconArrowUpRight()}</a></p></main>${footer}${clientConfig(t)}<script type="module" src="/assets/js/council.js?v=2"></script></body></html>\n`;

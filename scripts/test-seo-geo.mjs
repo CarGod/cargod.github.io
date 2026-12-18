@@ -50,7 +50,9 @@ const results = [];
 assert.deepEqual([...PERSON_SAME_AS], EXPECTED_SAME_AS, 'Person.sameAs must list exactly the authorised public profiles');
 const articleRoutes = [...pages.keys()].filter((route) => /^(?:\/(?:zh-tw|en|ja|ko|es))?\/(?:blog|tutorials)\/.+\/$/.test(route) && /<article class="prose"/.test(pages.get(route)));
 const councilRoutes = [...pages.keys()].filter((route) => /\/product-advisory-council\//.test(route));
-const workRoutes = ['/luffy-video-download-helper/', '/en/luffy-video-download-helper/', '/fanfan-cards/', '/en/fanfan-cards/'];
+const layqRoutes = LOCALE_PREFIXES.map(prefix => `${prefix}/layq/`);
+const privacyRoutes = ['/fanfan-cards/privacy/', '/en/fanfan-cards/privacy/'];
+const workRoutes = [...layqRoutes, '/luffy-video-download-helper/', '/en/luffy-video-download-helper/', '/fanfan-cards/', '/en/fanfan-cards/'];
 const homeRoutes = LOCALE_PREFIXES.map((prefix) => `${prefix}/`);
 assert.equal(articleRoutes.length, 84, 'expected 5 blog posts + 9 tutorial chapters in six locales');
 assert.equal(councilRoutes.length, 438, 'expected 6 council pages + 432 method cards');
@@ -95,6 +97,23 @@ for (const route of entityRoutes) {
     assert.ok(isPersonRef(main.author) || isPersonRef(main.creator), `${route}: ${main['@type']} must reference #person as author/creator`);
   }
 }
+for (const route of [...workRoutes, ...privacyRoutes]) {
+  const graph = graphOf(page(route));
+  for (const type of ['WebPage', 'BreadcrumbList', 'Person']) {
+    assert.ok(graph.some(node => node['@type'] === type), `${route}: missing ${type}`);
+  }
+  if (!layqRoutes.includes(route)) continue;
+  const app = graph.find(node => node['@id'] === LAYQ_ID);
+  assert.equal(app?.['@type'], 'SoftwareApplication');
+  assert.deepEqual(app.offers.map(offer => offer.price), ['0', '9', '19']);
+  assert.ok(!('aggregateRating' in app) && !('review' in app), `${route}: unsupported ratings`);
+  assert.ok(graph.some(node => node['@type'] === 'SoftwareSourceCode' && node.codeRepository === 'https://github.com/CarGod/layq-skill'));
+  assert.equal(graph.find(node => node['@type'] === 'FAQPage')?.mainEntity.length, 5);
+  assert.match(page(route), /href="\/assets\/css\/layq\.[a-f0-9]{16}\.css"/);
+  assert.ok(page(route.replace('layq/', '')).includes(`href="${route}"`), `${route}: missing home link`);
+}
+assert.match(page('/support/'), /<meta name="robots" content="noindex, follow">/);
+assert.match(page('/support/'), /<header class="site-header"/);
 // Listing, archive and tag pages: CollectionPage credits #person and carries the Person node.
 const collectionRoutes = [...pages.keys()].filter((route) => graphOf(pages.get(route)).some((node) => node['@type'] === 'CollectionPage'));
 assert.ok(collectionRoutes.length >= 84, `expected every listing/archive/tag page to emit CollectionPage (got ${collectionRoutes.length})`);
@@ -158,10 +177,18 @@ for (const name of await fs.readdir(path.join(ROOT, 'assets/css'))) {
 }
 const sizeOf = async (src) => (await fs.stat(path.join(OUT, decodeURI(src).slice(1)))).size;
 let pictures = 0;
+let images = 0;
 let originalBytes = 0;
 let avifBytes = 0;
 const seen = new Set();
 for (const [route, html] of pages) {
+  for (const [img] of html.matchAll(/<img\b[^>]*>/gi)) {
+    images++;
+    assert.notEqual(attr(img, 'alt'), undefined, `${route}: missing alt on ${img}`);
+    for (const axis of ['width', 'height']) {
+      assert.match(attr(img, axis) || '', /^[1-9]\d*$/, `${route}: invalid ${axis} on ${img}`);
+    }
+  }
   const usesSiteCss = /href="\/assets\/css\/site\.[a-f0-9]{16}\.css"/.test(html);
   assert.ok(!/<picture>\s*<picture>/.test(html), `${route}: nested <picture>`);
   for (const [whole, sources, img] of html.matchAll(/<picture>((?:<source [^>]*>)+)(<img\b[^>]*>)<\/picture>/g)) {
@@ -205,7 +232,7 @@ for (const prefix of LOCALE_PREFIXES) {
 assert.match(page('/blog/'), /<div class="listing-lead">[\s\S]*?<img [^>]*loading="eager" fetchpriority="high"/, 'blog listing lead cover is high priority');
 assert.match(page('/blog/'), /<div class="content-grid">[\s\S]*?<img [^>]*loading="lazy" decoding="async"/, 'blog listing grid covers are lazy');
 assert.match(page('/luffy-video-download-helper/'), /videos\.png" width="440" height="634" alt="[^"]*" fetchpriority="high"/);
-results.push(`${pictures} <picture> tags, ${seen.size} images, ${(originalBytes / 1048576).toFixed(2)} MiB → AVIF ${(avifBytes / 1048576).toFixed(2)} MiB`);
+results.push(`${images} sized images, ${pictures} <picture> tags, ${seen.size} images, ${(originalBytes / 1048576).toFixed(2)} MiB → AVIF ${(avifBytes / 1048576).toFixed(2)} MiB`);
 
 // ── 4. robots.txt ────────────────────────────────────────────────────────────────────────────
 const robots = await fs.readFile(path.join(OUT, 'robots.txt'), 'utf8');
@@ -242,6 +269,10 @@ assert.match(workflow, /workflow_dispatch:\s*\n\s*inputs:\s*\n\s*indexnow_full:/
 // Incremental mode: only new, re-dated or removed URLs; nothing when unchanged.
 const currentEntries = await collectSitemapEntries(path.join(OUT, 'sitemap.xml'));
 assert.equal(currentEntries.size, sitemapUrls.length);
+assert.ok(!currentEntries.has(`${SITE}/support/`));
+for (const route of [...workRoutes, ...privacyRoutes, ...LOCALE_PREFIXES.map(prefix => `${prefix}/product-advisory-council/`), ...homeRoutes]) {
+  assert.ok(currentEntries.get(SITE + route) >= '2026-12-18', `${route}: missing or stale lastmod`);
+}
 assert.ok([...currentEntries.values()].every((lastmod) => /^\d{4}-\d{2}-\d{2}$/.test(lastmod)), 'every sitemap URL needs a lastmod');
 assert.deepEqual(diffEntries(new Map(currentEntries), currentEntries).urls, [], 'unchanged sitemap submits nothing');
 const [firstUrl, secondUrl] = currentEntries.keys();
