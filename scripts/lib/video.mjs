@@ -6,7 +6,7 @@ export const videoZipSize='10.3 MiB';
 export const videoZipSha256='8bdfcdc5d6862cfce1d09b3e9c0a28f69c0d9dc6165b58f761478d043530b793';
 export const videoRepo='https://github.com/CarGod/luffy-video-download-helper';
 export const videoDownload=`${videoRepo}/releases/download/v${videoVersion}/Luffy-Video-Download-Helper-${videoVersion}.zip`;
-export const videoPath=locale=>locale==='zh-CN'?'/luffy-video-download-helper/':'/en/luffy-video-download-helper/';
+export const videoPath=locale=>['zh-CN','zh-TW'].includes(locale)?'/luffy-video-download-helper/':'/en/luffy-video-download-helper/';
 export const videoAlternates={'zh-CN':'https://luffyliu.com/luffy-video-download-helper/',en:'https://luffyliu.com/en/luffy-video-download-helper/'};
 const home={
  'zh-CN':['Luffy 视频下载','在网页里发现、预览和下载视频、音频与字幕，也能让本地 Agent 通过 MCP 调用。开源、无账号，下载压缩包后手动安装。','安装与使用','查看源码'],
@@ -16,26 +16,28 @@ const home={
  ko:['Luffy 동영상 다운로더','웹페이지의 동영상·오디오·자막을 찾고 미리 보고 저장하세요. 로컬 Agent에서 MCP로도 사용할 수 있습니다. 계정 없이 ZIP으로 수동 설치합니다.','설치 및 사용','소스 코드'],
  es:['Luffy Video Downloader','Encuentra, previsualiza y descarga vídeos, audio y subtítulos, también desde un Agent local mediante MCP. Código abierto, sin cuenta; instalación manual desde ZIP.','Instalar y usar','Código fuente']
 };
-export function videoHomeCard(locale='zh-CN'){
- const [name,description,cta,source]=home[locale];const url=videoPath(['zh-CN','zh-TW'].includes(locale)?'zh-CN':'en');
+export function videoHomeCard(locale='zh-CN', number = '05'){
+ const [name,description,cta,source]=home[locale];const url=videoPath(locale);
+ const download = { 'zh-CN': '下载 ZIP', 'zh-TW': '下載 ZIP', en: 'Download ZIP', ja: 'ZIP をダウンロード', ko: 'ZIP 다운로드', es: 'Descargar ZIP' };
  const siteTags=['zh-CN','zh-TW'].includes(locale)?'B 站 / YouTube / X':'Bilibili / YouTube / X';
  const escAttr = (s) => String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
  return `<article class="work-bento-card work-bento-half video-home">
-  <a class="work-bento-stage video-bento-stage" href="${url}" aria-label="${escAttr(cta)}">
+  <div class="work-bento-stage video-bento-stage">
     <img src="/assets/video/videos.png" width="440" height="634" loading="lazy" decoding="async" alt="${escAttr(name)}">
-  </a>
+  </div>
   <div class="work-bento-body">
     <div class="work-bento-head">
       <img class="work-bento-icon" src="/assets/video/icon.png" width="44" height="44" alt="">
       <div class="work-bento-title-wrap">
-        <span class="work-bento-type"><span class="tnum">05</span> · Chrome / Edge · v${videoVersion} · MCP</span>
-        <h3><a href="${url}">${escAttr(name)}</a></h3>
+        <span class="work-bento-type"><span class="tnum">${number}</span> · Chrome / Edge · v${videoVersion} · MCP</span>
+        <h3><a class="work-card-primary-hit" href="${url}">${escAttr(name)}</a></h3>
       </div>
     </div>
     <p class="work-bento-summary" title="${escAttr(description)}">${escAttr(description)}</p>
     <div class="work-meta"><span>MP4 / HLS / M4A</span><span>${siteTags}</span><span>Local MCP</span></div>
     <div class="work-bento-links">
       <a class="work-link-primary" href="${url}"><span>${escAttr(cta)}</span>${iconArrowRight()}</a>
+      <a class="work-link-secondary" href="${videoDownload}" target="_blank" rel="noreferrer"><span>${download[locale]}</span>${iconArrowDown()}</a>
       <a class="work-link-secondary" href="${videoRepo}" target="_blank" rel="noreferrer"><span>${escAttr(source)}</span>${iconArrowUpRight()}</a>
     </div>
   </div>

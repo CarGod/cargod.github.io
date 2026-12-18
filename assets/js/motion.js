@@ -838,11 +838,12 @@
 
   // 18-Advisor Wave Indexing & Sympathetic Pointer Wave
   const portraitsContainer = document.querySelector(".council-home-portraits");
+  const councilCard = portraitsContainer?.closest(".work-bento-card");
   const advisorImgs = portraitsContainer ? [...portraitsContainer.querySelectorAll("img")] : [];
   advisorImgs.forEach((img, idx) => img.style.setProperty("--adv-i", String(idx)));
 
-  if (portraitsContainer && advisorImgs.length && !prefersReducedMotion()) {
-    portraitsContainer.addEventListener("pointermove", (event) => {
+  if (councilCard && advisorImgs.length && !prefersReducedMotion()) {
+    councilCard.addEventListener("pointermove", (event) => {
       advisorImgs.forEach((img) => {
         const r = img.getBoundingClientRect();
         const cx = r.left + r.width / 2;
@@ -858,7 +859,7 @@
         }
       });
     });
-    portraitsContainer.addEventListener("pointerleave", () => {
+    councilCard.addEventListener("pointerleave", () => {
       advisorImgs.forEach((img) => {
         img.style.setProperty("--wave-y", "0px");
         img.style.setProperty("--wave-scale", "1");
@@ -955,7 +956,7 @@
       document.querySelectorAll(".section-split-head, .content-header"),
       document.querySelectorAll(".featured-essays-grid > *"),
       document.querySelectorAll(".more-essays-strip > *"),
-      document.querySelectorAll(".work-bento-featured, .work-bento-pair > *"),
+      document.querySelectorAll("#work .work-bento-featured, #work .work-bento-pair > *"),
       document.querySelectorAll(".home-tutorial-volume, .tutorial-series"),
       document.querySelectorAll(".listing-lead > *, .content-grid > *"),
       document.querySelectorAll(".practice-lines > *, .contact")
@@ -1589,7 +1590,7 @@
 
   // Both clipboard routes blocked: show the text, selected, so it can be copied by hand.
   const toggleCopyFallback = (btn, text) => {
-    const host = btn.closest(".share-dialog, .article-share-bar, .author-card");
+    const host = btn.closest(".share-dialog, .article-share-bar, .author-card, .layq-skill-dock, .promo-skill-dock");
     if (!host) return;
     let box = host.querySelector(":scope > .copy-fallback");
     if (text === null) {
@@ -1862,18 +1863,32 @@
   /* ========================================================================
      10. LayQ Live 60fps Micro-Interaction Theater (Spring Segmented + Fan Deck)
      ======================================================================== */
+  document.querySelectorAll("[data-layq-copy], [data-promo-copy]").forEach((button) => {
+    const state = button.querySelector("[data-state]");
+    let timer = 0;
+    button.addEventListener("click", async (event) => {
+      event.stopPropagation();
+      const command = button.dataset.copyText;
+      if (!await writeClipboard(command)) {
+        toggleCopyFallback(button, command);
+        return;
+      }
+      toggleCopyFallback(button, null);
+      state.dataset.state = "ready";
+      clearTimeout(timer);
+      timer = window.setTimeout(() => { state.dataset.state = "idle"; }, 1800);
+    });
+  });
+
   document.querySelectorAll("[data-layq-stage]").forEach((stage) => {
     const segControl = stage.querySelector(".layq-seg-control");
     const segThumb = stage.querySelector(".layq-seg-thumb");
     const tabs = [...stage.querySelectorAll("[data-layq-tab]")];
     const toggleBtn = stage.querySelector("[data-layq-toggle]");
-    const copyBtn = stage.querySelector("[data-layq-copy]");
-    const copyState = stage.querySelector(".layq-skill-state");
     const modes = ["motion", "components", "skill"];
 
     let currentIdx = 0;
-    let isInteracting = false;
-    let manualReadyTimer = 0;
+    const card = stage.closest(".work-bento-card");
     let autoTimer = 0;
 
     const positionThumb = (btn) => {
@@ -1897,9 +1912,6 @@
       if (toggleBtn && fromAuto) {
         toggleBtn.setAttribute("aria-checked", idx !== 2 ? "true" : "false");
       }
-      if (copyState && !manualReadyTimer) {
-        copyState.dataset.state = modes[idx] === "skill" ? "ready" : "idle";
-      }
     };
 
     tabs.forEach((tab) => {
@@ -1916,40 +1928,6 @@
         toggleBtn.setAttribute("aria-checked", checked ? "false" : "true");
       });
     }
-
-    if (copyBtn && copyState) {
-      copyBtn.addEventListener("click", async (e) => {
-        e.stopPropagation();
-        const cmd = copyBtn.dataset.copyText || "npx skills add CarGod/layq-skill";
-        try {
-          await navigator.clipboard?.writeText(cmd);
-        } catch (_) {
-          // Ignore clipboard permissions in headless or restricted contexts
-        }
-        copyState.dataset.state = "ready";
-        clearTimeout(manualReadyTimer);
-        manualReadyTimer = window.setTimeout(() => {
-          manualReadyTimer = 0;
-          if (stage.dataset.layqMode !== "skill") {
-            copyState.dataset.state = "idle";
-          }
-        }, 1800);
-      });
-    }
-
-    stage.querySelectorAll("[data-layq-card]").forEach((card) => {
-      card.addEventListener("click", () => {
-        const key = card.dataset.layqCard;
-        if (key === "left") setMode("motion", false);
-        else if (key === "center") setMode("components", false);
-        else if (key === "right") setMode("skill", false);
-      });
-    });
-
-    stage.addEventListener("pointerenter", () => { isInteracting = true; });
-    stage.addEventListener("pointerleave", () => { isInteracting = false; });
-    stage.addEventListener("focusin", () => { isInteracting = true; });
-    stage.addEventListener("focusout", () => { isInteracting = false; });
 
     const syncActiveThumb = () => {
       const active = tabs.find((t) => t.getAttribute("aria-selected") === "true") || tabs[0];
@@ -1972,9 +1950,9 @@
 
     if (!prefersReducedMotion()) {
       autoTimer = window.setInterval(() => {
-        if (isInteracting || document.hidden) return;
+        if (document.hidden || card?.matches(":hover, :focus-within")) return;
         const rect = stage.getBoundingClientRect();
-        if (rect.bottom < -120 || rect.top > window.innerHeight + 120) return;
+        if (!rect.width || rect.bottom < -120 || rect.top > window.innerHeight + 120) return;
         setMode(modes[(currentIdx + 1) % modes.length], true);
       }, 2200);
     }
@@ -1989,8 +1967,6 @@
     const segControl = stage.querySelector(".promo-seg-control");
     const segThumb = stage.querySelector(".promo-seg-thumb");
     const tabs = [...stage.querySelectorAll("[data-promo-tab]")];
-    const copyBtn = stage.querySelector("[data-promo-copy]");
-    const copyState = stage.querySelector(".promo-skill-state");
     const hudModeEl = stage.querySelector("[data-promo-hud-mode]");
     const timecodeEl = stage.querySelector("[data-promo-timecode]");
     const bpmEl = stage.querySelector("[data-promo-bpm]");
@@ -2002,9 +1978,7 @@
     };
 
     let currentIdx = 0;
-    let isInteracting = false;
-    let manualReadyTimer = 0;
-    let autoTimer = 0;
+    const play = stage.querySelector("[data-promo-play]");
 
     const positionThumb = (btn) => {
       if (!segControl || !segThumb || !btn) return;
@@ -2034,32 +2008,18 @@
     tabs.forEach((tab) => {
       tab.addEventListener("click", (e) => {
         e.stopPropagation();
+        play.setAttribute("aria-pressed", "false");
         setMode(tab.dataset.promoTab);
       });
     });
 
-    if (copyBtn && copyState) {
-      copyBtn.addEventListener("click", async (e) => {
-        e.stopPropagation();
-        const cmd = copyBtn.dataset.copyText || "npx skills add CarGod/promo-style-library";
-        try {
-          await navigator.clipboard?.writeText(cmd);
-        } catch (_) {
-          // Ignore clipboard permissions in headless or restricted contexts
-        }
-        copyState.dataset.state = "ready";
-        clearTimeout(manualReadyTimer);
-        manualReadyTimer = window.setTimeout(() => {
-          manualReadyTimer = 0;
-          copyState.dataset.state = "idle";
-        }, 1800);
-      });
-    }
-
-    stage.addEventListener("pointerenter", () => { isInteracting = true; });
-    stage.addEventListener("pointerleave", () => { isInteracting = false; });
-    stage.addEventListener("focusin", () => { isInteracting = true; });
-    stage.addEventListener("focusout", () => { isInteracting = false; });
+    play.setAttribute("aria-pressed", String(!prefersReducedMotion()));
+    play.addEventListener("click", (event) => {
+      event.stopPropagation();
+      const resume = play.getAttribute("aria-pressed") !== "true";
+      play.setAttribute("aria-pressed", String(resume));
+      if (resume) setMode(modes[(currentIdx + 1) % modes.length]);
+    });
 
     const syncActiveThumb = () => {
       const active = tabs.find((t) => t.getAttribute("aria-selected") === "true") || tabs[0];
@@ -2080,16 +2040,12 @@
       window.addEventListener("resize", syncActiveThumb, { passive: true });
     }
 
-    if (!prefersReducedMotion()) {
-      autoTimer = window.setInterval(() => {
-        if (isInteracting || document.hidden) return;
-        const rect = stage.getBoundingClientRect();
-        if (rect.bottom < -120 || rect.top > window.innerHeight + 120) return;
-        setMode(modes[(currentIdx + 1) % modes.length]);
-      }, 3000);
-    }
-
-    window.addEventListener("pagehide", () => clearInterval(autoTimer), { once: true });
+    window.setInterval(() => {
+      if (document.hidden || play.getAttribute("aria-pressed") !== "true") return;
+      const rect = stage.getBoundingClientRect();
+      if (!rect.width || rect.bottom < -120 || rect.top > window.innerHeight + 120) return;
+      setMode(modes[(currentIdx + 1) % modes.length]);
+    }, 3000);
   });
 
   /* ========================================================================

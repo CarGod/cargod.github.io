@@ -270,6 +270,38 @@ assert.match(workflow, /workflow_dispatch:\s*\n\s*inputs:\s*\n\s*indexnow_full:/
 const currentEntries = await collectSitemapEntries(path.join(OUT, 'sitemap.xml'));
 assert.equal(currentEntries.size, sitemapUrls.length);
 assert.ok(!currentEntries.has(`${SITE}/support/`));
+const primaryLinks = html => [...html.matchAll(/<a\b[^>]*\bwork-card-primary-hit\b[^>]*>/g)]
+  .map(([tag]) => new URL(attr(tag, 'href'), SITE).href);
+for (const prefix of LOCALE_PREFIXES) {
+  const route = `${prefix}/works/`;
+  const html = page(route);
+  const graph = graphOf(html);
+  const list = graph.find(node => node['@type'] === 'ItemList');
+  const collection = graph.find(node => node['@type'] === 'CollectionPage');
+  assert.equal(currentEntries.get(SITE + route), '2026-12-18');
+  assert.match(html, /href="\/assets\/css\/works\.[a-f0-9]{16}\.css"/);
+  assert.match(html, /<meta name="description" content="[^"]{1,155}">/);
+  assert.equal(html.match(/rel="alternate" hreflang=/g)?.length, 7);
+  assert.equal(collection.mainEntity['@id'], SITE + route + '#list');
+  assert.equal(list['@id'], collection.mainEntity['@id']);
+  assert.equal(graph.find(node => node['@type'] === 'BreadcrumbList').itemListElement.at(-1).item, SITE + route);
+  const fallback = ['', '/zh-tw'].includes(prefix) ? '' : '/en';
+  const targets = [
+    `${prefix}/layq/`, `/promo-style-library${fallback}/`, `${fallback}/fanfan-cards/`,
+    `${fallback}/luffy-video-download-helper/`, `${prefix}/product-advisory-council/`,
+    `${prefix}/tutorials/prompt-engineering/`
+  ].map(path => SITE + path);
+  assert.deepEqual(primaryLinks(html), targets, `${route}: work card destinations`);
+  assert.deepEqual(primaryLinks(page(prefix + '/')).sort(), targets.slice(0, 5).sort(), `${route}: home card destinations`);
+  assert.deepEqual(list.itemListElement.map((item, index) => {
+    assert.ok(item.name && item['@type'] === 'ListItem' && item.position === index + 1);
+    return item.url;
+  }), targets, `${route}: ItemList must match the visible cards`);
+}
+for (const [file, route] of [['llms.txt', '/en/works/'], ['llms-zh.txt', '/works/']]) {
+  assert.ok((await fs.readFile(path.join(OUT, file), 'utf8')).includes(`(${SITE}${route})`));
+}
+results.push('six works collections and matching home links');
 for (const route of [...workRoutes, ...privacyRoutes, ...LOCALE_PREFIXES.map(prefix => `${prefix}/product-advisory-council/`), ...homeRoutes]) {
   assert.ok(currentEntries.get(SITE + route) >= '2026-12-18', `${route}: missing or stale lastmod`);
 }

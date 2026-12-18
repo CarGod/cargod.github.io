@@ -1,4 +1,4 @@
-import { iconArrowUpRight } from './icons.mjs';
+import { iconArrowRight, iconArrowUpRight } from './icons.mjs';
 
 export const promoStyleUrl = 'https://luffyliu.com/promo-style-library/';
 export const promoStyleRepo = 'https://github.com/CarGod/promo-style-library';
@@ -20,6 +20,7 @@ const promoCopy = {
     tags: ['26 套风格配方', '8 大类', 'v2.1.0', 'HyperFrames 60fps'],
     primaryCta: '打开在线画廊',
     secondaryCta: 'GitHub 仓库',
+    playback: '自动播放预览',
     stageLabel: 'Promo Style Library 电影监视器与时间轴演示舞台',
     tabs: ['Apple Keynote', 'Duolingo', 'Ghibli 混合流'],
     hudBadge: '16:9 · PREVIEW',
@@ -35,6 +36,7 @@ const promoCopy = {
     tags: ['26 套風格配方', '8 大類', 'v2.1.0', 'HyperFrames 60fps'],
     primaryCta: '開啟線上畫廊',
     secondaryCta: 'GitHub 儲存庫',
+    playback: '自動播放預覽',
     stageLabel: 'Promo Style Library 電影監視器與時間軸展示舞台',
     tabs: ['Apple Keynote', 'Duolingo', 'Ghibli 混合流'],
     hudBadge: '16:9 · PREVIEW',
@@ -50,6 +52,7 @@ const promoCopy = {
     tags: ['26 style recipes', '8 categories', 'v2.1.0', 'HyperFrames 60fps'],
     primaryCta: 'Open Live Gallery',
     secondaryCta: 'GitHub Repo',
+    playback: 'Play preview automatically',
     stageLabel: 'Promo Style Library cinema monitor and timeline stage',
     tabs: ['Apple Keynote', 'Duolingo', 'Ghibli Hybrid'],
     hudBadge: '16:9 · PREVIEW',
@@ -65,6 +68,7 @@ const promoCopy = {
     tags: ['26 種のレシピ', '8 カテゴリ', 'v2.1.0', 'HyperFrames 60fps'],
     primaryCta: 'オンライン画廊を開く',
     secondaryCta: 'GitHub リポジトリ',
+    playback: 'プレビューの自動再生',
     stageLabel: 'Promo Style Library シネマモニター＆タイムラインステージ',
     tabs: ['Apple Keynote', 'Duolingo', 'Ghibli ミックス'],
     hudBadge: '16:9 · PREVIEW',
@@ -80,6 +84,7 @@ const promoCopy = {
     tags: ['스타일 레시피 26종', '8개 카테고리', 'v2.1.0', 'HyperFrames 60fps'],
     primaryCta: '온라인 갤러리 열기',
     secondaryCta: 'GitHub 저장소',
+    playback: '미리보기 자동 재생',
     stageLabel: 'Promo Style Library 시네마 모니터 및 타임라인 스테이지',
     tabs: ['Apple Keynote', 'Duolingo', 'Ghibli 믹스'],
     hudBadge: '16:9 · PREVIEW',
@@ -95,6 +100,7 @@ const promoCopy = {
     tags: ['26 recetas', '8 categorías', 'v2.1.0', 'HyperFrames 60fps'],
     primaryCta: 'Abrir galería',
     secondaryCta: 'Repositorio GitHub',
+    playback: 'Reproducción automática',
     stageLabel: 'Monitor de cine y línea de tiempo de Promo Style Library',
     tabs: ['Apple Keynote', 'Duolingo', 'Ghibli Híbrido'],
     hudBadge: '16:9 · PREVIEW',
@@ -124,23 +130,27 @@ const promoBrandSvg = `<span class="work-bento-icon promo-brand-icon" aria-hidde
   </svg>
 </span>`;
 
-export function promoStyleHomeCard(locale = 'zh-CN') {
-  const gallery = locale === 'en' ? promoStyleUrl + 'en/' : promoStyleUrl;
+export function promoStylePath(locale) {
+  return ['zh-CN', 'zh-TW'].includes(locale) ? promoStyleUrl : promoStyleUrl + 'en/';
+}
+
+export function promoStyleHomeCard(locale = 'zh-CN', number = '03') {
+  const gallery = promoStylePath(locale);
   const c = promoCopy[locale] || promoCopy['zh-CN'];
   return `<article class="work-bento-card work-bento-featured promo-home">
   <div class="work-bento-body">
     <div class="work-bento-head">
       ${promoBrandSvg}
       <div class="work-bento-title-wrap">
-        <span class="work-bento-type"><span class="tnum">03</span> · ${esc(c.type)}</span>
-        <h3><a href="${gallery}" target="_blank" rel="noreferrer">${esc(c.name)}</a></h3>
+        <span class="work-bento-type"><span class="tnum">${number}</span> · ${esc(c.type)}</span>
+        <h3><a class="work-card-primary-hit" href="${gallery}">${esc(c.name)}</a></h3>
       </div>
     </div>
     <p class="work-bento-summary work-bento-summary-featured" title="${esc(c.summary)}">${esc(c.summary)}</p>
     <div class="work-meta">${c.tags.map((tag) => `<span>${esc(tag)}</span>`).join('')}</div>
     <p class="work-data-note">${esc(c.note)}</p>
     <div class="work-bento-links">
-      <a class="work-link-primary" href="${gallery}" target="_blank" rel="noreferrer"><span>${esc(c.primaryCta)}</span>${iconArrowUpRight()}</a>
+      <a class="work-link-primary" href="${gallery}"><span>${esc(c.primaryCta)}</span>${iconArrowRight()}</a>
       <a class="work-link-secondary" href="${promoStyleRepo}" target="_blank" rel="noreferrer"><span>${esc(c.secondaryCta)}</span>${iconArrowUpRight()}</a>
     </div>
   </div>
@@ -189,7 +199,9 @@ export function promoStyleHomeCard(locale = 'zh-CN') {
               <rect x="132" y="54" width="120" height="108" rx="18" fill="url(#promoMonolith)" stroke="url(#promoTitaniumRing)" stroke-width="1.5"/>
               <rect x="142" y="64" width="100" height="88" rx="12" fill="#09090d" stroke="rgba(255,255,255,0.08)"/>
               <circle cx="192" cy="108" r="22" fill="rgba(245,158,11,0.12)" stroke="#fbbf24" stroke-width="1.3"/>
-              <path d="M187 99.5 202 108l-15 8.5v-17Z" fill="#f8fafc"/>
+              <circle cx="192" cy="108" r="15" fill="#0b101d" stroke="url(#promoTitaniumRing)"/>
+              <circle cx="192" cy="108" r="9" fill="#152133" stroke="#486887"/>
+              <circle cx="188" cy="104" r="3" fill="#e0f2fe" fill-opacity=".8"/>
             </svg>
             <div class="promo-scene-caption">
               <span class="promo-scene-kicker">TECH HARDWARE · KEYNOTE</span>
@@ -262,6 +274,12 @@ export function promoStyleHomeCard(locale = 'zh-CN') {
 
           <div class="promo-hud-bottom">
             <span class="promo-hud-spec tnum">16:9 · 60 FPS</span>
+            <button type="button" class="promo-play" data-promo-play aria-label="${esc(c.playback)}" aria-pressed="true">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
+                <path class="promo-pause-icon" d="M4 3h3v10H4zM9 3h3v10H9z"/>
+                <path class="promo-play-icon" d="M4 2.5 13 8l-9 5.5z"/>
+              </svg>
+            </button>
             <span class="promo-hud-tc tnum" data-promo-timecode>00:08:14:24</span>
           </div>
         </div>

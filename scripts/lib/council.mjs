@@ -14,19 +14,19 @@ const homeCopy = {
  ko:['제품 자문단','18가지 제품·AI 관점으로 가정과 선택지를 검토합니다. 서로 다른 의견을 살리고 검증 가능한 다음 행동으로 연결합니다.','자문단 보기','공개 저장소'],
  es:['Consejo de producto','Explora tus decisiones desde 18 perspectivas de producto e IA. Contrasta supuestos, conserva los desacuerdos y define un siguiente paso que puedas comprobar.','Conoce el consejo','Repositorio público']
 };
-export function councilHomeCard(locale='zh-CN') {
+export function councilHomeCard(locale='zh-CN', number = '04') {
  const [title,desc,cta,source]=homeCopy[locale];
  const {ui,advisors}=localizedCouncil(locale);
  return `<article class="work-bento-card work-bento-half council-home">
-  <a class="work-bento-stage council-bento-stage" href="${councilPath(locale)}" aria-label="${esc(cta)}">
+  <div class="work-bento-stage council-bento-stage">
     <span class="council-home-portraits">${advisors.map(a=>img(a,56,ui)).join('')}</span>
-  </a>
+  </div>
   <div class="work-bento-body">
     <div class="work-bento-head">
       <img class="work-bento-icon" src="/assets/council/council.png" width="44" height="44" alt="">
       <div class="work-bento-title-wrap">
-        <span class="work-bento-type"><span class="tnum">04</span> · AI Skill</span>
-        <h3><a href="${councilPath(locale)}" hreflang="${locale}">${esc(title)}</a></h3>
+        <span class="work-bento-type"><span class="tnum">${number}</span> · AI Skill</span>
+        <h3><a class="work-card-primary-hit" href="${councilPath(locale)}" hreflang="${locale}">${esc(title)}</a></h3>
       </div>
     </div>
     <p class="work-bento-summary" title="${esc(desc)}">${esc(desc)}</p>

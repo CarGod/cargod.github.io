@@ -7,6 +7,7 @@ const COPY = {
     note: 'A Simplified Chinese version of this file is at https://luffyliu.com/llms-zh.txt. Product source code is on GitHub: https://github.com/CarGod.',
     products: 'Products',
     items: [
+      ['Works', '/en/works/', 'All six public projects, including Agent Skills, browser extensions and the GPTPMT prompt engineering guide.'],
       ['FanFan Cards', '/en/fanfan-cards/', 'Open-source, local-first Chrome extension for reading English: saved-word highlighting, AI explanations in context, page translation, bilingual YouTube subtitles and spaced review. Chrome Web Store: https://chromewebstore.google.com/detail/ejhmidlnfffkpolnaiflfaojgfbngjba · Source: https://github.com/CarGod/fanfan-cards'],
       ['FanFan Cards privacy policy', '/en/fanfan-cards/privacy/', 'What data FanFan Cards stores locally and what is sent to your chosen AI provider.'],
       ['Product Advisory Council', '/en/product-advisory-council/', 'Open-source AI Skill with 18 product and AI analysis perspectives and 255 method cards for product decisions. Source: https://github.com/CarGod/product-advisory-council'],
@@ -23,6 +24,7 @@ const COPY = {
     note: '英文版见 https://luffyliu.com/llms.txt 。产品源码在 GitHub：https://github.com/CarGod 。',
     products: '产品',
     items: [
+      ['作品总览', '/works/', '六款公开作品，包括 Agent Skills、浏览器扩展和 GPTPMT 提示工程指南。'],
       ['翻翻词卡（FanFan Cards）', '/fanfan-cards/', '开源、本地优先的 Chrome 英语阅读扩展：收藏词自动高亮、AI 语境解释、整页翻译、YouTube 双语字幕和间隔复习。Chrome 商店：https://chromewebstore.google.com/detail/ejhmidlnfffkpolnaiflfaojgfbngjba · 源码：https://github.com/CarGod/fanfan-cards'],
       ['翻翻词卡隐私政策', '/fanfan-cards/privacy/', '翻翻词卡在本机保存哪些数据，以及哪些内容会发往你选择的模型服务商。'],
       ['产品顾问团（Product Advisory Council）', '/product-advisory-council/', '帮你思考产品决策的开源 AI Skill：18 个产品与 AI 分析视角，完整技能含 255 张方法卡。源码：https://github.com/CarGod/product-advisory-council'],

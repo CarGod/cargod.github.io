@@ -254,7 +254,7 @@ export function layqHomeCard(locale = 'zh-CN') {
       ${layqBrandSvg}
       <div class="work-bento-title-wrap">
         <span class="work-bento-type"><span class="tnum">01</span> · ${esc(c.type)}</span>
-        <h3><a href="${layqPath(locale)}">LayQ</a></h3>
+        <h3><a class="work-card-primary-hit" href="${layqPath(locale)}">LayQ</a></h3>
       </div>
     </div>
     <p class="work-bento-summary work-bento-summary-featured" title="${esc(c.description)}">${esc(c.description)}</p>
@@ -279,7 +279,7 @@ export function layqHomeCard(locale = 'zh-CN') {
     </div>
 
     <div class="layq-fan-deck">
-      <div class="layq-deck-card layq-deck-card--left" data-layq-card="left">
+      <div class="layq-deck-card layq-deck-card--left">
         <div class="layq-card-top">
           <span class="layq-dot layq-dot--teal"></span>
           <span class="layq-card-label">SPRING</span>
@@ -302,7 +302,7 @@ export function layqHomeCard(locale = 'zh-CN') {
         <div class="layq-card-foot"><span class="tnum">60 fps</span><span>k=320</span></div>
       </div>
 
-      <div class="layq-deck-card layq-deck-card--center" data-layq-card="center">
+      <div class="layq-deck-card layq-deck-card--center">
         <div class="layq-card-sheen" aria-hidden="true"></div>
         <div class="layq-card-top">
           <span class="layq-live-badge"><i aria-hidden="true"></i>LAYQ · UI</span>
@@ -327,7 +327,7 @@ export function layqHomeCard(locale = 'zh-CN') {
         </div>
       </div>
 
-      <div class="layq-deck-card layq-deck-card--right" data-layq-card="right">
+      <div class="layq-deck-card layq-deck-card--right">
         <div class="layq-card-top">
           <span class="layq-dot layq-dot--blue"></span>
           <span class="layq-card-label">TOKENS</span>

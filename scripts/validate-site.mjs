@@ -39,12 +39,12 @@ const fileForUrl = (raw, current = "/") => {
 };
 const matches = (html, regex) => [...html.matchAll(regex)];
 const HEADER_LOCALES = {
-  "zh-CN": { prefix: "", codes: ["zh-CN", "zh-TW", "en", "ja", "ko", "es"] },
-  "zh-TW": { prefix: "/zh-tw", codes: ["zh-CN", "zh-TW", "en", "ja", "ko", "es"] },
-  en: { prefix: "/en", codes: ["zh-CN", "zh-TW", "en", "ja", "ko", "es"] },
-  ja: { prefix: "/ja", codes: ["zh-CN", "zh-TW", "en", "ja", "ko", "es"] },
-  ko: { prefix: "/ko", codes: ["zh-CN", "zh-TW", "en", "ja", "ko", "es"] },
-  es: { prefix: "/es", codes: ["zh-CN", "zh-TW", "en", "ja", "ko", "es"] }
+  "zh-CN": { prefix: "", works: "作品", codes: ["zh-CN", "zh-TW", "en", "ja", "ko", "es"] },
+  "zh-TW": { prefix: "/zh-tw", works: "作品", codes: ["zh-CN", "zh-TW", "en", "ja", "ko", "es"] },
+  en: { prefix: "/en", works: "Works", codes: ["zh-CN", "zh-TW", "en", "ja", "ko", "es"] },
+  ja: { prefix: "/ja", works: "作品", codes: ["zh-CN", "zh-TW", "en", "ja", "ko", "es"] },
+  ko: { prefix: "/ko", works: "작품", codes: ["zh-CN", "zh-TW", "en", "ja", "ko", "es"] },
+  es: { prefix: "/es", works: "Proyectos", codes: ["zh-CN", "zh-TW", "en", "ja", "ko", "es"] }
 };
 
 await walk(OUT);
@@ -129,7 +129,7 @@ for (const page of htmlByUrl.values()) {
   if (languageStart < 0) { errors.push(`${page.route}: site header is missing the six-language switch`); continue; }
   const primary = nav.slice(0, languageStart);
   const primaryHrefs = matches(primary, /<a[^>]+href=["']([^"']+)["']/gi).map((match) => match[1]);
-  const expectedHrefs = [`${config.prefix}/`, `${config.prefix}/tutorials/`, `${config.prefix}/blog/`, `${config.prefix}/blog/search/`, "https://github.com/CarGod"];
+  const expectedHrefs = [`${config.prefix}/`, `${config.prefix}/tutorials/`, `${config.prefix}/blog/`, `${config.prefix}/works/`, `${config.prefix}/blog/search/`, "https://github.com/CarGod"];
   if (JSON.stringify(primaryHrefs) !== JSON.stringify(expectedHrefs)) errors.push(`${page.route}: header navigation order differs (${primaryHrefs.join(" | ")})`);
 
   const github = primary.match(/<a[^>]+class=["'][^"']*nav-github[^"']*["'][^>]*>[\s\S]*?<\/a>/i)?.[0] || "";
@@ -146,8 +146,14 @@ for (const page of htmlByUrl.values()) {
 
   const mobileNav = page.html.match(/<nav[^>]+class=["'][^"']*mobile-content-nav[^"']*["'][^>]*>([\s\S]*?)<\/nav>/i)?.[1] || "";
   const mobileHrefs = matches(mobileNav, /<a[^>]+href=["']([^"']+)["']/gi).map((match) => match[1]);
-  const expectedMobile = [`${config.prefix}/tutorials/`, `${config.prefix}/blog/`, `${config.prefix}/blog/search/`];
+  const expectedMobile = [`${config.prefix}/tutorials/`, `${config.prefix}/blog/`, `${config.prefix}/works/`, `${config.prefix}/blog/search/`];
   if (JSON.stringify(mobileHrefs) !== JSON.stringify(expectedMobile)) errors.push(`${page.route}: mobile navigation order differs (${mobileHrefs.join(" | ")})`);
+  const inWorks = /^\/(?:works|layq|fanfan-cards|luffy-video-download-helper|product-advisory-council)\//.test(page.route.slice(config.prefix.length));
+  for (const [name, links] of [["desktop", primary], ["mobile", mobileNav]]) {
+    const workLink = links.match(new RegExp(`<a[^>]+href=["']${config.prefix}/works/["'][^>]*>([^<]*)</a>`, "i"));
+    if (workLink?.[1] !== config.works) errors.push(`${page.route}: ${name} Works label must be ${config.works}`);
+    if (/aria-current=["']page["']/i.test(workLink?.[0]) !== inWorks) errors.push(`${page.route}: incorrect ${name} Works active state`);
+  }
 }
 
 for (const route of ["/", "/zh-tw/", "/en/", "/ja/", "/ko/", "/es/"]) {
@@ -158,7 +164,7 @@ for (const route of ["/", "/zh-tw/", "/en/", "/ja/", "/ko/", "/es/"]) {
   if (matches(page.html, /<a[^>]+data-language=["'](?:zh-CN|zh-TW|en|ja|ko|es)["']/gi).length < 6) errors.push(`${route}: homepage must expose six ordinary language links`);
   const prefix = route === "/" ? "" : route.slice(0, -1);
   const mobileNav = page.html.match(/<nav[^>]+class=["'][^"']*mobile-content-nav[^"']*["'][^>]*>([\s\S]*?)<\/nav>/i)?.[1] || "";
-  for (const destination of [`${prefix}/tutorials/`, `${prefix}/blog/`, `${prefix}/blog/search/`]) {
+  for (const destination of [`${prefix}/tutorials/`, `${prefix}/blog/`, `${prefix}/works/`, `${prefix}/blog/search/`]) {
     if (!new RegExp(`<a[^>]+href=["']${destination.replaceAll("/", "\\/")}["']`, "i").test(mobileNav)) errors.push(`${route}: mobile content navigation is missing ${destination}`);
   }
   if (/A public Vibe Coding experiment|experiment-strip|hero-million|1,000,000|累计收益|Total revenue/i.test(page.html)) {
@@ -256,7 +262,7 @@ const siteCss = await fs.readFile(path.join(OUT, "assets", "css", "site.css"), "
 if (!/\.site-header\s*\{[^}]*width:\s*min\(1180px,\s*calc\(100% - 48px\)\)[^}]*height:\s*(?:6[4-9]|7[0-2]|84)px/s.test(siteCss)) errors.push("Shared header must use the 1180px container and 64px–72px desktop height");
 if (!/\.nav-github\s*\{[^}]*width:\s*44px[^}]*height:\s*44px/s.test(siteCss)) errors.push("GitHub icon control must retain a 44px touch target");
 if (!/\.nav-github\s*\{[^}]*border:\s*0[^}]*background:\s*transparent/s.test(siteCss)) errors.push("GitHub control must present only the icon without a persistent button surface");
-if (!/@media\s*\(max-width:\s*860px\)[\s\S]*?\.site-header\s*\{[^}]*height:\s*(?:6[4-9]|7[0-2])px[\s\S]*?grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/s.test(siteCss)) errors.push("Responsive header/mobile navigation contract is missing");
+if (!/@media\s*\(max-width:\s*860px\)[\s\S]*?\.site-header\s*\{[^}]*height:\s*(?:6[4-9]|7[0-2])px[\s\S]*?\.mobile-content-nav\s*\{[^}]*grid-template-columns:\s*repeat\(4,\s*minmax\(0,\s*1fr\)\)/s.test(siteCss)) errors.push("Responsive header/mobile navigation contract is missing");
 const total = (await Promise.all(files.map((file) => fs.stat(file).then((stat) => stat.size)))).reduce((sum, size) => sum + size, 0);
 if (total > MAX_BYTES) errors.push(`Artifact is ${(total / 1024 / 1024).toFixed(2)} MiB, above 850 MiB limit`);
 

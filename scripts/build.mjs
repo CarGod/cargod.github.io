@@ -1,6 +1,7 @@
 import { videoHomeCard, renderVideo, videoPath, videoAlternates, videoCopy } from './lib/video.mjs';
 import { layqHomeCard, layqPath, layqAlternates, layqCopy, renderLayq } from './lib/layq.mjs';
-import { promoStyleHomeCard } from './lib/promo-style.mjs';
+import { promoStyleHomeCard, promoStylePath } from './lib/promo-style.mjs';
+import { worksPage, worksMeta } from './lib/works.mjs';
 import { renderHeroProfileAuthor } from './lib/holo-toys.mjs';
 import { fingerprintStylesheets } from './lib/stylesheets.mjs';
 import { councilLocales, localizedCouncil, councilPath, councilAlternates } from './lib/council-i18n.mjs';
@@ -33,12 +34,12 @@ const MAX_SITE_BYTES = 850 * 1024 * 1024;
 const WARN_IMAGE_BYTES = 1.5 * 1024 * 1024;
 const REQUIRED_FIELDS = ["title", "slug", "contentKey", "locale", "description", "published", "updated", "tags", "draft"];
 const LOCALES = {
-  "zh-CN": { prefix: "", html: "zh-CN", og: "zh_CN", label: "简体中文", short: "中", blog: "博客", search: "搜索", tutorials: "教程", home: "首页", archive: "归档", allTags: "全部标签", contentNav: "主要内容" },
-  "zh-TW": { prefix: "/zh-tw", html: "zh-TW", og: "zh_TW", label: "繁體中文", short: "繁", blog: "網誌", search: "搜尋", tutorials: "教學", home: "首頁", archive: "封存", allTags: "全部標籤", contentNav: "主要內容" },
-  en: { prefix: "/en", html: "en", og: "en_US", label: "English", short: "EN", blog: "Blog", search: "Search", tutorials: "Tutorials", home: "Home", archive: "Archive", allTags: "All tags", contentNav: "Primary content" },
-  ja: { prefix: "/ja", html: "ja", og: "ja_JP", label: "日本語", short: "日", blog: "ブログ", search: "検索", tutorials: "チュートリアル", home: "ホーム", archive: "アーカイブ", allTags: "すべてのタグ", contentNav: "メインコンテンツ" },
-  ko: { prefix: "/ko", html: "ko", og: "ko_KR", label: "한국어", short: "한", blog: "블로그", search: "검색", tutorials: "튜토리얼", home: "홈", archive: "아카이브", allTags: "모든 태그", contentNav: "주요 콘텐츠" },
-  es: { prefix: "/es", html: "es", og: "es_ES", label: "Español", short: "ES", blog: "Blog", search: "Buscar", tutorials: "Tutoriales", home: "Inicio", archive: "Archivo", allTags: "Todas las etiquetas", contentNav: "Contenido principal" }
+  "zh-CN": { prefix: "", html: "zh-CN", og: "zh_CN", label: "简体中文", short: "中", blog: "博客", works: "作品", search: "搜索", tutorials: "教程", home: "首页", archive: "归档", allTags: "全部标签", contentNav: "主要内容" },
+  "zh-TW": { prefix: "/zh-tw", html: "zh-TW", og: "zh_TW", label: "繁體中文", short: "繁", blog: "網誌", works: "作品", search: "搜尋", tutorials: "教學", home: "首頁", archive: "封存", allTags: "全部標籤", contentNav: "主要內容" },
+  en: { prefix: "/en", html: "en", og: "en_US", label: "English", short: "EN", blog: "Blog", works: "Works", search: "Search", tutorials: "Tutorials", home: "Home", archive: "Archive", allTags: "All tags", contentNav: "Primary content" },
+  ja: { prefix: "/ja", html: "ja", og: "ja_JP", label: "日本語", short: "日", blog: "ブログ", works: "作品", search: "検索", tutorials: "チュートリアル", home: "ホーム", archive: "アーカイブ", allTags: "すべてのタグ", contentNav: "メインコンテンツ" },
+  ko: { prefix: "/ko", html: "ko", og: "ko_KR", label: "한국어", short: "한", blog: "블로그", works: "작품", search: "검색", tutorials: "튜토리얼", home: "홈", archive: "아카이브", allTags: "모든 태그", contentNav: "주요 콘텐츠" },
+  es: { prefix: "/es", html: "es", og: "es_ES", label: "Español", short: "ES", blog: "Blog", works: "Proyectos", search: "Buscar", tutorials: "Tutoriales", home: "Inicio", archive: "Archivo", allTags: "Todas las etiquetas", contentNav: "Contenido principal" }
 };
 const GITHUB_LABELS = {
   "zh-CN": "在 GitHub 查看 Luffy Liu",
@@ -113,7 +114,7 @@ const EDITORIAL_COPY = {
   "zh-CN": {
     readingTime: "约 {min} 分钟阅读", readEssay: "阅读全文", leadBadge: "最新深度长文",
     sisterKicker: "AI 型组织架构 · 上下篇", sisterPart1: "上篇 · 组织四阶框架", sisterPart2: "下篇 · 底层 Agent 平台",
-    eyebrowPart1: "上篇 · AI 型组织架构", eyebrowPart2: "下篇 · AI 型组织架构", prevEssay: "上一篇", nextEssay: "下一篇", allEssays: "浏览全部文章",
+    eyebrowPart1: "上篇 · AI 型组织架构", eyebrowPart2: "下篇 · AI 型组织架构", prevEssay: "上一篇", nextEssay: "下一篇", allEssays: "浏览全部文章", allWorks: "查看全部作品",
     moreEssays: "更多文章与译注", tutorialsEyebrow: "实战教程 · 结构化课程",
     founderRole: "学习者 · 探索者 · 构建者",
     footerBio: "记录独立产品、企业级 Agent 平台架构与可落地的 AI 工作流。",
@@ -125,7 +126,7 @@ const EDITORIAL_COPY = {
   "zh-TW": {
     readingTime: "約 {min} 分鐘閱讀", readEssay: "閱讀全文", leadBadge: "最新深度長文",
     sisterKicker: "AI 型組織架構 · 上下篇", sisterPart1: "上篇 · 組織四階框架", sisterPart2: "下篇 · 底層 Agent 平台",
-    eyebrowPart1: "上篇 · AI 型組織架構", eyebrowPart2: "下篇 · AI 型組織架構", prevEssay: "上一篇", nextEssay: "下一篇", allEssays: "瀏覽全部網誌",
+    eyebrowPart1: "上篇 · AI 型組織架構", eyebrowPart2: "下篇 · AI 型組織架構", prevEssay: "上一篇", nextEssay: "下一篇", allEssays: "瀏覽全部網誌", allWorks: "查看全部作品",
     moreEssays: "更多文章與譯註", tutorialsEyebrow: "實戰教學 · 結構化課程",
     founderRole: "學習者 · 探索者 · 構建者",
     footerBio: "記錄獨立產品、企業級 Agent 平台架構與可落地的 AI 工作流程。",
@@ -137,7 +138,7 @@ const EDITORIAL_COPY = {
   en: {
     readingTime: "{min} min read", readEssay: "Read essay", leadBadge: "Featured Essay",
     sisterKicker: "AI-Native Organization · Two-Part Series", sisterPart1: "Part I · Organizational Framework", sisterPart2: "Part II · Agent Platform Architecture",
-    eyebrowPart1: "Part I · AI-Native Organization", eyebrowPart2: "Part II · AI-Native Organization", prevEssay: "Previous essay", nextEssay: "Next essay", allEssays: "Browse all essays",
+    eyebrowPart1: "Part I · AI-Native Organization", eyebrowPart2: "Part II · AI-Native Organization", prevEssay: "Previous essay", nextEssay: "Next essay", allEssays: "Browse all essays", allWorks: "View all works",
     moreEssays: "More essays & notes", tutorialsEyebrow: "Tutorials · Structured Curriculum",
     founderRole: "Learner · Explorer · Builder",
     footerBio: "Long-form notes on independent products, enterprise agent architecture, and practical AI workflows.",
@@ -149,7 +150,7 @@ const EDITORIAL_COPY = {
   ja: {
     readingTime: "約 {min} 分で読了", readEssay: "記事を読む", leadBadge: "最新特集論考",
     sisterKicker: "AI型組織アーキテクチャ · 前後編", sisterPart1: "前編 · 組織進化フレームワーク", sisterPart2: "後編 · 基盤 Agent プラットフォーム",
-    eyebrowPart1: "前編 · AI型組織アーキテクチャ", eyebrowPart2: "後編 · AI型組織アーキテクチャ", prevEssay: "前の記事", nextEssay: "次の記事", allEssays: "すべての記事を見る",
+    eyebrowPart1: "前編 · AI型組織アーキテクチャ", eyebrowPart2: "後編 · AI型組織アーキテクチャ", prevEssay: "前の記事", nextEssay: "次の記事", allEssays: "すべての記事を見る", allWorks: "すべての作品を見る",
     moreEssays: "その他の論考・翻訳", tutorialsEyebrow: "チュートリアル · 体系的ガイド",
     founderRole: "学習者 · 探索者 · 構築者",
     footerBio: "独立プロダクト、企業向け Agent 基盤、実践的な AI ワークフローの記録。",
@@ -161,7 +162,7 @@ const EDITORIAL_COPY = {
   ko: {
     readingTime: "약 {min}분 분량", readEssay: "글 읽기", leadBadge: "최신 심층 아티클",
     sisterKicker: "AI형 조직 아키텍처 · 2부작 시리즈", sisterPart1: "1부 · 조직 역량 프레임워크", sisterPart2: "2부 · 기반 Agent 플랫폼",
-    eyebrowPart1: "1부 · AI형 조직 아키텍처", eyebrowPart2: "2부 · AI형 조직 아키텍처", prevEssay: "이전 글", nextEssay: "다음 글", allEssays: "모든 글 보기",
+    eyebrowPart1: "1부 · AI형 조직 아키텍처", eyebrowPart2: "2부 · AI형 조직 아키텍처", prevEssay: "이전 글", nextEssay: "다음 글", allEssays: "모든 글 보기", allWorks: "모든 작품 보기",
     moreEssays: "더 많은 글과 번역", tutorialsEyebrow: "튜토리얼 · 체계적 커리큘럼",
     founderRole: "학습자 · 탐색자 · 빌더",
     footerBio: "독립 제품, 엔터프라이즈 Agent 플랫폼 아키텍처, 실용적인 AI 워크플로를 기록합니다.",
@@ -173,7 +174,7 @@ const EDITORIAL_COPY = {
   es: {
     readingTime: "{min} min de lectura", readEssay: "Leer ensayo", leadBadge: "Ensayo destacado",
     sisterKicker: "Organización impulsada por IA · Serie en dos partes", sisterPart1: "Parte I · Marco organizativo", sisterPart2: "Parte II · Plataforma base de agentes",
-    eyebrowPart1: "Parte I · Organización impulsada por IA", eyebrowPart2: "Parte II · Organización impulsada por IA", prevEssay: "Ensayo anterior", nextEssay: "Siguiente ensayo", allEssays: "Ver todos los ensayos",
+    eyebrowPart1: "Parte I · Organización impulsada por IA", eyebrowPart2: "Parte II · Organización impulsada por IA", prevEssay: "Ensayo anterior", nextEssay: "Siguiente ensayo", allEssays: "Ver todos los ensayos", allWorks: "Ver todos los proyectos",
     moreEssays: "Más ensayos y notas", tutorialsEyebrow: "Tutoriales · Guía estructurada",
     founderRole: "Aprendiz · Explorador · Constructor",
     footerBio: "Ensayos sobre productos independientes, plataformas de agentes empresariales y flujos de trabajo con IA.",
@@ -406,9 +407,15 @@ function languageSwitcher(locale, alternates = {}) {
   }).join('<span aria-hidden="true">/</span>')}</div>`;
 }
 
+function sectionLinks(locale, active) {
+  return ["tutorials", "blog", "works"].map((section) =>
+    `<a href="${localePath(locale, `/${section}/`)}"${active === section ? ' aria-current="page"' : ""}>${LOCALES[locale][section]}</a>`
+  ).join("");
+}
+
 function mobileContentNav(locale, active = "") {
   const text = LOCALES[locale];
-  return `<nav class="mobile-content-nav" aria-label="${text.contentNav}" data-pagefind-ignore><a href="${localePath(locale, "/tutorials/")}"${active === "tutorials" ? ' aria-current="page"' : ""}>${text.tutorials}</a><a href="${localePath(locale, "/blog/")}"${active === "blog" ? ' aria-current="page"' : ""}>${text.blog}</a><a href="${localePath(locale, "/blog/search/")}"${active === "search" ? ' aria-current="page"' : ""}>${text.search}</a></nav>`;
+  return `<nav class="mobile-content-nav" aria-label="${text.contentNav}" data-pagefind-ignore>${sectionLinks(locale, active)}<a href="${localePath(locale, "/blog/search/")}"${active === "search" ? ' aria-current="page"' : ""}>${text.search}</a></nav>`;
 }
 
 function githubButton(locale) {
@@ -435,7 +442,7 @@ function siteHeader(locale, active = "", alternates = {}) {
   const text = LOCALES[locale];
   return `<div class="scroll-progress-track" aria-hidden="true" data-pagefind-ignore><div class="scroll-progress-beam"></div></div><header class="site-header" data-pagefind-ignore>
     <a class="wordmark" href="${localePath(locale, "/")}" aria-label="Luffy Liu ${text.home}"><img class="wordmark-avatar" src="/assets/luffy-avatar.png" width="38" height="38" alt="Luffy Liu"><span>Luffy Liu</span></a>
-    <nav class="nav content-nav" aria-label="${text.contentNav}"><a href="${localePath(locale, "/")}"${active === "home" ? ' aria-current="page"' : ""}>${text.home}</a><a href="${localePath(locale, "/tutorials/")}"${active === "tutorials" ? ' aria-current="page"' : ""}>${text.tutorials}</a><a href="${localePath(locale, "/blog/")}"${active === "blog" ? ' aria-current="page"' : ""}>${text.blog}</a><a class="nav-cmdk-trigger" href="${localePath(locale, "/blog/search/")}"${active === "search" ? ' aria-current="page"' : ""}>${iconSearch("ui-icon cmdk-trigger-icon")}<span>${text.search}</span><kbd class="cmdk-keycap" aria-hidden="true">⌘K</kbd></a>${githubButton(locale)}${languageSwitcher(locale, alternates)}${themeToggleButton(locale)}</nav>
+    <nav class="nav content-nav" aria-label="${text.contentNav}"><a href="${localePath(locale, "/")}"${active === "home" ? ' aria-current="page"' : ""}>${text.home}</a>${sectionLinks(locale, active)}<a class="nav-cmdk-trigger" href="${localePath(locale, "/blog/search/")}"${active === "search" ? ' aria-current="page"' : ""}>${iconSearch("ui-icon cmdk-trigger-icon")}<span>${text.search}</span><kbd class="cmdk-keycap" aria-hidden="true">⌘K</kbd></a>${githubButton(locale)}${languageSwitcher(locale, alternates)}${themeToggleButton(locale)}</nav>
   </header>${mobileContentNav(locale, active)}`;
 }
 
@@ -852,13 +859,42 @@ function searchPage(locale, tags, years, alternates, fallbackTags, fallbackYears
 </body></html>\n`;
 }
 
+function fanfanPath(locale) {
+  return ["zh-CN", "zh-TW"].includes(locale) ? "/fanfan-cards/" : "/en/fanfan-cards/";
+}
+
+function fanfanHomeCard(locale, content, number = "02") {
+  const productPath = fanfanPath(locale);
+  return `<article class="work-bento-card work-bento-featured fanfan-home">
+  <div class="work-bento-body">
+    <div class="work-bento-head">
+      <img class="work-bento-icon" src="/assets/fanfan/icon-128.png" width="48" height="48" alt="${escapeHtml(content.work.productName)}">
+      <div class="work-bento-title-wrap">
+        <span class="work-bento-type"><span class="tnum">${number}</span> · ${escapeHtml(content.work.productType)}</span>
+        <h3><a class="work-card-primary-hit" href="${productPath}">${escapeHtml(content.work.productName)}</a></h3>
+      </div>
+    </div>
+    <p class="work-bento-summary work-bento-summary-featured" title="${escapeHtml(content.work.summary)}">${escapeHtml(content.work.summary)}</p>
+    <div class="work-meta">${content.work.features.map((feature) => `<span>${escapeHtml(feature)}</span>`).join("")}</div>
+    <p class="work-data-note">${escapeHtml(content.work.dataNote)}</p>
+    <div class="work-bento-links">
+      <a class="work-link-primary" href="${productPath}"><span>${escapeHtml(content.work.primaryCta)}</span>${iconArrowRight()}</a>
+      <a class="work-link-secondary" href="https://chromewebstore.google.com/detail/ejhmidlnfffkpolnaiflfaojgfbngjba" target="_blank" rel="noreferrer"><span>${escapeHtml(content.work.storeCta)}</span>${iconArrowUpRight()}</a>
+      <a class="work-link-secondary" href="https://github.com/CarGod/fanfan-cards" target="_blank" rel="noreferrer"><span>${escapeHtml(content.work.sourceCta)}</span>${iconArrowUpRight()}</a>
+    </div>
+  </div>
+  <div class="work-bento-stage fanfan-bento-stage">
+    <img src="/assets/fanfan/fanfan-mode.png" width="1280" height="800" loading="lazy" decoding="async" alt="${escapeHtml(content.work.productName)}">
+  </div>
+</article>`;
+}
+
 function entryHome(locale, content, alternates, localizedPosts = [], localizedTutorials = []) {
   const text = LOCALES[locale];
   const ed = EDITORIAL_COPY[locale];
   const tcopy = TUTORIAL_COPY[locale];
   const canonical = localeUrl(locale, "/");
   const localizedPrefix = LOCALES[locale].prefix;
-  const productPath = ["zh-CN", "zh-TW"].includes(locale) ? "/fanfan-cards/" : "/en/fanfan-cards/";
   const homeGraph = [
     ...(locale === "zh-CN" ? [{ "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: `${SITE_URL}/`, name: "Luffy Liu", inLanguage: Object.values(LOCALES).map((item) => item.html) }] : []),
     { "@type": "WebPage", "@id": `${canonical}#webpage`, url: canonical, name: content.seo.title, description: content.seo.description, inLanguage: text.html, isPartOf: { "@id": `${SITE_URL}/#website` }, about: { "@id": `${SITE_URL}/#person` } },
@@ -983,31 +1019,11 @@ function entryHome(locale, content, alternates, localizedPosts = [], localizedTu
           <p class="section-kicker">${escapeHtml(content.work.eyebrow)}</p>
           <h2>${escapeHtml(content.work.title)}</h2>
         </div>
+        <a class="section-head-link inline-icon-link" href="${localePath(locale, "/works/")}"><span>${escapeHtml(ed.allWorks)}</span>${iconArrowRight()}</a>
       </div>
       <div class="work-bento-grid">
         ${layqHomeCard(locale)}
-        <article class="work-bento-card work-bento-featured">
-          <div class="work-bento-body">
-            <div class="work-bento-head">
-              <img class="work-bento-icon" src="/assets/fanfan/icon-128.png" width="48" height="48" alt="${escapeHtml(content.work.productName)}">
-              <div class="work-bento-title-wrap">
-                <span class="work-bento-type"><span class="tnum">02</span> · ${escapeHtml(content.work.productType)}</span>
-                <h3><a href="${productPath}">${escapeHtml(content.work.productName)}</a></h3>
-              </div>
-            </div>
-            <p class="work-bento-summary work-bento-summary-featured" title="${escapeHtml(content.work.summary)}">${escapeHtml(content.work.summary)}</p>
-            <div class="work-meta">${content.work.features.map((feature) => `<span>${escapeHtml(feature)}</span>`).join("")}</div>
-            <p class="work-data-note">${escapeHtml(content.work.dataNote)}</p>
-            <div class="work-bento-links">
-              <a class="work-link-primary" href="${productPath}"><span>${escapeHtml(content.work.primaryCta)}</span>${iconArrowRight()}</a>
-              <a class="work-link-secondary" href="https://chromewebstore.google.com/detail/ejhmidlnfffkpolnaiflfaojgfbngjba" target="_blank" rel="noreferrer"><span>${escapeHtml(content.work.storeCta)}</span>${iconArrowUpRight()}</a>
-              <a class="work-link-secondary" href="https://github.com/CarGod/fanfan-cards" target="_blank" rel="noreferrer"><span>${escapeHtml(content.work.sourceCta)}</span>${iconArrowUpRight()}</a>
-            </div>
-          </div>
-          <a class="work-bento-stage fanfan-bento-stage" href="${productPath}" aria-label="${escapeHtml(content.work.primaryCta)}">
-            <img src="/assets/fanfan/fanfan-mode.png" width="1280" height="800" loading="lazy" decoding="async" alt="${escapeHtml(content.work.productName)}">
-          </a>
-        </article>
+        ${fanfanHomeCard(locale, content)}
         ${promoStyleHomeCard(locale)}
         <div class="work-bento-pair">
           ${councilHomeCard(locale)}
@@ -1066,6 +1082,56 @@ function entryHome(locale, content, alternates, localizedPosts = [], localizedTu
       </div>
     </section>
   </main>${siteFooter(locale)}
+</body></html>\n`;
+}
+
+function renderWorks(locale, content, alternates) {
+  const canonical = alternates[locale];
+  const text = LOCALES[locale];
+  const { title, description, names } = worksMeta(locale);
+  const guidePath = localePath(locale, "/tutorials/prompt-engineering/");
+  const cards = [
+    layqHomeCard(locale), promoStyleHomeCard(locale, "02"), fanfanHomeCard(locale, content, "03"),
+    videoHomeCard(locale, "04"), councilHomeCard(locale, "05")
+  ];
+  const links = [
+    layqPath(locale), promoStylePath(locale), fanfanPath(locale),
+    videoPath(locale), councilPath(locale), guidePath
+  ];
+  const listId = `${canonical}#list`;
+  const graph = [
+    {
+      "@type": "CollectionPage", "@id": `${canonical}#page`, url: canonical,
+      name: title, description, inLanguage: text.html,
+      isPartOf: { "@id": `${SITE_URL}/#website` }, author: personRef, publisher: personRef,
+      mainEntity: { "@id": listId }, breadcrumb: { "@id": `${canonical}#breadcrumb` }
+    },
+    {
+      "@type": "ItemList", "@id": listId, numberOfItems: links.length,
+      itemListElement: links.map((link, index) => ({
+        "@type": "ListItem", position: index + 1, name: names[index], url: new URL(link, SITE_URL).href
+      }))
+    },
+    {
+      "@type": "BreadcrumbList", "@id": `${canonical}#breadcrumb`, itemListElement: [
+        { "@type": "ListItem", position: 1, name: text.home, item: localeUrl(locale) },
+        { "@type": "ListItem", position: 2, name: text.works, item: canonical }
+      ]
+    },
+    PERSON_LD
+  ];
+  return `<!doctype html>
+<html lang="${text.html}" data-theme="light"><head>
+  ${baseHead({ title, description, canonical, locale, alternates })}
+  <link rel="stylesheet" href="/assets/css/homepage.css">
+  <link rel="stylesheet" href="/assets/css/works.css">
+  <script type="module" src="/assets/js/works.js"></script>
+  <script type="application/ld+json">${json({ "@context": "https://schema.org", "@graph": graph })}</script>
+</head><body>
+  <a class="skip-link" href="#main">${escapeHtml(TUTORIAL_COPY[locale].skip)}</a>
+  ${siteHeader(locale, "works", alternates)}
+  ${worksPage(locale, cards, guidePath)}
+  ${siteFooter(locale)}
 </body></html>\n`;
 }
 
@@ -1226,17 +1292,22 @@ async function build() {
 
   const localeCodes = Object.keys(LOCALES);
   const generatedPages = [];
+  const worksAlternates = Object.fromEntries(localeCodes.map(code => [code, localeUrl(code, "/works/")]));
+  for (const locale of localeCodes) {
+    const url = localePath(locale, "/works/");
+    await write(`${url.slice(1)}index.html`, renderWorks(locale, homes.get(locale), worksAlternates));
+    generatedPages.push({ url, lastmod: "2026-12-18", locale, section: "products" });
+  }
   const alternates = layqAlternates();
   for (const locale of localeCodes) {
     const url = layqPath(locale);
     const { title, description } = layqCopy[locale];
     const head = baseHead({ title, description, canonical: alternates[locale], locale, alternates });
     await write(`${url.slice(1)}index.html`, renderLayq({
-      locale, head, header: siteHeader(locale, "", alternates), footer: siteFooter(locale)
+      locale, head, header: siteHeader(locale, "works", alternates), footer: siteFooter(locale)
     }));
     generatedPages.push({ url, lastmod: "2026-12-18", locale, section: "products" });
   }
-  const workLinks = Object.fromEntries(localeCodes.map(code => [code, localePath(code, "/#work")]));
   for (const locale of ["zh-CN", "en"]) {
     for (const slug of ["/fanfan-cards/", "/fanfan-cards/privacy/"]) {
       generatedPages.push({ url: localePath(locale, slug), lastmod: "2026-12-18", locale, section: "products" });
@@ -1245,17 +1316,17 @@ async function build() {
     const { title, description } = videoCopy[locale];
     const head = baseHead({ title, description, canonical: `${SITE_URL}${url}`, locale, alternates: videoAlternates });
     await write(`${url.slice(1)}index.html`, renderVideo({
-      locale, head, header: siteHeader(locale, "", { ...workLinks, ...videoAlternates }), footer: siteFooter(locale)
+      locale, head, header: siteHeader(locale, "works", { ...worksAlternates, ...videoAlternates }), footer: siteFooter(locale)
     }));
     generatedPages.push({ url, lastmod: "2026-12-18", locale, section: "products" });
   }
   for (const locale of Object.keys(councilLocales)) {
     const url = councilPath(locale);
-    await write(`${url.slice(1)}index.html`, renderCouncil({ locale, header: siteHeader(locale, "", councilAlternates()), footer: siteFooter(locale) }));
+    await write(`${url.slice(1)}index.html`, renderCouncil({ locale, header: siteHeader(locale, "works", councilAlternates()), footer: siteFooter(locale) }));
     generatedPages.push({ url, lastmod: "2026-12-18", locale, section: "products" });
     for (const method of localizedCouncil(locale).methods) {
       const url = councilPath(locale, method.id);
-      await write(`${url.slice(1)}index.html`, renderMethodCard(method, { locale, header: siteHeader(locale, "", councilAlternates(method.id)), footer: siteFooter(locale) }));
+      await write(`${url.slice(1)}index.html`, renderMethodCard(method, { locale, header: siteHeader(locale, "works", councilAlternates(method.id)), footer: siteFooter(locale) }));
       generatedPages.push({ url, lastmod: "2026-09-22", locale, section: "products" });
     }
   }
