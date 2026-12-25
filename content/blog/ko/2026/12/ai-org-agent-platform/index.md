@@ -7,7 +7,7 @@ translation_of: "/blog/ai-org-agent-platform/"
 locale: "ko"
 description: "단일 고객 지원에서 전사 재사용까지: LLM은 두뇌, 원자 스킬은 손발, 워크플로는 경로로 설계한 엔터프라이즈 Agent 플랫폼의 4계층 구조, 보안 게이트웨이, 자가 진화 루프와 개발 원칙."
 published: "2026-12-08"
-updated: "2026-12-18"
+updated: "2026-12-25"
 tags:
   - id: "ai"
     label: "AI"
@@ -224,6 +224,21 @@ draft: false
 AI형 조직에서 기반 Agent 플랫폼은 뼈대이지만, 조직의 상한을 결정하는 것은 여전히 사람입니다. 4계층 구조·보안 가드레일·원자 스킬·진화 루프로 반복적이고 소모적인 기계 실행의 80%를 AI에 안정적으로 넘겼을 때, 팀이 되찾는 것은 사용자를 이해하고 제품을 다듬으며 창의적 결정을 내릴 마음의 여유입니다.
 
 좋은 기술 아키텍처는 과시용이 아닙니다. 복잡한 공학을 보이지 않는 토대 속에 단단히 가라앉혀, 조직의 모든 구성원이 더 높은 가치 창조로 여유롭게 나아가게 만드는 것입니다.
+
+## 핵심 요약
+
+- **4계층 분리가 재사용의 전제다**: 게이트웨이·애플리케이션·실행 허브·기반 서비스의 책임을 명확히 나누고 계층 간 결합을 막습니다. 고빈도 고객 지원에서 먼저 검증한 뒤 전사로 확장합니다.
+- **게이트웨이 보안은 1기 필수선이다**: 인증·유량 제어·서킷 브레이커를 전진 배치하고, 입력단은 프롬프트 인젝션을 차단하며, 출력단은 LLM 재검토와 공인 컴플라이언스 검사의 이중 방어와 안전 문구 폴백을 둡니다.
+- **이중 루프가 실행 허브를 진화시킨다**: 정방향은 인지·의사결정·실행으로 처리하고, 역방향은 자가 교정과 피드백 강화를 스킬 가중치·자동 A/B 테스트·사람 개입 게이트와 묶어 방향 이탈을 막습니다.
+- **3대 개발 철칙이 확장 한계를 결정한다**: 배포된 API의 하위 호환 및 버전 관리, 비즈니스 로직을 섞지 않는 원자 스킬화, 통일된 JSON 외곽 프로토콜로 오작동과 파싱 오류를 줄입니다.
+- **2단계로 현실적으로 추진한다**: 1기에는 안전한 종단간 가동에 집중하고, 2기에 협업·버전 관리·동적 채점·비용 관리와 자가 진화를 얹습니다.
+
+## 참고 자료
+
+- Anthropic, [Building Effective AI Agents](https://www.anthropic.com/engineering/building-effective-agents) (워크플로와 Agent의 경계 및 도구 설계 원칙).
+- Model Context Protocol, [Introduction](https://modelcontextprotocol.io/docs/getting-started/intro) (모델과 외부 도구·데이터를 연결하는 표준 프로토콜).
+- OWASP GenAI Security Project, [LLM01: Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) (프롬프트 인젝션 위험 모델 및 대응 기준).
+- NIST, [AI Risk Management Framework Core](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/) (AI 거버넌스·모니터링·위험 통제 및 인간 감독 프레임워크).
 
 ## 이어서 읽기
 

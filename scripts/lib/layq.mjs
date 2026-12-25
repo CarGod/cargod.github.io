@@ -43,13 +43,13 @@ export const layqCopy = {
       ['新增页面', '重新说明布局和风格', '手动组合控件', '按规范选用模板、区块与组件源码'],
       ['验收', '逐轮反馈调整', '自行制定检查表', '核对规范、实测交互、审看截图']
     ],
-    pricing: '方案与月费', month: '/月', terms: '查看各方案权益', faq: '常见问题',
+    pricing: '价格与开放说明', month: '/月', terms: '查看最新开放说明', faq: '常见问题',
     questions: [
       ['已有 React 项目能接入吗？', '可以。先为现有项目确定设计规范，再按需要添加区块或组件，无需从模板重建。'],
       ['Skill 和 MCP 各负责什么？', 'Skill 说明先做哪些设计决策、如何实现和验收。MCP 让智能体调用 LayQ 服务，查询组件和设计规则。'],
       ['组件代码存在哪里？', '组件以源码形式安装到项目中，可以在本地阅读，用设计变量调整样式。'],
       ['没有浏览器怎么连接？', '从 LayQ 的 Agents 页面获取密钥，在运行智能体的环境中设置 LAYQ_KEY。'],
-      ['可以免费开始吗？', '可以。使用 Free 账户体验免费资源，具体用量和方案权益以 LayQ 定价页为准。']
+      ['LayQ 是免费的吗？', '是的。网页端无需登录即可自由复制所有组件、区块和方案；接入 Agent（MCP）只需登录一次，全部组件和区块均可免费安装。']
     ]
   },
   'zh-TW': {
@@ -77,13 +77,13 @@ export const layqCopy = {
       ['新增頁面', '重新說明版面和風格', '手動組合控制項', '依規範選用範本、區塊與元件原始碼'],
       ['驗收', '逐輪回饋調整', '自行制定檢查表', '核對規範、實測互動、審閱截圖']
     ],
-    pricing: '方案與月費', month: '/月', terms: '查看各方案權益', faq: '常見問題',
+    pricing: '價格與開放說明', month: '/月', terms: '查看最新開放說明', faq: '常見問題',
     questions: [
       ['現有 React 專案能串接嗎？', '可以。先為現有專案確定設計規範，再按需要加入區塊或元件，無需從範本重建。'],
       ['Skill 和 MCP 各負責什麼？', 'Skill 說明先做哪些設計決策、如何實作和驗收。MCP 讓代理呼叫 LayQ 服務，查詢元件和設計規則。'],
       ['元件程式碼存在哪裡？', '元件以原始碼形式安裝到專案中，可以在本機閱讀，用設計變數調整樣式。'],
       ['沒有瀏覽器怎麼連線？', '從 LayQ 的 Agents 頁面取得金鑰，在執行代理的環境中設定 LAYQ_KEY。'],
-      ['可以免費開始嗎？', '可以。使用 Free 帳戶體驗免費資源，實際用量和方案權益以 LayQ 定價頁為準。']
+      ['LayQ 是免費的嗎？', '是的。網頁端無需登入即可自由複製所有元件、區塊和方案；串接 Agent（MCP）只需登入一次，全部元件和區塊均可免費安裝。']
     ]
   },
   en: {
@@ -111,13 +111,13 @@ export const layqCopy = {
       ['Next screen', 'Describe the style again', 'Assemble controls by hand', 'Select templates, blocks and source components to fit the specs'],
       ['Review', 'Iterate on feedback', 'Make your own checklist', 'Verify specs, test interactions and review screenshots']
     ],
-    pricing: 'Monthly plans', month: '/mo', terms: 'Compare plan features', faq: 'Frequently asked questions',
+    pricing: 'Pricing', month: '/mo', terms: 'View current pricing page', faq: 'Frequently asked questions',
     questions: [
       ['Can I use an existing React project?', 'Yes. Define the project specs and add just the blocks or components you need. Starting from a template is optional.'],
       ['How do the Skill and MCP work together?', 'The Skill guides design, implementation and review. MCP lets the agent query LayQ for components and rules.'],
       ['Where does the component code live?', 'Components install as source in your project. Inspect the code locally and adjust the styling with design tokens.'],
       ['Can I connect without a browser?', 'Get a key from the LayQ Agents page and set LAYQ_KEY in the environment that runs your agent.'],
-      ['Can I start for free?', 'Yes. A Free account provides access to free resources. The LayQ pricing page lists current usage limits and features.']
+      ['Is LayQ free?', 'Yes. Everything on the website is free to copy without an account. Connecting an agent via MCP is also free—sign in once and every component and block installs free.']
     ]
   },
   ja: {
@@ -145,13 +145,13 @@ export const layqCopy = {
       ['次の画面', 'スタイルを再説明', '部品を手動で組み合わせる', '仕様に従ってテンプレートや部品のソースを選ぶ'],
       ['検証', '対話で調整', '独自の確認項目を用意', '仕様、実際の操作、画面の画像を確認']
     ],
-    pricing: '月額プラン', month: '/月', terms: 'プランの内容を比較', faq: 'よくある質問',
+    pricing: '料金と利用範囲', month: '/月', terms: '最新の料金ページを見る', faq: 'よくある質問',
     questions: [
       ['既存の React プロジェクトでも使えますか？', 'はい。プロジェクトの仕様を決め、必要なブロックや部品だけを追加できます。'],
       ['Skill と MCP の役割は？', 'Skill は設計、実装、検証の手順を示します。エージェントは MCP 経由で LayQ の部品やルールを検索します。'],
       ['コードの保存先は？', 'プロジェクト内にソースとして追加されます。ローカルで確認し、トークンでスタイルを調整できます。'],
       ['ブラウザなしで接続できますか？', 'LayQ の Agents ページでキーを取得し、エージェントの実行環境に LAYQ_KEY を設定します。'],
-      ['無料で始められますか？', 'はい。Free アカウントで無料の素材が使えます。最新の利用制限と機能は料金ページで確認できます。']
+      ['LayQ は無料ですか？', 'はい。ウェブ版ではアカウントなしで全コンポーネント・ブロック・設計プランを自由にコピーできます。MCP 接続も一度ログインすれば無料で導入できます。']
     ]
   },
   ko: {
@@ -179,13 +179,13 @@ export const layqCopy = {
       ['새 화면', '스타일 다시 설명', '직접 컨트롤 조립', '명세에 맞춰 템플릿과 컴포넌트 소스 선택'],
       ['검토', '대화로 조정', '체크리스트 직접 작성', '명세 대조, 동작 테스트, 스크린샷 검토']
     ],
-    pricing: '월별 요금제', month: '/월', terms: '요금제별 기능 비교', faq: '자주 묻는 질문',
+    pricing: '요금 및 제공 범위', month: '/월', terms: '최신 요금 페이지 보기', faq: '자주 묻는 질문',
     questions: [
       ['기존 React 프로젝트에 적용할 수 있나요?', '네. 프로젝트 명세를 정하고 필요한 블록과 컴포넌트만 추가하세요. 템플릿부터 다시 시작할 필요가 없습니다.'],
       ['Skill과 MCP의 역할은 무엇인가요?', 'Skill은 설계와 구현, 검토 순서를 안내합니다. 에이전트는 MCP를 통해 LayQ의 컴포넌트와 규칙을 검색합니다.'],
       ['소스 코드는 어디에 저장되나요?', '프로젝트에 소스로 설치됩니다. 로컬에서 코드를 읽고 디자인 토큰으로 스타일을 조정할 수 있습니다.'],
       ['브라우저 없이 연결할 수 있나요?', 'LayQ Agents 페이지에서 키를 받아 에이전트 실행 환경에 LAYQ_KEY를 설정하세요.'],
-      ['무료로 시작할 수 있나요?', '네. Free 계정으로 무료 리소스를 사용할 수 있습니다. 최신 사용 한도와 기능은 요금 페이지에서 확인하세요.']
+      ['LayQ는 무료인가요?', '네. 웹사이트의 모든 컴포넌트, 블록, 플랜은 계정 없이 자유롭게 복사할 수 있으며, MCP 에이전트 연결도 한 번 로그인하면 모든 컴포넌트와 블록을 무료로 설치할 수 있습니다.']
     ]
   },
   es: {
@@ -213,13 +213,13 @@ export const layqCopy = {
       ['Otra pantalla', 'Volver a describir el estilo', 'Combinar controles a mano', 'Elegir plantillas, bloques y código según las reglas'],
       ['Revisión', 'Ajustar en cada ronda', 'Definir una lista de control', 'Verificar reglas, probar interacciones y revisar capturas']
     ],
-    pricing: 'Planes mensuales', month: '/mes', terms: 'Comparar prestaciones', faq: 'Preguntas frecuentes',
+    pricing: 'Precio y acceso', month: '/mes', terms: 'Ver página de precios', faq: 'Preguntas frecuentes',
     questions: [
       ['¿Puedo usar un proyecto de React existente?', 'Sí. Define las especificaciones y añade solo los bloques o componentes necesarios. Empezar con una plantilla es opcional.'],
       ['¿Cómo se complementan Skill y MCP?', 'La Skill guía el diseño, la implementación y la revisión. Por MCP, el agente consulta los componentes y reglas de LayQ.'],
       ['¿Dónde se guarda el código?', 'Los componentes se instalan como código fuente en tu proyecto. Puedes leerlo en local y ajustar los estilos con tokens.'],
       ['¿Puedo conectarme sin navegador?', 'Obtén una clave en la página Agents de LayQ y configura LAYQ_KEY en el entorno del agente.'],
-      ['¿Puedo empezar gratis?', 'Sí. Una cuenta Free te da acceso a los recursos gratuitos. Consulta los límites y funciones actuales en la página de precios.']
+      ['¿LayQ es gratis?', 'Sí. En la web puedes copiar libremente todos los componentes, bloques y planos sin cuenta. Con MCP, basta con iniciar sesión una vez para instalar todo gratis.']
     ]
   }
 };
@@ -507,7 +507,7 @@ ${header}
     <h2>${esc(c.pricing)}</h2>
     <dl class="lq-plans">${LAYQ_LD.offers.map(offer =>
       `<div><dt>${offer.name}</dt><dd>$${offer.price}${offer.priceSpecification ? `<small>${esc(c.month)}</small>` : ''}</dd></div>`).join('')}</dl>
-    ${link(LAYQ_LD.offers[0].url, c.terms)}
+    ${link(`${layqUrl}/${locale === 'zh-CN' || locale === 'zh-TW' ? 'zh-CN' : locale === 'ja' || locale === 'es' ? locale : 'en'}/pricing/`, c.terms)}
   </section>
   <section id="faq">
     <h2>${esc(c.faq)}</h2>

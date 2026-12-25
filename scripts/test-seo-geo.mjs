@@ -84,7 +84,7 @@ for (const route of entityRoutes) {
     assert.equal(LAYQ_ID, 'https://layq.dev/#app');
     assert.equal(layq.url, 'https://layq.dev/en/');
     assert.equal(layq.operatingSystem, 'Web, macOS, Windows, Linux');
-    assert.deepEqual(layq.offers.map((offer) => [offer.name, offer.price, offer.priceCurrency]), [['Free', '0', 'USD'], ['Pro', '9', 'USD'], ['Ultra', '19', 'USD']]);
+    assert.deepEqual(layq.offers.map((offer) => [offer.name, offer.price, offer.priceCurrency]), [['Free', '0', 'USD']]);
     assert.ok(!('aggregateRating' in layq) && !('review' in layq), `${route}: LayQ must not claim ratings`);
     assert.ok(isPersonRef(graph.find((node) => node['@type'] === 'WebPage').about), `${route}: home WebPage.about`);
     continue;
@@ -105,7 +105,7 @@ for (const route of [...workRoutes, ...privacyRoutes]) {
   if (!layqRoutes.includes(route)) continue;
   const app = graph.find(node => node['@id'] === LAYQ_ID);
   assert.equal(app?.['@type'], 'SoftwareApplication');
-  assert.deepEqual(app.offers.map(offer => offer.price), ['0', '9', '19']);
+  assert.deepEqual(app.offers.map(offer => offer.price), ['0']);
   assert.ok(!('aggregateRating' in app) && !('review' in app), `${route}: unsupported ratings`);
   assert.ok(graph.some(node => node['@type'] === 'SoftwareSourceCode' && node.codeRepository === 'https://github.com/CarGod/layq-skill'));
   assert.equal(graph.find(node => node['@type'] === 'FAQPage')?.mainEntity.length, 5);

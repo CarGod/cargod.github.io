@@ -7,7 +7,7 @@ translation_of: "/blog/ai-org-agent-platform/"
 locale: "es"
 description: "Cómo pasar de un asistente de soporte a una plataforma de agentes en cuatro capas con permisos, habilidades reutilizables y pruebas A/B para reembolsos."
 published: "2026-12-08"
-updated: "2026-12-18"
+updated: "2026-12-25"
 tags:
   - id: "ai"
     label: "IA"
@@ -224,6 +224,21 @@ El ritmo más sólido se divide en dos fases:
 La plataforma base de Agents es el esqueleto de una organización impulsada por IA, pero el techo siguen marcándolo las personas. Cuando la arquitectura en cuatro capas, las barreras de seguridad, las habilidades atómicas y los bucles de mejora absorben el 80 % de la ejecución repetitiva, lo que gana el equipo es energía mental para comprender usuarios, pulir productos y tomar decisiones creativas.
 
 Una gran arquitectura nunca busca exhibirse: esconde la complejidad en una base confiable para que cada persona pueda dedicarse con serenidad a crear mayor valor.
+
+## Puntos clave
+
+- **Separar en cuatro capas habilita la reutilización**: dividir Pasarela, Aplicación, Núcleo de Ejecución y Servicios Base evita acoplamientos; validar primero en soporte de alto volumen facilita escalar al resto de áreas.
+- **La seguridad de la pasarela es innegociable en Fase 1**: autenticación, límites y disyuntores van primero; en la entrada se detecta inyección de prompts y en la salida se aplica doble revisión (LLM y filtro regulatorio) con respuestas seguras de respaldo.
+- **El doble bucle convierte ejecución en mejora continua**: el flujo principal ejecuta Percepción, Decisión y Ejecución; Autocorrección y Refuerzo ajustan pesos de habilidades con pruebas A/B automáticas y control humano para evitar desvíos.
+- **Tres leyes de ingeniería marcan el límite de escala**: APIs versionadas y retrocompatibles, habilidades estrictamente atómicas sin lógica de negocio y un sobre JSON uniforme para reducir errores de parseo y orquestación.
+- **Despliegue pragmático en dos fases**: asegurar primero un ciclo estable y seguro antes de activar colaboración versionada, puntuación dinámica, control de costes y autoevolución.
+
+## Referencias
+
+- Anthropic, [Building Effective AI Agents](https://www.anthropic.com/engineering/building-effective-agents) (límites entre flujos y agentes, y diseño práctico de herramientas).
+- Model Context Protocol, [Introduction](https://modelcontextprotocol.io/docs/getting-started/intro) (estándar abierto para conectar modelos con herramientas y datos externos).
+- OWASP GenAI Security Project, [LLM01: Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) (riesgos de inyección de prompts y controles base).
+- NIST, [AI Risk Management Framework Core](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/) (marco de gobernanza, supervisión humana y gestión de riesgos en IA).
 
 ## Seguir leyendo
 

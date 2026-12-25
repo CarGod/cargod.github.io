@@ -6,7 +6,7 @@ description: "¿Cómo construir una organización impulsada por IA? Un marco en 
 slug: enterprise-ai-four-stages
 contentKey: blog.enterprise-ai-four-stages
 published: 2026-08-20
-updated: 2026-12-08
+updated: 2026-12-25
 tags:
   - id: ai
     label: IA
@@ -300,6 +300,13 @@ Si las herramientas funcionan, añade gobernanza de intenciones y gestión del e
 Si el Copilot completa tareas de varios pasos de forma estable, convierte las reglas útiles de la supervisión humana en permisos, controles de riesgo, interrupciones, auditorías y responsabilidades ejecutables.
 
 Las cuatro capas pueden traducirse en acciones concretas.
+
+| Etapa | Capacidad clave | Base requerida | Límites y riesgos típicos | Rol humano |
+| --- | --- | --- | --- | --- |
+| Chatbot | Responder dudas generales con conocimiento interno | Gobernanza de datos (versiones vigentes, taxonomía, permisos, responsables) | Desconoce hechos en curso y puede mezclar políticas antiguas y nuevas | Mantener la base y validar criterios |
+| AI + Tools | Ejecutar una orden concreta vía API | Gobernanza de herramientas (contratos claros, permisos, idempotencia, trazabilidad) | APIs heredadas ambiguas; reintentos con efectos duplicados | Indicar cada paso y resolver excepciones |
+| Copilot | Encadenar varios pasos hacia un objetivo | Gobernanza de intenciones y estado (enrutamiento por capas y recuperación) | Elegir mal el flujo inicial o perder contexto al cambiar de idea | Fijar el objetivo y aprobar pasos de riesgo |
+| Agent | Cerrar ciclos de forma autónoma dentro de límites | Supervisión sistémica (presupuestos, control de riesgo, corte, compensación, auditoría) | Inducciones que exceden permisos o casos límite que rompen reglas | Definir límites, asumir resultados acordados y tomar escalaciones |
 
 ### Primera capa: organizar primero el conocimiento
 

@@ -7,7 +7,7 @@ translation_of: "/blog/ai-org-agent-platform/"
 locale: "ja"
 description: "単一のカスタマーサポートから全社展開まで。LLMを頭脳、原子スキルを手足、ワークフローを経路とする企業向けAgent基盤の四層構造、安全防御、自己進化ループ、開発規律を実践解説。"
 published: "2026-12-08"
-updated: "2026-12-18"
+updated: "2026-12-25"
 tags:
   - id: "ai"
     label: "AI"
@@ -224,6 +224,21 @@ draft: false
 AI 型組織にとって基盤 Agent プラットフォームは骨格ですが、組織の上限を決めるのはあくまで人です。四層設計・安全ガードレール・原子スキル・進化ループによって、煩雑で消耗する反復実行の 80% を安定して AI に委ねられたとき、チームが取り戻せるのは顧客を深く理解し、製品を磨き、創造的な意思決定に使う心力です。
 
 優れた技術アーキテクチャは誇示するためのものではありません。複雑な工学を見えない土台へ沈め、組織の一人ひとりがより高い価値創造へ落ち着いて進めるようにするものです。
+
+## 要点まとめ
+
+- **四層分離が再利用の前提**：ゲートウェイ層・アプリ層・実行ハブ・基盤サービス層の責務を分け、層をまたぐ結合を禁止します。まず高頻度の顧客対応で定着させ、他部門へ横展開します。
+- **ゲートウェイの安全性は第 1 期の必須条件**：認証・流量制御・サーキットブレーカーを前段に置き、入力側でプロンプトインジェクションを検知し、出力側は LLM 再検査と法令適合チェックの二重関門＋安全なフォールバックで守ります。
+- **実行ハブと双ループで自己進化させる**：正方向は「知覚・意思決定・実行」で進め、逆方向は「自己修正＋フィードバック強化」をスキル重み・自動 A/B テスト・人間確認ゲートと組み合わせて暴走を防ぎます。
+- **開発三原則が拡張性を決める**：公開済み API の後方互換性と版管理、ビジネスロジックを混ぜない原子スキル化、統一 JSON エンベロープ契約で連携と解析の誤りを減らします。
+- **二段階で現実的に導入する**：第 1 期は安全な一気通貫運用に集中し、第 2 期で版管理・共同開発・動的採点・コスト管理と自己進化を重ねます。
+
+## 参考資料
+
+- Anthropic、[Building Effective AI Agents](https://www.anthropic.com/engineering/building-effective-agents)（ワークフローと Agent の境界整理とツール設計の実践）。
+- Model Context Protocol、[Introduction](https://modelcontextprotocol.io/docs/getting-started/intro)（モデルと外部ツール・データソースをつなぐオープン標準）。
+- OWASP GenAI Security Project、[LLM01: Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)（プロンプトインジェクションのリスクと対策基準）。
+- NIST、[AI Risk Management Framework Core](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/)（ガバナンス・監視・リスク管理・人的監督の枠組み）。
 
 ## 続けて読む
 

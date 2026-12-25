@@ -46,9 +46,7 @@ export const PERSON_LD = Object.freeze({
   ]
 });
 
-// Mirrors https://layq.dev/ (checked 2026-12-08): no ratings, publisher is the LayQ organisation.
-const layqPricing = `${layqUrl}/en/pricing/`;
-const monthly = (price) => ({ '@type': 'UnitPriceSpecification', price, priceCurrency: 'USD', unitCode: 'MON', billingDuration: 'P1M' });
+// Mirrors https://layq.dev/ (checked 2026-12-25): no ratings, publisher is the LayQ organisation.
 export const LAYQ_LD = Object.freeze({
   '@type': 'SoftwareApplication',
   '@id': LAYQ_ID,
@@ -56,13 +54,11 @@ export const LAYQ_LD = Object.freeze({
   url: `${layqUrl}/en/`,
   applicationCategory: 'DeveloperApplication',
   operatingSystem: 'Web, macOS, Windows, Linux',
-  description: "LayQ is a design system for building with coding agents. You decide a product's layout, colours, interaction and motion; LayQ writes them as spec files and design tokens, and Claude Code, Codex, Cursor or Gemini CLI build against them with 230 React UI components, 58 blocks and 10 Next.js templates, connected through an MCP server or a Skill. Free, Pro $9/month, Ultra $19/month.",
+  description: "LayQ is a design system for building with coding agents. You decide a product's layout, colours, interaction and motion; LayQ writes them as spec files and design tokens, and Claude Code, Codex, Cursor or Gemini CLI build against them with 230 React UI components, 58 blocks and 10 Next.js templates, connected through an MCP server or a Skill. Everything on the website is free. Agents (MCP) are free too: sign in once and your agent installs every component and block.",
   inLanguage: 'en',
   publisher: { '@id': `${layqUrl}/#org` },
   offers: [
-    { '@type': 'Offer', name: 'Free', price: '0', priceCurrency: 'USD', url: layqPricing },
-    { '@type': 'Offer', name: 'Pro', price: '9', priceCurrency: 'USD', url: layqPricing, priceSpecification: monthly('9') },
-    { '@type': 'Offer', name: 'Ultra', price: '19', priceCurrency: 'USD', url: layqPricing, priceSpecification: monthly('19') }
+    { '@type': 'Offer', name: 'Free', price: '0', priceCurrency: 'USD', url: `${layqUrl}/en/` }
   ],
   author: { '@id': PERSON_ID },
   creator: { '@id': PERSON_ID }

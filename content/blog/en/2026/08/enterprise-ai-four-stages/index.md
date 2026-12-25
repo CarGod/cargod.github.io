@@ -2,11 +2,11 @@
 locale: en
 title: "How to Build an AI-Native Organization?"
 seoTitle: "How to Build an AI-Native Organization? | Luffy Liu"
-description: "How to build an AI-native organization: a four-stage capability framework spanning Chatbot, AI + Tools, Copilot, and Agent—covering data, tools, workflows, and governance."
+description: "How to build an AI-native organization: four stages—Chatbot, AI + Tools, Copilot, and Agent—covering data, tools, workflows, and governance."
 slug: enterprise-ai-four-stages
 contentKey: blog.enterprise-ai-four-stages
 published: 2026-08-20
-updated: 2026-12-08
+updated: 2026-12-25
 tags:
   - id: ai
     label: AI
@@ -300,6 +300,13 @@ If the tools work, add intent governance and state management so the system can 
 If the Copilot can complete multi-step tasks reliably, turn the genuinely useful rules in human supervision into executable permissions, risk controls, circuit breakers, audits, and accountability mechanisms.
 
 The four layers can be made more concrete.
+
+| Stage | Core Capability | Foundation Required | Typical Boundary & Risk | Human Role |
+| --- | --- | --- | --- | --- |
+| Chatbot | Answer general questions from enterprise knowledge | Data governance (authoritative versions, taxonomy, permissions, ownership) | Cannot see live business facts; may blend old and new policies | Maintain knowledge base and verify accuracy |
+| AI + Tools | Execute single commands via business APIs | Tool governance (clear contracts, permissions, idempotency, traceability) | Ambiguous legacy APIs; retries causing duplicate actions | Direct step by step and handle exceptions |
+| Copilot | Chain multi-step tasks around a goal | Intent governance and state management (layered routing, interruption recovery) | Wrong initial workflow; lost context on mid-task changes | Set goals and approve high-risk steps |
+| Agent | Close loops autonomously inside agreed limits | Systemic oversight (budgets, risk controls, circuit breakers, compensation, audits) | Prompt-induced overreach; edge-case boundary bypass | Define rules, own agreed outcomes, take over escalations |
 
 ### Layer One: Organize Knowledge First
 

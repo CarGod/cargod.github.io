@@ -3,7 +3,7 @@
   "contentKey": "blog.ai-org-agent-platform",
   "slug": "ai-org-agent-platform",
   "website_published": "2026-12-08",
-  "revision_date": "2026-12-18",
+  "revision_date": "2026-12-25",
   "policy": "original-six-locale-publication",
   "correction_categories": [
     "new-original-article",
@@ -12,7 +12,9 @@
     "sister-post-cross-linking",
     "refund-workflow-comparison",
     "localized-search-descriptions",
-    "sequence-punctuation"
+    "sequence-punctuation",
+    "key-takeaways",
+    "authoritative-references"
   ],
   "locale_status": {
     "zh-CN": "synced",
@@ -64,5 +66,5 @@
       "generator": "scripts/generate-ai-org-agent-platform-visuals.mjs"
     }
   ],
-  "notes": "2026-12-08: Published engineering architecture companion to /blog/enterprise-ai-four-stages/ across six locales with clean editorial geometric cover and four localized architecture diagrams (zero Yunzhou). 2026-12-18: Compared the same refund request across two architectures and replaced inline arrows with natural punctuation in six locales. Shortened the English and Spanish search descriptions."
+  "notes": "2026-12-08: Published engineering architecture companion to /blog/enterprise-ai-four-stages/ across six locales with clean editorial geometric cover and four localized architecture diagrams (zero Yunzhou). 2026-12-18: Compared the same refund request across two architectures and replaced inline arrows with natural punctuation in six locales. Shortened the English and Spanish search descriptions. 2026-12-25: Added 5-bullet key takeaways and 4 verified authoritative primary references across all six locales."
 }

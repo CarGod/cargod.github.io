@@ -3,14 +3,16 @@
   "contentKey": "blog.enterprise-ai-four-stages",
   "slug": "enterprise-ai-four-stages",
   "website_published": "2026-08-20",
-  "revision_date": "2026-12-08",
+  "revision_date": "2026-12-25",
   "policy": "original-six-locale-publication",
   "correction_categories": [
     "title-and-cover-update",
     "editorial-alignment",
     "translation-sync",
     "localized-visuals",
-    "mascot-removal"
+    "mascot-removal",
+    "four-stage-comparison-table",
+    "localized-search-descriptions"
   ],
   "locale_status": {
     "zh-CN": "synced",
@@ -62,5 +64,5 @@
       "generator": "scripts/generate-enterprise-ai-localized-visuals.mjs"
     }
   ],
-  "notes": "2026-12-08: Retitled to '如何构建AI型组织？' across six locales while keeping slug /blog/enterprise-ai-four-stages/, aligned opening/transitions/closing with the new framing, redesigned cover and all four diagrams in the clean editorial geometric template, and removed mascot-yunzhou-avatar-v4.png."
+  "notes": "2026-12-08: Retitled to '如何构建AI型组织？' across six locales while keeping slug /blog/enterprise-ai-four-stages/, aligned opening/transitions/closing with the new framing, redesigned cover and all four diagrams in the clean editorial geometric template, and removed mascot-yunzhou-avatar-v4.png. 2026-12-25: Added a four-stage comparison table across all six locales and shortened the English meta description to <=160 characters."
 }

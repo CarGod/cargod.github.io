@@ -7,7 +7,7 @@ translation_of: "/blog/ai-org-agent-platform/"
 locale: "zh-CN"
 description: "从单点客服到全员复用的架构实战：以「大模型做大脑、原子技能做手脚、工作流做路径」拆解企业级底层 Agent 平台的四层架构、安全防线、类人执行中枢、自进化双闭环与工程铁律。"
 published: "2026-12-08"
-updated: "2026-12-18"
+updated: "2026-12-25"
 tags:
   - id: "ai"
     label: "AI"
@@ -224,6 +224,21 @@ draft: false
 搭建 AI 型组织，底层 Agent 平台是骨架，但决定组织上限的依然是人。当我们用四层架构、安全护栏、原子技能和进化闭环，把 80% 琐碎、重复、高耗能的机械执行稳定地交给 AI 承担之后，团队真正省下来的，是用来洞察用户、打磨产品、做创造性决策的心力。
 
 好的技术架构从来不是为了炫技，而是让复杂的工程沉淀在看不见的底座里，让组织里的每一个人，都能更从容地走向更高价值的创造。
+
+## 核心要点
+
+- **四层解耦是规模化的前提**：按网关层、应用层、执行中枢、基础服务层划分职责，严禁跨层耦合；先在高频客服场景跑通，再把能力沉淀为组织级公共底座。
+- **网关安全是一期硬底线**：流量治理（鉴权、限流、熔断）前置，输入侧防 Prompt 注入与风险画像，输出侧做「大模型语义复检 + 合规接口」双保险并配优雅兜底。
+- **类人执行中枢配双闭环才算自进化**：正向按「感知 → 决策 → 执行」调度，反向靠「自我纠正 + 反馈强化」结合技能权重、自动化 A/B 测试与人工介入闸口，避免系统自己改歪。
+- **三条工程铁律决定复用上限**：已发布接口保持向后兼容与版本化；技能严格原子化、只做动作不夹带业务逻辑；技能出入参统一外层 JSON 协议，降低编排与模型解析出错率。
+- **按两阶段务实推进**：一期先把安全闭环做到稳定可用，二期再叠加版本协作、动态打分、成本治理与自进化能力，避免半年闭门搭平台却无人使用。
+
+## 参考资料
+
+- Anthropic，[Building Effective AI Agents](https://www.anthropic.com/engineering/building-effective-agents)（工作流与 Agent 的边界划分及工具设计实践）。
+- Model Context Protocol，[Introduction](https://modelcontextprotocol.io/docs/getting-started/intro)（标准化模型连接外部工具与数据源的开放协议）。
+- OWASP GenAI Security Project，[LLM01: Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)（输入侧提示注入风险与防护基线）。
+- NIST，[AI Risk Management Framework Core](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/)（AI 系统治理、监控、风险管控与人工监督框架）。
 
 ## 延伸阅读
 
