@@ -2,7 +2,7 @@
 locale: es
 title: "¿Cómo construir una organización impulsada por IA?"
 seoTitle: "¿Cómo construir una organización impulsada por IA? | Luffy Liu"
-description: "¿Cómo construir una organización impulsada por IA? Un marco en cuatro etapas—Chatbot, AI + Tools, Copilot y Agent—para construir capacidades de datos, herramientas, flujos y gobernanza."
+description: "¿Cómo construir una organización con IA? Cuatro etapas—Chatbot, AI + Tools, Copilot y Agent—y sus bases de datos, herramientas, flujos y gobernanza."
 slug: enterprise-ai-four-stages
 contentKey: blog.enterprise-ai-four-stages
 published: 2026-08-20

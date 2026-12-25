@@ -2,6 +2,7 @@ import { videoHomeCard, renderVideo, videoPath, videoAlternates, videoCopy } fro
 import { layqHomeCard, layqPath, layqAlternates, layqCopy, renderLayq } from './lib/layq.mjs';
 import { promoStyleHomeCard, promoStylePath } from './lib/promo-style.mjs';
 import { worksPage, worksMeta } from './lib/works.mjs';
+import { aboutPath, aboutAlternates, aboutCopy, renderAbout } from './lib/about.mjs';
 import { renderHeroProfileAuthor } from './lib/holo-toys.mjs';
 import { fingerprintStylesheets } from './lib/stylesheets.mjs';
 import { councilLocales, localizedCouncil, councilPath, councilAlternates } from './lib/council-i18n.mjs';
@@ -13,7 +14,7 @@ import matter from "gray-matter";
 import { councilMethods, renderMethodCard } from "./lib/council-cards.mjs";
 import { renderCouncil, councilHomeCard } from "./lib/council.mjs";
 import { createMarkdownRenderer } from "./lib/markdown.mjs";
-import { renderLlms } from "./lib/llms.mjs";
+import { renderLlms, renderLlmsFull } from "./lib/llms.mjs";
 import { renderShareBar } from "./lib/social-share.mjs";
 import { PERSON_LD, LAYQ_LD, personRef, isoDateTime } from "./lib/entity.mjs";
 import { optimizeImages, ensurePersonGraph } from "./lib/images.mjs";
@@ -513,6 +514,7 @@ function siteFooter(locale) {
       <a href="${localePath(locale, "/")}">${text.home}</a>
       <a href="${localePath(locale, "/blog/")}">${text.blog}</a>
       <a href="${localePath(locale, "/tutorials/")}">${text.tutorials}</a>
+      <a href="${aboutPath(locale)}">${escapeHtml(aboutCopy[locale].label)}</a>
       <a href="${localePath(locale, "/blog/search/")}">${text.search}</a>
       <a href="${feedPath(locale)}">RSS</a>
       <a href="/sitemap.xml">${escapeHtml(ed.sitemap)}</a>
@@ -1298,6 +1300,16 @@ async function build() {
     await write(`${url.slice(1)}index.html`, renderWorks(locale, homes.get(locale), worksAlternates));
     generatedPages.push({ url, lastmod: "2026-12-18", locale, section: "products" });
   }
+  const aboutAlts = aboutAlternates();
+  for (const locale of localeCodes) {
+    const url = aboutPath(locale);
+    const { title, description } = aboutCopy[locale];
+    const head = baseHead({ title, description, canonical: aboutAlts[locale], locale, alternates: aboutAlts });
+    await write(`${url.slice(1)}index.html`, renderAbout({
+      locale, homeContent: homes.get(locale), head, header: siteHeader(locale, "about", aboutAlts), footer: siteFooter(locale)
+    }));
+    generatedPages.push({ url, lastmod: "2026-12-25", locale, section: "about" });
+  }
   const alternates = layqAlternates();
   for (const locale of localeCodes) {
     const url = layqPath(locale);
@@ -1306,7 +1318,7 @@ async function build() {
     await write(`${url.slice(1)}index.html`, renderLayq({
       locale, head, header: siteHeader(locale, "works", alternates), footer: siteFooter(locale)
     }));
-    generatedPages.push({ url, lastmod: "2026-12-18", locale, section: "products" });
+    generatedPages.push({ url, lastmod: "2026-12-25", locale, section: "products" });
   }
   for (const locale of ["zh-CN", "en"]) {
     for (const slug of ["/fanfan-cards/", "/fanfan-cards/privacy/"]) {
@@ -1433,6 +1445,7 @@ async function build() {
   const llmsArticles = articles.filter((article) => !isNoindexRepublication(article));
   await write("llms.txt", renderLlms("en", llmsArticles));
   await write("llms-zh.txt", renderLlms("zh-CN", llmsArticles));
+  await write("llms-full.txt", renderLlmsFull(llmsArticles));
   await writeSitemaps(articles, generatedPages);
   await ensurePersonGraph(OUT);
   await fingerprintStylesheets(OUT);

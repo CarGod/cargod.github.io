@@ -298,10 +298,23 @@ for (const prefix of LOCALE_PREFIXES) {
     return item.url;
   }), targets, `${route}: ItemList must match the visible cards`);
 }
-for (const [file, route] of [['llms.txt', '/en/works/'], ['llms-zh.txt', '/works/']]) {
-  assert.ok((await fs.readFile(path.join(OUT, file), 'utf8')).includes(`(${SITE}${route})`));
+for (const [file, route] of [['llms.txt', '/en/works/'], ['llms-zh.txt', '/works/'], ['llms-full.txt', '/about/'], ['llms-full.txt', '/en/about/']]) {
+  assert.ok((await fs.readFile(path.join(OUT, file), 'utf8')).includes(`${SITE}${route}`));
 }
-results.push('six works collections and matching home links');
+const llmsFull = await fs.readFile(path.join(OUT, 'llms-full.txt'), 'utf8');
+assert.ok(llmsFull.includes('ai-org-agent-platform') && llmsFull.includes('enterprise-ai-four-stages'), 'llms-full.txt must include core AI articles');
+assert.ok(/free/i.test(llmsFull) && !/\$9\b|\$19\b/.test(llmsFull), 'llms-full.txt must reflect free LayQ pricing');
+for (const prefix of LOCALE_PREFIXES) {
+  const route = `${prefix}/about/`;
+  const html = page(route);
+  const graph = graphOf(html);
+  assert.ok(graph.some((node) => node['@type'] === 'ProfilePage' && isPersonRef(node.mainEntity)), `${route}: ProfilePage must reference #person`);
+  assert.equal(currentEntries.get(SITE + route), '2026-12-25', `${route}: missing or stale lastmod`);
+  assert.match(html, /rel="alternate" hreflang=/);
+  assert.equal(html.match(/rel="alternate" hreflang=/g)?.length, 7, `${route}: expected 7 hreflang alternates`);
+  assert.equal(currentEntries.get(`${SITE}${prefix}/layq/`), '2026-12-25', `${prefix}/layq/: expected updated lastmod`);
+}
+results.push('six works collections, six about pages, llms-full.txt and matching home links');
 for (const route of [...workRoutes, ...privacyRoutes, ...LOCALE_PREFIXES.map(prefix => `${prefix}/product-advisory-council/`), ...homeRoutes]) {
   assert.ok(currentEntries.get(SITE + route) >= '2026-12-18', `${route}: missing or stale lastmod`);
 }

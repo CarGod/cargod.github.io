@@ -43,7 +43,7 @@ export const layqCopy = {
       ['新增页面', '重新说明布局和风格', '手动组合控件', '按规范选用模板、区块与组件源码'],
       ['验收', '逐轮反馈调整', '自行制定检查表', '核对规范、实测交互、审看截图']
     ],
-    pricing: '价格与开放说明', month: '/月', terms: '查看最新开放说明', faq: '常见问题',
+    pricing: '价格与开放说明', pricingNote: '网页端免登录即可自由复制全部组件、区块和方案；接入 Agent（MCP）只需登录一次，全部组件和区块均可免费安装。', month: '/月', terms: '查看最新开放说明', faq: '常见问题',
     questions: [
       ['已有 React 项目能接入吗？', '可以。先为现有项目确定设计规范，再按需要添加区块或组件，无需从模板重建。'],
       ['Skill 和 MCP 各负责什么？', 'Skill 说明先做哪些设计决策、如何实现和验收。MCP 让智能体调用 LayQ 服务，查询组件和设计规则。'],
@@ -77,7 +77,7 @@ export const layqCopy = {
       ['新增頁面', '重新說明版面和風格', '手動組合控制項', '依規範選用範本、區塊與元件原始碼'],
       ['驗收', '逐輪回饋調整', '自行制定檢查表', '核對規範、實測互動、審閱截圖']
     ],
-    pricing: '價格與開放說明', month: '/月', terms: '查看最新開放說明', faq: '常見問題',
+    pricing: '價格與開放說明', pricingNote: '網頁端無需登入即可自由複製所有元件、區塊和方案；串接 Agent（MCP）只需登入一次，全部元件和區塊均可免費安裝。', month: '/月', terms: '查看最新開放說明', faq: '常見問題',
     questions: [
       ['現有 React 專案能串接嗎？', '可以。先為現有專案確定設計規範，再按需要加入區塊或元件，無需從範本重建。'],
       ['Skill 和 MCP 各負責什麼？', 'Skill 說明先做哪些設計決策、如何實作和驗收。MCP 讓代理呼叫 LayQ 服務，查詢元件和設計規則。'],
@@ -111,7 +111,7 @@ export const layqCopy = {
       ['Next screen', 'Describe the style again', 'Assemble controls by hand', 'Select templates, blocks and source components to fit the specs'],
       ['Review', 'Iterate on feedback', 'Make your own checklist', 'Verify specs, test interactions and review screenshots']
     ],
-    pricing: 'Pricing', month: '/mo', terms: 'View current pricing page', faq: 'Frequently asked questions',
+    pricing: 'Pricing', pricingNote: 'Everything on the website is free to copy without an account. Connecting an agent via MCP is free too: sign in once and your agent installs every component and block.', month: '/mo', terms: 'View current pricing page', faq: 'Frequently asked questions',
     questions: [
       ['Can I use an existing React project?', 'Yes. Define the project specs and add just the blocks or components you need. Starting from a template is optional.'],
       ['How do the Skill and MCP work together?', 'The Skill guides design, implementation and review. MCP lets the agent query LayQ for components and rules.'],
@@ -145,7 +145,7 @@ export const layqCopy = {
       ['次の画面', 'スタイルを再説明', '部品を手動で組み合わせる', '仕様に従ってテンプレートや部品のソースを選ぶ'],
       ['検証', '対話で調整', '独自の確認項目を用意', '仕様、実際の操作、画面の画像を確認']
     ],
-    pricing: '料金と利用範囲', month: '/月', terms: '最新の料金ページを見る', faq: 'よくある質問',
+    pricing: '料金と利用範囲', pricingNote: 'ウェブ版はアカウント不要で全コンポーネント・ブロック・設計プランを無料でコピーできます。MCP 接続も一度ログインすれば無料で利用できます。', month: '/月', terms: '最新の料金ページを見る', faq: 'よくある質問',
     questions: [
       ['既存の React プロジェクトでも使えますか？', 'はい。プロジェクトの仕様を決め、必要なブロックや部品だけを追加できます。'],
       ['Skill と MCP の役割は？', 'Skill は設計、実装、検証の手順を示します。エージェントは MCP 経由で LayQ の部品やルールを検索します。'],
@@ -179,7 +179,7 @@ export const layqCopy = {
       ['새 화면', '스타일 다시 설명', '직접 컨트롤 조립', '명세에 맞춰 템플릿과 컴포넌트 소스 선택'],
       ['검토', '대화로 조정', '체크리스트 직접 작성', '명세 대조, 동작 테스트, 스크린샷 검토']
     ],
-    pricing: '요금 및 제공 범위', month: '/월', terms: '최신 요금 페이지 보기', faq: '자주 묻는 질문',
+    pricing: '요금 및 제공 범위', pricingNote: '웹사이트의 모든 컴포넌트, 블록, 플랜은 계정 없이 무료로 복사할 수 있으며, MCP 에이전트 연결도 한 번 로그인하면 모두 무료로 설치할 수 있습니다.', month: '/월', terms: '최신 요금 페이지 보기', faq: '자주 묻는 질문',
     questions: [
       ['기존 React 프로젝트에 적용할 수 있나요?', '네. 프로젝트 명세를 정하고 필요한 블록과 컴포넌트만 추가하세요. 템플릿부터 다시 시작할 필요가 없습니다.'],
       ['Skill과 MCP의 역할은 무엇인가요?', 'Skill은 설계와 구현, 검토 순서를 안내합니다. 에이전트는 MCP를 통해 LayQ의 컴포넌트와 규칙을 검색합니다.'],
@@ -213,7 +213,7 @@ export const layqCopy = {
       ['Otra pantalla', 'Volver a describir el estilo', 'Combinar controles a mano', 'Elegir plantillas, bloques y código según las reglas'],
       ['Revisión', 'Ajustar en cada ronda', 'Definir una lista de control', 'Verificar reglas, probar interacciones y revisar capturas']
     ],
-    pricing: 'Precio y acceso', month: '/mes', terms: 'Ver página de precios', faq: 'Preguntas frecuentes',
+    pricing: 'Precio y acceso', pricingNote: 'Todo en la web es gratis sin cuenta. Conectar tu agente por MCP también es gratis: inicia sesión una vez para instalar todos los componentes y bloques.', month: '/mes', terms: 'Ver página de precios', faq: 'Preguntas frecuentes',
     questions: [
       ['¿Puedo usar un proyecto de React existente?', 'Sí. Define las especificaciones y añade solo los bloques o componentes necesarios. Empezar con una plantilla es opcional.'],
       ['¿Cómo se complementan Skill y MCP?', 'La Skill guía el diseño, la implementación y la revisión. Por MCP, el agente consulta los componentes y reglas de LayQ.'],
@@ -507,6 +507,7 @@ ${header}
     <h2>${esc(c.pricing)}</h2>
     <dl class="lq-plans">${LAYQ_LD.offers.map(offer =>
       `<div><dt>${offer.name}</dt><dd>$${offer.price}${offer.priceSpecification ? `<small>${esc(c.month)}</small>` : ''}</dd></div>`).join('')}</dl>
+    <p>${esc(c.pricingNote)}</p>
     ${link(`${layqUrl}/${locale === 'zh-CN' || locale === 'zh-TW' ? 'zh-CN' : locale === 'ja' || locale === 'es' ? locale : 'en'}/pricing/`, c.terms)}
   </section>
   <section id="faq">

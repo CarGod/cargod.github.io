@@ -64,5 +64,5 @@
       "generator": "scripts/generate-enterprise-ai-localized-visuals.mjs"
     }
   ],
-  "notes": "2026-12-08: Retitled to '如何构建AI型组织？' across six locales while keeping slug /blog/enterprise-ai-four-stages/, aligned opening/transitions/closing with the new framing, redesigned cover and all four diagrams in the clean editorial geometric template, and removed mascot-yunzhou-avatar-v4.png. 2026-12-25: Added a four-stage comparison table across all six locales and shortened the English meta description to <=160 characters."
+  "notes": "2026-12-08: Retitled to '如何构建AI型组织？' across six locales while keeping slug /blog/enterprise-ai-four-stages/, aligned opening/transitions/closing with the new framing, redesigned cover and all four diagrams in the clean editorial geometric template, and removed mascot-yunzhou-avatar-v4.png. 2026-12-25: Added a four-stage comparison table across all six locales and shortened the English and Spanish meta descriptions to <=160 characters."
 }
