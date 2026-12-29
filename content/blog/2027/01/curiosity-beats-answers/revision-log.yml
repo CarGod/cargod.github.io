@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "contentKey": "blog.curiosity-beats-answers",
+  "slug": "curiosity-beats-answers",
+  "website_published": "2027-01-01",
+  "revision_date": "2026-12-29",
+  "policy": "original-six-locale-publication",
+  "correction_categories": [
+    "new-original-article",
+    "translation-sync",
+    "localized-visuals",
+    "source-preserving-migration",
+    "translated-screenshot-captions"
+  ],
+  "locale_status": {
+    "zh-CN": "synced",
+    "zh-TW": "synced",
+    "en": "synced",
+    "ja": "synced",
+    "ko": "synced",
+    "es": "synced"
+  },
+  "illustrations": [
+    {
+      "pattern": "cover-curiosity-beats-answers-<locale>-v1.png",
+      "type": "cover",
+      "text_free": false,
+      "localized_locales": [
+        "zh-CN",
+        "zh-TW",
+        "en",
+        "ja",
+        "ko",
+        "es"
+      ],
+      "dimensions": [
+        1410,
+        600
+      ],
+      "generator": "scripts/generate-curiosity-beats-answers-visuals.mjs"
+    },
+    {
+      "pattern": "curiosity-01-starlight.jpg",
+      "type": "inline-artwork",
+      "text_free": true,
+      "origin": "AI-generated (Gemini)",
+      "dimensions": [
+        1344,
+        756
+      ]
+    },
+    {
+      "pattern": "curiosity-02-shallow-sea.jpg",
+      "type": "inline-artwork",
+      "text_free": true,
+      "origin": "AI-generated (Gemini)",
+      "dimensions": [
+        1344,
+        756
+      ]
+    },
+    {
+      "pattern": "curiosity-03-faraday-coil.jpg",
+      "type": "inline-artwork",
+      "text_free": true,
+      "origin": "AI-generated (Gemini)",
+      "dimensions": [
+        1344,
+        756
+      ]
+    },
+    {
+      "pattern": "curiosity-04-pale-blue-dot-nasa.jpg",
+      "type": "inline-photograph",
+      "text_free": true,
+      "origin": "NASA/JPL-Caltech PIA23645",
+      "dimensions": [
+        1600,
+        1583
+      ]
+    },
+    {
+      "pattern": "screenshot-01-moments-2023.png",
+      "type": "historical-screenshot",
+      "text_free": false,
+      "note": "Original Chinese evidence, deliberately not redrawn; other locales carry a localized caption."
+    },
+    {
+      "pattern": "screenshot-02-chatgpt-jobs-2023.jpg",
+      "type": "historical-screenshot",
+      "text_free": false,
+      "note": "Original Chinese evidence, deliberately not redrawn; other locales carry a localized caption."
+    },
+    {
+      "pattern": "screenshot-03-chatgpt-farewell-2023.jpg",
+      "type": "historical-screenshot",
+      "text_free": false,
+      "note": "Original Chinese evidence, deliberately not redrawn; other locales carry a localized caption."
+    }
+  ],
+  "notes": "2026-12-29: Prepared from lines 14-133 of the author's Obsidian draft; zh-CN prose unchanged, image embeds rewritten to repository assets."
+}

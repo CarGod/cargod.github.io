@@ -36,7 +36,7 @@ for (const prefix of ["", "zh-tw", "en", "ja", "ko", "es"]) {
   assert.match(republicationItem, /<dc:creator>Felix Rieseberg<\/dc:creator>/);
   assert.doesNotMatch(republicationItem, /<author>/);
 
-  for (const slug of ["ai-org-agent-platform", "ai-era-reading-thinking-delta", "escaping-ai-anxiety", "enterprise-ai-four-stages"]) {
+  for (const slug of ["curiosity-beats-answers", "ai-org-agent-platform", "ai-era-reading-thinking-delta", "escaping-ai-anxiety", "enterprise-ai-four-stages"]) {
     const existing = readFileSync(path.join(SITE, prefix, `blog/${slug}/index.html`), "utf8");
     assert.deepEqual(articleData(existing).author, { "@id": "https://luffyliu.com/#person" });
     assert.match(existing, /<meta name="author" content="Luffy Liu">/);
@@ -50,4 +50,4 @@ for (const prefix of ["", "zh-tw", "en", "ja", "ko", "es"]) {
   }
 }
 
-console.log("Original-author attribution passed for six republications, RSS feeds, and eighteen original articles.");
+console.log("Original-author attribution passed for six republications, RSS feeds, and thirty original articles.");

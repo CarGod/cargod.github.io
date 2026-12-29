@@ -732,8 +732,9 @@ function blogPostNavigation(post, siblingPosts = []) {
 function enhanceProseHtml(rawHtml) {
   return rawHtml
     .replace(/<p><img src="([^"]+)" alt="([^"]*)"(?:\s+title="([^"]*)")?><\/p>/g, (_, src, alt, title) => {
-      const caption = title || alt;
-      const titleAttr = title ? ` title="${title}"` : "";
+      // A blank title (`![alt](src " ")`) keeps the alt text without printing a caption.
+      const caption = title === undefined ? alt : title.trim();
+      const titleAttr = caption && title ? ` title="${title}"` : "";
       return `<figure class="prose-figure"><div class="prose-figure-frame"><img src="${src}" alt="${alt}"${titleAttr} loading="lazy" decoding="async"><span class="figure-zoom-badge" aria-hidden="true" data-pagefind-ignore><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4v4M6 14H2v-4M14 2 9.5 6.5M2 14l4.5-4.5"/></svg></span></div>${caption ? `<figcaption data-pagefind-ignore>${caption}</figcaption>` : ""}</figure>`;
     })
     .replace(/<pre><code(?:\s+class="language-([a-zA-Z0-9_-]+)")?>([\s\S]*?)<\/code><\/pre>/g, (full, lang) => {

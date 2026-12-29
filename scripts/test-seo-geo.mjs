@@ -54,7 +54,7 @@ const layqRoutes = LOCALE_PREFIXES.map(prefix => `${prefix}/layq/`);
 const privacyRoutes = ['/fanfan-cards/privacy/', '/en/fanfan-cards/privacy/'];
 const workRoutes = [...layqRoutes, '/luffy-video-download-helper/', '/en/luffy-video-download-helper/', '/fanfan-cards/', '/en/fanfan-cards/'];
 const homeRoutes = LOCALE_PREFIXES.map((prefix) => `${prefix}/`);
-assert.equal(articleRoutes.length, 84, 'expected 5 blog posts + 9 tutorial chapters in six locales');
+assert.equal(articleRoutes.length, 90, 'expected 6 blog posts + 9 tutorial chapters in six locales');
 assert.equal(councilRoutes.length, 438, 'expected 6 council pages + 432 method cards');
 const entityRoutes = [...articleRoutes, ...councilRoutes, ...workRoutes, ...homeRoutes];
 for (const route of entityRoutes) {
