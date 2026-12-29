@@ -93,7 +93,7 @@ Hace 2.300 años, sin telescopio y sin física, el poeta Qu Yuan alzó la vista 
 
 Más de dos mil años después, desde que Gagarin atravesó la atmósfera en 1961 y completó el primer vuelo espacial tripulado, hasta la estación espacial china Tiangong («Palacio Celestial») elevándose al firmamento y la sonda Tianwen-1 («Preguntas al Cielo»), bautizada en honor a su poema, rumbo a Marte, varias generaciones salvaron dos milenios para responderle.
 
-En 1609, mientras otros vendían como juguetes las lentes recién inventadas, Galileo, movido por la curiosidad, pulió con sus propias manos un telescopio y lo apuntó, por primera vez en la historia, al cielo nocturno. Vio los cráteres de la Luna y los satélites de Júpiter, y por ello llegó a pasar el último tramo de su vida bajo arresto domiciliario.
+En 1609, mientras otros vendían como juguetes las lentes recién inventadas, Galileo, movido por la curiosidad, pulió con sus propias manos un telescopio y lo apuntó, por primera vez en la historia, al cielo nocturno. Vio los cráteres de la Luna y los satélites de Júpiter, sacudiendo así el modelo geocéntrico, y desde 1633 pasó el resto de su vida bajo arresto domiciliario.
 
 Más de cuatrocientos años después, la humanidad envió el telescopio espacial James Webb a 1,5 millones de kilómetros, al espacio profundo, y captó con sus propios ojos la primera luz de las estrellas en los albores del universo, hace más de 13.000 millones de años. Esa fue nuestra respuesta.
 

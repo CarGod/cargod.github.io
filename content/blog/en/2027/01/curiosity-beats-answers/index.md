@@ -93,7 +93,7 @@ Some 2,300 years ago, with no telescope and no physics, the poet Qu Yuan looked 
 
 More than two thousand years later, from Gagarin breaking through the atmosphere in 1961 on the first crewed spaceflight, to China’s Tiangong (“Heavenly Palace”) space station rising into the sky and Tianwen-1 (“Heavenly Questions”), named after his poem, racing off to Mars, generation upon generation of people reached across two millennia to answer him.
 
-In 1609, while others were selling the newly invented lenses as toys, Galileo, out of curiosity, ground a telescope with his own hands and turned it, for the first time in human history, on the night sky. He saw the craters of the Moon and the moons of Jupiter, and he would even spend the latter part of his life under house arrest for it.
+In 1609, while others were selling the newly invented lenses as toys, Galileo, out of curiosity, ground a telescope with his own hands and turned it, for the first time in human history, on the night sky. He saw the craters of the Moon and the moons of Jupiter, shaking the geocentric model, and from 1633 spent the rest of his life under house arrest.
 
 More than four hundred years later, humanity sent the James Webb Space Telescope 1.5 million kilometres into deep space and captured with its own eyes the first starlight from the dawn of the universe, more than 13 billion years ago. That was our answer to him.
 
