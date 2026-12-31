@@ -19,8 +19,8 @@ tags:
     label: "企业数字化"
   - id: "ai-customer-service"
     label: "智能客服"
-cover: "assets/cover-ai-org-agent-platform-zh-cn-v1.png"
-cover_alt: "如何构建AI型组织的底层Agent平台？从单点客服到全员复用的四层架构与双闭环设计"
+cover: "assets/cover-ai-org-agent-platform-v1.jpg"
+cover_alt: "石台上四层错落叠加的精密光学透镜模块，一束暖光斜穿镜组投下金色弧影"
 media_base: "local"
 draft: false
 ---

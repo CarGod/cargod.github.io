@@ -3,6 +3,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import matter from "gray-matter";
+import sharp from "sharp";
 
 import { assets as enterpriseAiAssets, localeData as enterpriseAiLocaleData } from "./generate-enterprise-ai-localized-visuals.mjs";
 import { assets as aiReadingAssets, localeData as aiReadingLocaleData } from "./generate-ai-reading-localized-visuals.mjs";
@@ -100,12 +101,22 @@ for (const suite of blogSuites) {
   }
 
   const diagramSpecs = Object.entries(suite.assets).filter(([key]) => key !== "cover");
-  const coverSpec = suite.assets.cover;
-  const coverVersion = coverSpec.version ?? "v1";
+  const expectedCoverName = `cover-${suite.slug}-v1.jpg`;
+  const coverJpgPath = path.join(assetRoot, expectedCoverName);
+  assert.ok(existsSync(coverJpgPath), `${suite.slug}: bespoke text-free cover is missing (${expectedCoverName})`);
+  const coverMeta = await sharp(coverJpgPath).metadata();
+  assert.equal(coverMeta.format, "jpeg", `${suite.slug}: cover must be JPEG`);
+  assert.deepEqual([coverMeta.width, coverMeta.height], [1410, 600], `${suite.slug}: cover dimensions must be 1410x600`);
+  for (const file of allAssetFiles) {
+    assert.doesNotMatch(
+      file,
+      /^cover-.*-(zh-cn|zh-tw|en|ja|ko|es)-v\d+\.(png|svg)$/i,
+      `${suite.slug}: legacy locale-templated cover must be removed (${file})`
+    );
+  }
 
   for (const [locale, data] of Object.entries(suite.localeData)) {
     const parsed = matter(readFileSync(sourcePathFor(locale, suite.relativePostPath), "utf8"));
-    const expectedCoverName = `${coverSpec.output}-${data.fileLocale}-${coverVersion}.png`;
     assert.equal(
       parsed.data.cover,
       `assets/${expectedCoverName}`,
@@ -131,7 +142,7 @@ for (const suite of blogSuites) {
       `${suite.slug} (${locale}) must reference exactly ${expectedDiagrams.length} localized diagrams`
     );
 
-    for (const [assetKey, spec] of Object.entries(suite.assets)) {
+    for (const [assetKey, spec] of diagramSpecs) {
       const version = spec.version ?? "v1";
       const stem = `${spec.output}-${data.fileLocale}-${version}`;
       const svgPath = path.join(assetRoot, `${stem}.svg`);
@@ -164,6 +175,6 @@ for (const suite of blogSuites) {
   }
 
   console.log(
-    `Localized visual validation passed: ${Object.keys(suite.localeData).length} locales × ${Object.keys(suite.assets).length} assets (${suite.slug}).`
+    `Localized visual validation passed: 1 shared text-free cover + ${Object.keys(suite.localeData).length} locales × ${diagramSpecs.length} diagrams (${suite.slug}).`
   );
 }

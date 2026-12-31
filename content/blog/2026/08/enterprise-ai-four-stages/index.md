@@ -19,8 +19,8 @@ tags:
     label: "企业数字化"
   - id: "ai-customer-service"
     label: "智能客服"
-cover: "assets/cover-enterprise-ai-zh-cn-v1.png"
-cover_alt: "如何构建AI型组织？从数据治理、工具边界、任务闭环到系统监管的四层能力框架"
+cover: "assets/cover-enterprise-ai-four-stages-v1.jpg"
+cover_alt: "晴朗蓝天下，四层逐级挑出的清水混凝土与砂岩建筑露台在阳光下交错延展"
 media_base: "local"
 draft: false
 ---

@@ -12,8 +12,8 @@ tags:
     label: "AI"
   - id: "creativity"
     label: "창조력"
-cover: "assets/cover-escaping-ai-anxiety-ko-v1.png"
-cover_alt: "AI 불안에서 벗어나기: 발견하고, 생각하고, 창조하자"
+cover: "assets/cover-escaping-ai-anxiety-v1.jpg"
+cover_alt: "빈 캔버스와 붓, 팔레트가 놓인 화실의 열린 나무문 너머로 아침 햇살이 비치는 초원과 오솔길, 멀리 나는 두 마리의 새가 펼쳐진 장면"
 media_base: "shared:escaping-ai-anxiety"
 draft: false
 ---

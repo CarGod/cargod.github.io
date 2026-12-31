@@ -9,10 +9,10 @@ published: "2026-10-28"
 updated: "2026-10-28"
 original_author: {"name":"Felix Rieseberg","url":"https://felixrieseberg.com/"}
 source_url: "https://felixrieseberg.com/hunger-beats-tenure-advice-for-junior-engineers/"
-cover: "assets/cover-hunger-beats-tenure-en-v1.png"
+cover: "assets/cover-hunger-beats-tenure-v1.jpg"
 draft: false
 tags: [{"id":"ai","label":"AI"},{"id":"software-engineering","label":"Software engineering"}]
-cover_alt: "Hunger beats tenure: Advice for junior engineers"
+cover_alt: "At daybreak, a climber strides up a steep rocky ridge toward a glowing golden sunrise sky"
 media_base: "shared:hunger-beats-tenure"
 ---
 

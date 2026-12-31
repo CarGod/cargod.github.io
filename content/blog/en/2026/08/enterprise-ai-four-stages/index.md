@@ -19,8 +19,8 @@ tags:
   - id: ai-customer-service
     label: customer service
 translation_of: "/blog/enterprise-ai-four-stages/"
-cover: "assets/cover-enterprise-ai-en-v1.png"
-cover_alt: "How to Build an AI-Native Organization? Four capability layers across data, tools, workflows, and governance"
+cover: "assets/cover-enterprise-ai-four-stages-v1.jpg"
+cover_alt: "Four stepped cantilevered concrete and sandstone architectural terraces rising against a clear blue sky"
 media_base: "shared:enterprise-ai-four-stages"
 draft: false
 ---

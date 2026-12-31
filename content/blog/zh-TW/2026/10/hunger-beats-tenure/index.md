@@ -9,10 +9,10 @@ published: "2026-10-28"
 updated: "2026-10-28"
 original_author: {"name":"Felix Rieseberg","url":"https://felixrieseberg.com/"}
 source_url: "https://felixrieseberg.com/hunger-beats-tenure-advice-for-junior-engineers/"
-cover: "assets/cover-hunger-beats-tenure-zh-tw-v1.png"
+cover: "assets/cover-hunger-beats-tenure-v1.jpg"
 draft: false
 tags: [{"id":"ai","label":"AI"},{"id":"software-engineering","label":"軟體工程"}]
-cover_alt: "進取心勝過資歷：給初級工程師的建議"
+cover_alt: "破曉時分，一位攀登者沿陡峭山脊向金色朝霞邁步前行"
 media_base: "shared:hunger-beats-tenure"
 ---
 

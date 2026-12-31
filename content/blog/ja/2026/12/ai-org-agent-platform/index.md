@@ -19,8 +19,8 @@ tags:
     label: "企業DX"
   - id: "ai-customer-service"
     label: "カスタマーサポート"
-cover: "assets/cover-ai-org-agent-platform-ja-v1.png"
-cover_alt: "AI型組織を支える基盤Agentプラットフォームの四層アーキテクチャと自己進化双ループ"
+cover: "assets/cover-ai-org-agent-platform-v1.jpg"
+cover_alt: "石台の上に四層に組まれた精密な光学レンズユニットを、斜めの暖かな光が貫き金属の台座に光の弧を描く"
 media_base: "shared:ai-org-agent-platform"
 draft: false
 ---

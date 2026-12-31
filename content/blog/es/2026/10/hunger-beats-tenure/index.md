@@ -11,8 +11,8 @@ updated: "2026-10-28"
 tags: [{"id":"ai","label":"IA"},{"id":"software-engineering","label":"Ingeniería de software"}]
 original_author: {"name":"Felix Rieseberg","url":"https://felixrieseberg.com/"}
 source_url: "https://felixrieseberg.com/hunger-beats-tenure-advice-for-junior-engineers/"
-cover: "assets/cover-hunger-beats-tenure-es-v1.png"
-cover_alt: "Las ganas de avanzar pesan más que la antigüedad: consejos para ingenieros júnior"
+cover: "assets/cover-hunger-beats-tenure-v1.jpg"
+cover_alt: "Al amanecer, un escalador avanza por una empinada cresta rocosa hacia un cielo encendido en tonos dorados"
 media_base: "shared:hunger-beats-tenure"
 draft: false
 ---

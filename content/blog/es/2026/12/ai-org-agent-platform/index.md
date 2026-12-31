@@ -19,8 +19,8 @@ tags:
     label: "transformación digital"
   - id: "ai-customer-service"
     label: "atención al cliente"
-cover: "assets/cover-ai-org-agent-platform-es-v1.png"
-cover_alt: "Arquitectura en cuatro capas y doble bucle de evolución para una plataforma empresarial de Agents"
+cover: "assets/cover-ai-org-agent-platform-v1.jpg"
+cover_alt: "Cuatro marcos de lentes ópticas de precisión apilados sobre un pedestal de piedra mientras un haz cálido refracta sobre la base metálica"
 media_base: "shared:ai-org-agent-platform"
 draft: false
 ---

@@ -3,7 +3,7 @@
   "contentKey": "blog.ai-era-reading-thinking-delta",
   "slug": "ai-era-reading-thinking-delta",
   "website_published": "2026-12-04",
-  "revision_date": "2026-12-04",
+  "revision_date": "2026-12-31",
   "policy": "original-six-locale-publication",
   "correction_categories": [
     "new-original-article",
@@ -11,7 +11,8 @@
     "localized-visuals",
     "privacy-sanitization",
     "case-generalization",
-    "title-and-cover-update"
+    "title-and-cover-update",
+    "bespoke-cover-update"
   ],
   "locale_status": {
     "zh-CN": "synced",
@@ -23,36 +24,70 @@
   },
   "illustrations": [
     {
-      "pattern": "cover-ai-reading-<locale>-v1.png",
+      "pattern": "cover-ai-era-reading-thinking-delta-v1.jpg",
       "type": "cover",
-      "text_free": false,
-      "localized_locales": ["zh-CN", "zh-TW", "en", "ja", "ko", "es"],
-      "dimensions": [1410, 600],
-      "generator": "scripts/generate-ai-reading-localized-visuals.mjs"
+      "text_free": true,
+      "origin": "Bespoke text-free artwork (cover-ai-era-reading-thinking-delta-v1.png, 1600x900), cropped 1600x681 (y=18) and resized to 1410x600 (2.35:1) mozjpeg q92",
+      "dimensions": [
+        1410,
+        600
+      ],
+      "note": "Replaced unified dark-navy titled SVG template covers with a shared text-free bespoke visual matching the article tone across all six locales."
     },
     {
       "pattern": "diagram-01-delta-loop-<locale>-v1.png",
       "type": "inline-diagram",
       "text_free": false,
-      "localized_locales": ["zh-CN", "zh-TW", "en", "ja", "ko", "es"],
-      "dimensions": [1080, 700],
+      "localized_locales": [
+        "zh-CN",
+        "zh-TW",
+        "en",
+        "ja",
+        "ko",
+        "es"
+      ],
+      "dimensions": [
+        1080,
+        700
+      ],
       "generator": "scripts/generate-ai-reading-localized-visuals.mjs"
     },
     {
       "pattern": "diagram-02-outsourcing-vs-driving-<locale>-v1.png",
       "type": "inline-diagram",
       "text_free": false,
-      "localized_locales": ["zh-CN", "zh-TW", "en", "ja", "ko", "es"],
-      "dimensions": [1080, 790],
+      "localized_locales": [
+        "zh-CN",
+        "zh-TW",
+        "en",
+        "ja",
+        "ko",
+        "es"
+      ],
+      "dimensions": [
+        1080,
+        790
+      ],
       "generator": "scripts/generate-ai-reading-localized-visuals.mjs"
     },
     {
       "pattern": "diagram-03-ai-literacy-layers-<locale>-v1.png",
       "type": "inline-diagram",
       "text_free": false,
-      "localized_locales": ["zh-CN", "zh-TW", "en", "ja", "ko", "es"],
-      "dimensions": [1080, 810],
+      "localized_locales": [
+        "zh-CN",
+        "zh-TW",
+        "en",
+        "ja",
+        "ko",
+        "es"
+      ],
+      "dimensions": [
+        1080,
+        810
+      ],
       "generator": "scripts/generate-ai-reading-localized-visuals.mjs"
     }
-  ]
+  ],
+  "notes": "2026-12-31: Replaced the unified dark-navy titled SVG covers with a shared text-free bespoke cover cropped from cover-ai-era-reading-thinking-delta-v1.png (1600x900, y=18) to 1410x600 JPEG across all six locales."
 }

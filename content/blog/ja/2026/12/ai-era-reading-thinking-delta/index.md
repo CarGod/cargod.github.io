@@ -19,8 +19,8 @@ tags:
     label: "批判的思考"
   - id: "reading"
     label: "読書"
-cover: "assets/cover-ai-reading-ja-v1.png"
-cover_alt: "AI時代、私たちはまだ学ぶ必要があるのか？"
+cover: "assets/cover-ai-era-reading-thinking-delta-v1.jpg"
+cover_alt: "濃いウォールナットの机上で、緑のバンカーズランプがプリズム、耳付きの白紙、真鍮のコンパス、万年筆を照らし、琥珀色の光を放つ"
 media_base: "shared:ai-era-reading-thinking-delta"
 draft: false
 ---

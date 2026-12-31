@@ -3,7 +3,7 @@
   "contentKey": "blog.ai-org-agent-platform",
   "slug": "ai-org-agent-platform",
   "website_published": "2026-12-08",
-  "revision_date": "2026-12-25",
+  "revision_date": "2026-12-31",
   "policy": "original-six-locale-publication",
   "correction_categories": [
     "new-original-article",
@@ -14,7 +14,8 @@
     "localized-search-descriptions",
     "sequence-punctuation",
     "key-takeaways",
-    "authoritative-references"
+    "authoritative-references",
+    "bespoke-cover-update"
   ],
   "locale_status": {
     "zh-CN": "synced",
@@ -26,45 +27,88 @@
   },
   "illustrations": [
     {
-      "pattern": "cover-ai-org-agent-platform-<locale>-v1.png",
+      "pattern": "cover-ai-org-agent-platform-v1.jpg",
       "type": "cover",
-      "text_free": false,
-      "localized_locales": ["zh-CN", "zh-TW", "en", "ja", "ko", "es"],
-      "dimensions": [1410, 600],
-      "generator": "scripts/generate-ai-org-agent-platform-visuals.mjs"
+      "text_free": true,
+      "origin": "Bespoke text-free artwork (cover-ai-org-agent-platform-v1.png, 1600x900), cropped 1600x681 (y=98) and resized to 1410x600 (2.35:1) mozjpeg q92",
+      "dimensions": [
+        1410,
+        600
+      ],
+      "note": "Replaced unified dark-navy titled SVG template covers with a shared text-free bespoke visual matching the article tone across all six locales."
     },
     {
       "pattern": "diagram-01-platform-layered-architecture-<locale>-v1.png",
       "type": "inline-diagram",
       "text_free": false,
-      "localized_locales": ["zh-CN", "zh-TW", "en", "ja", "ko", "es"],
-      "dimensions": [2160, 1728],
+      "localized_locales": [
+        "zh-CN",
+        "zh-TW",
+        "en",
+        "ja",
+        "ko",
+        "es"
+      ],
+      "dimensions": [
+        2160,
+        1728
+      ],
       "generator": "scripts/generate-ai-org-agent-platform-visuals.mjs"
     },
     {
       "pattern": "diagram-02-gateway-security-flow-<locale>-v1.png",
       "type": "inline-diagram",
       "text_free": false,
-      "localized_locales": ["zh-CN", "zh-TW", "en", "ja", "ko", "es"],
-      "dimensions": [2160, 1230],
+      "localized_locales": [
+        "zh-CN",
+        "zh-TW",
+        "en",
+        "ja",
+        "ko",
+        "es"
+      ],
+      "dimensions": [
+        2160,
+        1230
+      ],
       "generator": "scripts/generate-ai-org-agent-platform-visuals.mjs"
     },
     {
       "pattern": "diagram-03-execution-hub-dual-loop-<locale>-v1.png",
       "type": "inline-diagram",
       "text_free": false,
-      "localized_locales": ["zh-CN", "zh-TW", "en", "ja", "ko", "es"],
-      "dimensions": [2160, 1425],
+      "localized_locales": [
+        "zh-CN",
+        "zh-TW",
+        "en",
+        "ja",
+        "ko",
+        "es"
+      ],
+      "dimensions": [
+        2160,
+        1425
+      ],
       "generator": "scripts/generate-ai-org-agent-platform-visuals.mjs"
     },
     {
       "pattern": "diagram-04-atomic-skills-org-expansion-<locale>-v1.png",
       "type": "inline-diagram",
       "text_free": false,
-      "localized_locales": ["zh-CN", "zh-TW", "en", "ja", "ko", "es"],
-      "dimensions": [2160, 1440],
+      "localized_locales": [
+        "zh-CN",
+        "zh-TW",
+        "en",
+        "ja",
+        "ko",
+        "es"
+      ],
+      "dimensions": [
+        2160,
+        1440
+      ],
       "generator": "scripts/generate-ai-org-agent-platform-visuals.mjs"
     }
   ],
-  "notes": "2026-12-08: Published engineering architecture companion to /blog/enterprise-ai-four-stages/ across six locales with clean editorial geometric cover and four localized architecture diagrams (zero Yunzhou). 2026-12-18: Compared the same refund request across two architectures and replaced inline arrows with natural punctuation in six locales. Shortened the English and Spanish search descriptions. 2026-12-25: Added 5-bullet key takeaways and 4 verified authoritative primary references across all six locales."
+  "notes": "2026-12-08: Published engineering architecture companion to /blog/enterprise-ai-four-stages/ across six locales with clean editorial geometric cover and four localized architecture diagrams (zero Yunzhou). 2026-12-18: Compared the same refund request across two architectures and replaced inline arrows with natural punctuation in six locales. Shortened the English and Spanish search descriptions. 2026-12-25: Added 5-bullet key takeaways and 4 verified authoritative primary references across all six locales. 2026-12-31: Replaced the unified dark-navy titled SVG covers with a shared text-free bespoke cover cropped from cover-ai-org-agent-platform-v1.png (1600x900, y=98) to 1410x600 JPEG across all six locales."
 }

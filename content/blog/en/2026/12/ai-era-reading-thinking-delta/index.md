@@ -19,8 +19,8 @@ tags:
     label: "Critical Thinking"
   - id: "reading"
     label: "Reading"
-cover: "assets/cover-ai-reading-en-v1.png"
-cover_alt: "In the Age of AI, Do We Still Need to Learn?"
+cover: "assets/cover-ai-era-reading-thinking-delta-v1.jpg"
+cover_alt: "A green banker's lamp illuminates a crystal prism, deckle-edge blank paper, brass compass, and fountain pen on a dark walnut desk, casting an amber ray"
 media_base: "shared:ai-era-reading-thinking-delta"
 draft: false
 ---

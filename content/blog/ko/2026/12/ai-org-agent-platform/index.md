@@ -19,8 +19,8 @@ tags:
     label: "기업 디지털 전환"
   - id: "ai-customer-service"
     label: "고객 지원"
-cover: "assets/cover-ai-org-agent-platform-ko-v1.png"
-cover_alt: "AI형 조직의 기반 Agent 플랫폼 4계층 아키텍처와 자가 진화 이중 루프"
+cover: "assets/cover-ai-org-agent-platform-v1.jpg"
+cover_alt: "석재 받침대 위 네 층으로 쌓인 정밀 광학 렌즈 모듈을 사선의 따뜻한 빛이 통과해 금속 바닥에 빛의 호를 그리는 장면"
 media_base: "shared:ai-org-agent-platform"
 draft: false
 ---

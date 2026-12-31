@@ -19,8 +19,8 @@ tags:
     label: "深度思考"
   - id: "reading"
     label: "阅读"
-cover: "assets/cover-ai-reading-zh-cn-v1.png"
-cover_alt: "AI时代，我们还需要学习吗？"
+cover: "assets/cover-ai-era-reading-thinking-delta-v1.jpg"
+cover_alt: "深色胡桃木书桌上，绿色银行灯照亮透明三棱镜、毛边白纸、黄铜圆规与钢笔，折射出一道琥珀色光束"
 media_base: "local"
 draft: false
 ---

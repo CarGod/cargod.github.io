@@ -19,8 +19,8 @@ tags:
   - id: ai-customer-service
     label: atención al cliente
 translation_of: "/blog/enterprise-ai-four-stages/"
-cover: "assets/cover-enterprise-ai-es-v1.png"
-cover_alt: "¿Cómo construir una organización impulsada por IA? Cuatro capas de capacidad en datos, herramientas, flujos y gobernanza"
+cover: "assets/cover-enterprise-ai-four-stages-v1.jpg"
+cover_alt: "Cuatro terrazas arquitectónicas escalonadas en voladizo de hormigón visto y piedra arenisca bajo un cielo azul despejado"
 media_base: "shared:enterprise-ai-four-stages"
 draft: false
 ---

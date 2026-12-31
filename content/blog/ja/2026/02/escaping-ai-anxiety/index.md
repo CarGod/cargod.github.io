@@ -12,8 +12,8 @@ tags:
     label: "AI"
   - id: "creativity"
     label: "創造力"
-cover: "assets/cover-escaping-ai-anxiety-ja-v1.png"
-cover_alt: "AIへの不安から抜け出す：発見し、考え、創造しよう"
+cover: "assets/cover-escaping-ai-anxiety-v1.jpg"
+cover_alt: "白いキャンバスや筆、パレットを置いたアトリエの開いた木製扉の向こうに、朝日の草原と続く小道、遠くを飛ぶ二羽の鳥が広がる"
 media_base: "shared:escaping-ai-anxiety"
 draft: false
 ---

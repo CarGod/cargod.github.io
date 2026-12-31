@@ -19,8 +19,8 @@ tags:
     label: "비판적 사고"
   - id: "reading"
     label: "독서"
-cover: "assets/cover-ai-reading-ko-v1.png"
-cover_alt: "AI 시대, 우리는 여전히 배워야 할까?"
+cover: "assets/cover-ai-era-reading-thinking-delta-v1.jpg"
+cover_alt: "짙은 호두나무 책상 위에서 초록색 뱅커스 램프가 프리즘, 빈 종이, 황동 컴퍼스, 만년필을 비추며 호박빛 광선을 드리우는 장면"
 media_base: "shared:ai-era-reading-thinking-delta"
 draft: false
 ---

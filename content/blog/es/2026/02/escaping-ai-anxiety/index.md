@@ -13,8 +13,8 @@ tags:
     label: "IA"
   - id: "creativity"
     label: "Creatividad"
-cover: "assets/cover-escaping-ai-anxiety-es-v1.png"
-cover_alt: "Salir de la ansiedad por la IA: descubrir, pensar, crear"
+cover: "assets/cover-escaping-ai-anxiety-v1.jpg"
+cover_alt: "Una puerta abierta de taller, enmarcada por un lienzo en blanco, pinceles y paleta, se abre hacia una pradera verde iluminada por el sol con un sendero y dos aves"
 media_base: "shared:escaping-ai-anxiety"
 draft: false
 ---

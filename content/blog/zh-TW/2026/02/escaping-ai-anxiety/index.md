@@ -12,8 +12,8 @@ tags:
     label: "AI"
   - id: "creativity"
     label: "創造力"
-cover: "assets/cover-escaping-ai-anxiety-zh-tw-v1.png"
-cover_alt: "走出AI焦慮：去發現，去思考，去創造"
+cover: "assets/cover-escaping-ai-anxiety-v1.jpg"
+cover_alt: "畫室敞開的木框玻璃門外是晨光中的青綠草坡與蜿蜒小徑，遠處雙鳥掠空，門邊靜放著空白畫布、畫筆與調色盤"
 media_base: "shared:escaping-ai-anxiety"
 draft: false
 ---

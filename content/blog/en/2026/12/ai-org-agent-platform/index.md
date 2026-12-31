@@ -19,8 +19,8 @@ tags:
     label: "enterprise transformation"
   - id: "ai-customer-service"
     label: "customer service"
-cover: "assets/cover-ai-org-agent-platform-en-v1.png"
-cover_alt: "How to Build the Agent Platform Behind an AI-Native Organization? Four-layer architecture and dual evolution loops"
+cover: "assets/cover-ai-org-agent-platform-v1.jpg"
+cover_alt: "Four stacked precision optical lens frames on a stone pedestal with a warm beam of light refracting across the brushed metal base"
 media_base: "shared:ai-org-agent-platform"
 draft: false
 ---

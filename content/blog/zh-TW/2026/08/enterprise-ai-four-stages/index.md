@@ -19,8 +19,8 @@ tags:
   - id: ai-customer-service
     label: 智慧客服
 translation_of: "/blog/enterprise-ai-four-stages/"
-cover: "assets/cover-enterprise-ai-zh-tw-v1.png"
-cover_alt: "如何構建AI型組織？從資料治理、工具邊界、任務閉環到系統監管的四層能力框架"
+cover: "assets/cover-enterprise-ai-four-stages-v1.jpg"
+cover_alt: "晴朗藍天下，四層逐級挑出的清水混凝土與砂岩建築露台在陽光下交錯延展"
 media_base: "shared:enterprise-ai-four-stages"
 draft: false
 ---

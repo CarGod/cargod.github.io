@@ -19,8 +19,8 @@ tags:
   - id: ai-customer-service
     label: カスタマーサポート
 translation_of: "/blog/enterprise-ai-four-stages/"
-cover: "assets/cover-enterprise-ai-ja-v1.png"
-cover_alt: "AI型組織をどう構築するか？データ、ツール、ワークフロー、ガバナンスの四層フレームワーク"
+cover: "assets/cover-enterprise-ai-four-stages-v1.jpg"
+cover_alt: "澄み渡る青空の下、四段階に張り出す打ち放しコンクリートと砂岩の建築テラスが重なり合う"
 media_base: "shared:enterprise-ai-four-stages"
 draft: false
 ---

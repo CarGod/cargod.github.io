@@ -19,8 +19,8 @@ tags:
   - id: ai-customer-service
     label: 고객 지원
 translation_of: "/blog/enterprise-ai-four-stages/"
-cover: "assets/cover-enterprise-ai-ko-v1.png"
-cover_alt: "AI형 조직은 어떻게 구축할까? 데이터, 도구, 워크플로, 거버넌스 네 층의 역량 프레임워크"
+cover: "assets/cover-enterprise-ai-four-stages-v1.jpg"
+cover_alt: "맑은 푸른 하늘 아래 노출 콘크리트와 사암으로 이루어진 4단 캔틸레버 건축 테라스가 층층이 뻗어 있는 장면"
 media_base: "shared:enterprise-ai-four-stages"
 draft: false
 ---

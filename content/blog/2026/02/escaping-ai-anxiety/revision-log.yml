@@ -3,7 +3,7 @@
   "contentKey": "blog.escaping-ai-anxiety",
   "slug": "escaping-ai-anxiety",
   "source_url": "https://mp.weixin.qq.com/s/lzLgO3bYhtj8wkYRCgF6OA",
-  "revision_date": "2026-12-08",
+  "revision_date": "2026-12-31",
   "policy": "source-preserving-migration",
   "correction_categories": [
     "source-migration",
@@ -12,7 +12,8 @@
     "translation-sync",
     "localized-visuals",
     "source-footer-removal",
-    "website-publication-date"
+    "website-publication-date",
+    "bespoke-cover-update"
   ],
   "locale_status": {
     "zh-CN": "synced",
@@ -24,20 +25,33 @@
   },
   "illustrations": [
     {
-      "pattern": "cover-escaping-ai-anxiety-<locale>-v1.png",
+      "pattern": "cover-escaping-ai-anxiety-v1.jpg",
       "type": "cover",
-      "text_free": false,
-      "localized_locales": ["zh-CN", "zh-TW", "en", "ja", "ko", "es"],
-      "dimensions": [1410, 600],
-      "generator": "scripts/generate-escaping-ai-anxiety-visuals.mjs"
+      "text_free": true,
+      "origin": "Bespoke text-free artwork (cover-escaping-ai-anxiety-v1.png, 1600x900), cropped 1600x681 (y=180) and resized to 1410x600 (2.35:1) mozjpeg q92",
+      "dimensions": [
+        1410,
+        600
+      ],
+      "note": "Replaced unified dark-navy titled SVG template covers with a shared text-free bespoke visual matching the article tone across all six locales."
     },
     {
       "pattern": "diagram-01-work-transformation-<locale>-v1.png",
       "placement_anchor": "再去寻找属于人的不可替代性。",
       "type": "inline-diagram",
       "text_free": false,
-      "localized_locales": ["zh-CN", "zh-TW", "en", "ja", "ko", "es"],
-      "dimensions": [1080, 780],
+      "localized_locales": [
+        "zh-CN",
+        "zh-TW",
+        "en",
+        "ja",
+        "ko",
+        "es"
+      ],
+      "dimensions": [
+        1080,
+        780
+      ],
       "generator": "scripts/generate-escaping-ai-anxiety-visuals.mjs"
     },
     {
@@ -45,8 +59,18 @@
       "placement_anchor": "那一天的灵光乍现，以及后来的再次验证，建立了人类物理学的根基。",
       "type": "inline-diagram",
       "text_free": false,
-      "localized_locales": ["zh-CN", "zh-TW", "en", "ja", "ko", "es"],
-      "dimensions": [1080, 720],
+      "localized_locales": [
+        "zh-CN",
+        "zh-TW",
+        "en",
+        "ja",
+        "ko",
+        "es"
+      ],
+      "dimensions": [
+        1080,
+        720
+      ],
       "generator": "scripts/generate-escaping-ai-anxiety-visuals.mjs"
     },
     {
@@ -54,8 +78,18 @@
       "placement_anchor": "律师应该思考卷宗背后的蛛丝马迹，告诉AI，让它找出来。",
       "type": "inline-diagram",
       "text_free": false,
-      "localized_locales": ["zh-CN", "zh-TW", "en", "ja", "ko", "es"],
-      "dimensions": [1080, 820],
+      "localized_locales": [
+        "zh-CN",
+        "zh-TW",
+        "en",
+        "ja",
+        "ko",
+        "es"
+      ],
+      "dimensions": [
+        1080,
+        820
+      ],
       "generator": "scripts/generate-escaping-ai-anxiety-visuals.mjs"
     }
   ],
@@ -63,5 +97,5 @@
   "website_published": "2026-10-26",
   "publication_date_semantics": "published is the date first published on luffyliu.com; the earlier WeChat publication date is retained only in this internal revision record.",
   "source_footer_removed": true,
-  "notes": "2026-12-08: Replaced legacy charcoal sketch cover and inline images with six-locale clean editorial geometric visuals."
+  "notes": "2026-12-08: Replaced legacy charcoal sketch cover and inline images with six-locale clean editorial geometric visuals. 2026-12-31: Replaced the unified dark-navy titled SVG covers with a shared text-free bespoke cover cropped from cover-escaping-ai-anxiety-v1.png (1600x900, y=180) to 1410x600 JPEG across all six locales."
 }

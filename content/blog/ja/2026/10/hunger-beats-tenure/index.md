@@ -12,8 +12,8 @@ tags:
     label: "AI"
   - id: "software-engineering"
     label: "ソフトウェアエンジニアリング"
-cover: "assets/cover-hunger-beats-tenure-ja-v1.png"
-cover_alt: "意欲は年功に勝る：若手エンジニアへの助言"
+cover: "assets/cover-hunger-beats-tenure-v1.jpg"
+cover_alt: "夜明け前、一人の登山者が険しい岩の尾根を黄金色の朝焼けへ向かって踏み出す"
 media_base: "shared:hunger-beats-tenure"
 original_author:
   name: "Felix Rieseberg"

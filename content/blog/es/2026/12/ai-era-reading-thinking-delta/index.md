@@ -19,8 +19,8 @@ tags:
     label: "Pensamiento crítico"
   - id: "reading"
     label: "Lectura"
-cover: "assets/cover-ai-reading-es-v1.png"
-cover_alt: "En la era de la IA, ¿seguimos necesitando aprender?"
+cover: "assets/cover-ai-era-reading-thinking-delta-v1.jpg"
+cover_alt: "Una lámpara verde de escritorio ilumina un prisma de cristal, papel de borde natural, un compás de latón y una pluma estilográfica sobre nogal oscuro"
 media_base: "shared:ai-era-reading-thinking-delta"
 draft: false
 ---

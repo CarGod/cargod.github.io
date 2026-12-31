@@ -12,8 +12,8 @@ tags:
     label: "AI"
   - id: "creativity"
     label: "Creativity"
-cover: "assets/cover-escaping-ai-anxiety-en-v1.png"
-cover_alt: "Moving Beyond AI Anxiety: Discover, Think, Create"
+cover: "assets/cover-escaping-ai-anxiety-v1.jpg"
+cover_alt: "An open wooden studio door framed by a blank canvas, brushes, and palette looks out onto a sunlit green meadow, winding path, and two distant birds"
 media_base: "shared:escaping-ai-anxiety"
 draft: false
 ---

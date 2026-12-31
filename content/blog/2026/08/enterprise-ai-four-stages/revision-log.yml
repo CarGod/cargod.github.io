@@ -3,7 +3,7 @@
   "contentKey": "blog.enterprise-ai-four-stages",
   "slug": "enterprise-ai-four-stages",
   "website_published": "2026-08-20",
-  "revision_date": "2026-12-25",
+  "revision_date": "2026-12-31",
   "policy": "original-six-locale-publication",
   "correction_categories": [
     "title-and-cover-update",
@@ -12,7 +12,8 @@
     "localized-visuals",
     "mascot-removal",
     "four-stage-comparison-table",
-    "localized-search-descriptions"
+    "localized-search-descriptions",
+    "bespoke-cover-update"
   ],
   "locale_status": {
     "zh-CN": "synced",
@@ -24,45 +25,88 @@
   },
   "illustrations": [
     {
-      "pattern": "cover-enterprise-ai-<locale>-v1.png",
+      "pattern": "cover-enterprise-ai-four-stages-v1.jpg",
       "type": "cover",
-      "text_free": false,
-      "localized_locales": ["zh-CN", "zh-TW", "en", "ja", "ko", "es"],
-      "dimensions": [1410, 600],
-      "generator": "scripts/generate-enterprise-ai-localized-visuals.mjs"
+      "text_free": true,
+      "origin": "Bespoke text-free artwork (cover-enterprise-ai-four-stages-v1.png, 1600x900), cropped 1600x681 (y=15) and resized to 1410x600 (2.35:1) mozjpeg q92",
+      "dimensions": [
+        1410,
+        600
+      ],
+      "note": "Replaced unified dark-navy titled SVG template covers with a shared text-free bespoke visual matching the article tone across all six locales."
     },
     {
       "pattern": "diagram-01-four-stages-<locale>-v2.png",
       "type": "inline-diagram",
       "text_free": false,
-      "localized_locales": ["zh-CN", "zh-TW", "en", "ja", "ko", "es"],
-      "dimensions": [1080, 720],
+      "localized_locales": [
+        "zh-CN",
+        "zh-TW",
+        "en",
+        "ja",
+        "ko",
+        "es"
+      ],
+      "dimensions": [
+        1080,
+        720
+      ],
       "generator": "scripts/generate-enterprise-ai-localized-visuals.mjs"
     },
     {
       "pattern": "diagram-02-intent-tree-<locale>-v2.png",
       "type": "inline-diagram",
       "text_free": false,
-      "localized_locales": ["zh-CN", "zh-TW", "en", "ja", "ko", "es"],
-      "dimensions": [1080, 780],
+      "localized_locales": [
+        "zh-CN",
+        "zh-TW",
+        "en",
+        "ja",
+        "ko",
+        "es"
+      ],
+      "dimensions": [
+        1080,
+        780
+      ],
       "generator": "scripts/generate-enterprise-ai-localized-visuals.mjs"
     },
     {
       "pattern": "diagram-03-governance-<locale>-v2.png",
       "type": "inline-diagram",
       "text_free": false,
-      "localized_locales": ["zh-CN", "zh-TW", "en", "ja", "ko", "es"],
-      "dimensions": [1080, 790],
+      "localized_locales": [
+        "zh-CN",
+        "zh-TW",
+        "en",
+        "ja",
+        "ko",
+        "es"
+      ],
+      "dimensions": [
+        1080,
+        790
+      ],
       "generator": "scripts/generate-enterprise-ai-localized-visuals.mjs"
     },
     {
       "pattern": "diagram-04-upgrade-checklist-<locale>-v2.png",
       "type": "inline-diagram",
       "text_free": false,
-      "localized_locales": ["zh-CN", "zh-TW", "en", "ja", "ko", "es"],
-      "dimensions": [1080, 860],
+      "localized_locales": [
+        "zh-CN",
+        "zh-TW",
+        "en",
+        "ja",
+        "ko",
+        "es"
+      ],
+      "dimensions": [
+        1080,
+        860
+      ],
       "generator": "scripts/generate-enterprise-ai-localized-visuals.mjs"
     }
   ],
-  "notes": "2026-12-08: Retitled to '如何构建AI型组织？' across six locales while keeping slug /blog/enterprise-ai-four-stages/, aligned opening/transitions/closing with the new framing, redesigned cover and all four diagrams in the clean editorial geometric template, and removed mascot-yunzhou-avatar-v4.png. 2026-12-25: Added a four-stage comparison table across all six locales and shortened the English and Spanish meta descriptions to <=160 characters."
+  "notes": "2026-12-08: Retitled to '如何构建AI型组织？' across six locales while keeping slug /blog/enterprise-ai-four-stages/, aligned opening/transitions/closing with the new framing, redesigned cover and all four diagrams in the clean editorial geometric template, and removed mascot-yunzhou-avatar-v4.png. 2026-12-25: Added a four-stage comparison table across all six locales and shortened the English and Spanish meta descriptions to <=160 characters. 2026-12-31: Replaced the unified dark-navy titled SVG covers with a shared text-free bespoke cover cropped from cover-enterprise-ai-four-stages-v1.png (1600x900, y=15) to 1410x600 JPEG across all six locales."
 }

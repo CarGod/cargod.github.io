@@ -12,8 +12,8 @@ tags:
     label: "AI"
   - id: "software-engineering"
     label: "소프트웨어 엔지니어링"
-cover: "assets/cover-hunger-beats-tenure-ko-v1.png"
-cover_alt: "열의는 연차를 이긴다: 주니어 엔지니어에게 전하는 조언"
+cover: "assets/cover-hunger-beats-tenure-v1.jpg"
+cover_alt: "동틀 녘, 한 등산객이 가파른 바위 능선을 따라 황금빛 아침노을을 향해 힘차게 걸어 올라가는 장면"
 media_base: "shared:hunger-beats-tenure"
 original_author:
   name: "Felix Rieseberg"

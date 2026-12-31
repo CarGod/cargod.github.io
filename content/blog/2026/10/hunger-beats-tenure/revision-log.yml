@@ -6,7 +6,7 @@
   "original_author": "Felix Rieseberg",
   "original_source_published": "2026-10-27",
   "website_published": "2026-10-28",
-  "revision_date": "2026-12-08",
+  "revision_date": "2026-12-31",
   "policy": "authorized-full-republication-and-translation",
   "permission_record": "用户于2026-10-28自述已获得此文翻译转载许可。本站未独立审验授权合同或邮件；此记录不声明通用开放许可证，也不扩展至其他文章或网站。",
   "correction_categories": [
@@ -14,7 +14,8 @@
     "original-author-attribution",
     "translation-sync",
     "localized-visuals",
-    "website-publication-date"
+    "website-publication-date",
+    "bespoke-cover-update"
   ],
   "source_paragraphs": {
     "argument_paragraphs": 23,
@@ -32,20 +33,33 @@
   },
   "illustrations": [
     {
-      "pattern": "cover-hunger-beats-tenure-<locale>-v1.png",
+      "pattern": "cover-hunger-beats-tenure-v1.jpg",
       "type": "cover",
-      "text_free": false,
-      "localized_locales": ["zh-CN", "zh-TW", "en", "ja", "ko", "es"],
-      "dimensions": [1410, 600],
-      "generator": "scripts/generate-hunger-beats-tenure-visuals.mjs"
+      "text_free": true,
+      "origin": "Bespoke text-free artwork (cover-hunger-beats-tenure-v1.png, 1600x900), cropped 1600x681 (y=60) and resized to 1410x600 (2.35:1) mozjpeg q92",
+      "dimensions": [
+        1410,
+        600
+      ],
+      "note": "Replaced unified dark-navy titled SVG template covers with a shared text-free bespoke visual matching the article tone across all six locales."
     },
     {
       "pattern": "diagram-01-fresh-perspective-<locale>-v1.png",
       "placement_after_original_paragraph": "P13",
       "type": "inline-diagram",
       "text_free": false,
-      "localized_locales": ["zh-CN", "zh-TW", "en", "ja", "ko", "es"],
-      "dimensions": [1080, 780],
+      "localized_locales": [
+        "zh-CN",
+        "zh-TW",
+        "en",
+        "ja",
+        "ko",
+        "es"
+      ],
+      "dimensions": [
+        1080,
+        780
+      ],
       "generator": "scripts/generate-hunger-beats-tenure-visuals.mjs"
     },
     {
@@ -53,10 +67,20 @@
       "placement_after_original_paragraph": "P19",
       "type": "inline-diagram",
       "text_free": false,
-      "localized_locales": ["zh-CN", "zh-TW", "en", "ja", "ko", "es"],
-      "dimensions": [1080, 880],
+      "localized_locales": [
+        "zh-CN",
+        "zh-TW",
+        "en",
+        "ja",
+        "ko",
+        "es"
+      ],
+      "dimensions": [
+        1080,
+        880
+      ],
       "generator": "scripts/generate-hunger-beats-tenure-visuals.mjs"
     }
   ],
-  "notes": "2026-12-08: Replaced legacy stick-figure cover and inline images with six-locale clean editorial geometric visuals crediting Felix Rieseberg."
+  "notes": "2026-12-08: Replaced legacy stick-figure cover and inline images with six-locale clean editorial geometric visuals crediting Felix Rieseberg. 2026-12-31: Replaced the unified dark-navy titled SVG covers with a shared text-free bespoke cover cropped from cover-hunger-beats-tenure-v1.png (1600x900, y=60) to 1410x600 JPEG across all six locales."
 }
