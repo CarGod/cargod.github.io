@@ -15,8 +15,8 @@ tags:
     label: "Curiosidad"
   - id: "year-in-review"
     label: "Balance del año"
-cover: "assets/cover-curiosity-beats-answers-es-v1.png"
-cover_alt: "La curiosidad puede más que las respuestas"
+cover: "assets/cover-curiosity-beats-answers-v1.jpg"
+cover_alt: "Una silueta solitaria sobre la duna contempla un tenue destello ámbar bajo la Vía Láctea"
 media_base: "shared:curiosity-beats-answers"
 draft: false
 ---

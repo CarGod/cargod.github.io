@@ -11,7 +11,8 @@
     "localized-visuals",
     "source-preserving-migration",
     "translated-screenshot-captions",
-    "author-revised-ending"
+    "author-revised-ending",
+    "bespoke-cover-update"
   ],
   "locale_status": {
     "zh-CN": "synced",
@@ -23,22 +24,15 @@
   },
   "illustrations": [
     {
-      "pattern": "cover-curiosity-beats-answers-<locale>-v1.png",
+      "pattern": "cover-curiosity-beats-answers-v1.jpg",
       "type": "cover",
-      "text_free": false,
-      "localized_locales": [
-        "zh-CN",
-        "zh-TW",
-        "en",
-        "ja",
-        "ko",
-        "es"
-      ],
+      "text_free": true,
+      "origin": "WeChat article base artwork (body-03-starlight-firefly-v1.png), cropped 1344x572 (y=150) and resized to 1410x600 (2.35:1) mozjpeg q92",
       "dimensions": [
         1410,
         600
       ],
-      "generator": "scripts/generate-curiosity-beats-answers-visuals.mjs"
+      "note": "Replaced unified navy-blue titled SVG template covers with a shared text-free bespoke visual matching the article tone across all six locales."
     },
     {
       "pattern": "curiosity-01-starlight.jpg",
@@ -99,5 +93,5 @@
       "note": "Original Chinese evidence, deliberately not redrawn; other locales carry a localized caption."
     }
   ],
-  "notes": "2026-12-29: Prepared from lines 14-133 of the author's Obsidian draft; zh-CN prose unchanged, image embeds rewritten to repository assets. 2026-12-31: Synced the author’s revised closing paragraphs from article.md across all six locales."
+  "notes": "2026-12-29: Prepared from lines 14-133 of the author's Obsidian draft; zh-CN prose unchanged, image embeds rewritten to repository assets. 2026-12-31: Synced the author’s revised closing paragraphs from article.md across all six locales. Replaced the unified dark-navy titled SVG covers with a shared text-free bespoke cover cropped from body-03-starlight-firefly-v1.png to 1410x600 JPEG."
 }

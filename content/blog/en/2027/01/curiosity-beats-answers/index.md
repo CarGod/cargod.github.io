@@ -15,8 +15,8 @@ tags:
     label: "Curiosity"
   - id: "year-in-review"
     label: "Year in review"
-cover: "assets/cover-curiosity-beats-answers-en-v1.png"
-cover_alt: "Curiosity Beats Answers"
+cover: "assets/cover-curiosity-beats-answers-v1.jpg"
+cover_alt: "A lone silhouette on a dune ridge gazing at a warm amber spark beneath the Milky Way"
 media_base: "shared:curiosity-beats-answers"
 draft: false
 ---

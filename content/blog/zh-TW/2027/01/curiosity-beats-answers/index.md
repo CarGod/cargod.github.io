@@ -15,8 +15,8 @@ tags:
     label: "好奇心"
   - id: "year-in-review"
     label: "年終總結"
-cover: "assets/cover-curiosity-beats-answers-zh-tw-v1.png"
-cover_alt: "好奇勝過答案"
+cover: "assets/cover-curiosity-beats-answers-v1.jpg"
+cover_alt: "浩瀚銀河下，沙丘上的獨行剪影仰望一點琥珀色微光"
 media_base: "shared:curiosity-beats-answers"
 draft: false
 ---

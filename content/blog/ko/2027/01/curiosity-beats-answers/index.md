@@ -15,8 +15,8 @@ tags:
     label: "호기심"
   - id: "year-in-review"
     label: "연말 결산"
-cover: "assets/cover-curiosity-beats-answers-ko-v1.png"
-cover_alt: "호기심은 답을 이긴다"
+cover: "assets/cover-curiosity-beats-answers-v1.jpg"
+cover_alt: "드넓은 은하수 아래, 모래언덕 위의 실루엣이 작은 호박빛 불빛을 바라보는 장면"
 media_base: "shared:curiosity-beats-answers"
 draft: false
 ---

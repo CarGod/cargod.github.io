@@ -15,8 +15,8 @@ tags:
     label: "好奇心"
   - id: "year-in-review"
     label: "年末の振り返り"
-cover: "assets/cover-curiosity-beats-answers-ja-v1.png"
-cover_alt: "好奇心は答えに勝る"
+cover: "assets/cover-curiosity-beats-answers-v1.jpg"
+cover_alt: "満天の天の川の下、砂丘のシルエットが小さな琥珀色の光を見上げる"
 media_base: "shared:curiosity-beats-answers"
 draft: false
 ---
