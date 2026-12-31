@@ -129,11 +129,19 @@ Y ese es un instinto grabado en lo más hondo de nuestros genes.
 
 Al empezar el año, ante la era de la IA que se nos viene encima, incontables personas andan buscando: las escuelas, cómo resolver la educación; las empresas, cómo transformar su organización; la gente corriente, su propia salida.
 
-Estas preguntas nos han tocado a nuestra generación. En el futuro seguirán surgiendo innumerables preguntas nuevas, que aún no figuran en ninguno de los libros que la humanidad ha publicado.
+Quizá ahora mismo sientas angustia y no sepas qué rumbo tomar. Quizá hayas perdido la cuenta de cuánta gente te ha dicho que la IA va a ocupar tu puesto de trabajo, que, frente a la IA, todos esos conocimientos y toda esa experiencia de los que tanto te enorgullecías no valen nada.
+
+Pero, por favor, nunca dejes de creer en ti. Y nunca olvides que, si la civilización humana ha perdurado hasta hoy, desde luego no ha sido por dar respuestas cada vez más deprisa. Hay algo único en cada uno de nosotros que ninguna IA, ninguna máquina, podrá jamás sustituir.
+
+La IA es la mayor transformación que ha vivido hasta hoy la civilización humana. Los que vivimos en esta época somos afortunados y, por supuesto, también desafortunados. En cualquier caso, nadie puede frenar el curso de la historia.
+
+Es verdad que ahora tenemos muchas cuestiones por resolver. ¿Cómo podemos convivir mejor con la IA? ¿Cómo vamos a aprender, a trabajar, incluso a sobrevivir? A nuestra generación le tocaba desde un principio responder a estas preguntas. Y seguirán surgiendo innumerables preguntas nuevas que aún no figuran en ninguno de los libros que la humanidad ha publicado.
 
 Pero no importa: donde hay curiosidad habrá preguntas, y donde hay preguntas habrá respuestas.
 
 Siempre he creído que **la curiosidad puede más que las respuestas, y que la pasión puede con todas las dificultades.**
+
+Quizá dentro de muchos años, al volver la vista atrás, veamos que esta época extraordinaria significó tanto para la humanidad como aquel momento en que nuestros antepasados, hace más de 300 millones de años, decidieron salir del mar y arrastrarse hasta tierra firme.
 
 Para terminar, cierro este texto con las últimas palabras de aquella conversación nocturna que ChatGPT y yo tuvimos el 18 de febrero de 2023.
 

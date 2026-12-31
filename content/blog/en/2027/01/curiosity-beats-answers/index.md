@@ -129,11 +129,19 @@ And that is an instinct written deep in our genes.
 
 As the new year begins and the age of AI bears down on us, countless people are searching: schools for a new way to educate, companies for a new way to organise, ordinary people for a way forward of their own.
 
-These are the questions left to our generation. There will be countless brand-new ones to come, not yet recorded in any book humanity has ever published.
+Perhaps you’re feeling anxious and lost right now. Perhaps you’ve lost count of the people who’ve told you that AI will take your job, that the knowledge and experience you once took such pride in are worthless in the face of AI.
+
+But please, never stop believing in yourself. And never forget that human civilisation hasn’t endured all this time because we got faster at giving answers. There’s something unique about each of us that no AI, no machine, can ever replace.
+
+AI is the greatest transformation in the history of human civilisation. We’re lucky to be living through it, and of course we’re unlucky too. Either way, no one can stop this change.
+
+We do have a great many questions to work through right now. How can we live better alongside AI? How do we learn, how do we work, how do we even survive? These were always questions for our generation to answer. Countless new ones still lie ahead, questions that have yet to appear in any book humanity has ever published.
 
 But that’s all right. Where there is curiosity there will be questions, and where there are questions there will be answers.
 
 I will always believe that **curiosity beats answers, and love for what we do can carry us through any hardship.**
+
+Perhaps many years from now, when we look back on this extraordinary age, we’ll see that it meant as much to humanity as the moment, more than 300 million years ago, when our ancestors chose to crawl out of the sea and onto dry land.
 
 To close, here are the last words of that late-night conversation between ChatGPT and me on 18 February 2023.
 

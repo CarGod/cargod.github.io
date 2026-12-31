@@ -3,14 +3,15 @@
   "contentKey": "blog.curiosity-beats-answers",
   "slug": "curiosity-beats-answers",
   "website_published": "2027-01-01",
-  "revision_date": "2026-12-29",
+  "revision_date": "2026-12-31",
   "policy": "original-six-locale-publication",
   "correction_categories": [
     "new-original-article",
     "translation-sync",
     "localized-visuals",
     "source-preserving-migration",
-    "translated-screenshot-captions"
+    "translated-screenshot-captions",
+    "author-revised-ending"
   ],
   "locale_status": {
     "zh-CN": "synced",
@@ -98,5 +99,5 @@
       "note": "Original Chinese evidence, deliberately not redrawn; other locales carry a localized caption."
     }
   ],
-  "notes": "2026-12-29: Prepared from lines 14-133 of the author's Obsidian draft; zh-CN prose unchanged, image embeds rewritten to repository assets."
+  "notes": "2026-12-29: Prepared from lines 14-133 of the author's Obsidian draft; zh-CN prose unchanged, image embeds rewritten to repository assets. 2026-12-31: Synced the author’s revised closing paragraphs from article.md across all six locales."
 }
